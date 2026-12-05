@@ -1,0 +1,444 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inmutabilidad: beneficios, costos y ejemplos en código · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>08 · Entrevistas técnicas: general</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 12 de 25</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>08 · Entrevistas técnicas: general</b>
+      clase 12 de 25
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#la-inmutabilidad-y-sus-beneficios" data-toc-target="la-inmutabilidad-y-sus-beneficios">
+          La inmutabilidad y sus beneficios
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#trazabilidad-y-depuracion" data-toc-target="trazabilidad-y-depuracion">
+          Trazabilidad y depuración
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#seguridad-en-entornos-concurrentes" data-toc-target="seguridad-en-entornos-concurrentes">
+          Seguridad en entornos concurrentes
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#mantenimiento-del-codigo" data-toc-target="mantenimiento-del-codigo">
+          Mantenimiento del código
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#optimizacion-y-rendimiento" data-toc-target="optimizacion-y-rendimiento">
+          Optimización y rendimiento
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#previsibilidad-testing-y-desventajas-del-paradigma" data-toc-target="previsibilidad-testing-y-desventajas-del-paradigma">
+          Previsibilidad, testing y desventajas del paradigma
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#previsibilidad-auditoria-y-testing" data-toc-target="previsibilidad-auditoria-y-testing">
+          Previsibilidad, auditoría y testing
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-costo-en-rendimiento-y-memoria" data-toc-target="el-costo-en-rendimiento-y-memoria">
+          El costo en rendimiento y memoria
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#operaciones-interoperabilidad-y-limites-del-lenguaje" data-toc-target="operaciones-interoperabilidad-y-limites-del-lenguaje">
+          Operaciones, interoperabilidad y límites del lenguaje
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#garbage-collector-y-primeros-ejemplos-de-codigo" data-toc-target="garbage-collector-y-primeros-ejemplos-de-codigo">
+          Garbage collector y primeros ejemplos de código
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#liberar-memoria-a-mano-c-y-c" data-toc-target="liberar-memoria-a-mano-c-y-c">
+          Liberar memoria a mano: C y C++
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-hace-el-garbage-collector" data-toc-target="que-hace-el-garbage-collector">
+          Qué hace el garbage collector
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cuando-la-inmutabilidad-le-complica-el-trabajo" data-toc-target="cuando-la-inmutabilidad-le-complica-el-trabajo">
+          Cuándo la inmutabilidad le complica el trabajo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#primer-ejemplo-mutar-un-array" data-toc-target="primer-ejemplo-mutar-un-array">
+          Primer ejemplo: mutar un array
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#segundo-ejemplo-crear-una-version-nueva-con-map" data-toc-target="segundo-ejemplo-crear-una-version-nueva-con-map">
+          Segundo ejemplo: crear una versión nueva con map
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#map-filter-y-spread-operator-en-listas-y-objetos" data-toc-target="map-filter-y-spread-operator-en-listas-y-objetos">
+          Map, filter y spread operator en listas y objetos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#inmutabilidad-aplicada-a-un-objeto" data-toc-target="inmutabilidad-aplicada-a-un-objeto">
+          Inmutabilidad aplicada a un objeto
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-spread-operator" data-toc-target="el-spread-operator">
+          El spread operator
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#deep-copy-el-problema-de-los-objetos-anidados" data-toc-target="deep-copy-el-problema-de-los-objetos-anidados">
+          Deep copy: el problema de los objetos anidados
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-ejemplo-de-rolando" data-toc-target="el-ejemplo-de-rolando">
+          El ejemplo de `rolando`
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#por-que-pasa-referencias-y-memoria" data-toc-target="por-que-pasa-referencias-y-memoria">
+          Por qué pasa: referencias y memoria
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#asignacion-push-y-referencias-de-memoria" data-toc-target="asignacion-push-y-referencias-de-memoria">
+          Asignación, push y referencias de memoria
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 08 · Entrevistas técnicas: general · 25 min de lectura</p>
+      <h1>Inmutabilidad: beneficios, costos y ejemplos en código</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Entender qué es la inmutabilidad y por qué se prioriza en el diseño de software.
+Reconocer sus beneficios en depuración, concurrencia, mantenimiento y testing.
+Identificar sus costos en memoria, garbage collector, operaciones e interoperabilidad.
+Diferenciar métodos mutables e inmutables como <code>push</code>, <code>map</code>, <code>filter</code> y <code>reduce</code>.
+Comprender cómo el <code>spread operator</code>, la asignación y las referencias de memoria afectan la copia de listas y objetos.</p>
+<hr />
+<h2 id="la-inmutabilidad-y-sus-beneficios">La inmutabilidad y sus beneficios</h2>
+<p>Si tenés una variable que guarda un 4 y querés que guarde un 5, lo primero que se te ocurre es reasignarla. Es lo natural, es lo que aprendiste primero y funciona. Pero cuando ese valor empieza a circular por un proyecto grande, la pregunta cambia: ¿quién lo cambió, cuándo y por qué? Ahí aparece la <strong>inmutabilidad</strong>, un concepto que atraviesa cualquier lenguaje de programación y que, a primera vista, parece una complicación innecesaria. La idea de esta sección es responder justamente eso: para qué querrías un valor que no podés tocar.</p>
+<p>Vale ordenar los términos. Todo estado —de una variable, de una lista, de un objeto— se puede manejar de dos formas. Una es la <strong>mutabilidad</strong>: la variable que guardaba 4 ahora guarda 5, cambió el valor al que apunta. La otra es la inmutabilidad: creás una variable que guarda 4 y otra que guarda 5. La que tiene el 4 va a tener el 4 para siempre, no importa cuándo le preguntes ni qué operaciones le ejecutes. Es importante que quede claro que podés aplicar inmutabilidad en cualquier lenguaje, pero no cuesta lo mismo en todos: hay lenguajes que la facilitan de forma nativa y otros en los que tenés que hacer un esfuerzo activo y consciente para conservarla. El concepto es el mismo; el costo de sostenerlo, no.</p>
+<h3 id="trazabilidad-y-depuracion">Trazabilidad y depuración</h3>
+<p>Pensá en un objeto del que existen múltiples instancias y que se modifica desde varios lugares del sistema. Si en determinado horario tiene un valor, pero antes se ejecutó otra cosa que lo cambió, y en paralelo corre un proceso que lo vuelve a modificar, te queda un estado imposible de seguir: no hay una seguidilla de cambios que explique cómo llegó hasta ahí. Cuando aparece un bug —un valor que no debería estar— no tenés de dónde agarrarte, porque no sabés qué modificación lo motivó. La inmutabilidad resuelve eso porque cada cambio es un valor nuevo, y el anterior sigue existiendo.</p>
+<p><em>Git</em> es el mejor ejemplo cotidiano de esto, siempre que lo uses bien. En <em>Git</em> no deberías modificar la historia: la historia son los <em>commits</em>, y los <em>commits</em> no se reescriben. Arrancás con un estado inicial, el primer <em>commit</em> del repositorio, y a partir de ahí le vas agregando diferencias. Si un día tenés un bug grave y sabés que en el pasado andaba bien, retrocedés <em>commit</em> por <em>commit</em> hasta encontrar el punto exacto donde se introdujo la falla. Eso solo es posible porque las versiones anteriores están intactas. Si los <em>commits</em> se pudieran reescribir todo el tiempo, no habría versiones a las que volver: siempre estarías mirando el último estado, ya modificado.</p>
+<p>La lógica es la misma de un libro contable. Si tenías 100 dólares y sacaste 50, no borrás el balance y escribís 50: anotás el depósito inicial de 100 y después la extracción de 50. Si te arrepentís y volvés a ponerlos, agregás otro movimiento. Y si te equivocaste y donde decía 50 iban 70, no tachás el 50: agregás una línea que dice &quot;corrección del valor 50, en realidad eran 70&quot; y sumás los 20 que faltaban. Nunca se borra, siempre se agrega. Una <em>blockchain</em> funciona exactamente así, como un libro contable que solo crece. Esa es la seguridad que te da el paradigma: podés reconstruir la historia completa de un valor.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Inmutable no significa que el valor no pueda cambiar nunca. Significa que no cambia <em>ese</em> valor: la corrección se agrega como un estado nuevo y el anterior queda registrado. Confundir las dos cosas lleva a pensar que la inmutabilidad impide corregir errores, cuando en realidad lo que cambia es la forma de corregirlos.</p>
+</blockquote>
+<h3 id="seguridad-en-entornos-concurrentes">Seguridad en entornos concurrentes</h3>
+<p>Cuando varias partes del sistema quieren modificar exactamente la misma cosa al mismo tiempo, tenés una sección crítica y un problema: si todos escriben sobre la misma variable, no sabés qué motivó el valor que estás viendo y perdés el seguimiento. Lo inmutable, en cambio, no puede tener problemas de concurrencia por una razón bastante directa: no hay nada que modificar. Si dos procesos quieren &quot;cambiar&quot; el mismo valor, cada uno produce su propia versión nueva y ninguna pisa a la otra, simplemente porque no existe la operación de pisar. Es un beneficio que viene incluido en el paradigma, no algo que tengas que programar aparte.</p>
+<h3 id="mantenimiento-del-codigo">Mantenimiento del código</h3>
+<p>En un panorama mutable, una función puede hacer cinco operaciones sobre el mismo objeto y devolverte un resultado final del que no sabés cómo se llegó. En un proceso inmutable tenés el paso 1 con sus cambios, el paso 2 con los suyos, y así hasta el resultado final: te quedan todos los estadios intermedios disponibles, y también el estado inicial. Son variables u objetos distintos entre sí, nunca el mismo modificado cinco veces. Para quien retoma el código meses después —o para vos mismo dentro de dos semanas— esa diferencia es enorme, porque el flujo de transformaciones se lee en el código en lugar de tener que reconstruirse mentalmente.</p>
+<h3 id="optimizacion-y-rendimiento">Optimización y rendimiento</h3>
+<p>El último punto de la lista es el rendimiento, y es el más discutible de todos: según cómo lo mires, la inmutabilidad es una ventaja o una desventaja. Cada versión nueva implica crear estructuras nuevas en lugar de reescribir las que ya tenías, y ese costo se nota enseguida cuando las listas y los objetos crecen. Por eso conviene tenerlo presente desde el principio: los beneficios de trazabilidad, concurrencia y mantenimiento son reales, pero no son gratis, y el precio se paga en memoria y en trabajo de copia.</p>
+<h2 id="previsibilidad-testing-y-desventajas-del-paradigma">Previsibilidad, testing y desventajas del paradigma</h2>
+<p>Si la inmutabilidad trae tantos beneficios, ¿por qué no se usa en todos lados y para todo? La respuesta corta es que tiene límites prácticos. La respuesta larga empieza por reconocer beneficios adicionales que a veces se pasan por alto, y sigue por los costos que aparecen cuando el paradigma se lleva al extremo.</p>
+<p>Un beneficio teórico es el ahorro de memoria por compartir objetos. En Python, si tenés <code>a = 4</code> y <code>b = 4</code>, no tenés dos objetos distintos con el número 4: tenés dos variables que apuntan al mismo objeto nativo del lenguaje. Hay un solo objeto cargado en memoria y múltiples variables accediendo a él, así que en teoría ahorrás recursos. Es una ventaja teórica, y digo teórica porque después hay operaciones que terminan duplicando estructuras y el ahorro se pierde.</p>
+<h3 id="previsibilidad-auditoria-y-testing">Previsibilidad, auditoría y testing</h3>
+<p>Para procesos delicados a nivel de auditoría, la inmutabilidad es valiosa porque te deja ver todos los estados intermedios y no solamente la versión final. Es como tener un historial de versiones con muchos Ctrl+Z o Cmd+Z: podés retroceder paso a paso y revisar cada estadio anterior. Con un objeto mutable, en cambio, normalmente tenés la última foto y no sabés qué pasó en el medio.</p>
+<p>Eso simplifica la lógica de negocios y todo lo que es testing. Los <em>unit testing</em>, los <em>integration testing</em> y buena parte del trabajo de QA se vuelven más sencillos porque tenés garantizado que ningún agente externo va a modificar el valor mientras lo estás evaluando. En objetos mutables, un proceso complejo puede cambiar un valor y cuesta mucho darse cuenta de quién lo hizo; con inmutabilidad ese problema directamente no existe.</p>
+<p>También hay compatibilidad con patrones de diseño funcionales. Los patrones suelen ser los mismos entre el paradigma funcional y el de objetos, pero algunos patrones de objetos pierden sentido cuando nada se puede modificar. En Haskell, un lenguaje 100% funcional, no podés modificar un dato: lo único que podés hacer es crear algo nuevo. Muchos patrones de objetos existen justamente para proteger estado mutable; si no hay estado mutable, no hacen falta.</p>
+<h3 id="el-costo-en-rendimiento-y-memoria">El costo en rendimiento y memoria</h3>
+<p>Acá aparece la aparente contradicción: dijimos que la inmutabilidad puede ahorrar memoria y también puede consumir mucha más. Depende del caso. Suponé una lista de 100 elementos y querés modificar el elemento 98. En un panorama mutable, accedés al elemento 98, lo cambiás y seguís teniendo 100 elementos en memoria. En un panorama inmutable, si no se hizo ningún trabajo extra, tenés que crear una nueva lista con 100 elementos y el elemento 98 modificado. Ahora tenés dos listas de 100 elementos con un solo cambio pequeño, y eso es un uso ineficiente de RAM. Peor todavía si hacés cinco modificaciones: cinco listas nuevas de 100 elementos.</p>
+<p>Sin embargo, los conceptos de alto nivel como la inmutabilidad no están pensados para optimizar recursos de hardware per se, sino para que el código sea mantenible, fácil de testear y sin problemas de concurrencia. Aunque gastes más recursos, normalmente lo preferís antes que perder esas propiedades. De hecho, en cualquier lenguaje moderno, si podés hacer algo inmutable es mejor que hacerlo mutable, salvo casos borde donde tenés cientos o miles de elementos en una lista y una modificación simple te obliga a duplicar todo. Es un escenario raro, pero existe.</p>
+<h3 id="operaciones-interoperabilidad-y-limites-del-lenguaje">Operaciones, interoperabilidad y límites del lenguaje</h3>
+<p>A eso se suman las operaciones complicadas: mutar un árbol o una lista no es sencillo en un panorama funcional. La buena noticia es que hay una solución para mantener la inmutabilidad sin duplicar toda una lista enorme y sin modificar realmente el elemento original. Esa solución requiere técnica y se entiende mejor con un esquema visual, pero la idea es que puedas cambiar un solo elemento sin copiar los 100.</p>
+<p>Otro problema es la <strong>interoperabilidad</strong>. La mayoría de los lenguajes soportan tanto mutabilidad como inmutabilidad: Python, Java, JavaScript y .NET, entre otros. Entonces estás todo el tiempo saltando entre un estilo y otro, y eso genera conflictos. Tenés que preguntarte si la operación que ejecutás tiene algún <strong>side effect</strong> o si crea un nuevo elemento. Y depende del lenguaje: una operación puede modificar la lista en un lenguaje y devolver una lista nueva en otro. Por eso hay que estar atentos a si la operación tiene o no tiene side effect.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No asumas que una función es inmutable por su nombre. En un lenguaje puede mutar la lista y en otro devolver una copia. Revisá la documentación o el contrato de la operación antes de usarla.</p>
+</blockquote>
+<p>Por último, hay limitaciones propias del lenguaje. Kotlin, Scala y Haskell facilitan y predisponen al programador a hacer las cosas de forma inmutable. La mayoría de los lenguajes permiten las dos cosas, y cuando el abanico es tan amplio, sin una directiva fuerte de un <strong>technical leader</strong>, cada programador hace lo que quiere. Unos prefieren usar inmutabilidad, otros prefieren mutar, y el resultado es un código inconsistente y difícil de mantener.</p>
+<h2 id="garbage-collector-y-primeros-ejemplos-de-codigo">Garbage collector y primeros ejemplos de código</h2>
+<p>Cada vez que pedís memoria para guardar una estructura de datos, alguien tiene que liberarla en algún momento. Si no, el programa se va quedando sin recursos. La pregunta es quién se hace cargo: vos, escribiendo la instrucción correspondiente, o un mecanismo automático del lenguaje. Esa diferencia explica por qué la inmutabilidad rinde distinto según el lenguaje en el que la uses, y por qué a veces crear una copia nueva de una lista sale más caro que modificarla en el lugar.</p>
+<h3 id="liberar-memoria-a-mano-c-y-c">Liberar memoria a mano: C y C++</h3>
+<p>En los lenguajes de bajo nivel, como C o C++, la responsabilidad es tuya. Si querés un array con los valores 1 y 2, primero reservás espacio en memoria RAM para dos elementos de tipo entero. Después hacés el paso A, el paso B, el paso C y el paso D usando esa lista. Cuando terminás y ya no la necesitás, tenés que ejecutar una operación que en C se llama <code>free</code>: le indicás al sistema operativo que te dio esa memoria que libere el espacio, que ya lo usaste y no lo vas a volver a usar. Si te olvidás, esa memoria queda ocupada hasta que el programa termine, aunque nadie la esté leyendo.</p>
+<h3 id="que-hace-el-garbage-collector">Qué hace el garbage collector</h3>
+<p>En los lenguajes modernos, como Python, no le pedís memoria al sistema operativo ni la devolvés a mano. Ahí aparece el <strong>garbage collector</strong>, un programa interno del lenguaje que se encarga de la limpieza. El mecanismo se entiende con un caso chico: tenés una variable <code>a</code> dentro de una función en ejecución, y esa variable apunta a un array. Mientras la función corre, <code>a</code> mantiene una referencia al array, y el array existe. Cuando la función termina, la variable desaparece y el array queda sin ninguna referencia: no hay objeto ni variable que apunte ahí.</p>
+<p>En ese momento entra el recolector de basura. Su tarea es recorrer las estructuras de datos y buscar todas aquellas cuya referencia quedó en nulo, porque ya nadie las está usando. Sobre esas dice: «esto no lo usa nadie, lo borro, lo saco de memoria, libero la memoria». Es un concepto central para entender el resto, porque de él depende el costo real de la inmutabilidad.</p>
+<h3 id="cuando-la-inmutabilidad-le-complica-el-trabajo">Cuándo la inmutabilidad le complica el trabajo</h3>
+<p>Los lenguajes funcionales tienen este problema bien contemplado y traen optimizaciones para que el uso de memoria sea eficiente. Pero en lenguajes que no están preparados nativamente para la inmutabilidad, la cosa cambia. Imaginá una lista de 100 elementos: modificás el número 98, dejás los otros 99 iguales y, como no podés mutar, creás una lista nueva. Si repetís eso muchas veces, generás un montón de estructuras que quedan sin referencia. El garbage collector tiene que trabajar de más para encontrarlas todas, borrarlas y liberar esa memoria todo el tiempo. Ese es el panorama donde tener inmutabilidad no resulta tan conveniente.</p>
+<p>Aun así, el balance general es favorable: la mayoría son ventajas, y por eso siempre que se puede se prioriza la inmutabilidad. Pasa lo mismo que con la comunicación síncrona y la asíncrona: si hay posibilidad de elegir, conviene el asincronismo por las ventajas que trae. Acá igual. La mayoría de las veces podés hacer las cosas de forma inmutable; en los casos en los que no, no queda otra alternativa que hacerlo de forma mutable.</p>
+<h3 id="primer-ejemplo-mutar-un-array">Primer ejemplo: mutar un array</h3>
+<p>Pasemos al código, en TypeScript/JavaScript, que es el lenguaje con el que casi todos tuvieron algún contacto. Casi todos los lenguajes modernos tienen un <code>map</code> y un <code>for</code>, así que la sintaxis no debería resultarte extraña: lo que importa es la diferencia entre los dos enfoques.</p>
+<p>El caso mutable arranca con un array vacío y un <code>for</code> que agrega valores:</p>
+<pre><code class="language-ts">let miLista: number[] = [];
+for (let i = 0; i &lt; 2; i++) {
+  miLista.push(4);
+}
+console.log(miLista);
+</code></pre>
+<p><code>push</code> agrega un valor al final del array. Si imprimís la lista antes y después del <code>for</code>, vas a ver que la misma referencia que al principio no tenía nada ahora tiene dos cuatros insertados. No hubo una lista nueva: hubo una modificación de la estructura original.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El contador del <code>for</code> tiene que declararse con <code>let</code>, no con <code>const</code>, porque se reasigna en cada vuelta. Si lo ponés con <code>const</code>, TypeScript te tira un error de tipo.</p>
+</blockquote>
+<h3 id="segundo-ejemplo-crear-una-version-nueva-con-map">Segundo ejemplo: crear una versión nueva con map</h3>
+<p>El caso inmutable no puede arrancar de una lista vacía, porque la idea es justamente no modificarla. Partimos de una lista con elementos y generamos otra:</p>
+<pre><code class="language-ts">const miLista = [1, 2];
+const miListaInmutableModificada = miLista.map(() =&gt; 4);
+console.log(miLista);
+console.log(miListaInmutableModificada);
+</code></pre>
+<p><code>map</code> recibe una función como argumento y la aplica a cada elemento para producir un array nuevo. En el ejemplo la función ignora el elemento recibido y devuelve siempre 4, así que el resultado es <code>[4, 4]</code>; en un caso real devolverías alguna transformación del número. Lo importante es lo que pasa con la lista original: si imprimís ambas después del <code>map</code>, <code>miLista</code> sigue siendo <code>[1, 2]</code>. El <code>map</code> no te modificó la lista, te devolvió otra.</p>
+<p>Esa es la diferencia de fondo entre los dos ejemplos, y es la que vas a reaprovechar en todo lo que sigue: mutar un array cambia la referencia que ya tenías, mientras que crear una versión nueva deja la original intacta y te entrega una referencia distinta.</p>
+<h2 id="map-filter-y-spread-operator-en-listas-y-objetos">Map, filter y spread operator en listas y objetos</h2>
+<p>Cuando aplicás <code>map</code> sobre una lista, ¿la lista original cambia? La respuesta es no, y esa es la clave de todo lo que venís viendo. <code>map</code> recorre la lista, le aplica una función a cada elemento y devuelve una lista <strong>nueva</strong> con los valores transformados; la original queda exactamente igual. Si imprimís la lista antes y después de pasarle <code>map</code>, ves dos estructuras distintas: la de siempre, intacta, y la transformada.</p>
+<p>Con <code>push</code> pasa lo contrario. <code>push</code> agrega un elemento <em>sobre el mismo array</em>: no devuelve una lista nueva, modifica la que ya tenías. Por eso decimos que <code>push</code> es un método mutable y <code>map</code> no lo es. <code>pop</code>, que saca el último elemento, se comporta igual: trabaja sobre el array original y lo deja cambiado.</p>
+<p><code>filter</code> sigue la misma lógica que <code>map</code>: recibe un predicado y devuelve una lista nueva con los elementos que lo cumplen, sin tocar la original. Lo mismo <code>reduce</code>, que acumula un resultado a partir de los elementos, y <code>flat</code>, que aplana listas de listas: si tenés <code>[[1,2],[3,4]]</code> y le aplicás <code>flat</code>, obtenés <code>[1,2,3,4]</code> en una lista nueva. Todos estos métodos te devuelven una estructura nueva y te dejan la original sin modificar.</p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Qué hace</th>
+<th>¿Modifica la lista original?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>map</code></td>
+<td>transforma cada elemento</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>filter</code></td>
+<td>deja pasar los que cumplen el predicado</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>reduce</code></td>
+<td>acumula un resultado</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>flat</code></td>
+<td>aplana listas anidadas</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>push</code></td>
+<td>agrega un elemento al final</td>
+<td>sí</td>
+</tr>
+<tr>
+<td><code>pop</code></td>
+<td>quita el último elemento</td>
+<td>sí</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Ojo.</strong> No alcanza con memorizar la lista de métodos &quot;buenos&quot;. <code>remove</code> y <code>delete</code>, por ejemplo, mutan en algunos lenguajes y en otros no. Muchas veces te va a sorprender: hay cosas que parecen obviamente inmutables y no lo son, y cosas que parecen obviamente mutables y sí lo son. Es bastante antiintuitivo, así que ante la duda conviene verificar en la documentación del lenguaje que estés usando.</p>
+</blockquote>
+<p>Tener la lista antes y después de cada paso tiene una ventaja concreta: podés encapsular la lógica de cada transformación por separado y reconstruir el paso a paso de cómo se llegó al resultado final. Y, sobre todo, nadie puede modificar esa lista mientras la estás usando, así que no corrés el riesgo de que otro proceso paralelo o concurrente te la cambie por atrás. Eso es lo que resguarda la inmutabilidad: la garantía de que la estructura que estás leyendo es la misma desde que la creaste.</p>
+<h3 id="inmutabilidad-aplicada-a-un-objeto">Inmutabilidad aplicada a un objeto</h3>
+<p>Con los objetos la tentación de mutar es todavía mayor, porque en JavaScript crear un objeto es muy fácil: alcanza con las llaves, mientras que en otros lenguajes necesitás un <code>new</code> y pasarle todos los valores al constructor. Suponé que tenés <code>rolando</code>, un objeto con nombre <code>Rolando</code> y edad <code>56</code>. Si querés agregarle el peso, escribís <code>rolando.peso = 85</code> y listo: imprimís el objeto antes y después y ves el original primero y el mutado después.</p>
+<p>Parece más simple, pero es una fuente inagotable de bugs. No es trivial rastrear cómo se produjo esa modificación ni quién la hizo, y encima podés tener hooks, observables o triggers que se disparen cuando cambia un atributo. Con mil formas distintas de modificar un objeto, el rastro de qué pasó se pierde.</p>
+<p>La versión inmutable evita todo eso. En lugar de tocar <code>rolando</code>, construís un objeto nuevo que tenga lo que necesitás y todo lo demás copiado del original. Ahí entra en juego el <strong>spread operator</strong>.</p>
+<h3 id="el-spread-operator">El spread operator</h3>
+<p>El spread operator son los tres puntos: <code>...</code>. Lo que dice es &quot;de este objeto, desarmame todos los atributos con sus valores y volcalos acá&quot;. Así, <code>const rolandoConPeso = { peso: 85, ...rolando }</code> crea un objeto nuevo que tiene <code>peso</code> en <code>85</code> más todos los atributos de <code>rolando</code>. Es una copia: el objeto original no se toca, y las dos veces que lo imprimís es exactamente el mismo. El orden importa, porque si después de <code>...rolando</code> repetís una clave con otro valor, esa pisa el valor copiado.</p>
+<p>Para comprobar que son dos objetos separados, cambiá la edad de uno solo: <code>rolandoConPeso.edad = 44</code> y vas a ver que uno queda con <code>44</code> y el otro conserva <code>56</code>. Ahí está la diferencia: son objetos totalmente independientes, y nunca puede pasar que te estén modificando el original desde otro lado. Sí, ese cambio es mutable, pero sirve justamente para mostrarte que no son el mismo objeto; lo ideal es construir el objeto nuevo ya con la edad modificada, del mismo modo que agregaste el peso.</p>
+<p>El operador está en JavaScript y en Python, y en PHP lo agregaron hace relativamente poco. La sintaxis exacta cambia según el lenguaje, así que conviene verificarla en cada caso; lo que importa es quedarse con la idea: desarmar una estructura y volcar su contenido en una nueva. Los lenguajes lo están incorporando en todos lados porque resuelve el problema de raíz.</p>
+<h2 id="deep-copy-el-problema-de-los-objetos-anidados">Deep copy: el problema de los objetos anidados</h2>
+<p>Cuando un objeto tiene otro objeto adentro, el spread operator deja de comportarse como uno espera. Creás una copia, modificás una propiedad anidada en la copia y descubrís que el original también cambió. Eso no significa que el spread esté roto: significa que el spread hace una <strong>copia superficial</strong>, no un <strong>deep copy</strong>. Un deep copy copia hasta el último nivel de anidación; una copia superficial copia solo el primer nivel y deja los niveles internos compartidos. Ahí está el problema.</p>
+<h3 id="el-ejemplo-de-rolando">El ejemplo de <code>rolando</code></h3>
+<p>Supongamos un objeto <code>rolando</code> que tiene una propiedad <code>objeto</code>, y dentro de <code>objeto</code> una propiedad <code>autos</code> con valor <code>1</code>. Con el spread operator creás <code>rolandoConPeso = { ...rolando, peso: 85 }</code>. Hasta acá todo parece normal: tenés un objeto nuevo, con las mismas propiedades que <code>rolando</code> más <code>peso: 85</code>. Si modificás el peso, lo hacés solo en la copia. Ahora modificá una propiedad anidada: <code>rolandoConPeso.objeto.autos = 4</code>. El sentido común dice que <code>rolandoConPeso.objeto.autos</code> debería valer <code>4</code> y <code>rolando.objeto.autos</code> debería seguir valiendo <code>1</code>, porque nunca tocaste <code>rolando</code>. Pero no pasa eso: los dos terminan con <code>4</code> autos. La variable original cambió sin que la hayas asignado, y son dos objetos diferentes en el primer nivel.</p>
+<p>Ese es el efecto de lado inesperado. El spread creó un objeto nuevo, pero cuando copió la propiedad <code>objeto</code> no copió el objeto interno: copió la referencia a ese objeto. Entonces <code>rolando</code> y <code>rolandoConPeso</code> son dos objetos distintos, pero ambos tienen una propiedad <code>objeto</code> que apunta al mismo objeto interno. Si modificás <code>autos</code> a través de cualquiera de los dos, modificás el objeto compartido. Por eso los dos ven <code>4</code>.</p>
+<h3 id="por-que-pasa-referencias-y-memoria">Por qué pasa: referencias y memoria</h3>
+<p>Para entenderlo hay que soltar la idea de que una variable guarda un valor. En JavaScript y Python, una variable no es un almacenador de valores: es un almacenador de posiciones de memoria. La variable guarda una referencia a una posición de memoria, y esa posición apunta a un objeto. Cuando hacés <code>let a = 5</code> y después <code>a = 4</code>, no estás pisando el <code>5</code> como en C o C++; estás haciendo que <code>a</code> apunte a otra posición de memoria, que contiene un objeto con el valor <code>4</code>. Lo mismo pasa con los objetos: cuando reasignás, reapuntás la variable; no modificás el objeto anterior.</p>
+<p>El spread operator trabaja con esa lógica. Al hacer <code>{ ...rolando }</code>, creás un objeto nuevo en el primer nivel, pero las propiedades que son objetos siguen apuntando a las mismas posiciones de memoria. Por eso el comportamiento con listas y objetos es distinto que con números: si la propiedad es un número, no hay nada más adentro y la copia alcanza; si la propiedad es un objeto o una lista, el spread copia la referencia, no el contenido interno.</p>
+<p>La diferencia clave es si reasignás o mutás. Reasignar cambia a qué posición apunta una variable; mutar modifica el objeto que ya está en esa posición. Un <code>push</code> sobre una lista compartida modifica la misma lista, no crea una lista nueva. Con el spread pasa algo parecido: creás un nuevo objeto de primer nivel, pero no clonás los objetos anidados. Podés tener dos variables distintas apuntando a estructuras que comparten partes internas.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Confundir copia superficial con deep copy es una fuente clásica de efectos de lado. Si el objeto tiene anidación, un solo spread no alcanza para que la copia sea independiente en todos los niveles. Tenés que copiar también los niveles internos que necesitás aislar; si no, cualquier mutación sobre una parte compartida se va a ver en el original y en la copia.</p>
+</blockquote>
+<p>Esto se suele enmarcar en la discusión de pasaje por referencia y pasaje por valor. No hace falta profundizar acá, pero la idea mínima es que no estás moviendo el objeto entero: estás moviendo referencias. Por eso un cambio en un nivel interno puede aparecer en dos lugares que parecían independientes. Antes de modificar una propiedad anidada, preguntate si esa propiedad quedó compartida o si realmente la copiaste.</p>
+<h2 id="asignacion-push-y-referencias-de-memoria">Asignación, push y referencias de memoria</h2>
+<p>Si hacés <code>const listaDuplicada = lista</code>, no estás copiando nada: ambas variables apuntan a la misma posición de memoria. Cualquier <code>push</code> sobre una se ve en la otra, porque en realidad hay una sola lista. El <strong>spread operator</strong> parece resolverlo, pero solo a medias: <code>const listaDuplicada = [...lista]</code> crea un array nuevo cuyos elementos apuntan a las mismas posiciones de memoria que los del original. Si los elementos son números o strings, no hay problema porque son inmutables. Pero si adentro hay otra lista u objeto, ambos arrays comparten esa referencia. Por eso, si hacés <code>lista[0].push(3)</code>, el cambio aparece en <code>lista</code> y en <code>listaDuplicada</code>: no mutaste una copia, mutaste el objeto compartido.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El spread operator no es una copia profunda. Copia la estructura de primer nivel, pero las referencias internas siguen siendo las mismas.</p>
+</blockquote>
+<p>Ahora, ¿por qué una asignación como <code>lista[0] = 4</code> no afecta a la duplicada? Porque la asignación no muta el objeto al que apuntaba <code>lista[0]</code>: lo que hace es cambiar la referencia de ese índice en el array <code>lista</code>. La duplicada sigue apuntando a la sublista original. Lo mismo pasa si en vez de <code>lista[0].push(3)</code> hacés <code>lista[0] = [3, 4]</code>: estás reapuntando el primer elemento de una lista a un array nuevo, y la otra lista conserva la referencia vieja. La diferencia es sutil pero central: <code>push</code> modifica la estructura compartida; la asignación reemplaza el puntero dentro de una estructura.</p>
+<p>Esto se entiende mejor si pensás en la <strong>asignación</strong> como “apuntar a una posición de memoria”. Cuando asignás, cambiás a qué posición apunta una variable o un índice. Cuando mutás con un método como <code>push</code>, no cambiás la referencia: modificás el contenido de la posición que ya estaba compartida. Por eso el efecto se propaga a todas las copias que apuntan ahí.</p>
+<p>También hay objetos nativos que son inmutables. Si declarás <code>const miNumero: number = 4</code>, podés llamar métodos como <code>toExponential()</code>, redondearlo o pasarlo a string. Que tenga métodos indica que no es solo un valor suelto: hay un objeto en memoria con el valor 4, protegido por el lenguaje. No podés sobrescribir ese 4 por un 5, porque entonces cualquier lugar que guarde un 4 terminaría viendo un 5. Ese objeto es inmutable por diseño. Pero no te confundas: la distinción no es “tipos nativos sí, objetos no”. Si siempre usás asignación, cambiás referencias; si usás métodos que mutan una lista u objeto, el cambio se ve en todas las copias.</p>
+<p>Entonces, ¿cuándo necesitás un <strong>deep copy</strong>? Cuando tenés una estructura con listas u objetos anidados y querés modificarla sin afectar el original. Para eso no alcanza con spread ni con los métodos que crean una lista nueva, como <code>map</code> o <code>filter</code>: si los elementos internos son mutables y los compartís, el problema sigue. Si de verdad necesitás independencia total, tenés que crear una copia profunda: en JavaScript hay librerías que lo resuelven; en Python hay una forma nativa. La sintaxis exacta no es lo importante; lo que importa es reconocer cuándo una operación tiene <strong>side effect</strong> y cuándo estás copiando solo referencias.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>La inmutabilidad significa no modificar un estado existente, sino crear uno nuevo.</li>
+<li>Sus principales ventajas son facilitar la depuración, evitar problemas de concurrencia, conservar historial de cambios y simplificar testing.</li>
+<li>Sus costos aparecen en memoria y rendimiento cuando se copian estructuras grandes, y en el trabajo extra del garbage collector.</li>
+<li><code>push</code>, <code>pop</code> y <code>delete</code> suelen mutar; <code>map</code>, <code>filter</code>, <code>reduce</code> y <code>flat</code> suelen devolver nuevas estructuras, aunque depende del lenguaje.</li>
+<li>El <code>spread operator</code> copia referencias superficiales: no hace deep copy de objetos o listas anidadas.</li>
+<li>Hay que distinguir asignación de mutación: asignar reapunta una variable a otra posición de memoria; mutar cambia la estructura compartida.</li>
+<li>Para evitar efectos de lado con estructuras anidadas hay que usar deep copy, con soporte nativo o mediante librerías según el lenguaje.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué diferencia hay entre mutar una variable y crear una nueva variable con otro valor?</li>
+<li>¿Por qué la inmutabilidad facilita encontrar el origen de un bug en un historial de commits?</li>
+<li>¿Qué relación tiene la inmutabilidad con los problemas de concurrencia sobre una sección crítica?</li>
+<li>¿En qué caso la inmutabilidad puede empeorar el uso de memoria al modificar una lista grande?</li>
+<li>¿Qué problema puede generar el garbage collector cuando se crean muchas copias de estructuras grandes?</li>
+<li>¿Cuál es la diferencia entre métodos como <code>push</code> y métodos como <code>map</code> o <code>filter</code> respecto de la lista original?</li>
+<li>¿Qué hace el <code>spread operator</code> al copiar un objeto y por qué puede fallar con objetos anidados?</li>
+<li>¿Por qué modificar una lista anidada copiada con spread puede afectar también a la lista original?</li>
+<li>¿Qué diferencia hay entre asignar un nuevo valor a una posición y hacer <code>push</code> sobre una estructura referenciada?</li>
+<li>¿Para qué sirve un deep copy y por qué no alcanza con el spread operator en todos los casos?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="11-11-d-dependency-inversion.html"><small>← clase 11</small>Dependency Inversion y dependency injection: de Carrito acoplado a CreditCard a una interfaz inyectada</a>
+      
+      
+        <a href="13-13-inmutabilidad-part2.html"><small>clase 13 →</small>Deep copy, side effects y referencias en collections</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

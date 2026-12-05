@@ -1,0 +1,503 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browser storage y estrategias de renderizado · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>07 · Entrevistas técnicas: front</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 03 de 06</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>07 · Entrevistas técnicas: front</b>
+      clase 03 de 06
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#browser-storage-local-storage-session-storage-y-cookies" data-toc-target="browser-storage-local-storage-session-storage-y-cookies">
+          Browser storage: local storage, session storage y cookies
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#criterios-para-elegir-un-storage" data-toc-target="criterios-para-elegir-un-storage">
+          Criterios para elegir un storage
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#local-storage" data-toc-target="local-storage">
+          Local storage
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#session-storage" data-toc-target="session-storage">
+          Session storage
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cookies" data-toc-target="cookies">
+          Cookies
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#cookies-atributos-de-seguridad-y-mejores-practicas" data-toc-target="cookies-atributos-de-seguridad-y-mejores-practicas">
+          Cookies, atributos de seguridad y mejores prácticas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#como-funcionan-las-cookies" data-toc-target="como-funcionan-las-cookies">
+          Cómo funcionan las cookies
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#atributos-de-seguridad-http-only-secure-y-dominio" data-toc-target="atributos-de-seguridad-http-only-secure-y-dominio">
+          Atributos de seguridad: HTTP only, secure y dominio
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cuando-usar-cookies-hoy" data-toc-target="cuando-usar-cookies-hoy">
+          Cuándo usar cookies hoy
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#mejores-practicas" data-toc-target="mejores-practicas">
+          Mejores prácticas
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#gdpr-consentimiento-y-limitacion-de-datos" data-toc-target="gdpr-consentimiento-y-limitacion-de-datos">
+          GDPR, consentimiento y limitación de datos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cookie-policy-y-consentimiento" data-toc-target="cookie-policy-y-consentimiento">
+          Cookie policy y consentimiento
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#limitacion-de-datos" data-toc-target="limitacion-de-datos">
+          Limitación de datos
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#html-estatico-static-site-generation-y-client-side-rendering" data-toc-target="html-estatico-static-site-generation-y-client-side-rendering">
+          HTML estático, static site generation y client-side rendering
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#static-site-generation" data-toc-target="static-site-generation">
+          Static site generation
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-caso-de-uso-tiene-una-pagina-estatica" data-toc-target="que-caso-de-uso-tiene-una-pagina-estatica">
+          ¿Qué caso de uso tiene una página estática?
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#client-side-rendering" data-toc-target="client-side-rendering">
+          Client-side rendering
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#server-side-rendering-incremental-static-generation-e-incremental-site-regenerat" data-toc-target="server-side-rendering-incremental-static-generation-e-incremental-site-regenerat">
+          Server-side rendering, incremental static generation e incremental site regeneration
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#incremental-static-generation" data-toc-target="incremental-static-generation">
+          Incremental static generation
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#incremental-site-regeneration" data-toc-target="incremental-site-regeneration">
+          Incremental site regeneration
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#de-donde-nace-y-por-que-importa" data-toc-target="de-donde-nace-y-por-que-importa">
+          De dónde nace y por qué importa
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#cdns-cache-y-stale-while-revalidate" data-toc-target="cdns-cache-y-stale-while-revalidate">
+          CDNs, caché y stale-while-revalidate
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#vida-util-en-la-cdn-regeneracion-disfrazada-de-estatico" data-toc-target="vida-util-en-la-cdn-regeneracion-disfrazada-de-estatico">
+          Vida útil en la CDN: regeneración disfrazada de estático
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#las-tres-configuraciones" data-toc-target="las-tres-configuraciones">
+          Las tres configuraciones
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#limpiar-el-cache-de-la-cdn" data-toc-target="limpiar-el-cache-de-la-cdn">
+          Limpiar el caché de la CDN
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cookies-y-variantes-de-cache" data-toc-target="cookies-y-variantes-de-cache">
+          Cookies y variantes de caché
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#demostracion-de-storage-jwt-y-robo-de-sesion" data-toc-target="demostracion-de-storage-jwt-y-robo-de-sesion">
+          Demostración de storage, JWT y robo de sesión
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-se-ve-en-application" data-toc-target="que-se-ve-en-application">
+          Qué se ve en Application
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#donde-guardar-un-jwt" data-toc-target="donde-guardar-un-jwt">
+          Dónde guardar un JWT
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#robo-de-sesion" data-toc-target="robo-de-sesion">
+          Robo de sesión
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#web-scraping-y-por-que-el-codigo-cambia" data-toc-target="web-scraping-y-por-que-el-codigo-cambia">
+          Web scraping y por qué el código cambia
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#revalidacion-cdn-contratada-ddos-y-preguntas-finales" data-toc-target="revalidacion-cdn-contratada-ddos-y-preguntas-finales">
+          Revalidación, CDN contratada, DDoS y preguntas finales
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-cdn-se-contrata" data-toc-target="la-cdn-se-contrata">
+          La CDN se contrata
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#contenido-pesado-y-diferenciacion" data-toc-target="contenido-pesado-y-diferenciacion">
+          Contenido pesado y diferenciación
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#ddos-y-botnets" data-toc-target="ddos-y-botnets">
+          DDoS y botnets
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#por-que-revalidar-si-no-hubo-cambios" data-toc-target="por-que-revalidar-si-no-hubo-cambios">
+          Por qué revalidar si no hubo cambios
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#webhooks-y-el-primer-request" data-toc-target="webhooks-y-el-primer-request">
+          Webhooks y el primer request
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 07 · Entrevistas técnicas: front · 40 min de lectura</p>
+      <h1>Browser storage y estrategias de renderizado</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a distinguir local storage, session storage y cookies por persistencia, aislamiento, tamaño y exposición.
+Vas a poder elegir dónde guardar datos según seguridad y necesidades del cliente, incluyendo consentimiento y minimización.
+Vas a comparar HTML estático, SSG, CSR, SSR e ISR/ISG y entender qué gana y qué pierde cada flujo.
+Vas a comprender el rol de las CDN, el caché, la revalidación y los riesgos de exponer sesiones o tokens.</p>
+<hr />
+<h2 id="browser-storage-local-storage-session-storage-y-cookies">Browser storage: local storage, session storage y cookies</h2>
+<p>Cuando desarrollás frontend, tarde o temprano necesitás guardar estado del lado del cliente. Ese estado es lo que se conoce como <strong>browser storage</strong>: información que administra el navegador para que la puedas leer y escribir desde JavaScript. No es una base de datos ni un formato complejo: son diccionarios <em>key value</em> de strings. Tenés una clave y un valor, y nada más. El navegador te ofrece distintos storages según la necesidad, y ahí está la primera decisión importante: no es lo mismo guardar algo que tiene que durar para siempre que algo que solo tiene sentido mientras el usuario tiene una pestaña abierta. Los tres que vas a usar son <strong>local storage</strong>, <strong>session storage</strong> y <strong>cookies</strong>. Cada uno tiene sus reglas, y elegir mal puede hacer que una sesión se rompa, que la información se filtre o que el navegador se llene de basura.</p>
+<h3 id="criterios-para-elegir-un-storage">Criterios para elegir un storage</h3>
+<p>Antes de mirar cada uno, conviene tener claros los criterios. El primero es la <strong>persistencia</strong>: cuánto dura la información. Puede durar lo que dura la sesión del usuario —cuando cierra el tab o el navegador, se va— o puede persistir a través del tiempo y del uso. El segundo es el <strong>aislamiento</strong>: si la información tiene que ser únicamente para ese tab o tiene que poder verse en varios tabs; si tiene que ser únicamente para ese dominio o tiene que poder usarse en más de un dominio. A veces te interesa que cierta información atraviese dominios, y eso te da facilidades, pero también abre problemas de seguridad que hay que considerar. El tercero es el <strong>tamaño</strong>: qué tan grande es lo que querés guardar. No todos los storages tienen el mismo límite. Con esos tres criterios en la mano, la elección deja de ser intuitiva y se vuelve una decisión de diseño.</p>
+<h3 id="local-storage">Local storage</h3>
+<p><strong>Local storage</strong> es el storage persistente por excelencia. No tiene tiempo de expiración: algo que guardás ahí, a menos que lo limpies explícitamente, sigue estando hasta el fin de los tiempos. Eso es cómodo para ciertas cosas y peligroso para otras. Si guardás información sensible o información que no te interesa que persista demasiado, local storage no es el lugar. No hay un mecanismo del navegador que la borre por vos.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Local storage no expira y tiene un límite total de 10 megabytes. No son 10 megabytes por key: es el total del storage. El número puede cambiar de navegador en navegador, pero 10 megabytes es el estándar que se establece. Si lo cargás de cosas <em>ad infinitum</em>, eventualmente se llena.</p>
+</blockquote>
+<p>La data vive únicamente en el cliente. El servidor no tiene ninguna información sobre lo que hay en local storage, a menos que vos agarres esa data y se la mandes por otro mecanismo. Y la data está en texto plano. Cuando decimos texto plano no hablamos de que sea un string: hablamos de que el navegador la guarda sin encriptar. Cualquier persona puede abrir la consola, pedir los values y verlos. Si guardaste una clave ahí, se ve. No hay ninguna protección a nivel de browser para esa información.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Local storage y session storage guardan todo en texto plano. No los uses para secretos, tokens sensibles o información que no querés que alguien con acceso al navegador pueda leer.</p>
+</blockquote>
+<p>¿Para qué sirve entonces? Para casos en los que la información tiene que persistir en el cliente incluso si se cierra el navegador, o a través de varias ventanas. El carrito de compras es el ejemplo clásico. Si entrás a Steam y agregás un ítem, después agregás otro, y abrís otra ventana, el carrito sigue teniendo cosas. Eso puede estar guardado en el servidor, pero también es perfectamente posible que sea una cuestión de esa sesión de cliente: mientras estás ahí, los ítems se guardan en el carrito; cerrás, volvés a abrir el navegador y siguen. Si tenés varias ventanas abiertas porque estás evaluando varios productos al mismo tiempo, todas ven la misma información. No tenés que ir guardando el carrito en una ventana particular.</p>
+<p>Otro uso es guardar información no sensible del usuario. Si te logueaste y la web ya sabe que sos Facundo García porque lo validó mediante una cookie o algún otro mecanismo, no necesita ir al servidor a buscar tu nombre cada vez. Puede guardar ese dato en local storage, leerlo y mostrarlo. Es información corta y no sensible; no tiene sentido traerla en una cookie si no hace falta. Lo mismo pasa con la configuración y las preferencias <em>client-side</em>: si usás una página en modo oscuro y no estás logueado, esa página no tiene otra manera de saber tu preferencia. Podés guardar esa pequeña configuración en local storage. Es no sensible, fácil de asociar al usuario y funciona bien. Si abrís la página en otro browser no vas a tener esa información, pero como tampoco estás logueado con un usuario, es una forma sencilla de recordar tus preferencias.</p>
+<h3 id="session-storage">Session storage</h3>
+<p><strong>Session storage</strong> es muy parecido a local storage, con unas distinciones que cambian el caso de uso. Vive dentro del tab del navegador, no del navegador en general. El tab es lo que se llama una sesión: mientras ese tab esté abierto, todo lo que guardás en session storage se queda ahí. En el momento en que cerrás el tab o cerrás el navegador, esa información se va. Y si abrís otro tab, ese otro tab no ve la información del primero. No persiste.</p>
+<p>Eso tiene una ventaja concreta: a la larga no se va a seguir llenando con basura si no lo limpiás, porque se va limpiando solo a medida que cerrás tabs o el navegador. Su límite es de 5 megabytes, la mitad que local storage, pero esa limpieza automática compensa en muchos casos. La data vuelve a vivir en el cliente: no hay interacción con el backend. Y sigue siendo texto plano, así que aplica la misma advertencia: no es para información sensible. Alguien puede entrar a la consola o ejecutar JavaScript y acceder al session storage para ver todo lo que hay.</p>
+<p>Se usa cuando la información solo tiene sentido dentro del contexto de un tab. Si tenés dos tabs abiertos de la misma página, cada uno tiene su propio session storage: lo que guardás en uno no aparece en el otro. Eso es útil para estados temporales de una pestaña, pero no para compartir información entre ventanas. Si necesitás que el carrito se vea en todas las ventanas, session storage no te sirve; si necesitás un estado que muera al cerrar la pestaña, sí.</p>
+<h3 id="cookies">Cookies</h3>
+<p>Las <strong>cookies</strong> son el tercer tipo de browser storage. También son pares <em>key value</em>, pero tienen un régimen distinto al de local y session storage. Son las que más se usan para validar sesiones y las que más se cruzan con seguridad y regulación: GDPR, consentimiento y atributos de seguridad tienen tratamiento propio. Para lo que importa acá, ubicalas como una opción más: si necesitás que la información atraviese dominios o que forme parte de la validación de una sesión, las cookies pueden entrar en juego, pero pagás el costo de seguridad y de cumplimiento normativo. No son el storage para guardar cualquier cosa; son el storage que más cuidado exige.</p>
+<h2 id="cookies-atributos-de-seguridad-y-mejores-practicas">Cookies, atributos de seguridad y mejores prácticas</h2>
+<h3 id="como-funcionan-las-cookies">Cómo funcionan las cookies</h3>
+<p>Las <strong>cookies</strong> son distintas de <em>local storage</em> y <em>session storage</em>, y tienen muchas más facultades. Si investigás sobre ellas vas a encontrar opiniones muy variadas: antes de que existieran los otros storages, toda la información se manejaba con cookies, así que la cookie fue evolucionando para distintos casos de uso. Algunos hoy no tienen mucho sentido, porque conviene usar los otros storages.</p>
+<p>La particularidad central es que las cookies se envían en cada <em>request</em> al servidor. Por defecto se mandan todas en cada request, aunque se puede configurar para que algunas no se envíen en ciertos casos. La expiración la determina un atributo de la propia cookie: le podés decir &quot;expirás en tal momento&quot;. Si no le ponés nada, expira cuando se cierra el browser. Si no, le indicás cuánto tiempo hasta que expire, y pasado ese tiempo el browser la borra solo: &quot;esto ya no sirve&quot;.</p>
+<p>Históricamente tienen un límite de 4 kilobytes, chico pero suficiente para guardar tokens. Hoy los browsers soportan más, pero se sigue recomendando 4KB por retrocompatibilidad y porque los casos de uso no alientan tamaños mayores. Si estás guardando algo más grande, probablemente algo mal estés haciendo.</p>
+<h3 id="atributos-de-seguridad-http-only-secure-y-dominio">Atributos de seguridad: HTTP only, secure y dominio</h3>
+<p>A la cookie se le pueden agregar atributos de seguridad. Además de <em>Expires</em>, los dos más frecuentes son <strong>HTTP only</strong> y <strong>secure</strong>.</p>
+<p><em>HTTP only</em> dice que esa cookie no se puede leer con JavaScript del lado del cliente: está únicamente para que se envíe en los requests al servidor. Se recibe desde el servidor, el cliente la mantiene sin poder hacer nada con eso y la vuelve a mandar. Son mecanismos de seguridad que establecen los browsers.</p>
+<p><em>Secure</em> dice que la cookie solo se puede enviar si el mecanismo de transferencia es HTTPS y no HTTP. Normalmente ambas se usan en conjunto: cuando tenés una HTTP only querés que también sea secure, y así asegurás que no se pueda leer del lado del cliente, al menos en un browser.</p>
+<p>También se le puede restringir el uso por dominios, y acá hay una diferencia con los storages. <em>Session storage</em> está aislado por tab y por dominio, y <em>local storage</em> no tiene aislamiento: cualquiera lo puede leer, indistinto del tab o del dominio. En las cookies, en cambio, tenés que especificar mediante atributos exactamente quién puede acceder. Si no, no se envía: determinada página no la puede leer, o no se manda a determinado servidor.</p>
+<h3 id="cuando-usar-cookies-hoy">Cuándo usar cookies hoy</h3>
+<p>Las cookies se usan precisamente para los casos donde no podés usar local o session storage: información que requiere seguridad o que interactúa con el servidor. El caso claro es un token de usuario que querés compartir entre aplicaciones <em>server-side</em> pero que no querés que la aplicación <em>client-side</em> pueda desarmar ni tocar. También sirven para cambiar información entre servidores y para datos que deben configurarse <em>cross-domain</em>: como tenés mucho control sobre quién lo puede leer, podés ajustar con exactitud qué tipo de storage necesitás.</p>
+<p>Las tres cosas van de la mano. Si es una cookie para trackear al usuario, tenés información sensible o, como mínimo, identificadora y que revela algún dato interno del <em>backend</em>. Un descuido ahí puede ser un problema de seguridad, y las cookies resuelven mucho de eso.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Una cookie mal usada o mal configurada es igual de mala que guardar las cosas en cualquiera de los otros storages.</p>
+</blockquote>
+<h3 id="mejores-practicas">Mejores prácticas</h3>
+<p>En seguridad, la idea es minimizar la cantidad de información: no guardes lo que no necesitás. Si podés guardar en local storage el nombre y apellido del usuario para mostrarlo sin ir al servidor cada vez, hacelo. Pero no guardes el ID ni información que no necesitás en ese momento, ni datos sensibles como algo derivado del número de la tarjeta de crédito. Cuanto menos data guardes, mejor: no hagas un <em>dump</em> de los objetos que recibís, mirá exactamente qué necesitás y guardá eso.</p>
+<p>La encriptación aplica sobre todo a las cookies: si el cliente puede acceder a alguna, está bueno que la data no sea fácilmente accesible. Y los <em>settings</em> correctos son importantes: qué dominio la puede ver, cuánto dura la cookie. Todo eso depende de cada caso de uso.</p>
+<h2 id="gdpr-consentimiento-y-limitacion-de-datos">GDPR, consentimiento y limitación de datos</h2>
+<p>Cuando un usuario entra a tu página, hay una pregunta que se contesta antes de cualquier decisión técnica: qué información le estás obteniendo, para qué la usás y cómo la guardás. Eso no es un trámite que se resuelve al final; si no podés responderlo con precisión, difícilmente puedas cumplir con el <strong>GDPR</strong>. La respuesta se materializa en una <strong>cookie policy</strong>: un documento donde declarás qué cookies usás y con qué finalidad.</p>
+<h3 id="cookie-policy-y-consentimiento">Cookie policy y consentimiento</h3>
+<p>La cookie policy sirve, sobre todo, para clasificar. Hay cookies <strong>necesarias</strong> —sin ellas la página no funciona—, cookies de <em>advertisements</em>, cookies opcionales, y así con cada tipo. Si esa clasificación está bien configurada, el usuario puede decidir qué nivel de cookie acepta: “yo solamente quiero las completamente necesarias y nada más”. Con eso en regla, sos <em>compliant</em>. El <strong>consentimiento</strong> explícito —el cartel de “esta página tiene cookies, ¿querés aceptarlas?”— es el último recurso, el que aparece cuando lo anterior no alcanza. Si el usuario acepta, se habilitan esas cookies y la funcionalidad asociada; si no, no tiene acceso a eso.</p>
+<p>El ejemplo típico es el tracking de usuarios. Si querés saber cuántos usuarios tenés en Argentina, en Bolivia o en Brasil, necesitás un sistema que traquee mediante una cookie o mediante información guardada a partir de la IP. En algún lado se guarda esa información, y si el usuario no consiente que se guarden cookies ni ningún otro dato, no la podés guardar. Esto no aplica solo a cookies: aplica a los otros storages y a cualquier información que quieras conservar, incluso una simple <em>call</em> al servidor. Se habla de cookies en general porque es el mecanismo habitual, pero el principio es el mismo para todo lo que guardes.</p>
+<p>Ahí aparece un matiz sobre la IP que conviene tener presente. Una IP tiene cuatro partes: las tres primeras alcanzan para identificar el país, y la última agrega información sobre el lugar particular. Cuando guardás una IP para ser <em>GDPR compliant</em>, guardás hasta la tercera: podés saber de qué país es el usuario, pero no de qué ciudad ni datos demasiado particulares que atenten contra su privacidad. Si tu sistema de tracking es más invasivo y necesita esa información fina, el usuario que no consiente te la bloquea, y no la vas a poder obtener sin salirte del GDPR. La consecuencia son multas si la página corre en la Unión Europea; una página argentina, en cambio, probablemente no tenga problema, porque no hay una ley equivalente.</p>
+<h3 id="limitacion-de-datos">Limitación de datos</h3>
+<p>La otra pata de las buenas prácticas es la <strong>data minimization</strong>. En seguridad ya aparecía la idea de no guardar información de más; acá se suma la de ver si esa información puede ocupar menos lugar. <strong>Local storage</strong> y <strong>session storage</strong> tienen un tamaño máximo, y contaminarlos innecesariamente te deja sin margen cuando de verdad necesitás guardar algo. Cuanto más limites tu uso, mejor.</p>
+<p>Ante la duda, la preferencia es el <strong>session storage</strong>: es más localizado y se borra cuando el usuario termina la sesión. La regla práctica es esa: si podés guardarlo en session storage, guardalo ahí. En las cookies, en cambio, tiene que haber la mínima cantidad de datos posible, por una razón que va más allá del espacio: las cookies se envían al servidor con cada <em>request</em>. Si tenés muchas cookies muy grandes, todas las requests van a viajar cargando eso, y el costo se paga en cada pedido.</p>
+<h2 id="html-estatico-static-site-generation-y-client-side-rendering">HTML estático, static site generation y client-side rendering</h2>
+<p>Antes de discutir cookies y storage conviene entender cómo llega la página al browser, porque de eso depende buena parte del resto. Para analizarlo hay que separar dos momentos bien distintos: lo que pasa <strong>antes</strong> de que el usuario visite la página y lo que pasa <strong>durante</strong> la visita. Del lado de la izquierda está el <em>pipeline</em>, los procesos manuales o automatizados en los que creamos el contenido que después se <em>deploya</em> en el servidor. Del lado de la derecha está el camino del usuario: alguien entra, pide, recibe y ve.</p>
+<p>El caso más simple es el <strong>HTML estático</strong>. El usuario visita la página, el browser manda un <em>request</em> al servidor, el servidor responde con ese HTML y el cliente lo renderiza. No tiene mucha vuelta: lo que está escrito en el archivo es exactamente lo que aparece en pantalla.</p>
+<h3 id="static-site-generation">Static site generation</h3>
+<p><strong>Static site generation</strong> hace lo mismo, con una diferencia: en vez de escribir ese HTML a mano, hay un framework o una herramienta de templetizado que lo genera. Astro es un buen ejemplo, y Jekyll también, aunque este último está más orientado a <em>blog posts</em> y ese tipo de cosas. Vos escribís el código con una estructura determinada y, cuando hacés un <em>build</em>, la herramienta trae toda la data de todas las páginas que se pueden crear y genera el HTML. Una vez generado, se <em>deploya</em> en el servidor, y a partir de ahí el flujo del usuario es idéntico al del HTML estático.</p>
+<p>La particularidad interesante es que son páginas muy rápidas, porque lo único que el usuario tiene que traer es HTML. Suelen ser páginas sencillas y, justamente por esa sencillez, no tienen demasiados problemas de seguridad. Esto hay que agarrarlo con pinzas, pero hay cosas de las que no te tenés que preocupar tanto: como todo está <em>buildeado</em> de antemano, en el momento en que el usuario visita la página no hay <em>calls</em> a una base de datos ni nada parecido. Por lo tanto te ahorrás algunas inseguridades que sí tendrías en otro esquema, como una inyección a una base de datos.</p>
+<p>En resumen: en su sencillez, lo que ofrece es velocidad y simplicidad, y todo el costo se paga <em>up front</em>, en el momento en que decidís <em>buildear</em>.</p>
+<h3 id="que-caso-de-uso-tiene-una-pagina-estatica">¿Qué caso de uso tiene una página estática?</h3>
+<p>Pensá en algo no demasiado grande: unas 100 páginas distintas, que se <em>buildean</em> en el momento de codear y que, una vez <em>buildeadas</em>, se <em>deployan</em> en el servidor y se actualizan con relativa infrecuencia. Ahí SSG brilla. El problema aparece cuando la frecuencia de actualización sube: si estás actualizando la página cada pocas horas, el esquema se vuelve costoso, porque vas a estar <em>buildeando</em> todo el HTML muchas veces, independientemente de si el usuario lo visitó o no. El build no se paga por visita, se paga por publicación, y esa es la cuenta que hay que hacer.</p>
+<h3 id="client-side-rendering">Client-side rendering</h3>
+<p><strong>Client-side rendering</strong> es React pelado, por ejemplo. Vale la pena aclarar que React está acá solo como ejemplo concreto: lo mismo aplica a Vue y a varias tecnologías de frontend, así que conviene pensarlo de forma genérica. Acá el código se <em>buildea</em>, pero en vez de generar un HTML se <em>buildea</em> el JavaScript y se <em>deploya</em> en el servidor, ya armado, para que cada vez que el cliente lo venga a buscar se ejecute y produzca una respuesta.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si vamos a ser técnicamente correctos, al browser no se le envía un JavaScript: se le envía un HTML. Lo que pasa es que ese HTML, en lugar de tener el contenido que tendría una página estática, tiene un script gigante con kilos de JavaScript adentro. A fines prácticos es como mandarle JavaScript, y al browser le da igual, para él es lo mismo. Pero conviene tenerlo claro.</p>
+</blockquote>
+<p>El browser recibe eso, corre el JavaScript, ese JavaScript renderiza el HTML y recién ahí se da cuenta de que necesita más datos, entonces sale a buscarlos. Fijate la cantidad de vueltas: primero se trae el JavaScript, después va a buscar los datos. Ese segundo paso está separado porque, al estar todo del lado del cliente, las próximas visitas dentro de la página —redirecciones y demás— ya no repiten todo el circuito: el JavaScript ya corrió, ya está todo armado en el cliente, así que directamente va a buscar los datos y re-renderiza. La primera vez es lenta; después va bastante más rápido.</p>
+<p>La analogía más directa es una aplicación de celular: la descargás una sola vez y ya tenés todas las pantallas del front cargadas, después lo único que hacés es traer información nueva. Por eso no ves la página refrescarse al pasar de sección en sección: la aplicación ya está completa del lado del cliente. Lo mismo pasa con una aplicación de escritorio o un juego <em>online</em>: ya está instalado y compilado, lo único que se trae es la data nueva.</p>
+<p>¿Qué tiene de bueno? Que una vez que entraste en el <em>loop</em>, ese <em>loop</em> es relativamente rápido, porque todo está corriendo del lado del cliente. Eso permite interacciones fluidas, todo es JavaScript. ¿Qué tiene de malo? Que es pesado: hay un montón de JavaScript corriendo del lado del cliente que probablemente no necesitás en todo momento. Y además el primer render es lento, porque no estás renderizando un HTML ya interpretado que solo hay que meter en el browser, sino que hay un paso en el medio donde se corre todo el JavaScript y ese JavaScript después se convierte en HTML. Ese paso extra hasta el renderizado es exactamente lo que en static site generation no existe.</p>
+<h2 id="server-side-rendering-incremental-static-generation-e-incremental-site-regenerat">Server-side rendering, incremental static generation e incremental site regeneration</h2>
+<p>¿Por qué una página que podría ser estática termina generándose en el servidor en cada visita? Porque necesita data que no está disponible en el <em>build</em>. Ahí entra el <strong>server-side rendering</strong>: el browser pide la página que quiere ver y el servidor dice «OK, voy a correr mi JavaScript». Con ese JavaScript busca la data, renderiza la página y devuelve un HTML. Al browser no le llega un JavaScript gigante para ejecutar: le llega HTML listo. Para el browser es transparente, como si hubiera sido <em>static site generation</em>: llamó a la página, le pegó al servidor y recibió HTML; no sabe qué pasó en el medio. Ese «en el medio» es el costo.</p>
+<p>En <em>static site generation</em>, una vez que tenés el HTML, lo único que hacés es enviarlo por la red. En <em>server-side rendering</em>, antes de enviarlo, el servidor tiene que crearlo y probablemente llamar a otros servicios. Eso puede llevar tiempo. Por eso <em>server-side rendering</em> es relativamente lento frente a una página estática: de base, es lento. No es que sea más rápido: permite armar la página con data del <em>request</em>. La ganancia aparece cuando la página depende de información que se busca en ese momento y no podés fijarla en el <em>build</em>; ahí aceptás el costo a cambio de tener el HTML armado con información actual.</p>
+<h3 id="incremental-static-generation">Incremental static generation</h3>
+<p>Si cada visita hiciera todo el proceso de <em>server-side rendering</em>, no tendría sentido para páginas que casi no cambian. Pero <em>static generation</em> tiene otro problema: si tenés que crear todas las páginas en el <em>build</em>, incluidas las que los usuarios quizá nunca visitan, cada <em>rebuild</em> se vuelve caro. Para no buildear todas las páginas aparece <strong>incremental static generation</strong>. El nombre engaña: en teoría se parece a <em>static generation</em>, pero en la práctica el primer acceso es <em>server-side rendering</em>.</p>
+<p>La idea es simple: el usuario visita la página. Si es la primera vez, el servidor hace un <em>server-side rendering</em> normal: busca la data, renderiza y devuelve el HTML; además, guarda esa página estática en caché. Si no es la primera vez, devuelve directamente la página estática. En la práctica, la primera visita se comporta como <em>server-side rendering</em> y las siguientes como <em>static site generation</em>. No es <em>static site generation</em> en sentido estricto, porque las páginas no se generan todas en tiempo de <em>build</em>, pero tiene la misma ventaja: una página estática que se puede obtener rápido.</p>
+<p>Esto puede implementarse con un estado de JavaScript en el medio, aunque normalmente se hace de formas más óptimas: una CDN o un mecanismo de caché decide si hay algo estático para devolver. Lo importante es que, cuantas más veces el usuario reciba ese HTML estático, más rápido va a andar. Lo que te ahorrás es tener que buildear la página cada vez y, sobre todo, minimizás la cantidad de <em>calls</em> a tus propias aplicaciones. Si tenés una limitación en las <em>calls</em> a base de datos, o querés bajar el uso de herramientas internas para pagar un plan más chico, esto ayuda. Pero tiene un techo: la página se genera la primera vez y después no se actualiza.</p>
+<h3 id="incremental-site-regeneration">Incremental site regeneration</h3>
+<p><strong>Incremental site regeneration</strong> se parece a lo anterior, pero agrega una particularidad: la página se regenera. Cada cierto tiempo se vuelve a buscar la data y se marca la página para saber si está vieja. Se le asocian cookies y, según esas cookies, se decide si la página es obsoleta o no. La primera vez se genera; las siguientes se devuelve la generada, excepto que esté <em>stale</em>. Si está <em>stale</em> —si tiene información vieja—, se vuelve a generar y se muestra.</p>
+<p>Con mucho tráfico, esto cambia el costo. Suponé que tenés un millón de usuarios por hora y que la página se invalida cada hora. Solo el primero después de la invalidación va a pasar por el flujo de crear la página; todos los demás van a recibir el HTML estático. No tienen que ir a buscar data ni hacer nada más. El <em>trade-off</em> es aceptable: cada tanto, un usuario tarda un poquito más, pero a grandes rasgos la página responde muy bien para la mayoría.</p>
+<p>La diferencia con <em>incremental static generation</em> está en la actualización. <em>Incremental static generation</em> no se actualiza después de la primera vez; <em>incremental site regeneration</em> dice: «OK, ahora me voy a regenerar, ahora tengo información nueva, quiero que esta página se actualice». Cuando la página queda <em>stale</em>, el primero que llega después de la invalidación vuelve a pasar por el flujo, efectivamente un <em>server-side rendering</em>, y genera un HTML estático nuevo que disfrutan los siguientes. Ese es el punto: no hacer <em>server-side rendering</em> por cada <em>request</em>, pero tampoco quedarse con una página vieja para siempre.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No son lo mismo. En <em>incremental static generation</em> la página se cachea y se reutiliza, pero no se refresca sola. En <em>incremental site regeneration</em> sí hay una marca de antigüedad y una regeneración cuando la página queda <em>stale</em>. Si mezclás las dos, vas a esperar actualizaciones que la primera estrategia no hace.</p>
+</blockquote>
+<h3 id="de-donde-nace-y-por-que-importa">De dónde nace y por qué importa</h3>
+<p>Estas dos variantes son más un pulido de una estrategia que una estrategia completamente nueva. El término <em>incremental site regeneration</em> lo popularizó Next.js para React, aunque la idea pudiera existir antes. Next.js ya permitía <em>static site generation</em> y <em>server-side rendering</em>, y sumó este flujo para regenerar la data sin tener que hacer un <em>build</em> cada vez, pero también sin hacer un <em>server-side rendering</em> por cada <em>request</em>. Ese <em>server-side rendering</em> por <em>request</em> tiene un costo grande sobre la base de datos y sobre varias cosas del backend.</p>
+<p>Uno de los competidores de Next.js es Remix. Remix es un framework en el que lo único que se puede hacer es <em>server-side rendering</em>. Su argumento es que todo este mecanismo no hace falta: podés tener la información en el servidor y regenerarla ahí. Pero en <em>incremental site regeneration</em> lo que se suele hacer no es que el servidor mismo regenere: se usan CDNs. Una <strong>CDN</strong> son copias de tu página distribuidas en servidores geográficos. El browser busca la página; si la CDN la tiene, te la devuelve; si no la tiene, va al servidor, el servidor la genera, pasa por la CDN y llega al browser. Ese es el flujo que permite que la mayoría de las visitas reciba HTML estático sin golpear tu backend.</p>
+<h2 id="cdns-cache-y-stale-while-revalidate">CDNs, caché y stale-while-revalidate</h2>
+<p>Tenés una página que se genera del lado del servidor y cada visita implica ese trabajo. La pregunta es cómo evitar que cada usuario pague ese costo. Ahí entra la <strong>CDN</strong>, <em>Content Delivery Network</em>: servidores geolocalizados en todo el mundo para que el que está más cerca de tu ubicación te responda la página. Cuando llamás a uno, si lo tiene, te responde mucho más rápido que tener que ir a buscar un servidor en Estados Unidos.</p>
+<p>Pero la latencia no es lo único. La CDN también sirve para cachear data: si ya guarda la página estática que vos querías, el servidor ni se entera. Para el servidor no hubo una <em>call</em>, está tranquilo y no tiene que hacer nada, porque la CDN ya le devolvió la información al usuario.</p>
+<h3 id="vida-util-en-la-cdn-regeneracion-disfrazada-de-estatico">Vida útil en la CDN: regeneración disfrazada de estático</h3>
+<p>A una página generada en la CDN le podés decir &quot;tu tiempo de vida máximo es una hora&quot;. Si lo pensás, eso te da lo mismo que el <em>incremental site regeneration</em>. Armá el flujo mental: tenés <em>server-side rendering</em> y el servidor deja las cosas en la CDN con esa configuración de una hora. El primero que acceda va a tener que pasar al servidor, el servidor va a dejar la página en la CDN y después va a llegar al browser. Los subsiguientes van a venir a la CDN y van a preguntar &quot;¿tenés la página?&quot;, y la CDN va a contestar que sí, que la generó hace menos de una hora, así que la devuelve.</p>
+<p>El browser la ve inmediatamente, como si fuera un proceso de <em>static site generation</em>, aunque lo que tenemos de fondo es <em>server-side rendering</em>: simplemente la CDN lo devolvió antes de que se pudiera tocar el servidor. Y ojo con un detalle: hay varias CDN, así que el servidor puede tener que responder lo mismo a más de una.</p>
+<p>Una vez que entendés esto, todo el vocabulario de <em>incremental site regeneration</em> y compañía pasa a ser teoría. Sirve para saber cómo funciona, pero en el día a día, cuando hablás con alguien de un proyecto en Next, en Remix o en cualquier otro, todos entendemos que lo que pasa de fondo es un <em>server-side rendering</em> cuya data se cachea de vez en cuando. Por eso se habla de lo que pasa del lado del servidor, o de si hay un problema de ese lado.</p>
+<h3 id="las-tres-configuraciones">Las tres configuraciones</h3>
+<p>Cuando hacés que las cosas vayan del servidor a la CDN y de ahí al navegador, tenés tres perillas. La primera es el <strong>caché de la CDN</strong>: ahí decís la vida máxima que tiene que tener la página en la CDN. La segunda es el <strong>caché del browser</strong>: ahí establecés la vida máxima que tiene el browser. Lo lógico es que la del browser sea bastante menor que la de la CDN, porque si no la página queda desactualizada en el navegador y el usuario tiene que ir a refrescarla a mano.</p>
+<p>La tercera es <strong>stale-while-revalidate</strong>, una particularidad que normalmente soportan estos frameworks — Next, Remix u otros que hacen algo similar. El problema que resuelve es el del primer usuario, que tarda más en recuperar el HTML porque tiene que pasar por un proceso de <em>server-side rendering</em> completo. Como eso es lento, la idea es: si justo llegó un usuario y tenés que regenerar la página, regenerala, pero no esperes, dale la página vieja. Total, lo más probable es que si llegó justito después de la hora, le sirva igual.</p>
+<p>Con esa configuración tenés la misma velocidad: un usuario recibe información apenas desactualizada, pero rápido, sin sufrir la latencia. El próximo que venga, como la página ya se estuvo regenerando, va a recibir la nueva, servida como HTML estático, sin ninguna contraindicación. La única vez que tardaría de verdad es la primera vez que se visita la página. Eso a veces sos vos mismo probando si la página anda en un servidor, y no es un problema grande: es una vez entre todos los usuarios y todas las visitas que tengas, y después cada cierto tiempo un usuario. La elección es tuya: que espere un poquito más y tenga la información actualizada, o darle información ligeramente desactualizada pero más rápido.</p>
+<h3 id="limpiar-el-cache-de-la-cdn">Limpiar el caché de la CDN</h3>
+<p>Podés purgar el caché de la CDN. Le decís: &quot;todos estos cachés que tenés de estas páginas están viejos y me importa que se actualicen, así que limpialos&quot;. Del lado del browser no tenés tanto control, porque eso depende del usuario.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si te equivocás con el caché del browser, medio que fuiste: no tenés forma de forzar la actualización desde el servidor.</p>
+</blockquote>
+<h3 id="cookies-y-variantes-de-cache">Cookies y variantes de caché</h3>
+<p>Todo esto son <em>headers</em> de las páginas, y las cookies importan porque en cada <em>request</em> el usuario envía las que tenga. Eso le da información a la CDN más allá de los headers. Pensá en google.com: la misma página puede estar cacheada, pero Google está corriendo un <em>A/B testing</em>. Un A/B testing es como un experimento científico con un grupo de control y un grupo sujeto a la prueba: a uno le das un placebo y al otro una aspirina, y ves cómo reacciona cada uno. Las compañías hacen algo parecido: Google tiene usuarios en el control, con la experiencia normal, y otros que ven algo distinto, por ejemplo el ícono de Google más grande, para ver si místicamente la gente lo usa más.</p>
+<p>Para eso se configura del lado de la CDN que cada usuario se cachee por separado según la distinción: los que tienen una cookie en un determinado estado y los que la tienen en otro. Podés tener dos páginas que ambas son google.com cacheadas, distintas entre sí en mucho o en poco, y cada usuario recibe la que le corresponde según el valor de su cookie. Se puede hacer también con query params y de varias maneras más, pero a rasgo básico te sirve para diferenciar tráfico en páginas de formas a las que normalmente no estás acostumbrado.</p>
+<h2 id="demostracion-de-storage-jwt-y-robo-de-sesion">Demostración de storage, JWT y robo de sesión</h2>
+<p>La pregunta que ordena todo esto es simple: cuando guardás algo en el navegador, ¿dónde queda y quién lo puede ver? La respuesta corta es que queda en un lugar que cualquiera con acceso a la máquina —o a una pestaña de DevTools— puede inspeccionar y modificar. Conviene abrir las herramientas del navegador y mirarlo en vivo antes de discutir qué datos conviene guardar y cuáles no.</p>
+<h3 id="que-se-ve-en-application">Qué se ve en Application</h3>
+<p>En la pestaña <strong>Application</strong> de DevTools están todas las piezas del <strong>storage</strong>. Si vas a <em>local storage</em>, vas a ver los valores que hayas puesto: en la demo aparecen bajo google.co.uk, y ahí está el valor cargado. Lo mismo pasa con <em>session storage</em>, donde también quedó lo que se había escrito mientras se probaban otras cosas. La diferencia clave: en session storage de otra sesión no va a haber nada, porque pertenece a esa sesión en particular.</p>
+<p>Con las <strong>cookies</strong> el panorama es parecido pero con un matiz importante. Desde Application vas a ver las cookies que no tengan el atributo <strong>HTTP only</strong>; las que sí lo tienen se ven únicamente del lado de los servidores que reciben las <em>requests</em>, no del lado del browser. Y no solo las ves: desde ahí podés cambiar sus valores, editarlas, hacer cosas.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Todo esto es perfectamente visible para cualquier agente malicioso. Por eso no guardes información sensible en el storage del lado del cliente: si lo podés ver desde DevTools, lo podés ver con JavaScript, y algo que pueda manipular esos datos mediante JavaScript es potencialmente peligroso.</p>
+</blockquote>
+<p>Ese &quot;poder verlo con JavaScript&quot; es el puente hacia cualquier ataque de scripting: si un tercero logra inyectar código en tu página, lee el storage y se lleva lo que haya. Ahí se cae cualquier secreto guardado del lado del cliente.</p>
+<h3 id="donde-guardar-un-jwt">Dónde guardar un JWT</h3>
+<p>Un <strong>JWT</strong> (JSON Web Token) dispara la pregunta siguiente: ¿en session storage, en local storage o en cookies? La respuesta es que un JWT debería ser una cookie, porque su propósito es interactuar con las llamadas que hacemos al servidor. Volver a guardarlo en un <em>header</em> en cada llamada sería tedioso; se suelen guardar como headers también, eso queda a gusto del consumidor, pero normalmente se guarda como cookie.</p>
+<p>El problema aparece cuando el JWT viene cargado con mucha información, porque después se lee del lado del cliente de vuelta y ahí hay ida y vuelta. Es un tema en sí mismo. Hay quien se pasó una semana entera de idas y vueltas con una persona muy grosa en seguridad tratando de entender cuál era la mejor forma de usar un JWT, y terminaron llegando a que la única manera de usarlo sin que sea riesgoso en ninguna de sus formas es reinventar una sesión. Es un poco desesperanzador enterarse de eso, pero a medida que te adentrás en el tema ves que lo usás para comunicación entre servidores; si querés leerlo del lado del cliente, medio que pierde todas sus facultades de seguridad. Así que <strong>lo podés guardar en cualquier lado: total, seguridad no vas a tener</strong>.</p>
+<h3 id="robo-de-sesion">Robo de sesión</h3>
+<p>Acá está el hallazgo que reordena todo. Ponemos quinientas capas de seguridad para que no nos hackeen: usuario, contraseña, segundo factor de autenticación, algunos hasta tercer factor porque les mandan uno al mail y otro a una aplicación, e identificación biométrica, todo. Pero al final de toda esa película te dicen &quot;genial, sos vos, tomá este token&quot;, y ese token se lo pueden robar con la facilidad del mundo.</p>
+<p>Eso se conoce como <strong>robo de sesión</strong>. Está bien tener quinientas capas para establecer la sesión, pero una vez establecida te la roban: no tienen tu usuario y contraseña, pero con esa misma sesión pueden llevarla a otro browser y autenticarse como si fueras vos. Hay contramedidas, como atar la sesión a algo más que la misma cookie con el mismo token —que sea, por ejemplo, un navegador Chrome versión 14 con un sistema operativo Mac OS—, pero eso también se puede falsear. Si hay alguien que te quiere hackear específicamente a vos, puede falsear esa información, y ahí caés en la conclusión de que no hay nada realmente seguro.</p>
+<p>Por eso todo lo que sea información que pueda atentar contra la seguridad no lo abras del lado del cliente. Si lo tenés que mandar entre servidores —porque quizás son dos dominios distintos y necesitás pasar el JWT de uno al otro—, configurá bien una cookie <strong>HTTP only</strong>, <strong>Secure</strong>, y que tenga la configuración de los dominios en que puede usarse. Esa es la única que te queda; si no, es como el que cambió todas sus puertas por puertas pentágono y le entraron por la ventana.</p>
+<p>Contra el robo de sesión no hay demasiado. Lo único que podés hacer es tener cuidado de que no te entre un troyano a la computadora y que eso no te ejecute un robo de sesión. Por eso al usuario le va a pasar que su usuario y contraseña no le figuren como un nuevo logueo ni como que alguien supo la contraseña, pero igual van a poder acceder a su cuenta. Es uno de los hackeos más habituales.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Cerrar las sesiones cambiando la contraseña y cerrando sesión en todos los equipos invalida la sesión robada. Pero si la computadora está intervenida con un troyano, te van a volver a robar la sesión; en ese caso lo mejor es formatear la máquina y aparte resetear todas las sesiones. Es un nivel de paranoia bastante alto, pero podría ser.</p>
+</blockquote>
+<h3 id="web-scraping-y-por-que-el-codigo-cambia">Web scraping y por qué el código cambia</h3>
+<p>Una consulta frecuente es por qué, al navegar con librerías como Selenium, el código va cambiando, y si eso tiene que ver con el método de renderizado. El <strong>web scraping</strong> es lo que hacemos cuando una aplicación no nos expone legalmente una API: tomamos la información directamente desde el frontend. (En realidad es ilegal hacerlo; no nos metemos en eso.) La lógica es: &quot;¿dónde suele estar X información?&quot;. Si querés ver el precio de una rueda de tractor todos los días en Mercado Libre, te metés en Inspeccionar, ves que hay una etiqueta P que adentro tiene una propiedad &quot;precio&quot; y decís: listo, busco en cada carga algo de tipo P con el tag &quot;precio&quot; y sé que agarro el precio ahí.</p>
+<p>El problema es que páginas como Mercado Libre cambian todo cada vez que actualizás. No hay nada que se mantenga siempre igual, y eso lo hacen a propósito para que no puedas scrapearlas: que solo alguien con acceso a una API expuesta por ellos tenga esa información, sin lecturas indirectas. En el fondo es usar el frontend para traerte información cuando lo único que querés es usarlo como API.</p>
+<p>¿Tiene que ver con el renderizado? Un poco, no del todo. No lo podrías hacer con un <strong>HTML estático</strong>, a menos que después corra un JavaScript para poder ofuscarse. Para hacer algo así necesitás una <strong>single page application</strong>, que es básicamente client-side render: se renderiza del lado del cliente y cambia en base a los parámetros que elijas en el momento; o se abre el rendering y cada vez que se renderiza aparece algo distinto. Muy probablemente sea la primera, pero básicamente es eso.</p>
+<h2 id="revalidacion-cdn-contratada-ddos-y-preguntas-finales">Revalidación, CDN contratada, DDoS y preguntas finales</h2>
+<p>La pregunta que aparece cuando una página ya está cacheada es cómo sabe que dejó de ser válida. No lo decide una cookie: normalmente lo decide un <strong>header</strong> que viaja con la página y establece un tiempo de vida. Ese header dice, en milisegundos o segundos, hasta cuándo vale la copia; cuando se cumple ese plazo, la página deja de estar validada y hay que revalidarla, es decir, volver a generarla o pedirle al origen una versión nueva. Es parecido a un <em>timeout</em> y el manejo es muy similar al de las cookies, aunque sean cosas distintas: tanto los CDN como los browsers usan esa lógica de vencimiento.</p>
+<h3 id="la-cdn-se-contrata">La CDN se contrata</h3>
+<p>Una duda concreta es si la CDN se contrata o si corrés servidores propios. Se contrata: son servidores réplica distribuidos en distintos puntos. La más conocida es Cloudflare, que hace poco tuvo un problema grande y se cayó medio internet. No hace falta que sea Cloudflare; podés usar cualquier servicio de DNS/CDN y configurarlo. Cloudflare tiene un plan gratuito y, si no, ronda los 25 dólares, así que tampoco es algo caro. La ventaja no depende de una estrategia de renderizado particular: incluso un HTML estático se sirve más rápido porque el <em>round trip</em> contra el servidor es más corto. Si ya estás en un nivel de optimización fino, contratás una CDN porque es lo más óptimo; también podrías regenerar en el backend sin CDN, pero no es lo habitual.</p>
+<h3 id="contenido-pesado-y-diferenciacion">Contenido pesado y diferenciación</h3>
+<p>No es lo mismo una CDN de páginas web que una de contenido pesado. Una página web es liviana; una película en Netflix no pesa menos de 2, 3 o 4 GB. Si esos 4 GB tuvieran que viajar desde un servidor en Rusia hasta Buenos Aires, la experiencia sería lentísima; por eso conviene tener copias en distintos <em>edges</em>. También se puede diferenciar el contenido: por ejemplo, si la mayoría de la gente en Brasil mira una película en portugués, la CDN de Brasil puede servir esa versión por defecto, mientras que desde Estados Unidos se sirve otro idioma. Lo mismo pasa con imágenes, íconos, videos y buckets de S3: a veces la CDN de contenido pesado es un servicio aparte.</p>
+<h3 id="ddos-y-botnets">DDoS y botnets</h3>
+<p>Otra ventaja de la CDN es la protección contra <strong>DDoS</strong>, ataques distribuidos de denegación de servicio. La idea es saturar un servidor: si hay un endpoint público que acepta PDFs de 4 MB, podés mandar cientos de miles de <em>requests</em> POST con esos PDFs hasta que el servidor se quede sin RAM y la página se caiga. Históricamente, así se voltearon páginas importantes. La CDN detecta el patrón, banea las IPs que están atacando y corta la cadena de suministro; hay análisis de comportamiento, muchas veces con inteligencia artificial, que distingue un ataque de tráfico normal.</p>
+<p>No es que todo salga de una sola PC: eso era el DoS original, con una única computadora. El DDoS es <em>distributed</em>, y lo que lo hace posible son las <strong>botnets</strong>: máquinas infectadas con troyanos que no saben que lo están. Esas máquinas quedan dormidas durante meses o años, chequeando si tienen órdenes, y en un momento se activan todas coordinadamente para atacar un sitio. Por eso son difíciles de detectar y requieren mucha ingeniería. También se usaron para minar cripto, aunque eso ya es otro tema. Como anécdota, hubo épocas en que era tan común que un amigo con un servidor contrataba servicios de DDoS para bajarse los servidores de DDoS.</p>
+<h3 id="por-que-revalidar-si-no-hubo-cambios">Por qué revalidar si no hubo cambios</h3>
+<p>La pregunta de fondo es para qué revalidar cada una hora si la página no cambió. La respuesta es que no sabés si va a cambiar: hacés una asunción de negocio. Decís “esta página va a ser relevante al menos por una hora; después no sé”. Entonces, por las dudas, revalidás. Es mejor tenerla actualizada que dejarla desactualizada durante más tiempo del que te podés permitir. Podrías no revalidar nunca y hacer el <em>rebuild</em> a mano cuando quieras, pero es una locura porque tenés que estar manejándolo. También podés hacer estrategias mixtas: revalidar algunas páginas y dejar otras sin revalidar porque no cambian mucho.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El caché de la CDN es por página, no por el sitio entero. Podés querer que el homepage se actualice cada hora porque tiene métricas y datos cambiantes, y que el FAQ se actualice una vez por día o cuando vos lo pidas. No es todo o nada.</p>
+</blockquote>
+<h3 id="webhooks-y-el-primer-request">Webhooks y el primer request</h3>
+<p>Una alternativa más eficiente al <em>polling</em> serían los <strong>webhooks</strong>: en vez de que un cron pregunte cada hora “¿tenés novedades?”, el proveedor te pega a tu endpoint cuando algo cambia. En una CDN, igual, la lógica no es que esté preguntando cada hora. Cuando llega un <em>request</em> del usuario, la CDN mira si su copia está vencida; si no recibió ningún request en un día, la copia queda como estaba por un día. Si nadie visita esa página en un día, probablemente no sea un problema. Recién cuando llega alguien se va a buscar información nueva. No está haciendo <em>calls</em> de más.</p>
+<p>Queda una duda abierta: ¿la CDN podría hacer el primer request para que el primer usuario no pague el render? La respuesta no es cerrada. La objeción es que el backend no conoce a una CDN hasta que la CDN lo llama; las CDN son consumidoras del backend. Una vez que te llamó y populó la copia, podés revalidarla, pero antes no sabés que existe. En un volumen grande de usuarios, el primer usuario importa poco; podría ser Google haciendo SEO, aunque es raro que Google se interese por una página sin visitas. Queda más como interés académico que como problema práctico.</p>
+<p>La lógica de fondo es simple: la CDN acerca el contenido, lo cachea, lo revalida cuando vence y absorbe ataques. Lo demás son trade-offs entre actualización, costo y complejidad.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Qué es browser storage y por qué es un diccionario key-value de strings.</li>
+<li>Cuándo usar local storage, session storage o cookies según persistencia, aislamiento y tamaño.</li>
+<li>Qué implican HTTP only, secure, expiración y restricción de dominios en cookies.</li>
+<li>Cómo aplicar GDPR: notificar, cookie policy, consentimiento y minimización de datos.</li>
+<li>Cómo se diferencian HTML estático, SSG, CSR, SSR, incremental static generation e incremental site regeneration.</li>
+<li>Cómo una CDN cachea, revalida y sirve contenido cerca del usuario, incluyendo stale-while-revalidate.</li>
+<li>Por qué el robo de sesión y el guardado de JWT en el cliente son riesgos difíciles de eliminar.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué tipos de browser storage menciona la clase y qué tipo de datos guardan?</li>
+<li>¿Qué criterios se usan para elegir un storage?</li>
+<li>¿Qué persistencia y límite tiene local storage, y por qué no conviene usarlo para información sensible?</li>
+<li>¿Cómo se diferencia session storage de local storage en sesión, aislamiento y tamaño?</li>
+<li>¿Qué significan los atributos HTTP only y secure en una cookie?</li>
+<li>¿Qué exige GDPR en cuanto a notificación, cookie policy y consentimiento?</li>
+<li>¿Qué prácticas de seguridad y minimización recomienda la clase para guardar datos?</li>
+<li>¿Cómo se diferencian SSG, CSR y SSR en el flujo de renderizado?</li>
+<li>¿Qué hacen incremental static generation e incremental site regeneration?</li>
+<li>¿Qué rol cumple una CDN y qué es stale-while-revalidate?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="02-2-css-flavors-accesibilidad-html-semantico.html"><small>← clase 02</small>Fundamentos de HTML y CSS: semántica, selectores y especificidad</a>
+      
+      
+        <a href="04-4-testing-conceptos-ejemplos-avanzados.html"><small>clase 04 →</small>Testing de frontend: por qué testear, qué tipos hay y cómo aplicar Jest, React Testing Library y Cypress</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

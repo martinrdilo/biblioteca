@@ -1,0 +1,419 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El patrón adapter: convertir de una estructura A a una estructura B · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>08 · Entrevistas técnicas: general</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 16 de 25</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>08 · Entrevistas técnicas: general</b>
+      clase 16 de 25
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#el-patron-adapter-de-una-estructura-a-a-una-estructura-b" data-toc-target="el-patron-adapter-de-una-estructura-a-a-una-estructura-b">
+          El patrón adapter: de una estructura A a una estructura B
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#los-tres-casos-de-uso-principales" data-toc-target="los-tres-casos-de-uso-principales">
+          Los tres casos de uso principales
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#dto-traductor-y-el-error-de-acoplarse-al-proveedor" data-toc-target="dto-traductor-y-el-error-de-acoplarse-al-proveedor">
+          DTO, traductor y el error de acoplarse al proveedor
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#dto" data-toc-target="dto">
+          DTO
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#acoplarse-a-la-estructura-del-proveedor" data-toc-target="acoplarse-a-la-estructura-del-proveedor">
+          Acoplarse a la estructura del proveedor
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#varios-proveedores" data-toc-target="varios-proveedores">
+          Varios proveedores
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#mantenibilidad-solid-y-port-and-adapters" data-toc-target="mantenibilidad-solid-y-port-and-adapters">
+          Mantenibilidad, SOLID y port and adapters
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#solid-reutilizacion-y-separacion-de-responsabilidades" data-toc-target="solid-reutilizacion-y-separacion-de-responsabilidades">
+          SOLID, reutilización y separación de responsabilidades
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#port-and-adapters" data-toc-target="port-and-adapters">
+          Port and adapters
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#tres-formas-de-hacer-un-adapter-objetos-procedural-y-funcional" data-toc-target="tres-formas-de-hacer-un-adapter-objetos-procedural-y-funcional">
+          Tres formas de hacer un adapter: objetos, procedural y funcional
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#por-que-sirve-reutilizacion-y-sistemas-mantenibles" data-toc-target="por-que-sirve-reutilizacion-y-sistemas-mantenibles">
+          Por qué sirve: reutilización y sistemas mantenibles
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-caso-de-snake-case-y-camelcase" data-toc-target="el-caso-de-snake-case-y-camelcase">
+          El caso de snake_case y camelCase
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#enmascarar-informacion-sensible" data-toc-target="enmascarar-informacion-sensible">
+          Enmascarar información sensible
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#json-validators-y-orm-tambien-son-adapters" data-toc-target="json-validators-y-orm-tambien-son-adapters">
+          JSON validators y ORM también son adapters
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#un-orm-es-un-adapter" data-toc-target="un-orm-es-un-adapter">
+          Un ORM es un adapter
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#el-compilador-el-assembler-y-adapters-por-todos-lados" data-toc-target="el-compilador-el-assembler-y-adapters-por-todos-lados">
+          El compilador, el assembler y adapters por todos lados
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#los-patrones-van-mas-alla-de-los-objetos" data-toc-target="los-patrones-van-mas-alla-de-los-objetos">
+          Los patrones van más allá de los objetos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#un-adapter-en-la-vida-cotidiana" data-toc-target="un-adapter-en-la-vida-cotidiana">
+          Un adapter en la vida cotidiana
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#como-detectar-que-falta-un-adapter" data-toc-target="como-detectar-que-falta-un-adapter">
+          Cómo detectar que falta un adapter
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#notificaciones-docker-y-una-aclaracion-sobre-el-decorator" data-toc-target="notificaciones-docker-y-una-aclaracion-sobre-el-decorator">
+          Notificaciones, Docker y una aclaración sobre el decorator
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#donde-va-el-adapter-controller-repository-y-capas-externas" data-toc-target="donde-va-el-adapter-controller-repository-y-capas-externas">
+          Dónde va el adapter: controller, repository y capas externas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#consumidor-el-client-habla-proveedor-el-repository-traduce" data-toc-target="consumidor-el-client-habla-proveedor-el-repository-traduce">
+          Consumidor: el client habla proveedor, el repository traduce
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#productor-el-controller-adapta-la-entrada" data-toc-target="productor-el-controller-adapta-la-entrada">
+          Productor: el controller adapta la entrada
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-logica-de-negocio-no-depende-del-mecanismo" data-toc-target="la-logica-de-negocio-no-depende-del-mecanismo">
+          La lógica de negocio no depende del mecanismo
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#el-disparador-no-cambia-la-logica-de-negocio-y-testing-rigido" data-toc-target="el-disparador-no-cambia-la-logica-de-negocio-y-testing-rigido">
+          El disparador no cambia la lógica de negocio y testing rígido
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 08 · Entrevistas técnicas: general · 33 min de lectura</p>
+      <h1>El patrón adapter: convertir de una estructura A a una estructura B</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Qué es el patrón adapter y por qué sirve para comunicar sistemas que representan lo mismo con estructuras distintas.
+Cuándo usarlo: entre microservicios, con proveedores externos y en migraciones de legacy a un backend nuevo.
+Cómo evitar acoplarte a la estructura del proveedor y por qué eso afecta la mantenibilidad.
+Que un adapter se puede implementar con objetos, procedural o funcional, y que también aparece en ORM, JSON validators, compiladores y Docker.
+Dónde ubicarlo en las capas externas, especialmente controller y repository, para mantener la lógica de negocio separada.</p>
+<hr />
+<h2 id="el-patron-adapter-de-una-estructura-a-a-una-estructura-b">El patrón adapter: de una estructura A a una estructura B</h2>
+<p>Tenés dos sistemas que hablan de lo mismo pero no se entienden. Uno maneja la información de una forma, el otro de otra, y ninguno de los dos puede procesar los datos del otro tal como vienen. Ese es el problema que resuelve el <strong>patrón adapter</strong>, y es el motivo por el que aparece en tantas arquitecturas modernas: es la pieza que traduce entre dos representaciones de una misma entidad sin que ninguno de los dos lados tenga que cambiar sus estructuras internas.</p>
+<p>La forma más directa de verlo es con dos estructuras concretas. Suponé que tenés una estructura legacy A con cuatro campos: <code>nombre</code> y <code>apellido</code>, los dos strings; <code>edad</code>, un number; y <code>direccion</code>, otro string. Del otro lado, un sistema B que representa exactamente lo mismo pero con otra forma: en lugar de nombre y apellido tiene un <code>fullName</code>, que es un string con el nombre, un espacio en blanco y el apellido; la edad, por algún motivo, se decidió que sea un string; y la dirección pasó a ser un objeto con <code>calle</code> (string), <code>numero</code> (number) y <code>provincia</code>, que es un enum <code>Provincia</code>. Las dos estructuras representan en esencia la misma información, pero no son intercambiables. Esto se podría complejizar mucho más —agregarle un código postal, por ejemplo—, pero la idea ya queda clara con esto.</p>
+<p>Cuando hablamos de adapter, hablamos de una <strong>interfaz</strong> que se tiene que adaptar a otra interfaz. Y acá interfaz significa simplemente los atributos y los tipos de datos que tiene cada una de las dos estructuras que hay que mapear. El adapter es el código que toma la estructura A y devuelve la estructura B.</p>
+<p>¿Por qué hay que pasarlo de uno al otro? Imaginá que el sistema B es la agencia tributaria y el sistema A es el tuyo. No le podés mandar la información como la tenés vos, porque la agencia tributaria no la entiende: ellos la entienden con su estructura. Y cuando te contestan, te van a contestar en la estructura de ellos. Así que, para pedirles cosas, tenés que mandarles todo adaptado como ellos lo procesan; y cuando te responden, tenés que adaptar esa respuesta a tu propio sistema para poder procesarla. Adapter se usa, entonces, cuando tenés dos sistemas que manejan información similar pero con una estructura diferente.</p>
+<p>Una aclaración importante: si leés documentación sobre patrones de diseño, vas a encontrar el adapter explicado casi siempre para objetos, en el marco de la programación orientada a objetos. Pero son patrones que van más allá de los objetos. Podés adaptar algo de forma funcional o de forma procedural, porque en el fondo adaptar es eso: recibir una estructura A y convertirla en una estructura B. Los objetos son una manera de implementarlo, no un requisito.</p>
+<h3 id="los-tres-casos-de-uso-principales">Los tres casos de uso principales</h3>
+<p>El primer caso es la comunicación entre microservicios. Tenés que pasar de un microservicio A a un microservicio B, y A maneja una entidad distinta a la de B. Por ejemplo, A es el microservicio de usuarios y B es el de facturación: manejan una estructura similar pero diferente, y en el medio hace falta adaptar. Si los dos microservicios hablaran exactamente igual no habría nada que adaptar, pero es raro que eso pase.</p>
+<p>El segundo caso es la comunicación del backend con un proveedor externo. Es lo de la agencia tributaria: el proveedor entiende las cosas de una forma, vos las entendés de otra, y hay que mapear en las dos direcciones.</p>
+<p>El tercero, parecido al primero, es para migraciones. Suponé que tenés un microservicio viejo hecho en Fortran, algo bien viejo, y necesitás que esa estructura legacy quede adaptada a tu backend nuevo, hecho en Node.js por poner un ejemplo. Y en el medio de la migración aparecen cosas que ya no tienen sentido: en el backend legacy quizás se pedía libreta de enrolamiento en vez de documento. Ese atributo en el backend nuevo ya no existe como tal, porque no se usa más. En lugar de arrastrar un campo libreta de enrolamiento, simplemente pedís documento nacional de identidad, que es lo que se usa. Esa traducción también es trabajo de un adapter.</p>
+<p>Este último escenario se da mucho en los bancos. Tienen el core bancario programado en COBOL, con un montón de cosas que llevan décadas funcionando ahí, y las funcionalidades nuevas en otros lenguajes como Java. La mayoría de los pedidos se procesan en Java, pero hay ciertos pedidos específicos que se siguen resolviendo con el backend legacy. Entre esos dos mundos hace falta un adapter que traduzca en los dos sentidos.</p>
+<h2 id="dto-traductor-y-el-error-de-acoplarse-al-proveedor">DTO, traductor y el error de acoplarse al proveedor</h2>
+<p>Hay casos donde la lógica para hacer una transferencia, que es algo bien legacy, se muda a un microservicio hecho en COBOL. Eso obliga a adaptar el microservicio de Java a cómo lo entiende el microservicio viejo de COBOL. Es un patrón importante. Pero la comunicación no pasa solo por cómo representamos la misma entidad: puedo tener la entidad de usuario entre dos microservicios, facturación y usuarios, y que la representación del usuario sea idéntica en ambos. Uno diría entonces que no hace falta adapter. Sin embargo, cuando querés crear una factura no le pasás un usuario completo: le pasás tres atributos, o directamente el identificador.</p>
+<h3 id="dto">DTO</h3>
+<p>Ahí aparece el <strong>DTO</strong>, o data transfer object. Cuando querés ejecutar la acción de crear una factura, lo que pasás es, por ejemplo, el monto de la factura, que va a ser un number; un detalle, que es en qué se gastó el dinero; y del usuario solamente el nombre, el apellido y el número de DNI, que guardás como string. No pasás la entidad completa porque no la necesitás. Eso vive en un DTO, por ejemplo <code>crear factura.dto.ts</code> o <code>.js</code>, y es lo que viaja en el pedido.</p>
+<p>Cuando el pedido llega al microservicio de facturación, que recibe las cosas de esa forma, después lo procesa. Y si necesitás controlar que el usuario sea mayor de edad, extraés esa información y hacés un adapter: con los datos que te dieron del usuario recuperás el usuario completo, que tiene la edad, y adaptás el mensaje que te acaban de enviar a lo que necesitás o al dominio que tenés que manejar. También adaptás la salida. Es entrada y salida: en la estructura A y la estructura B hay conversión tanto a la ida, cuando le preguntás cosas al proveedor, como a la vuelta, cuando el proveedor te contesta. En el fondo es una abstracción, sí: es un traductor. Si el sistema B habla en inglés y el sistema A habla en español, vos manejás todo lo tuyo en español; cuando le preguntás algo a B se lo preguntás en inglés, y cuando B te contesta en inglés lo volvés a traducir a español, porque tu sistema procesa todo en español. Así funciona el patrón adapter.</p>
+<h3 id="acoplarse-a-la-estructura-del-proveedor">Acoplarse a la estructura del proveedor</h3>
+<p>¿Qué beneficio da esto? Que te podés adaptar a cualquier cosa. La mala práctica es no poner un adapter porque resulta molesto, y directamente usar la estructura del proveedor: si ellos usan esta estructura, la usás vos también.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Es un error que se paga caro. En un trabajo anterior no tenían ningún adapter y se acoplaron directamente a la estructura del proveedor. Cambiaron de proveedor y tuvieron que respetar ahora la estructura de otro, distinto. Al principio no necesitaban adapter porque se habían acoplado a lo que hacía el sistema B; con el nuevo sistema A, inevitablemente tuvieron que hacer uno. Y encima, si te acoplás, podés terminar pidiendo, procesando y guardando información que tu sistema no necesita para nada, solo porque estás atado a la estructura del proveedor.</p>
+</blockquote>
+<h3 id="varios-proveedores">Varios proveedores</h3>
+<p>¿Y si en vez de un proveedor tenés que trabajar con tres? Porque necesitás una agencia tributaria, un verificador como el Veraz que chequee que no seas una persona con muchas deudas, y a la vez chequear con el banco que tengas fondos. No te podés acoplar a las tres estructuras: los tres manejan el mismo concepto de usuario de una forma diferente. Entonces, para cada sistema hacés un adapter: A1, A2, A3.</p>
+<p>Con tres proveedores tenés tu propio modelo, tu propio dominio de usuario, y no te importa qué hay afuera. La comunicación no se establece directamente: el adapter procesa y te manda la información bien procesadita para que se pueda dar la comunicación. Es un traductor en el medio, entre dos dominios que son diferentes. Cada traductor es distinto, porque no es lo mismo traducir del proveedor 1 a tu sistema que del proveedor 2. Necesitás tres adapters diferentes. Si mañana te cambian el proveedor, creás un cuarto adapter entre el proveedor 4 y tu sistema, y tu sistema —lo que queda a la izquierda de la línea punteada— no cambia.</p>
+<p>Si estás acoplado al proveedor, en cambio, cambiar de proveedor te obliga a cambiar tu sistema y redefinir toda la estructura del usuario porque cambió el sistema de afuera. Si el proveedor cambia la forma en que procesa, te afecta; si cambiás de proveedor, te afecta; si trabajás con más de un proveedor, te afecta, porque vas a tener que elegir uno de los tres y con los otros igual hacer un adapter. No hay escapatoria: hay que hacerlo sí o sí.</p>
+<p>Lo positivo es que, una vez que tenés el adapter, adaptarte a cualquier otra cosa externa es cuestión de ponerle otro adapter más. De la línea vertical hacia la izquierda, todo tu dominio se mantiene igual, y eso hace que el sistema sea más mantenible: la mantenibilidad es un atributo de calidad de la arquitectura.</p>
+<h2 id="mantenibilidad-solid-y-port-and-adapters">Mantenibilidad, SOLID y port and adapters</h2>
+<p>¿Cómo sabés si el sistema que tenés entre manos es <strong>mantenible</strong>? No se contesta mirando el código: se contesta con un experimento mental. Si mañana cambiás de proveedor, ¿tenés que tirar prácticamente todo a la basura y volver a programar desde cero? Si la respuesta es sí, el sistema no es mantenible, porque ante un cambio de contexto hubo que rehacerlo entero.</p>
+<p>La medida es simple: cuánto código te obliga a tocar un cambio. Si la comunicación con el proveedor externo es un 5 o un 10% de tu código y el otro 90% no tenía por qué cambiar, ¿para qué lo vas a tocar? Con las abstracciones necesarias en su lugar, el 90% del dominio se mantiene exactamente igual y solo reemplazás esa partecita que adapta el mensaje. Si en cambio estás acoplado, el cambio de proveedor te arrastra a modificar absolutamente todo.</p>
+<p>Por eso un sistema mantenible es también adaptable y, por lo tanto, dura más: la idea de los sistemas que programás es que duren lo máximo posible. Si cada dos años tenés que tirar el backend a la basura y rehacerlo desde cero, lo que tenés es una arquitectura rígida, que no se adapta a los cambios y por eso te obliga a rehacer todo todo el tiempo. Esto no es solo del backend: aplica igual al front y a la comunicación entre el front y el back.</p>
+<p>Todo lo anterior se resume en una decisión de diseño: encapsular los cambios en <strong>adapters</strong> y mantener el dominio completamente limpio.</p>
+<h3 id="solid-reutilizacion-y-separacion-de-responsabilidades">SOLID, reutilización y separación de responsabilidades</h3>
+<p>Ahí entra en juego la reutilización de código: querés seguir usando lo que ya te funcionaba, ahora que cambió el proveedor. Y entra en juego SOLID, con dos principios que el adapter encarna casi sin esfuerzo.</p>
+<p>El primero es la <strong>responsabilidad única</strong>: el adapter tiene una sola, adaptar el dominio externo con el dominio interno, y nada más. Si cada pieza tiene su responsabilidad bien separada, el sistema es más mantenible.</p>
+<p>El segundo es <strong>Open-Closed</strong>. Si tu sistema no es Open-Closed, cada vez que cambiás de proveedor tenés que cambiar vos internamente: está acoplado y no está abierto a extensión. El adapter sí lo está. Aparece un proveedor nuevo, agregás un adapter nuevo y seguís extendiendo sin modificar lo que ya está. Abierto a extensión, cerrado a modificación: si cambiás de proveedor no tenés que cambiar el código interno. Uno a uno, el adapter respeta SOLID, reutilización y separación de responsabilidades.</p>
+<h3 id="port-and-adapters">Port and adapters</h3>
+<p><strong>Port and adapters</strong> lleva esta misma idea al sistema completo, y alcanza con quedarse con el dibujo. Tenés un dominio interno y alrededor una serie de comunicaciones con el exterior: con una base de datos, con una API externa, con otro microservicio de tu propio backend, con otro microservicio a través de una cola de mensajería, y el front con el back. Cada conexión usa un canal distinto: HTTP hacia la API externa y hacia el otro microservicio, el ORM hacia la base de datos, la cola de mensajería hacia el microservicio correspondiente, HTTP de nuevo entre front y back.</p>
+<p>Un mismo sistema tiene muchas entraditas y salidas, y cada una maneja un dominio diferente. Por eso en cada conexión necesitás un adapter, y si tuvieras WebSockets o GRPC, también. Toda comunicación con cualquier otro sistema requiere un adapter que haga la traducción: a vos te pidieron A, y lo que te quieren decir con A es esto que vos entendés como B; devolveme la respuesta en B, que yo te la convierto a A para que el sistema de afuera lo entienda.</p>
+<p>Esa traducción es un contrato, y pasa mucho entre back y front, por eso también es un tema importante para quienes hacen front: el frontend te manda la información de una forma, vos la procesás en el backend con tu propio modelo, y cuando le contestás se la devolvés en la forma en la que ellos te la mandaron. Vos me lo pedís de determinada manera y yo te lo contesto de esta otra: eso es lo que establecen los <strong>puertos</strong>, que reciben los pedidos, y los adaptadores, que adaptan cómo recibís y cómo contestás.</p>
+<p>GraphQL es un buen ejemplo de adapter, porque establecés un contrato que son las <em>queries</em>. Desde el front te mandan una <em>query</em> y vos la mapeás a tu dominio interno: cuando te piden una <em>query</em> de usuario y factura, en el backend eso es la entidad usuario con todos sus atributos, la entidad factura con todos los suyos, y así con cada cosa. El adapter aplica esa transformación para poder dar una respuesta correcta.</p>
+<p>Y no te confunda la forma: el adapter no está atado a una clase. Puede ser un objeto, un servicio o una función, aunque el patrón tal como lo cuentan muchos libros de diseño de software sea muy orientado a objetos y muy rígido.</p>
+<h2 id="tres-formas-de-hacer-un-adapter-objetos-procedural-y-funcional">Tres formas de hacer un adapter: objetos, procedural y funcional</h2>
+<p>La pregunta que aparece apenas entendés el patrón es si el adapter tiene que ser una clase. La respuesta es no. Podés crear una clase adapter que en el constructor recibe una instancia de la clase A y después la clase B recibe como input el objeto instanciado del adapter. Eso es un adapter, sí, pero no es la única forma.</p>
+<p>También es un adapter una función procedural, por así decirlo: recibe un objeto de un tipo y te está devolviendo un nuevo objeto de otro tipo. Y también lo podés resolver en el paradigma funcional, dándole un mapper o algo de este estilo: si tenés una lista con muchos objetos que tienen nombre y apellido, y hacés <code>lista.map</code> para que te retorne algo de esta otra forma, también estás adaptando.</p>
+<p>Ahí tenés tres formas diferentes de hacer literalmente lo mismo: con objetos, en procedural y con funcional. En los tres casos hay una adaptación; en los tres casos estás convirtiendo de estructura A a estructura B. Y los tres son patrón de diseño adapter. Los tres son válidos.</p>
+<p>Sobre esto hay un punto más de fondo. Mucha gente referente —Uncle Bob y demás— entiende que los patrones de diseño y de arquitectura son bastante más flexibles de como se suelen explicar. Buscás el patrón adapter y seguramente lo vas a ver explicado solo con clases; está bien, pero no es solo eso. Pasa lo mismo con el <strong>Single Responsibility Principle</strong>: si estudiás SOLID lo vas a ver como &quot;hacete una clase que solamente tenga un motivo para cambiar&quot;, pero ese único motivo también puede vivir en una función. Lo importante es entender el concepto; después, el resto cae de maduro.</p>
+<h3 id="por-que-sirve-reutilizacion-y-sistemas-mantenibles">Por qué sirve: reutilización y sistemas mantenibles</h3>
+<p>Este patrón es lo que permite hacer la arquitectura limpia, lo que se conoce como <strong>port and adapters</strong> o patrón hexagonal, según el nombre que veas. Te da reutilización de código, sistemas más mantenibles, una comunicación correcta entre las partes y un sistema más extensible, perdurable en el tiempo y adaptable a varios proveedores al mismo tiempo o a distintos proveedores en distintos momentos.</p>
+<h3 id="el-caso-de-snake-case-y-camelcase">El caso de snake_case y camelCase</h3>
+<p>Un ejemplo cotidiano es cuando en el backend se usa snake case para los JSON y en el front lo convertimos a camel case. En el front tenés algo como <code>fullName</code> de tipo string, y si tu backend está hecho en Python, la recomendación del lenguaje es usar snake case: <code>full_name</code>. Ahí tenés dos alternativas. La mala es acoplarte al frontend y usar <code>fullName</code> en el backend solo porque de ahí viene el dato; eso es una mala práctica, porque no es la forma en la que generalmente se programa en Python.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Acoplarte porque no querés poner un adapter te obliga a escribir el backend en un estilo que no es el del lenguaje. El cambio parece re estúpido —lo único que hay que arreglar es el nombre del atributo, porque el valor es exactamente el mismo y del mismo tipo: en ambos casos es un string con el mismo valor—, pero el nombre acá es <code>fullName</code> y acá es <code>full_name</code>.</p>
+</blockquote>
+<p>La buena es poner un adapter. Cuando el front manda el objeto, el adapter hace que el backend entienda que ese <code>fullName</code> en camel case tiene que pasar a <code>full_name</code>. Así el front hace todo el procesamiento que necesita y, una vez que termina, devuelve la respuesta como la procesó el backend, es decir, todo en snake case. En el medio hay otro adapter para que, cuando recibas la respuesta, la veas nuevamente en camel case.</p>
+<h3 id="enmascarar-informacion-sensible">Enmascarar información sensible</h3>
+<p>El adapter también sirve para ocultar información sensible. Los datos de la tarjeta de crédito los manejás en el backend, pero no los querés mandar al frontend. Entonces, cuando el frontend te pide algo, va a recibir menos información: en el backend recopilás más, pero lo que contestás es menos, porque mandar los datos de la tarjeta al front sería exponer la seguridad del usuario. El adapter enmascara información y reduce lo que estás respondiendo. Es ni más ni menos que adaptación.</p>
+<p>Y así como lo hacés con objetos, con funciones procedurales o con un mapper funcional, también lo podés hacer con un decorator en el endpoint: es otra forma de resolver la misma problemática. La idea no es memorizar la receta de una de ellas, sino reconocer que en todas hay una estructura que entra y otra que sale, con una transformación en el medio.</p>
+<h2 id="json-validators-y-orm-tambien-son-adapters">JSON validators y ORM también son adapters</h2>
+<p>Cuando recibís un payload en el backend, la tentación es escribir un <code>if</code> por cada atributo: si <code>id</code> no es entero, fallá; si <code>name</code> no es string, fallá; si viene un campo de más, fallá. Eso, multiplicado por todos los payloads que entran y por todos los endpoints, se vuelve una muralla de validaciones a mano imposible de mantener. La pregunta es cómo hacerlo sin escribir ese <code>if</code> por cada campo. Ahí entra un <strong>JSON validator</strong>: definís un esquema donde declarás que <code>id</code> es de tipo entero y requerido, que <code>name</code> es opcional pero si viene es string, y que no se permiten atributos de más. La library <strong>ajv</strong> hace ese trabajo por vos: controla los tipos, los requeridos y los campos extra sin que escribas una sola comparación.</p>
+<p>Ese control es el costado obvio, pero un JSON validator también transforma. Podés configurar que un campo que llega en <em>camel case</em> se guarde en <em>snake case</em>, o que un entero que mandó el front se convierta a string porque tu backend procesa todo como string. Esa transformación la definís en el mismo esquema, ya sea con un <strong>decorator</strong> —un arroba, como en algunos lenguajes— o con un objeto esquema aparte. En los dos casos estás haciendo una adaptación: pasás de una estructura A a una estructura B. Lo importante no es si lo hacés con la library o a mano en código nativo; en ambos casos hay una transformación.</p>
+<p>Esta clase de herramienta no es exclusiva del backend. La usan Vue.js en el front, webpack en el build, y frameworks de backend como TSED. También la usa Formik, que se apoya en <strong>yup</strong> para validar y transformar la entrada y la salida de los forms. O sea que el mismo concepto aparece en el front, en el back y en el medio. Y ahí está el punto que conviene fijar: adaptar es el qué; el cómo tiene cinco o seis caminos distintos —decorators, objetos esquema, código nativo— y todos valen mientras respeten el qué.</p>
+<h3 id="un-orm-es-un-adapter">Un ORM es un adapter</h3>
+<p>Si entendés que el qué es adaptar de una estructura a otra, el <strong>ORM</strong> deja de ser una caja negra y se vuelve un adapter más. Pensalo: una tabla de SQL tiene filas y columnas; tu backend tiene objetos. El ORM adapta una cosa a la otra. Inclusive le podés pedir que guarde un valor como entero en la tabla y que, al traerlo al objeto, te lo devuelva como string. Esa conversión también es una adaptación.</p>
+<p>Pero hay una segunda capa, más abarcativa: vos escribís la query en tu lenguaje de programación y el ORM la traduce a SQL. Ahí no solo adaptás la información que va y viene; adaptás también cómo generás la query. Sin esa traducción, tu backend quedaría acoplado a SQL, que es lo que se hacía antes. Hace muchos años se usaba <strong>ODBC</strong>: armabas un string con la query de SQL y se lo mandabas a la base. El problema es que no todos los sabores de SQL son iguales: SQL Server no es igual a MySQL.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si hardcodeás las queries en el backend, quedás acoplado a la base. Si hoy usás MySQL y mañana pasás a SQL Server, tenés que salir a modificar todas las queries. Eso es exactamente lo que un ORM evita.</p>
+</blockquote>
+<p>Con un ORM eso desaparece. El ORM te abstrae de si la base es MySQL, MariaDB, SQL Server, Oracle o Postgres; es indistinto. Hay ORMs como <strong>TypeORM</strong> que incluso te dejan pasar de una SQL a Mongo y también te lo adaptan. Desde el backend solo necesitás saber hablar con el ORM, y el ORM se encarga de la adaptación necesaria para la base que uses. Toda tu base de código queda desacoplada de la base de datos, y eso es muy potente.</p>
+<p>Con esto ya podés reconocer adapters en lugares donde no parecían estar: un ORM es un adapter, un JSON validator usado para transformar es un adapter, una función que convierte una estructura A en una estructura B es un adapter, un map que pasa objetos de un tipo a otro es un adapter. Todos comparten lo mismo: no importa el cómo, importa el qué. Cuando te enfocás en el qué, empezás a ver adapters por todos lados.</p>
+<h2 id="el-compilador-el-assembler-y-adapters-por-todos-lados">El compilador, el assembler y adapters por todos lados</h2>
+<p>Hasta acá el adapter aparece entre objetos, entre una clase y otra. La pregunta que vale la pena hacerse es hasta dónde llega el patrón, porque va mucho más allá del paradigma orientado a objetos. La historia de los sistemas operativos lo muestra con una claridad que no tiene nada de metafórica.</p>
+<p>Cuando todavía no existía otra cosa, un sistema operativo se programaba directamente en <strong>assembler</strong> para una computadora concreta. Después apareció una computadora más potente y hubo que tirar todo y volver a programar el sistema operativo entero, porque había cambiado el lenguaje de la máquina. Cuando salió la tercera, dijeron basta: hicieron un <strong>macro assembler</strong> con un <strong>compilador</strong>. Y el compilador es exactamente el adapter. Ahora escribís siempre en C, el mismo lenguaje de siempre, y lo único que tiene que adaptarse es el compilador, que traduce ese C a assembler 1, assembler 2 o assembler 3 según la máquina. Separás los esfuerzos: por un lado la lógica de tu programa, por el otro la lógica de cómo la va a interpretar la computadora. Eso no es ni más ni menos que un adapter.</p>
+<p>Y si mirás un escalón más abajo, el assembler también es un adapter del binario: si tuvieras que escribir todo en código binario sería súper difícil, y el assembler es la capa que te deja expresarte de una forma y adapta eso a lo que la máquina entiende. Con esa mirada empezás a ver adapters en todos lados. En el backend, el <strong>ORM</strong> es un adapter, porque pasa de una estructura A —tu query escrita en Python— a una estructura B —esa misma query escrita en SQL—. Lo mismo pasa con un <strong>JSON validator</strong> o con cualquiera de estas herramientas.</p>
+<h3 id="los-patrones-van-mas-alla-de-los-objetos">Los patrones van más allá de los objetos</h3>
+<p>Los patrones de diseño aplican a cosas mucho más abarcativas que el paradigma orientado a objetos, y eso es lo que más te tenés que llevar. Tomá el <strong>publisher subscriber</strong>: si lo ves en objetos, vas a creer que es solamente eso, pero Kafka con los microservicios también está haciendo exactamente eso. Y una alarma de seguridad de tu casa también: si detecta un movimiento extraño, te hace sonar el teléfono. Vos suscribiste tu teléfono a que te avise; no estás todo el tiempo revisándolo para ver si te están robando. Cuando pasa algo, te avisan sin que preguntes. Es publisher subscriber, igual que los <strong>observers</strong>. El punto es entender el qué y después el cómo: el cómo es solamente una forma que toma el qué, y va a encontrar infinitas formas, como ya viste en las variaciones del adapter.</p>
+<h3 id="un-adapter-en-la-vida-cotidiana">Un adapter en la vida cotidiana</h3>
+<p>Para tramitar la ciudadanía italiana hay que agarrar una partida de nacimiento en español y mandársela a un traductor que la pase al italiano, y recién ahí podés aplicar. Ese traductor en el medio es un adapter: está adaptando la comunicación del sistema A —un país de Latinoamérica que habla español— al sistema B —Italia, que habla italiano—. Literalmente eso.</p>
+<h3 id="como-detectar-que-falta-un-adapter">Cómo detectar que falta un adapter</h3>
+<p>Este es uno de los patrones más fáciles de entender, pero es de los más útiles, porque es la capa de abstracción que tenés que meter entre sistemas para desacoplarlos. ¿Cómo te das cuenta de que no la pusiste? Mirá el <strong>snake case</strong> y el <strong>camel case</strong>. Si el backend está en Python, se escribe en snake case, con guiones bajos. Si ves que el frontend está todo escrito con guion bajo porque el backend devuelve todo así, eso es un gran indicador de que no hay adapter: el frontend quedó acoplado al backend. Y a la inversa: si el backend tiene todo en camel case cuando debería ser snake case, el backend quedó acoplado al frontend. En los dos casos hubo una capa que había que poner y no se puso.</p>
+<h3 id="notificaciones-docker-y-una-aclaracion-sobre-el-decorator">Notificaciones, Docker y una aclaración sobre el decorator</h3>
+<p>La misma lógica aparece en los tickets de la luz o el wifi: una vez al mes te notifican que tenés que pagar, y el mensaje es el mismo aunque el medio sea físico o un SMS. <strong>Docker</strong> es otro buen ejemplo de adapter: en vez de armar toda una lista de dependencias para cada computadora donde va a correr el sistema, escribís un Dockerfile o un Docker Compose y Docker se encarga de adaptarlo a cada sistema operativo. Hablás en un lenguaje común y él hace la traducción.</p>
+<p>Un JSON validator es, en ese sentido, como una especie de ORM pero para JSON, y sí, es exactamente eso. Y sobre si estás usando a la vez un <strong>decorator</strong> y un adapter: depende del cómo. Si escribís una función de JavaScript que convierte de la estructura A a la estructura B, ahí no usaste ningún decorator, hiciste un adapter. Ahora, si lo resolvés con AJB o con algún JSON validator, puede que sí uses un decorator, si hay varias capas en la capa más interna o la más externa.</p>
+<h2 id="donde-va-el-adapter-controller-repository-y-capas-externas">Dónde va el adapter: controller, repository y capas externas</h2>
+<p>La pregunta es dónde ubicar el <strong>adapter</strong> para que el <strong>service</strong> reciba el dominio ya masticado. La respuesta corta: en las capas más externas, nunca en el corazón de la lógica de negocio. Tu backend puede estar en dos posiciones. Cuando habla con un proveedor externo, es consumidor; cuando otro sistema le pide datos, es productor. En ambos casos hay una frontera que traduce, pero no es la misma pieza: como consumidor adaptás el pedido para que el proveedor lo entienda y adaptás la respuesta a tu dominio; como productor, el <strong>controller</strong> adapta lo que te llega para que el service lo procese. El service no entiende el dominio del proveedor: entiende el tuyo.</p>
+<h3 id="consumidor-el-client-habla-proveedor-el-repository-traduce">Consumidor: el client habla proveedor, el repository traduce</h3>
+<p>En la comunicación con un proveedor, el <strong>client</strong> es la capa que encapsula HTTP o una comunicación asincrónica por Kafka. Ese client va a estar inevitablemente acoplado al proveedor, y está bien: su responsabilidad es hacer el request, recibir la respuesta tal cual viene y devolverla. No debería tener ninguna otra responsabilidad. La adaptación a tu dominio ocurre en el <strong>repository</strong>, que sí es parte de tu sistema. El repository conoce las dos cosas: el modelo externo y el modelo de dominio que usa el service. Entonces, cuando el client le devuelve la información, la transforma para que al service le llegue como corresponde. El service tiene su modelo de dominio, sus tipos de datos y la forma en que quiere manejarlos; el repository se encarga de que así sea.</p>
+<p>Con un <strong>ORM</strong> pasa lo mismo, aunque el ORM ya tenga automatizada buena parte de esa adaptación. El repository usa el ORM, el ORM se comunica con la base de datos y el repository hace la transformación para que el service reciba el dominio acorde. El concepto es idéntico: el ORM es una capa externa que traduce entre el modelo de persistencia y el modelo de tu aplicación.</p>
+<p>La ventaja aparece cuando cambia el proveedor. Si hoy recibís B y mañana pasás a recibir C, hacés un client 2 acoplado al nuevo proveedor, y el repository mapea de C a A y de A a C en lugar de mapear de B a A y de A a B. El service no se entera. Podrías pensarlo al revés y hacer que el service conozca el modelo del repository, pero eso acopla la lógica de negocio a una decisión externa; para mantenerlo prolijo, el repository conoce ambos modelos y el service queda limpio.</p>
+<h3 id="productor-el-controller-adapta-la-entrada">Productor: el controller adapta la entrada</h3>
+<p>Cuando tu backend es productor de información, la frontera está en el <strong>controller</strong>. A vos te piden por HTTP, por WebSockets o por Kafka, y el controller adapta ese pedido al dominio que entiende el service. El service recibe todo perfectamente masticado para hacer su magia. Si después, al guardar la información, hay que hacer transformaciones, y cuando se recupera también, de eso se encargan el repository o el controller según el caso. Al service le tiene que llegar todo en condiciones porque su única responsabilidad es la lógica de negocio; no tiene que estar mapeando información.</p>
+<h3 id="la-logica-de-negocio-no-depende-del-mecanismo">La lógica de negocio no depende del mecanismo</h3>
+<p>Separar la adaptación en la frontera tiene una consecuencia grande: la lógica de negocio queda completamente separada de cómo te piden las cosas. Hoy te piden por HTTP y mañana por WebSockets; tu lógica no cambia. Pasás a Kafka o a GraphQL y tampoco. Las validaciones siguen siendo las mismas, las reglas de negocio siguen siendo las mismas. ¿Qué sentido tiene tirar toda la lógica a la basura porque cambió el mecanismo de comunicación? Es un sinsentido. El controller adapta el nuevo mecanismo para que el service procese su lógica como siempre.</p>
+<p>Un ejemplo concreto: un proceso batch que consume un tópico y se dispara con ese tópico; el día de mañana querés dispararlo manualmente con un endpoint. La lógica de negocio sigue siendo la misma, solo cambió el disparador. Lo mismo con las notificaciones de un webinar: los asistentes reciben avisos por WhatsApp y por mail; si mañana agregás SMS o llamada telefónica, la lógica de notificar no cambia, cambia el adapter de cada canal. Esa es la idea: el mecanismo es reemplazable, el dominio y las reglas no.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Podés discutir si el adapter va en el client o en el repository; lo que no deberías hacer es que el service conozca el DTO o el modelo del proveedor. Si el service empieza a mapear respuestas externas, perdiste la separación y cualquier cambio de proveedor o de mecanismo te obliga a tocar la lógica de negocio.</p>
+</blockquote>
+<h2 id="el-disparador-no-cambia-la-logica-de-negocio-y-testing-rigido">El disparador no cambia la lógica de negocio y testing rígido</h2>
+<p>Antes de cerrar, hay una pregunta que ordena todo lo anterior: ¿qué debería cambiar en el sistema cuando cambia el mecanismo que dispara el flujo? La respuesta corta es nada, o casi nada. Pensá en un webinar: te anotás, y te avisan cómo unirse por WhatsApp. Si mañana el aviso llega por mensaje de texto, el webinar sigue siendo exactamente el mismo: mismo contenido, misma hora, misma sala. No tiene ningún sentido rehacer todo el webinar porque cambió el canal por el que te avisan. Si el webinar estuviera acoplado al WhatsApp, pasar a SMS te obligaría a rehacerlo entero, y eso es justamente lo que evita el adapter.</p>
+<p>Con la lógica de negocio pasa lo mismo. El disparador puede ser un mensaje de Kafka, un websocket, gRPC, HTTP, un cron job que se ejecuta cada X tiempo, un hook de base de datos que se activa porque cambió algo en la tabla, o programación reactiva como la conozcas. Sea cual sea, el hecho es idéntico: hubo un disparador, tenés que convertir la información tal como te la pidieron para poder procesarla, y la lógica de negocio queda exactamente igual. El disparador es indistinto. Lo que mantiene todo en su lugar es el adapter, que es precisamente lo que evita el acoplamiento.</p>
+<p>En arquitectura hexagonal necesitás un adapter por cada capa. Podés poner más o menos, pero el concepto es ese. Si sos purista, hay un DTO del client, un DTO del repository, un DTO del service y un DTO del controller, con un adapter entre todos ellos. Muchas veces eso es sobre ingeniería (<em>overengineering</em>), porque los DTO son idénticos entre sí y no hay nada que adaptar: en esos casos directamente no existe el adapter, porque no hace falta. En otros sí existe, y ahí lo hacés. El costo de esa pureza se paga después, cuando querés testear.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Testear cada capa por separado porque el diagrama lo dice no es una virtud: es la forma más rápida de terminar con tests rígidos que no aportan valor.</p>
+</blockquote>
+<p>Acá aparece el punto que más discusión genera: el <strong>testing rígido</strong>. Si tenés un test para el controller, un test para el service, un test para el repository y un test para el client, tenés cuatro suites que en realidad describen el mismo comportamiento. Es engorroso y no aporta nada. Un <strong>test de integración</strong> que arranque literalmente desde el controller, recorra todas las capas y devuelva la respuesta final te dice mucho más. Y sería muy raro que, teniendo dos o tres capas mal, la respuesta final sea la correcta, sobre todo si probás varios escenarios. Por eso el test de punta a punta es lo ideal.</p>
+<p>Un QA purista me mostró la pirámide del testing cuando le propuse reemplazar los tests de controller y de los REST adapters por tests de integración: la base de todo son los tests unitarios, y recién ahí se puede hablar de las otras capas. Es una postura muy purista, y hasta siendo purista puede estar mal, por un motivo que se llama <strong>flexibilidad</strong>. Supongamos que tenés todo testeado: controller, service, repository, client. Mañana cambiás de proveedor, cambiás el client y cambiás el repository, y el sistema de entrada y salida te sigue respondiendo lo mismo. Aun así tenés que crear todos los tests nuevos para el client nuevo y modificar todos los tests del repository. Cambios que son irrelevantes te disparan un montón de cambios en el testing.</p>
+<p>Trabajé en un lugar donde se programaba así: testing unitario y absolutamente todo testeado. Programar era insoportable, porque cada vez que cambiabas cosas que no cambiaban la funcionalidad te disparaba actualizar 45 tests. Si antes tenías que autorizar un préstamo y la forma de autorizar el préstamo es exactamente la misma, con las mismas preguntas y las mismas respuestas, no cambió nada en esencia: solo cambió algún detalle interno. Si por no cambiar nada en esencia tenés que actualizar 45 tests, tu sistema es rígido en términos de testing, y ese testing es ineficiente.</p>
+<p>Cuando el testing es ineficiente pasan una de dos cosas: o se pierde muchísimo tiempo escribiendo tests súper rígidos y rigurosos que no aportan ningún valor, o, por consumir tanto tiempo, directamente se deja de testear. Ninguna de las dos tiene sentido. El unit testing al detalle tiene un lugar concreto: cuando hay una lógica de negocio muy difícil de cubrir en todos sus casos. Para todo lo demás, integration test y listo.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Explicar que adapter recibe una estructura A y devuelve una estructura B, tanto a la entrada como a la salida.</li>
+<li>Nombrar sus tres casos de uso: comunicación entre microservicios, proveedor externo y migración de legacy a backend nuevo.</li>
+<li>Justificar por qué acoplarse a la estructura del proveedor complica cambiar de proveedor o trabajar con varios.</li>
+<li>Reconocer que el patrón se puede hacer con objetos, procedural o funcional, y que el qué importa más que el cómo.</li>
+<li>Dar ejemplos de adapter: ORM, JSON validator con transformaciones, GraphQL, Docker, compilador/JVM y trámite de ciudadanía.</li>
+<li>Ubicar el adapter en capas externas: controller cuando el backend produce información y repository cuando consume del proveedor.</li>
+<li>Explicar por qué la lógica de negocio no debe cambiar si cambia el disparador o el mecanismo de comunicación.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué dos estructuras usa el docente para explicar el patrón adapter y en qué se diferencian?</li>
+<li>¿Cuáles son los tres casos de uso principales del adapter mencionados en la clase?</li>
+<li>¿Qué es un DTO y por qué aparece en la comunicación entre el microservicio de usuarios y el de facturación?</li>
+<li>¿Por qué acoplarse directamente a la estructura de un proveedor es una mala práctica?</li>
+<li>¿Qué relación tiene el adapter con la mantenibilidad y con el principio Open-Closed?</li>
+<li>¿Qué tres formas de implementar un adapter se muestran y qué tienen en común?</li>
+<li>¿Cómo se usa un JSON validator para adaptar o transformar un payload?</li>
+<li>¿Por qué el ORM se considera un adapter y qué problema resolvía el uso de ODBC?</li>
+<li>¿Dónde recomienda ubicar el adapter cuando el backend consume información de un proveedor y por qué?</li>
+<li>¿Qué crítica hace a un testing unitario que obliga a actualizar muchos tests ante cambios que no modifican la lógica de negocio?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="15-15-patron-de-diseno-strategy.html"><small>← clase 15</small>Patrón strategy: qué hace el ordenador y cómo lo hace la strategy</a>
+      
+      
+        <a href="17-17-programacion-reactiva-1.html"><small>clase 17 →</small>Programación reactiva: eventos, WebSockets, webhooks y colas de mensajería</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

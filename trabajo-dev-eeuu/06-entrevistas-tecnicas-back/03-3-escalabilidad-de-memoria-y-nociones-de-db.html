@@ -1,0 +1,329 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escalabilidad de memoria y cuándo escalar en horizontal · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>06 · Entrevistas técnicas: back</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 03 de 24</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>06 · Entrevistas técnicas: back</b>
+      clase 03 de 24
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#escalabilidad-de-memoria-filtrar-en-la-base-y-sumar-instancias" data-toc-target="escalabilidad-de-memoria-filtrar-en-la-base-y-sumar-instancias">
+          Escalabilidad de memoria: filtrar en la base y sumar instancias
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-error-clasico-traerse-todo-y-filtrar-en-el-servidor-de-aplicacion" data-toc-target="el-error-clasico-traerse-todo-y-filtrar-en-el-servidor-de-aplicacion">
+          El error clásico: traerse todo y filtrar en el servidor de aplicación
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#escalar-en-horizontal-mas-instancias-no-mas-memoria" data-toc-target="escalar-en-horizontal-mas-instancias-no-mas-memoria">
+          Escalar en horizontal: más instancias, no más memoria
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-cuello-de-botella-se-muda-a-la-base-de-datos" data-toc-target="el-cuello-de-botella-se-muda-a-la-base-de-datos">
+          El cuello de botella se muda a la base de datos
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#garbage-collector-memory-leak-e-inmutabilidad" data-toc-target="garbage-collector-memory-leak-e-inmutabilidad">
+          Garbage collector, memory leak e inmutabilidad
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#garbage-collector-y-memory-leak" data-toc-target="garbage-collector-y-memory-leak">
+          Garbage collector y memory leak
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#inmutabilidad-y-costo-en-memoria" data-toc-target="inmutabilidad-y-costo-en-memoria">
+          Inmutabilidad y costo en memoria
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#swapping-chunks-pedir-de-a-pedazos-y-tipos-de-datos" data-toc-target="swapping-chunks-pedir-de-a-pedazos-y-tipos-de-datos">
+          Swapping, chunks, pedir de a pedazos y tipos de datos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#swapping-y-chunks" data-toc-target="swapping-y-chunks">
+          Swapping y chunks
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#pedir-de-a-pedazos" data-toc-target="pedir-de-a-pedazos">
+          Pedir de a pedazos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#tipos-de-datos-y-columnas" data-toc-target="tipos-de-datos-y-columnas">
+          Tipos de datos y columnas
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 06 · Entrevistas técnicas: back · 14 min de lectura</p>
+      <h1>Escalabilidad de memoria y cuándo escalar en horizontal</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a entender por qué la memoria se vuelve un límite cuando el servidor de aplicación recibe más datos de los necesarios.
+Vas a ver cuándo conviene arreglar la consulta o el uso de datos y cuándo pasar a múltiples instancias con load balancer.
+Vas a reconocer problemas como memory leak, el costo de la inmutabilidad y el cuello de botella en la base de datos.
+Vas a llevarte estrategias como swapping, chunks y pedir la información de a pedazos para procesar grandes volúmenes.
+Vas a revisar por qué elegir bien tipos de variables y columnas también es parte de la escalabilidad de memoria.</p>
+<hr />
+<h2 id="escalabilidad-de-memoria-filtrar-en-la-base-y-sumar-instancias">Escalabilidad de memoria: filtrar en la base y sumar instancias</h2>
+<p>Hablar de <strong>escalabilidad</strong> es hablar de que, con mucha demanda, el sistema siga dándole servicio a todo el mundo. Cuando el recurso que se agota es la memoria, el primer reflejo suele ser agregar más RAM al mismo servidor: eso es <strong>escalabilidad vertical</strong>, la misma computadora —servidor, VM, lo que sea— que va sumando recursos. El problema es que no crece de forma infinita: en algún punto ya no podés seguir añadiendo memoria, ni siquiera en un <em>cloud provider</em>, que tarde o temprano impone un límite de cuánto podés crecer en vertical. Un servidor con 950 GB de memoria no es una opción realista, y aunque lo fuera, cada ampliación es más dinero para la empresa.</p>
+<h3 id="el-error-clasico-traerse-todo-y-filtrar-en-el-servidor-de-aplicacion">El error clásico: traerse todo y filtrar en el servidor de aplicación</h3>
+<p>El caso más común que se ve en proyectos reales combina una base de datos con un programador que sabe mucho de JavaScript, de Java o de .NET, pero casi nada de bases de datos. ¿Qué hace? Se trae un millón de registros al servidor de aplicación y recién ahí empieza a filtrar la información. Eso no escala a nivel red, no escala a nivel procesador y tampoco a nivel memoria: el servidor recibe el millón de registros juntos, los pone en memoria y los procesa; no los va escribiendo en el disco rígido para ir tomándolos de a uno.</p>
+<p>Si a eso le sumás muchas columnas innecesarias, la cuenta es simple: ¿qué pasa si ese millón de registros excede la memoria total que tiene el servidor? Subir la memoria sirve a corto plazo, pero no resuelve el problema de fondo y además puede no alcanzar nunca.</p>
+<p>La solución de fondo es hacer la labor de filtrado en la base de datos: que en vez de viajar un millón de registros viajen los diez que realmente hay que analizar. Lo mismo con las columnas: no es lo mismo traer 60 que traer 3 con la información que vas a necesitar. Si usás bien el <strong>ORM</strong> o hacés bien la <em>query</em> con <strong>ODBC</strong> —las dos formas que tenés de conectarte a una base de datos—, vas a tener pocas columnas y pocos registros, exactamente los que necesitás, y el servidor de aplicación va a retener diez registros en memoria en lugar de un millón.</p>
+<p>¿Y si aun así no alcanza? Ahí aparece el segundo escenario: la consulta está bien hecha, traés diez registros, pero tenés un millón de usuarios simultáneos. Diez registros por un millón de usuarios son diez millones de registros en memoria. Estás haciendo un uso correcto de la memoria y de todos modos la escala que tomó el proyecto hace imposible sostenerlo en una sola instancia.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Antes de sumar infraestructura, revisá la <em>query</em>. Si el sistema anda lento porque estás trayendo filas y columnas que no necesitás, el problema es de ingeniería y no de hardware: agregar servidores solo encarece el síntoma sin atacar la causa.</p>
+</blockquote>
+<h3 id="escalar-en-horizontal-mas-instancias-no-mas-memoria">Escalar en horizontal: más instancias, no más memoria</h3>
+<p>Cuando el uso de recursos ya es eficiente y aun así no llegás a cubrir la demanda, corresponde la <strong>escalabilidad horizontal</strong>: en vez de una sola instancia de procesamiento, varias instancias independientes, cada una con su propio límite de memoria pero sumando capacidad entre todas. Pensalo como cuadrados separados: uno acá, otro allá; nada te impide tener varios equipos procesando.</p>
+<p>Con más de una instancia entra en juego el <strong>load balancer</strong>, que recibe los <em>requests</em> y los va derivando a las distintas instancias, que procesan cada una por su lado. En el ejemplo de los diez millones de registros, repartidos entre cuatro instancias cada una queda reteniendo unos 250.000 registros en memoria; con veinte instancias, cada una baja a 50.000. El límite de memoria por equipo sigue existiendo, pero la arquitectura ya soporta la demanda.</p>
+<p>La contrapartida es que este esquema solo tiene sentido después de revisar lo anterior y confirmar que está todo bien. Es habitual ver equipos que montan múltiples instancias sin necesitarlo, cuando en realidad lo que fallaba era la <em>query</em> y por eso todo andaba lento.</p>
+<h3 id="el-cuello-de-botella-se-muda-a-la-base-de-datos">El cuello de botella se muda a la base de datos</h3>
+<p>Hay un efecto secundario que aparece justo después: todos los servicios que escalaste consumen la misma base de datos. Multiplicás instancias de aplicación, cada una le pide más al motor, y el cuello de botella se muda del servidor de aplicación a la base: los servidores procesan perfecto, pero la base recibe demasiados pedidos al mismo tiempo y no puede atenderlos, ya sea por limitación de procesamiento, de memoria o de cualquier otra cuestión. Eso excede estrictamente lo que es escalabilidad de memoria, pero afecta la escalabilidad en general, y tiene sus propias estrategias de solución.</p>
+<h2 id="garbage-collector-memory-leak-e-inmutabilidad">Garbage collector, memory leak e inmutabilidad</h2>
+<p>Siempre que tengas información en el servidor, tenés cosas en memoria. Si le pedís algo a una API, a una base de datos, o si recibís un mensaje por Kafka o por cualquier <em>message broker</em>, esos datos —“Jorge, 22 años”, un listado, lo que sea— ocupan espacio mientras los sigas teniendo en memoria. Como ocupan espacio, después tenés que administrar ese espacio de forma eficiente. De ahí salen dos preguntas: quién libera lo que ya no usás y qué prácticas hacen que consumas más memoria de la necesaria.</p>
+<h3 id="garbage-collector-y-memory-leak">Garbage collector y memory leak</h3>
+<p>Dependiendo del lenguaje, puede que tengas el <strong>garbage collector</strong>. Ese mecanismo detecta cuándo hay objetos o porciones de memoria que ya no tienen referencias y las va limpiando, liberando memoria para que el sistema la pueda reutilizar. En lenguajes como C no existe un garbage collector: la responsabilidad de definir cuándo liberar la memoria es tuya, y tenés que ir desagotando manualmente lo que ya no necesitás.</p>
+<p>Si esa liberación no se hace correctamente, aparece un <strong>memory leak</strong>. La idea es literal: una fuga de memoria. Un recurso que ya no necesitás sigue ocupando espacio porque no lo registraste o no lo liberaste; ese espacio no vuelve a estar disponible aunque tu programa ya no lo use. A <em>memory</em> se la suele abreviar MM; si ves esa sigla, se refiere a la memoria.</p>
+<p>Para evitarlo tenés que asegurarte de que los recursos se liberen en todos los caminos. En JavaScript, por ejemplo, que todas las promesas se terminen; en C, o en cualquier lenguaje sin garbage collector, liberar correctamente la memoria y los recursos que pediste. También hay malas prácticas que consumen mucha memoria sin que sean exactamente una fuga clásica, y conviene revisarlas cuando el consumo crece.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Un memory leak no siempre se nota de inmediato. El programa sigue funcionando, pero va dejando memoria ocupada que ya no usa; con el tiempo eso reduce el espacio disponible. No alcanza con que el lenguaje tenga garbage collector: si dejás referencias vivas a cosas que ya no necesitás, el collector no las puede limpiar.</p>
+</blockquote>
+<h3 id="inmutabilidad-y-costo-en-memoria">Inmutabilidad y costo en memoria</h3>
+<p>La <strong>inmutabilidad</strong> es una idea central de la programación funcional y tiene un montón de beneficios; nadie discute eso. El problema es que muchas veces no se lleva bien con los recursos de la computadora. Si no se implementa de forma prolija, puede hacer que una operación chica termine copiando estructuras enteras.</p>
+<p>Pensá en un array con los valores del 1 al 7. Suponé que en vez de 7 tiene 100 elementos, o mil. La inmutabilidad dice que una vez creado el array no podés modificarlo: no podés cambiar el valor del medio, sacarlo ni reemplazarlo. Si querés un array con ese valor distinto, tenés que crear un array nuevo que ya tenga el cambio. Hasta ahí parece razonable, pero mirá el costo: si solo querías cambiar un elemento del medio, tuviste que crear otro array de 7, de 100 o de mil elementos.</p>
+<p>Eso no escala bien cuando tenés que hacer varios cambios. A veces necesitás filtrar el array, después aplicarle una transformación a todos los elementos, después sacar algunos y después modificar uno del medio. Si cada paso respeta la inmutabilidad creando una copia completa, podés terminar quintuplicando el array solo para no mutarlo. El costo en memoria crece con cada operación, y en estructuras grandes se vuelve un problema real.</p>
+<p>Antes de pelear con la inmutabilidad, revisá si de verdad necesitás esa cantidad de datos en memoria. Un array con muchos elementos puede venir de un error de diseño o de una query que trae más información de la necesaria; trabajar con la mínima porción de información posible es también una forma de ser eficiente en memoria. Ahora, si de verdad necesitás un millón de registros, eso ya es otro territorio, más cercano a <em>data engineering</em> o <em>big data</em>, y las soluciones pasan por otro lado.</p>
+<p>Las librerías de lenguajes fuertemente funcionales, como Scala, resuelven el costo de la inmutabilidad compartiendo referencias. Cuando querés cambiar el valor del medio, la librería asume que las dos partes que no cambiaron son inmutables y las referencia en lugar de copiarlas; crea un nuevo elemento para el valor modificado y arma el nuevo array como una composición de esas referencias y el elemento nuevo. Si después volvés a cambiar el medio, hace lo mismo: referencia las partes que no tocaste y solo representa el cambio. Así, el array nuevo no duplica todo, sino que comparte la mayor parte de la estructura anterior.</p>
+<h2 id="swapping-chunks-pedir-de-a-pedazos-y-tipos-de-datos">Swapping, chunks, pedir de a pedazos y tipos de datos</h2>
+<p>Aun con todo lo anterior bien hecho —filtrar en la base, traer solo lo necesario, liberar memoria cuando corresponde— hay escenarios donde los registros son legítimamente millones y tienen que pasar por memoria para procesarse. Ahí chocás contra un límite físico: la RAM del servidor de aplicación. Las herramientas que quedan son tres: partir el trabajo en bloques y apoyarte en el disco, pedirle los datos a la base de a poco, y elegir tipos de datos que no ocupen de más. Ninguna reemplaza a las otras; se combinan según el caso.</p>
+<h3 id="swapping-y-chunks">Swapping y chunks</h3>
+<p>Cuando el volumen no entra en memoria, la estrategia se llama <strong>swapping</strong> y cada bloque con el que se trabaja es un <strong>chunk</strong> —conviene buscar los dos términos en inglés, así aparecen en la documentación—. La idea es simple: si no podés tener cinco millones de registros en memoria porque no te va a alcanzar, los vas recibiendo de a pedacitos. Recibís, por ejemplo, 200.000 registros, los guardás en memoria, los procesás y los mandás al disco; traés los siguientes 200.000 y repetís, hasta que procesaste la última pieza.</p>
+<p>El <em>swap</em> es exactamente eso: lo que tenés en memoria lo pasás al disco rígido porque no tenés más memoria. Es almacenamiento temporal, no un backup: esos datos están ahí para procesarse después, no para recuperarlos más adelante. Sobre el disco del servidor de aplicación dejás un bloque mientras trabajás con el siguiente, y cuando terminás y liberás memoria volvés a traer los bloques que habías guardado. Si el procesamiento puede hacerse en cualquier orden —lo habitual—, alcanza con ir y volver tantas veces como haga falta.</p>
+<p>El fundamento es una asimetría de hardware: un disco de 1 o 2 terabytes lo tiene cualquiera, mientras que una máquina con 1 TB de RAM es una rareza absoluta, un servidor especial al que no vas a tener acceso. El disco es el recurso barato y abundante; la memoria, el caro y escaso. Por eso tiene sentido pagar el costo de ir y venir del disco antes que quedarte sin RAM a mitad del proceso.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El swapping es el último recurso, y solo tiene sentido después de agotar lo anterior: que la base haya traído lo justo, que estés liberando memoria cuando corresponde, que no tengas información innecesaria dando vueltas en el servidor. Aplicarlo antes de eso es tapar un problema de diseño con disco.</p>
+</blockquote>
+<h3 id="pedir-de-a-pedazos">Pedir de a pedazos</h3>
+<p>Hay una estrategia que suele ser más inteligente, aunque depende del caso: en lugar de traer todo y swapear, pedirle directamente a la base de datos que te mande de a bloques. La base te manda información hasta cierto punto, la procesás, le pedís lo próximo, y así. Nunca tenés todo en memoria al mismo tiempo, porque dividís un pedido enorme en varios pedidos chicos, y eso es lo que resguarda la memoria.</p>
+<p>Funciona especialmente cuando los datos vienen de una API y no de una base propia, porque ahí el paginado ya es parte de la interfaz. La contra frente al swapping es que cada pedido tiene su costo: viaje de red, consulta, cursor. Con pocos bloques grandes ganás en eficiencia de transferencia; con muchos bloques chicos ganás en memoria ocupada. Elegir el tamaño del chunk es elegir en qué punto de esa curva querés estar.</p>
+<table>
+<thead>
+<tr>
+<th>Estrategia</th>
+<th>Cuándo conviene</th>
+<th>Qué cuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Swapping con chunks</td>
+<td>El volumen ya está en el proceso y no entra en RAM</td>
+<td>I/O de disco, ida y vuelta permanente</td>
+</tr>
+<tr>
+<td>Pedir de a pedazos</td>
+<td>Los datos vienen de una base o de una API</td>
+<td>Latencia y overhead por cada pedido</td>
+</tr>
+<tr>
+<td>Tipos de datos ajustados</td>
+<td>Siempre</td>
+<td>Nada: es trabajo de diseño previo</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tipos-de-datos-y-columnas">Tipos de datos y columnas</h3>
+<p>La tercera pata no tiene que ver con el volumen sino con el desperdicio: cada byte de más por registro se multiplica por millones. En C es común que la gente use tipos que ocupan mucho espacio porque no quiere aprenderse cuál corresponde. Si hay que guardar un 3, se pone <code>double</code> en todos los números —un tipo pensado para representar valores muy grandes— porque es más rápido que decidir caso por caso. El resultado es memoria consumida de más, multiplicada por la cantidad de registros.</p>
+<p>En bases de datos pasa lo mismo, y el impacto es mayor porque afecta también las búsquedas. Una columna declarada <code>text</code> sirve para guardar párrafos enteros; si lo único que guardás es un id de 10 caracteres, estás reservando y moviendo mucho más de lo necesario. Un <code>varchar</code> de 10 —el nombre exacto depende del motor— usa la memoria justa, indexa más rápido y hace que la base busque más rápido. El diseño de tipos y columnas es de las cosas que más rinden para escalar, y es justamente donde muchos developers no tienen formación: merece un tratamiento aparte.</p>
+<p>El orden de ataque queda así: liberar memoria cuando hay que liberarla, usar el tipo correcto de variable y de columna, y revisar que solo estés trayendo la información que necesitás en ese momento. Si con eso alcanza, escalás el mismo servidor; si no alcanza, sumás instancias. Y si el volumen es genuinamente de big data, recién ahí entran el swapping o los pedidos por partes, procesando y liberando a medida que avanzás.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Qué es la escalabilidad de memoria y por qué la escalabilidad vertical tiene un límite práctico.</li>
+<li>Por qué traer un millón de registros al servidor de aplicación y filtrarlos ahí no escala a nivel red, procesador ni memoria.</li>
+<li>Cómo el load balancer y múltiples instancias permiten repartir la memoria y el procesamiento entre servidores.</li>
+<li>Qué es un memory leak, cómo se relaciona con el garbage collector y cuándo hay que liberar memoria manualmente.</li>
+<li>Cómo la inmutabilidad puede obligar a crear nuevas copias de arrays y consumir más memoria de la necesaria.</li>
+<li>Qué son swapping y chunks, y cómo pedir datos de a pedazos a la base de datos o a una API ayuda a procesar grandes volúmenes.</li>
+<li>Por qué elegir bien tipos de variables y columnas, como no usar double para todo o text para un id corto, ahorra memoria y mejora el rendimiento.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Cuál es el problema central de la escalabilidad vertical según la clase?</li>
+<li>¿Por qué traer un millón de registros al servidor de aplicación y filtrarlos ahí afecta la escalabilidad de memoria?</li>
+<li>¿Cuál es la solución ideal antes de agregar más memoria al servidor?</li>
+<li>¿En qué caso tiene sentido usar un load balancer y múltiples instancias?</li>
+<li>¿Qué problema puede aparecer si todos los servidores de aplicación consumen la misma base de datos?</li>
+<li>¿Qué hace el garbage collector y qué lenguajes pueden requerir liberar memoria manualmente?</li>
+<li>¿Qué es un memory leak y por qué ocupa espacio aunque el recurso ya no se necesite?</li>
+<li>¿Cómo puede la inmutabilidad perjudicar la escalabilidad de memoria al modificar arrays grandes?</li>
+<li>¿Qué es el swapping en el contexto de manejar muchos registros?</li>
+<li>¿Por qué conviene que la base de datos o una API entregue la información de a pedazos en lugar de todo junto?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="02-2-escalabilidad-de-cpu-y-red.html"><small>← clase 02</small>Escalabilidad a nivel CPU y red: hardware, load balancer y soluciones ingenieriles</a>
+      
+      
+        <a href="04-4-escalabilidad-de-procesos.html"><small>clase 04 →</small>Escalabilidad de procesos: cuando el problema no se resuelve con software</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

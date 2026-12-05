@@ -1,0 +1,581 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fundamentos de HTML y CSS: semántica, selectores y especificidad · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>07 · Entrevistas técnicas: front</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 02 de 06</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>07 · Entrevistas técnicas: front</b>
+      clase 02 de 06
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#semantica-y-estructura-no-uses-div-para-todo" data-toc-target="semantica-y-estructura-no-uses-div-para-todo">
+          Semántica y estructura: no uses div para todo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-jerarquia-de-headings" data-toc-target="la-jerarquia-de-headings">
+          La jerarquía de headings
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#los-contenedores-principales" data-toc-target="los-contenedores-principales">
+          Los contenedores principales
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#tabulacion-y-tabindex" data-toc-target="tabulacion-y-tabindex">
+          Tabulación y tabindex
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#selectores-focus-y-por-que-importan" data-toc-target="selectores-focus-y-por-que-importan">
+          Selectores, focus y por qué importan
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#elementos-sin-clase" data-toc-target="elementos-sin-clase">
+          Elementos sin clase
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#hover-en-uno-y-pintar-el-resto" data-toc-target="hover-en-uno-y-pintar-el-resto">
+          Hover en uno y pintar el resto
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#pintar-el-que-viene-despues-y-el-anterior" data-toc-target="pintar-el-que-viene-despues-y-el-anterior">
+          Pintar el que viene después y el anterior
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#date-range-pickers" data-toc-target="date-range-pickers">
+          Date range pickers
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#elementos-sin-hijos-y-empty" data-toc-target="elementos-sin-hijos-y-empty">
+          Elementos sin hijos y `:empty`
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#focus-y-focus-visible" data-toc-target="focus-y-focus-visible">
+          Focus y focus visible
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#focus-within" data-toc-target="focus-within">
+          Focus within
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#por-que-importan-los-selectores" data-toc-target="por-que-importan-los-selectores">
+          Por qué importan los selectores
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-choque-de-selectores" data-toc-target="el-choque-de-selectores">
+          El choque de selectores
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#especificidad-animaciones-y-transiciones" data-toc-target="especificidad-animaciones-y-transiciones">
+          Especificidad, animaciones y transiciones
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#como-compite-la-especificidad" data-toc-target="como-compite-la-especificidad">
+          Cómo compite la especificidad
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#transiciones-de-un-estado-al-otro" data-toc-target="transiciones-de-un-estado-al-otro">
+          Transiciones: de un estado al otro
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#animaciones-keyframes-y-el-problema-del-primer-render" data-toc-target="animaciones-keyframes-y-el-problema-del-primer-render">
+          Animaciones: keyframes y el problema del primer render
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#stacking-context-cuando-el-z-index-no-alcanza" data-toc-target="stacking-context-cuando-el-z-index-no-alcanza">
+          Stacking context: cuando el z-index no alcanza
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#stacking-context-variables-y-funciones-css" data-toc-target="stacking-context-variables-y-funciones-css">
+          Stacking context, variables y funciones CSS
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#isolation-isolate" data-toc-target="isolation-isolate">
+          `isolation: isolate`
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#variables-css" data-toc-target="variables-css">
+          Variables CSS
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#clamp-min-y-max" data-toc-target="clamp-min-y-max">
+          clamp, min y max
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#flex-y-grid" data-toc-target="flex-y-grid">
+          Flex y Grid
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#flex-y-grid-self-closing-tags-y-como-interpreta-el-browser" data-toc-target="flex-y-grid-self-closing-tags-y-como-interpreta-el-browser">
+          Flex y Grid, self-closing tags y cómo interpreta el browser
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#self-closing-tags-el-slash-que-no-existe" data-toc-target="self-closing-tags-el-slash-que-no-existe">
+          Self-closing tags: el slash que no existe
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#como-interpreta-el-browser-el-html-mal-cerrado" data-toc-target="como-interpreta-el-browser-el-html-mal-cerrado">
+          Cómo interpreta el browser el HTML mal cerrado
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#reset-css-layers-y-bootstrap" data-toc-target="reset-css-layers-y-bootstrap">
+          Reset CSS, layers y Bootstrap
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#layers" data-toc-target="layers">
+          Layers
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#bootstrap-important-y-especificidad" data-toc-target="bootstrap-important-y-especificidad">
+          Bootstrap, `!important` y especificidad
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#selectores-css-modules-y-hacer-todo-lo-posible-por-css" data-toc-target="selectores-css-modules-y-hacer-todo-lo-posible-por-css">
+          Selectores, CSS modules y hacer todo lo posible por CSS
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-selector-no-es-solo-css" data-toc-target="el-selector-no-es-solo-css">
+          El selector no es solo CSS
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#css-modules-encapsular-sin-pelear" data-toc-target="css-modules-encapsular-sin-pelear">
+          CSS Modules: encapsular sin pelear
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cuando-la-app-es-un-monolito" data-toc-target="cuando-la-app-es-un-monolito">
+          Cuando la app es un monolito
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#css-primero-javascript-como-ultimo-recurso" data-toc-target="css-primero-javascript-como-ultimo-recurso">
+          CSS primero, JavaScript como último recurso
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#html-default-semantica-y-animaciones-para-destacarse" data-toc-target="html-default-semantica-y-animaciones-para-destacarse">
+          HTML default, semántica y animaciones para destacarse
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#html-tiene-estilos-por-default-pero-no-son-para-usar" data-toc-target="html-tiene-estilos-por-default-pero-no-son-para-usar">
+          HTML tiene estilos por default, pero no son para usar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#semantica-y-selectores-lo-minimo-que-no-podes-dejar-flojo" data-toc-target="semantica-y-selectores-lo-minimo-que-no-podes-dejar-flojo">
+          Semántica y selectores, lo mínimo que no podés dejar flojo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#animaciones-y-transiciones-como-diferencial" data-toc-target="animaciones-y-transiciones-como-diferencial">
+          Animaciones y transiciones como diferencial
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 07 · Entrevistas técnicas: front · 59 min de lectura</p>
+      <h1>Fundamentos de HTML y CSS: semántica, selectores y especificidad</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Entender qué significa escribir HTML semántico y cómo influye en accesibilidad, navegación por teclado y testing.
+Reconocer selectores CSS poco convencionales y usarlos para resolver interacciones y consultas sin JavaScript.
+Aplicar reglas de especificidad para saber qué estilo gana y evitar dolores de cabeza.
+Diferenciar transiciones de animaciones y comprender stacking context, variables y funciones CSS.
+Elegir entre Flex y Grid, y entender cómo el browser interpreta HTML mal cerrado y estilos por defecto.</p>
+<hr />
+<h2 id="semantica-y-estructura-no-uses-div-para-todo">Semántica y estructura: no uses div para todo</h2>
+<p>Dos páginas pueden verse casi idénticas para cualquiera que las mire en el navegador. Una puede estar armada con <code>div</code>s y nada más; la otra puede tener un <code>header</code>, un <code>main</code>, secciones, artículos, headings y párrafos. A simple vista, la diferencia es mínima. A nivel de código, es abismal. Y esa diferencia no es un capricho de prolijidad: cambia por completo cómo interactúan con la página las personas que no usan el mouse, las que usan un lector de pantalla y hasta las herramientas de testing que después van a buscar elementos.</p>
+<p>La palabra <strong>semántica</strong> asusta un poco, pero la idea es simple: cada parte tiene un significado. Es lo que hacés cuando analizás una oración en el colegio y decís “este es el sujeto, este es el predicado, este es un adjetivo, este es un sustantivo”. No ves un montón de palabras sueltas: ves una estructura que te dice qué rol cumple cada cosa. Con el HTML pasa lo mismo. La estructura, más allá del contenido, te está diciendo qué estás comunicando: esto es navegación, esto es el contenido principal, esto es una sección, esto es un artículo, esto es un título.</p>
+<p>Cuando usás un <code>div</code> para todo, el navegador y las herramientas asistivas no tienen forma de saber qué es cada bloque. Un <code>div</code> no comunica nada. En cambio, un <code>nav</code> comunica navegación; un <code>main</code> comunica contenido principal; un <code>button</code> comunica que hay algo que se puede activar; un <code>h1</code> comunica cuál es el título más importante de la página. Esa información no la ponés después con CSS ni con JavaScript: viene con el HTML. Y cuanto más semántica sea la web, más funcionalidad vas a tener de taquito, porque el navegador y las herramientas ya saben cómo tratarla sin que tengas que implementar nada a mano.</p>
+<p>¿Por qué importa tanto? Porque no todo el mundo navega una página con el mouse. Hay gente que usa solamente el teclado, ya sea por preferencia o porque tiene alguna incapacidad motriz y no tiene la precisión para hacer clic en las partes. Esa persona va picando la tecla Tab y pasando por los distintos elementos interactivos. También hay gente no vidente que usa herramientas asistivas que leen la página en voz alta. Si la página está hecha toda con <code>div</code>s, el lector de pantalla no tiene puntos de referencia: no sabe dónde está la navegación, dónde empieza el contenido principal, dónde termina una sección. Si la página tiene <code>header</code>, <code>main</code>, <code>nav</code>, <code>footer</code> y headings, la herramienta puede saltar entre regiones, listar los títulos y decirte de qué trata cada bloque antes de que tengas que leerlo completo.</p>
+<p>Eso es lo que se gana con la semántica: el usuario de lector de pantalla puede pedir la lista de headings y escuchar algo como “el heading de arriba de todo, el más importante, es este; de esto trata la página”. Con eso ya sabe si le interesa seguir o no. Después puede escuchar “Briefing Room”, decidir que le interesa, entrar a esa sección y leer lo que hay adentro. Si no le interesa, salta a otra sección. Todo eso funciona porque el HTML tiene una estructura real, no porque hayas escrito un montón de JavaScript para simularla.</p>
+<h3 id="la-jerarquia-de-headings">La jerarquía de headings</h3>
+<p>Una parte central de esa estructura es la jerarquía de <strong>headings</strong>, es decir, los encabezados. En las dos páginas de las que hablábamos, una no tiene headings y la otra sí. Cada sección de la página semántica tiene un heading que la identifica. Eso permite que, sin meterse en el contenido, una persona pueda saber de qué trata cada parte. En una herramienta asistiva, esos headings se leen y se pueden usar para navegar: la persona escucha el título de la sección y decide si quiere entrar o pasar a la siguiente.</p>
+<p>La jerarquía tiene que reflejar la estructura del contenido. El <code>h1</code> es el título principal de la página: debería haber uno solo y tendría que decir de qué trata todo el documento. Los <code>h2</code> son las secciones principales; los <code>h3</code>, las subsecciones dentro de esas secciones; y así para abajo. No es solo una cuestión de tamaño de letra. De hecho, el tamaño lo podés cambiar con CSS, pero el nivel del heading es información semántica: le dice a la herramienta cómo está organizado el contenido. En la página de la Casa Blanca, por ejemplo, el título principal debería ser un <code>h1</code>, y “Briefing Room” muy probablemente sea un <code>h2</code>, aunque adentro tenga un link. Semánticamente, la herramienta puede leer ese link dentro del heading y entender que esa es una sección de nivel dos.</p>
+<p>Hubo un momento en el que se discutió si realmente importaba que fuera <code>h1</code>, <code>h2</code> o <code>h3</code>. Apareció una iniciativa para usar un heading genérico y que se fuera anidando automáticamente si ya tenías secciones y metías cosas adentro. La idea era evitar que la rigidez de los niveles impidiera ciertos patrones de frontend. Hoy en día, sin embargo, se sigue recomendando mantener la jerarquía. No es una regla divina, pero sí una convención muy extendida que las herramientas asistivas esperan encontrar. Si armás una página con puros <code>div</code>s y después le ponés estilos para que algunos parezcan títulos, el lector de pantalla no va a saber que eso es un título. Y si usás <code>h3</code> para todo porque te gusta el tamaño, vas a romper la estructura: la herramienta no va a poder armar el árbol de contenidos.</p>
+<p>La jerarquía también se ve en cómo se anidan las secciones. Cada parte está dentro de otra, y eso se divide precisamente por los niveles de heading. Un <code>h2</code> inaugura una sección; un <code>h3</code> inaugura una subsección dentro de esa sección; y así. Cuando la estructura está bien armada, una persona puede navegar por headings como si fuera un índice. Cuando está mal armada, el índice no existe o es un caos. Y eso no se arregla con CSS: se arregla con HTML.</p>
+<h3 id="los-contenedores-principales">Los contenedores principales</h3>
+<p>La estructura de una página se arma con contenedores semánticos. Los tres más importantes son <strong>header</strong>, <strong>main</strong> y <strong>footer</strong>. El <code>main</code> es el contenido principal de la página. Tiene que haber uno solo. No debería haber más de uno, porque si hay dos, la herramienta asistiva no sabe cuál es el principal. El <code>main</code> es el bloque donde va lo que realmente importa del documento: el contenido que no se repite en todas las páginas del sitio.</p>
+<p>El <code>header</code> es la presentación de un bloque de contenido. Es lo que te da un indicio de qué te vas a encontrar. Se suele usar arriba de todo en una página, pero no hay problema en que una sección tenga su propio <code>header</code>. No es que tiene que haber uno por página: podés pensarlo como uno por bloque semántico. La página entera puede ser un bloque semántico, aunque no esté explícito, y entonces tiene su <code>header</code>; una sección dentro de la página también puede tener el suyo. Lo mismo pasa con el <code>footer</code>: hay uno general en la página, pero una sección podría tener otro <code>footer</code>. La clave es pensar en bloques: cada bloque puede tener su presentación y su cierre.</p>
+<p>Después están los contenedores que suelen confundir más: <strong>article</strong>, <strong>section</strong> y <strong>aside</strong>. Ante la duda, se busca, porque no siempre es obvio cuál corresponde. Pero hay una forma bastante sencilla de pensarlo. Un <code>article</code> es una pieza de contenido que se puede aislar del resto. Siempre que veas un artículo, ese artículo tiene que poder sacarse de la página y seguir teniendo sentido por completo. No tiene que depender de nada de lo que está afuera; quizás tenga una relación tácita o indirecta con el resto, pero se tiene que mantener por sí solo. Un artículo puede ser una nota, un post de un blog, una entrada de un diario, una ficha de producto.</p>
+<p>Una <code>section</code> es algo más chico: es una parte adentro de otro contenedor. Se suele usar para agrupar contenido relacionado dentro de un <code>main</code>, de un <code>article</code> o de otro <code>section</code>. Si tenés un sitio con las memorias de alguien, todo el conjunto podría ser un <code>article</code> de las memorias, y cada entrada de su diario podría ser una <code>section</code> dentro de ese artículo. Cada entrada tiene sentido en sí misma, pero también forma parte de un todo mayor. Si cada entrada se pudiera leer de forma completamente independiente, también podrían ser <code>article</code>s. La diferencia no es matemática: depende de cómo estés pensando el contenido.</p>
+<p>El <strong>aside</strong> es información relacionada con el contenido de forma indirecta. No es esencial para entender el artículo; no se mantiene por sí solo. Es lo que ponés al costado porque puede interesarle a alguien que está leyendo el tema: contenido relacionado, un artículo vinculado, un dato curioso, un “sabías que”. No es parte del contenido principal, pero ayuda si te interesa profundizar. Si lo sacás, el artículo sigue entendiéndose. Esa es la prueba: si el bloque es imprescindible para entender lo que estás leyendo, no es un <code>aside</code>; si es complementario, sí.</p>
+<p>Esta estructura también se ve en la página de la Casa Blanca. Todo el bloque de arriba es un <code>header</code>; todo el contenido central es un <code>main</code>; lo de abajo es un <code>footer</code>. Dentro de esas partes hay secciones con sus headings, que van diciendo qué información podés ir navegando. Parece una pavada, pero es importantísimo para entender cómo se organiza la web y después cómo se le da accesibilidad. Y en algunos casos también ayuda a desambiguar tests, porque las herramientas pueden buscar elementos por su rol semántico en lugar de por una clase o un <code>data-testid</code>.</p>
+<h3 id="tabulacion-y-tabindex">Tabulación y tabindex</h3>
+<p>Hay un detalle que suele pasar desapercibido: el orden de tabulación sigue el orden del HTML, no el orden visual que ves en la pantalla. Cuando navegás con Tab, el navegador recorre los elementos focusables en el orden en que aparecen en el documento. Si después con CSS los das vuelta, el orden visual puede quedar distinto del orden semántico. Y ahí aparecen los problemas.</p>
+<p>Pensá en un grupo de botones que visualmente ves como 1, 2, 3, 4, 5, 6. Si en el HTML los últimos están al revés, el orden real puede ser 1, 2, 3, 6, 5, 4. Vos vas tabulando: pasás por el 1, por el 2, por el 3, y de golpe saltás al 6. Sentís que la página se rompió. No querías que pasara eso; querías ir al 4. Ese salto aparece porque el orden semántico lo marca el HTML, no el CSS. Aunque con CSS hayas dado vuelta el bloque, el navegador sigue leyendo el documento en el orden en que está escrito. La solución más sana no es pelear con <code>tabindex</code>: es sacar el <code>reverse</code> y ordenar los elementos en el HTML como querés que se lean.</p>
+<p><strong>tabindex</strong> es un atributo que permite modificar ese orden, pero hoy en día no se recomienda usarlo con valores que no sean <code>-1</code> o <code>0</code>. Un <code>tabindex=&quot;-1&quot;</code> saca al elemento del orden de tabulación. Eso no lo borra de la página ni lo oculta para un lector de pantalla: simplemente hace que la tecla Tab no se detenga en él. Un <code>tabindex=&quot;0&quot;</code> hace lo contrario: permite que un elemento que normalmente no sería focusable reciba foco. Por ejemplo, si querés que el contenedor de los botones reciba foco antes de llegar a los botones, le podés poner <code>tabindex=&quot;0&quot;</code>. Es una situación rara, pero existe.</p>
+<p>Los elementos que son focusables por defecto son los interactivos: los <code>input</code>, los <code>button</code>, los <code>checkbox</code>, los links. El texto plano y los párrafos no son focusables; el Tab no se detiene ahí. Por eso, si ponés <code>tabindex=&quot;0&quot;</code> en un <code>div</code> cualquiera, estás agregando una parada de teclado en un lugar donde normalmente no habría ninguna. A veces puede tener sentido, pero en general no lo querés. Lo mismo al revés: a veces querés usar <code>tabindex=&quot;-1&quot;</code> para evitar que el Tab se detenga en un botón que está oculto visualmente, pero que sí querés que el lector de pantalla pueda encontrar. Ese es un caso más de nicho, pero existe: el botón no aparece para quien mira la pantalla, pero la herramienta asistiva lo necesita. Ahí <code>tabindex=&quot;-1&quot;</code> lo saca del recorrido secuencial sin sacarlo del árbol de accesibilidad.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No uses <code>tabindex</code> para arreglar un HTML mal ordenado. Si el orden visual no coincide con el orden del documento, primero replanteá la estructura. Los <code>tabindex</code> positivos, como <code>1</code>, <code>2</code> o <code>3</code>, rompen el orden natural y generan más problemas de los que resuelven. La regla práctica es simple: si podés mantener el orden del HTML igual al orden en que querés que la gente navegue, hacelo. Es lo más eficiente y lo más accesible.</p>
+</blockquote>
+<p>Todo esto viene del lado del HTML, no del CSS. Podés dar vuelta un elemento con <code>flex-direction: row-reverse</code> o con <code>order</code>, pero el orden semántico y el orden de tabulación van a seguir siendo los del documento. Hay algunas cosas que se pueden inferir por CSS, pero la estructura profunda no se cambia desde ahí. Por eso conviene pensar el HTML primero: qué es cada bloque, qué headings tiene, en qué orden aparecen los elementos interactivos. Si eso está bien, la accesibilidad y la tabulación salen casi solas. Si eso está mal, ningún truco de CSS lo arregla del todo.</p>
+<p>La semántica también tiene impacto en testing. Hay frameworks que se apoyan en accesibilidad para buscar elementos, como React Testing Library, y que preguntan por el rol del elemento: “buscame un botón”, “buscame un heading”, “buscame un link”. Si el botón es un <code>button</code>, lo encuentran; si es un <code>div</code> con un <code>onClick</code>, no. No es magia: es la consecuencia de haber armado bien el HTML. Cuanto más semántica sea la página, más fácil va a ser testearla y más fácil va a ser que las herramientas asistivas la entiendan. Al final del día, esa es la base sobre la que se para todo lo demás.</p>
+<h2 id="selectores-focus-y-por-que-importan">Selectores, focus y por qué importan</h2>
+<p>Cuando alguien empieza con CSS, los selectores parecen reducirse a la etiqueta, la clase y el ID. Con eso se arma gran parte de una hoja de estilos, pero hay selectores menos convencionales que resuelven problemas que normalmente mandamos a JavaScript. La idea no es memorizarlos: es saber que existen. Cuando aparece un problema raro —pintar todos menos uno, agarrar el hermano anterior, estilizar algo sin clase—, acordarte de que hay una forma en CSS te evita complicarte con un script. Si no sabés que existe, hacés malabares; si sabés que existe, lo buscás y lo usás.</p>
+<h3 id="elementos-sin-clase">Elementos sin clase</h3>
+<p>Un caso típico: tenés HTML que viene de un tercero o de una librería, no tiene clase y querés darle un mínimo de estilo sin pisar el estilo interno de tu sitio. La pregunta es cómo agarrar solo esos elementos sin clase. La respuesta está en los selectores de atributo y en la negación.</p>
+<p>El selector <code>span:not([class])</code> dice: buscame un <code>span</code> que no tenga el atributo <code>class</code>. Los corchetes miran los atributos del elemento; <code>[class]</code> pregunta si existe ese atributo y <code>:not(...)</code> lo niega. En el ejemplo hay dos <code>span</code>: uno sin clase, que se pinta, y otro con clase, que no. Fijate que no estás targeteando una clase: decís &quot;que no tenga ninguna&quot;. Eso permite estilizar lo que viene de afuera sin meterse con lo de adentro.</p>
+<p>El mismo mecanismo se puede afinar. Podés decir que la clase no sea <code>container</code> con <code>:not(.container)</code>, y agarrás todos los que no tengan esa clase. No es un selector para usar todo el tiempo, pero resuelve un problema muy concreto sin recorrer el DOM con JavaScript.</p>
+<h3 id="hover-en-uno-y-pintar-el-resto">Hover en uno y pintar el resto</h3>
+<p>Otro patrón común: tenés una grilla de cuadrados o tarjetas, hacés hover en uno y querés que se pinten todos los demás. La primera impresión es que eso necesita JavaScript: escuchar el <code>mouseover</code>, recorrer los hermanos, agregar y sacar clases. Se puede hacer con CSS, y el selector es antiintuitivo hasta que lo leés despacio.</p>
+<p>El selector es <code>.contenedor:has(.cuadrado:hover) .cuadrado:not(:hover)</code>. La primera parte pregunta si el contenedor tiene adentro algún cuadrado con hover. <code>:has()</code> mira si existe un descendiente que cumpla esa condición, no importa qué tan anidado esté. La segunda agarra todos los cuadrados que no están con hover. Juntás las dos: cuando el contenedor tiene al menos un cuadrado con hover, pintá todos los que no tienen hover.</p>
+<p>Esto explica por qué no se activa cuando no hay ninguno con hover: la primera condición no se cumple. Cuando pasás el mouse por uno, se cumple y se pintan los demás. El que está bajo el mouse queda excluido por <code>:not(:hover)</code>. &quot;Pinche cual pinche&quot;, el efecto es el mismo: el resto se ilumina o se oscurece y el que señalás queda distinto. Es un patrón muy común en galerías y en páginas que hacen showcasing de productos.</p>
+<blockquote>
+<p><strong>Ojo.</strong> <code>:has()</code> tiene soporte relativamente nuevo en los navegadores. Conviene saber que existe porque permite leer el HTML de forma muy directa: &quot;si el contenedor tiene un hijo con tal estado, entonces...&quot;.</p>
+</blockquote>
+<h3 id="pintar-el-que-viene-despues-y-el-anterior">Pintar el que viene después y el anterior</h3>
+<p>Los selectores de hermanos estilizan un elemento a partir del estado de otro. El más simple es <code>+</code>, el hermano adyacente. <code>.cuadrado:hover + .cuadrado</code> dice: cuando un cuadrado tiene hover, agarrá el que viene inmediatamente después. Es el caso de &quot;pintar el que sigue&quot; y no tiene mucha vuelta.</p>
+<p>El caso inverso, pintar el anterior, era históricamente el truco que no se podía hacer. CSS no tiene un selector de hermano anterior directo, y durante años la solución era JavaScript o cambiar el orden del HTML. Con <code>:has()</code> se puede invertir la relación. <code>.cuadrado:has(+ .cuadrado:hover)</code> dice: agarrá un cuadrado que tenga como siguiente hermano a uno con hover. Es el mismo selector usado al revés: en vez de &quot;agarrá el siguiente&quot;, decís &quot;quiero ser yo el siguiente del que está con hover&quot;. Y funciona: el anterior se pinta.</p>
+<p>Para agarrar todos los que siguen, no solo el inmediato, usás <code>~</code>, el hermano general. <code>.cuadrado:hover ~ .cuadrado</code> agarra todos los que vengan después del que tiene hover. Para todos los anteriores, <code>.cuadrado:has(~ .cuadrado:hover)</code> hace lo mismo hacia atrás. Podés pintar uno solo, todos los de después o todos los de antes. Esto se usa mucho en galerías: pasás el mouse por una imagen y las demás se vuelven más oscuras, menos la que estás mirando. Es común en páginas que muestran productos, para que el usuario preste atención únicamente a la que se agranda o se ilumina.</p>
+<h3 id="date-range-pickers">Date range pickers</h3>
+<p>Un uso concreto aparece en los date range pickers. Pensá cuando elegís un vuelo y marcás los días que vas a estar en un país: hacés clic en la fecha de inicio, después en la de fin, y todo el rango intermedio queda pintado. La primera intuición es hacerlo con JavaScript, agregando una clase a cada día del medio. También se puede dejar que CSS pinte el rango.</p>
+<p>La parte que necesita JavaScript es marcar los extremos: al día de inicio y al de fin les ponés una clase cuando el usuario hace clic. Después, con <code>~</code> y con <code>:has(~ ...)</code>, pintás los días que vienen después del inicio y antes del fin. El date picker normalmente wrapea, así que los días están en varias líneas del calendario. No importa: el HTML no entiende de líneas visuales, entiende de orden estructural. Si cada día es un elemento distinto dentro del mismo contenedor, el selector funciona igual aunque estén en filas diferentes. Si vas del 10 al 20, los intermedios se pintan sin importar en qué línea cayeron.</p>
+<p>Muchas implementaciones terminan poniendo una clase al primero, al último y a todos los del medio. Con estos selectores evitás esa recorrida y el JavaScript queda reducido a marcar los extremos, que es lo que realmente necesita estado.</p>
+<h3 id="elementos-sin-hijos-y-empty">Elementos sin hijos y <code>:empty</code></h3>
+<p>Otro problema: querés agarrar los elementos que no tienen hijos. Por ejemplo, un contenedor vacío que necesita un estilo distinto o una celda sin contenido. Para eso existe <code>:empty</code>. Si tenés dos cuadrados, uno con un hijo adentro y otro sin nada, <code>.cuadrado:empty</code> pinta solamente el vacío. El otro no coincide porque tiene un hijo, aunque sea uno solo.</p>
+<p>La lógica es la misma: el selector no mira una clase ni un atributo, mira una condición estructural. Es útil cuando el HTML se genera dinámicamente y necesitás que un bloque vacío se vea de una manera particular, sin agregar una clase desde el código.</p>
+<h3 id="focus-y-focus-visible">Focus y focus visible</h3>
+<p>El foco se pasa por alto hasta que empiezan los problemas de accesibilidad. Cuando navegás con Tab, el navegador marca el elemento que tiene foco, y ese estado se puede estilizar con pseudo-selectores. Todos los selectores que empiezan con dos puntos son pseudo-selectores: seleccionan cosas que no podrías seleccionar con una clase o un atributo, como un estado momentáneo.</p>
+<p>Los dos que importan acá son <code>:focus</code> y <code>:focus-visible</code>. A primera vista parecen iguales: con Tab, los dos pintan el elemento. La diferencia aparece con el mouse. <code>:focus</code> se aplica cuando el elemento gana foco por Tab y también cuando le hacés clic. <code>:focus-visible</code> no se aplica con el clic: está pensado para el foco que tiene sentido mostrar, que normalmente es el de la navegación por teclado.</p>
+<p>En la práctica, casi siempre querés <code>:focus-visible</code> en vez de <code>:focus</code>. Si usás <code>:focus</code> en un botón, después de hacerle clic queda pintado como si estuviera seleccionado, y el usuario está esperando otra interacción. Queda raro: parece que el botón sigue activo cuando ya hizo lo suyo. <code>:focus-visible</code> está hecho para que sepas dónde está el foco cuando navegás con teclado, sin dejar ese estado pegado después de un clic.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Usá <code>:focus</code> solamente cuando necesites adrede que un clic deje un estado visible. Para todo lo demás, <code>:focus-visible</code> es la opción más focalizada. El foco visible es una herramienta de accesibilidad: quien navega con teclado necesita saber en qué elemento está parado.</p>
+</blockquote>
+<h3 id="focus-within">Focus within</h3>
+<p>Hay un caso más: querés pintar un contenedor cuando cualquiera de sus hijos tiene foco. No el hijo, el padre. Para eso existe <code>:focus-within</code>. El selector <code>.contenedor:focus-within</code> aplica cuando el contenedor tiene foco o cuando lo tiene alguno de sus descendientes. Es una forma de conectar el estado de un hijo con el estilo de todo el bloque.</p>
+<p>Un ejemplo típico es un dropdown. Tenés un botón con una flechita que apunta hacia abajo y querés que, cuando el botón tenga foco, la flecha apunte hacia arriba o que el menú se abra con una animación. Podés resolverlo con <code>:focus-within</code> en el contenedor: cuando el botón o cualquier elemento interno recibe foco, el padre cambia de estado y podés abrir el menú, rotar la flecha o disparar la transición. Es más limpio que agregar y quitar clases desde JavaScript para un estado que el navegador ya conoce.</p>
+<p>En el ejemplo, el contenedor tenía un <code>tabindex</code> para poder recibir foco. Cuando el padre tiene foco, el cuadrado interno se pinta; para eso funciona <code>:focus-within</code>. Es un selector bastante útil y no tan conocido. Una vez que lo tenés en el radar, empezás a ver dropdowns, menús y formularios donde encaja perfecto.</p>
+<h3 id="por-que-importan-los-selectores">Por qué importan los selectores</h3>
+<p>¿Por qué insistir tanto con los selectores? La primera razón es simplificar el CSS: una regla bien pensada evita una clase extra, un atributo o un recorrido de JavaScript. Pero hay una segunda razón que va más allá de la hoja de estilos: los selectores se usan en otros lados.</p>
+<p>En JavaScript, <code>querySelector</code> y <code>querySelectorAll</code> reciben un selector con la misma sintaxis que usás en CSS. Si sabés escribir selectores, podés traer un elemento o un conjunto con mucha más precisión. Pensalo como una consulta a una base de datos: si entendés la sintaxis, pedís exactamente lo que querés, incluís ciertos elementos y excluís otros. Si no, terminás haciendo consultas amplias y filtrando a mano con código.</p>
+<p>En testing pasa algo parecido. Herramientas como React Testing Library usan la semántica, y está bien que lo hagan, pero la mayoría de las herramientas de testing que vas a ver usan selectores. Querés buscar un botón y lo buscás con un selector: el que tiene tal clase, tal ID o tal atributo. Siempre que puedas, evitá los IDs y los selectores demasiado específicos para testing, porque son frágiles: cualquier cambio de estructura o de estilo te rompe el test. Pero a veces no queda otra, y ahí saber selectores te salva.</p>
+<h3 id="el-choque-de-selectores">El choque de selectores</h3>
+<p>Toda esta variedad tiene una consecuencia inevitable: en algún momento dos reglas van a apuntar al mismo elemento. Capaz usaste la misma clase en el header y en el footer sin darte cuenta, o tenés una regla general y otra más específica que se pisan. Ahí aparece la especificidad, que decide cuál gana. No es el tema de esta sección, pero conviene tener el mapa: gana <code>!important</code>, después el <code>style</code> inline, después el ID, después la clase, después el selector de tipo; y a igual especificidad, gana la última regla escrita.</p>
+<p>Ese orden explica por qué a veces una regla que parece obvia no se aplica. También explica por qué conviene no abusar de <code>!important</code> ni de los IDs: cuanto más específico es un selector, más difícil es pisarlo después. Eso se ve en detalle más adelante, con animaciones y transiciones de por medio. Por ahora quedate con la idea de que los selectores no son solo una forma de pintar: son una forma de describir el DOM, y cuanto mejor los escribas, menos código vas a necesitar alrededor.</p>
+<h2 id="especificidad-animaciones-y-transiciones">Especificidad, animaciones y transiciones</h2>
+<h3 id="como-compite-la-especificidad">Cómo compite la especificidad</h3>
+<p>Cuando dos reglas de CSS apuntan al mismo elemento y definen la misma propiedad, el browser no adivina: aplica la que tenga más <strong>especificidad</strong>. La pregunta es cómo se calcula ese peso. La respuesta corta es que se cuentan tres cosas: cuántos IDs seleccionás, cuántas clases seleccionás y cuántos tags seleccionás. No importa cuán rara sea la combinación de pseudo-selectores que armes alrededor; al final, lo que se compara es esa cuenta por categorías.</p>
+<p>Un <strong>ID</strong> tiene más prioridad que una clase, y una clase tiene más prioridad que un tag. Si a un selector le agregás una clase más, sube un escalón en la comparación. Por eso puede pasar algo que parece paradójico: un selector corto con un ID le gana a un selector larguísimo lleno de clases y tags. La especificidad no es una suma total de piezas; se compara primero la categoría más alta. Si hay un ID de un lado y del otro no, gana el que tiene el ID, sin importar cuántas clases tenga el otro. Recién cuando empatan en IDs se mira la cantidad de clases; si también empatan, se mira la cantidad de tags.</p>
+<p>Esa lógica explica por qué a veces agregás una clase pensando que vas a ganar y no pasa nada: si la regla que querés pisar tiene un ID, tu clase no alcanza. También explica por qué los selectores demasiado específicos son difíciles de mantener: una vez que metiste un ID en una regla, para pisarla necesitás otro ID o una regla con más IDs, y empieza una escalada. La especificidad es una competencia, no un valor absoluto: no importa que tu selector sea &quot;mejor&quot; en abstracto, importa contra qué está compitiendo en ese elemento.</p>
+<blockquote>
+<p><strong>Ojo.</strong> La especificidad no se resuelve contando la cantidad total de piezas del selector. Un ID le gana a muchas clases; una clase le gana a muchos tags.</p>
+</blockquote>
+<h3 id="transiciones-de-un-estado-al-otro">Transiciones: de un estado al otro</h3>
+<p>Imaginate que tenés un cuadrado que se mueve cuando marcás un checkbox. Sin transición, el cambio es instantáneo: pasa de una posición a otra de golpe. Con una <strong>transición</strong> le decís al browser que interpole entre esos dos estados. La transición no inventa un recorrido nuevo: le interesa ir del punto A al punto B cuando cambia el estado. Si el cuadrado estaba a la izquierda y al marcar el checkbox tiene que quedar a 300 píxeles, la transición se encarga de que ese desplazamiento tarde lo que vos definas, por ejemplo un segundo, con el timing que elijas.</p>
+<p>La sintaxis es chica: declarás sobre qué propiedad actúa la transición, cuánto dura y qué curva de timing tiene. En el ejemplo del cuadrado, la propiedad es <code>left</code>, la duración es un segundo y el timing define si arranca rápido y frena, o si va parejo. Podés poner más de una propiedad: opacidad, color, varias cosas. Pero la idea de base es esa: una propiedad que cambia, un tiempo, una curva.</p>
+<p>Lo importante es cómo se comporta cuando la interrumpís. Supongamos que el cuadrado está yendo de A a B y en el medio desmarcás el checkbox. La transición no vuelve al estado inicial que vos imaginaste como &quot;punto de partida&quot;: mira dónde está el elemento en ese instante y desde ahí arranca la transición hacia el nuevo destino, con el timing que le hayas puesto. Eso la hace bastante tolerante a que el usuario cambie de idea a mitad de camino. No le importa el estado inicial del diseño; le importa la posición actual.</p>
+<p>Por eso la transición es la herramienta para la mayoría de los casos: un hover, un checkbox, un menú que se abre, un elemento que cambia de color. Es poco código, es fácil de leer y se banca las interrupciones sin hacer cosas raras. La limitación es que solo conecta dos puntos. Si necesitás que el elemento pase por varios pasos, que se repita o que tenga un recorrido con keyframes, la transición se queda corta.</p>
+<h3 id="animaciones-keyframes-y-el-problema-del-primer-render">Animaciones: keyframes y el problema del primer render</h3>
+<p>Cuando la transición no alcanza, entrás en el terreno de las <strong>animaciones</strong>. Una animación se define con keyframes: un punto de inicio y un punto de fin, y opcionalmente pasos intermedios. A diferencia de la transición, no está atada a un cambio de estado entre dos valores: puede tener un recorrido propio, repetirse infinitas veces y ser mucho más flexible. Pero esa flexibilidad se paga con más código y con más cosas que pueden salir mal.</p>
+<p>Para el mismo cuadrado que se mueve con el checkbox, la animación necesita que le digas qué animación va a usar, cuánto dura y qué timing tiene. Hay dos animaciones: una para ir y otra para volver. Una se aplica cuando el checkbox está marcado y la otra cuando está desmarcado. También necesita un fill mode, <code>forwards</code>, para que cuando termine se quede en la posición final en vez de volver al estado original.</p>
+<p>Acá aparece el problema clásico: si el selector dice &quot;cuando esté en este estado, hacé esta animación&quot;, el browser la ejecuta también la primera vez que carga la página. Refrescás y el cuadrado se mueve solo, aunque vos no hayas interactuado. El selector no entiende que es el primer render; solo ve que se cumple la condición. Para evitarlo necesitás agregar o quitar una clase con JavaScript, o algún mecanismo equivalente que le diga &quot;esta animación no la hagas cuando no me interesa&quot;. Se podría resolver sin JavaScript, pero es otro tema.</p>
+<p>La otra diferencia fuerte está en la cancelación. Si apurás la animación y la interrumpís en el medio, la animación respeta el punto de inicio y el punto de fin que le definiste en los keyframes. No toma la posición actual como punto de partida: salta o se comporta de una forma más bruta. En una transición eso no pasa, porque justamente toma el estado actual. Si la animación es muy rápida no se nota, pero el comportamiento está ahí.</p>
+<p>Por eso la regla práctica es: siempre que puedas usar una transición, usala. Cuando una transición no alcanza, usá una animación. Hay tres razones para preferir la transición: primero, que una animación probablemente necesite manejo de estado con JavaScript para evitar que se ejecute en el primer render; segundo, que el código es más complejo para hacer lo mismo; tercero, que cancelar una animación en un estado intermedio se ve peor que cancelar una transición. Ante la duda, transición.</p>
+<h3 id="stacking-context-cuando-el-z-index-no-alcanza">Stacking context: cuando el z-index no alcanza</h3>
+<p>Mirá este caso: hay una barra azul que va de izquierda a derecha, una barra roja que va de arriba a abajo y la tapa, y una barra verde que tapa a la roja. Hasta ahí, todo parece normal. Pero adentro de la barra roja hay un círculo negro con <code>z-index: 4</code>, mientras que la barra roja tiene <code>z-index: 2</code>. Por lógica, el círculo debería estar adelante de la roja y, como la roja está adelante del azul, también debería verse. Sin embargo, no se ve: está escondido detrás de la barra verde.</p>
+<p>¿Qué está pasando? El <code>z-index</code> es la profundidad que tiene un elemento: cuanto más alto, más cerca nuestro; cuanto más bajo, más profundo. Pero el <code>z-index</code> no compite en un plano único y global. Cuando un elemento tiene <code>z-index</code>, crea lo que se llama un <strong>stacking context</strong>. Un stacking context es un ámbito cerrado: todo lo que está adentro de ese elemento queda contenido ahí y compite entre sí, pero no puede salir a competir con elementos de afuera. La página entera, el root, ya es un stacking context; todo lo que existe compite dentro de él. Cuando la barra roja genera su propio stacking context, el círculo con <code>z-index: 4</code> queda encerrado dentro de la roja. Su 4 solo vale contra los hijos de la roja, no contra la verde. La roja, como bloque, está detrás de la verde, y el círculo no puede escapar de ese bloque.</p>
+<p>En la otra versión del ejemplo, el círculo sí se ve adelante de la verde. ¿Por qué? Porque el HTML está reordenado: la verde viene después de la roja para que se renderice en otro orden, y se usa <code>z-index</code> solo donde hace falta. Como la roja y la verde no están generando stacking contexts, sus elementos compiten todos en el mismo plano, como iguales. Ahí el 4 del círculo sí puede ganarle a lo que esté afuera.</p>
+<p>El stacking context no lo genera solamente el <code>z-index</code>. La opacidad distinta de 1 también lo genera, y es una fuente de dolores de cabeza muy común. Pensá en un modal: cuando lo abrís, ponés un fondo negro semitransparente detrás. Esa opacidad crea un stacking context, y si después querés que algo del modal se vea por encima de otro elemento, podés encontrarte con que el <code>z-index</code> no hace lo que esperás. Lo mismo pasa cuando animás opacidad: durante la animación el elemento puede crear un stacking context y cambiar el orden de apilamiento sin que te des cuenta. Hay más propiedades que generan stacking context, pero las dos que más te van a morder son el <code>z-index</code> y la opacidad.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Un <code>z-index</code> alto no garantiza que un elemento se vea por encima de todo. Si su contenedor crea un stacking context, el número solo compite adentro de ese contenedor. Para que salga, tenés que sacarlo del contexto o cambiar la estructura para que no se cree.</p>
+</blockquote>
+<h2 id="stacking-context-variables-y-funciones-css">Stacking context, variables y funciones CSS</h2>
+<p>Ponés un <code>z-index</code> alto en un elemento y sigue apareciendo debajo del que lo tapa. La explicación no está en el <code>z-index</code> sino en el <strong>stacking context</strong>. Un stacking context es un plano de apilado: un grupo de elementos cuyo orden interno se resuelve entre ellos y que, hacia afuera, se ubica como una unidad en el plano del contexto que lo contiene. La consecuencia práctica es la que importa: si un contenedor forma un stacking context y está detrás de otro, nada de lo que tenga adentro puede pintarse adelante de ese otro, por más <code>z-index</code> que le pongas al hijo.</p>
+<h3 id="isolation-isolate"><code>isolation: isolate</code></h3>
+<p>Imaginá un cuadrado rojo atrás, un cuadrado verde adelante, y un círculo negro que vive dentro del rojo pero se ve adelante del verde. El círculo puede salirse del plano del rojo porque el rojo no es stacking context: sus hijos compiten directamente con lo de afuera. Si al contenedor rojo le agregás <code>isolation: isolate</code>, el círculo negro deja de verse. No desapareció: lo tapa el verde. El rojo ahora es un stacking context, y todo lo que está adentro queda confinado a su plano, que está detrás del verde. Sacás el <code>isolation</code> y el círculo vuelve a aparecer adelante del verde.</p>
+<p><code>isolation: isolate</code> no hace ninguna otra cosa: sirve únicamente para crear un stacking context. Por eso aparece tanto cuando alguien quiere encapsular un componente y asegurarse de que los <code>z-index</code> de adentro no rompan el apilado de afuera.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Subir el <code>z-index</code> del hijo no rompe la regla. Si el contenedor está atrás, nada de lo que tiene adentro puede pasar adelante; primero hay que revisar quién está creando el stacking context.</p>
+</blockquote>
+<h3 id="variables-css">Variables CSS</h3>
+<p>Otro problema clásico es la repetición: definís un color, lo usás en veinte reglas y, cuando hay que cambiarlo, aparece el buscar y reemplazar por todo el archivo. Las <strong>variables CSS</strong> resuelven eso: definís el valor una vez y lo referenciás donde lo necesites.</p>
+<p>En el ejemplo hay una variable <code>background</code> definida arriba y todos los cuadrados la usan. Pero no todos se ven rojos: cada cuadrado tiene además otra clase, y algunas de esas clases pisan la variable. Como la variable se resuelve por cascada igual que cualquier propiedad, dos clases sobre el mismo elemento compiten en el mismo nivel de especificidad y gana la que está más abajo en la hoja. Por eso uno de los cuadrados se ve verde y el <code>mind</code>, que es el último, también termina verde.</p>
+<p>Lo interesante es lo que habilita: si todos los colores son variables, el modo claro y el modo oscuro son el mismo CSS con las variables pisadas en un scope. Cuando está puesto el modo light, pisás todas las variables y todo cambia de color sin tocar una sola regla. No es que sea trivial, pero es mucho más sencillo que sin variables.</p>
+<p><code>var()</code> es la función que lee la variable: se queda con el texto que tiene guardado y lo pega donde la llamás. No hace nada más inteligente que un copiado y pegado; toda la magia está en la cascada.</p>
+<h3 id="clamp-min-y-max">clamp, min y max</h3>
+<p>Otro problema: querés un ancho que acompañe el tamaño de la pantalla pero con un piso y un techo. Con <code>min-width</code> y <code>max-width</code> se puede, pero son tres propiedades diciendo lo mismo. <strong><code>clamp</code></strong> lo resuelve en una.</p>
+<p>Mirá primero el caso sin <code>clamp</code>: el cuadrado azul tiene <code>min-width</code> de 200 píxeles, <code>max-width</code> de 400 y <code>width: 40vw</code>. <strong><code>vw</code></strong> es un porcentaje del ancho del viewport, el espacio que el navegador tiene para renderizar la página: <code>40vw</code> es el 40% de ese ancho. Al achicar la ventana, el <code>40vw</code> se achica y el elemento con él; cuando llega a 400 deja de crecer y cuando baja de 200 deja de achicarse. Entre esos límites el ancho es fluido; fuera de ellos, queda clavado.</p>
+<p><code>clamp</code> recibe un mínimo, un valor y un máximo, y hace exactamente lo mismo en una sola propiedad. En el ejemplo, rojo y azul se ven idénticos en todo el recorrido: uno lo logra con tres propiedades y el otro con una función.</p>
+<p><code>max</code> agarra el mayor de los valores que le pasás. Usada en el <code>width</code>, sirve para fijar un piso: el elemento nunca va a ser más angosto que ese valor. En el ejemplo no le pusimos un techo, así que se hace más grande que el resto; es intencional y muestra que la función no solo limita, también deja crecer.</p>
+<p><code>min</code> es la inversa: agarra el menor. En el verde, recibe el valor máximo y el <code>40vw</code>, y devuelve el más chico de los dos. Como no tiene un tamaño mínimo, se puede achicar sin freno. Y acá aparece la confusión típica: estás usando la función <code>min</code> para setear un máximo. El nombre no dice qué límite estás poniendo, dice cómo se elige entre los valores.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Leé <code>min</code> y <code>max</code> por el lado de la comparación, no del límite: si querés un techo, probablemente uses <code>min</code>; si querés un piso, uses <code>max</code>.</p>
+</blockquote>
+<h3 id="flex-y-grid">Flex y Grid</h3>
+<p>Para alinear contenido, las dos herramientas son <strong>Flex</strong> y <strong>Grid</strong>. Un mismo layout de tres columnas se arma con cualquiera de las dos y se ve igual. La respuesta larga es más interesante porque alrededor hay dos errores frecuentes.</p>
+<p>El primero es casarse con una. Muchos desarrolladores nuevos agarran Flex o agarran Grid y no usan otra cosa. Y lo que es peor: no usan menos que eso. A veces no hace falta ni Flex ni Grid, alcanza con <code>block</code> o <code>inline</code> y el navegador hace lo que necesitás. Ese mismo layout de tres columnas se puede hacer sin ninguna de las dos.</p>
+<p>El segundo error es creer que Flex es para layouts unidimensionales y Grid para bidimensionales. En el ejemplo se está usando Flex para algo bidimensional y funciona perfecto; usar Grid para algo unidimensional tampoco sería un problema.</p>
+<p>La distinción que sí importa es otra: <strong>en Flex, el tamaño lo deciden los hijos; en Grid, lo decide el contenedor padre</strong>. Con tres ítems no se nota porque las dos dan el mismo resultado. Sacá uno y mirá. Flex razona que sus hijos pueden crecer si hay espacio sin ocupar, que no hace falta que sean todos iguales y que lo que importa es que no quede un hueco. Grid razona que son tres columnas, y son tres columnas.</p>
+<p>En Grid se puede hacer que un hijo ocupe dos columnas, pero hay que decírselo explícitamente y las ocupa de punta a punta: es más rígido. El equivalente en Flex sería &quot;uno ocupa hasta acá y el otro se queda con los dos espacios que sobran&quot;, y el resultado queda bastante más feo. Ninguna es mejor en abstracto: depende de qué quieras que pase cuando el contenido no encaja. Ante la duda, si el layout es relativamente complejo, Grid suele ser mejor opción porque es más explícito.</p>
+<h2 id="flex-y-grid-self-closing-tags-y-como-interpreta-el-browser">Flex y Grid, self-closing tags y cómo interpreta el browser</h2>
+<p>Cuando armás una fila de tarjetas, un menú o una grilla de productos, tarde o temprano tenés que elegir entre Flex y Grid. La pregunta no es cuál es mejor, sino quién manda sobre el tamaño de los elementos. La diferencia más corta es esta: en Grid el padre decide sobre el tamaño de los hijos; en Flex, los hijos toman un poco de esa autoría. Esa distinción parece menor, pero explica por qué cada herramienta se siente distinta y por qué conviene elegir una u otra según el problema.</p>
+<p>En Flex el contenedor reparte el espacio, pero cada hijo tiene injerencia en cuánto ocupa; el control está compartido. Por eso resulta tan cómodo para resolver una fila, un menú o un conjunto de elementos que tienen que acomodarse sin una estructura rígida: el padre propone y los hijos negocian. En Grid, en cambio, el padre define las reglas y los hijos se ubican dentro de ese esquema; cuando necesitás algo estricto, que quede bien y no te sorprenda, esa rigidez juega a favor. En lo personal, Flex me resulta mucho más sencillo de usar. Igual, siempre que puedo, y sobre todo cuando el layout necesita firmeza, voy con Grid: prefiero definir la estructura de antemano antes que encontrarme con sorpresas después.</p>
+<p>La diferencia se nota cuando el contenido cambia. En Flex, si un hijo crece o se achica, el resto se reacomoda alrededor; en Grid, las pistas ya están definidas y el hijo se adapta a la celda que le toca. Por eso Flex se siente más orgánico y Grid más arquitectónico. Ninguno es mejor: son dos formas de repartir autoridad. Si querés que el padre tenga la última palabra, Grid; si querés que los hijos negocien, Flex.</p>
+<p>Se puede hablar un montón de Flex y Grid, y hay dos páginas excelentes que explican sus propiedades con dibujos muy didácticos. Vale la pena mirarlas si no tenés mucho conocimiento, porque muestran cómo funcionan Justify Content, Align Items y sus valores —Flex Start, Flex Center—, y cómo las mismas propiedades hacen cosas distintas según el modelo y según cómo interactúan entre sí. Además, dan ideas locas sobre cosas que quizás no sabías que se podían hacer. No hace falta memorizar todas las combinaciones de entrada: la intuición sale de ver cómo el padre y los hijos se comportan en cada modelo.</p>
+<h3 id="self-closing-tags-el-slash-que-no-existe">Self-closing tags: el slash que no existe</h3>
+<p>¿Viste cuando escribís <code>&lt;div /&gt;</code> y quedás tranquilo porque parece que cerró? En HTML ese slash no hace nada. Los <strong>self-closing tags</strong> no existen: no tienen ninguna validez semántica y quedaron de algún momento por compatibilidad. Podés escribir un div con barra y el browser lo va a tratar igual que un div sin barra; si estaba abierto, sigue abierto y sigue conteniendo lo que viene después. Es una de esas cosas que parecen un detalle de sintaxis y en realidad cambian por completo la lectura del documento.</p>
+<p>Hay elementos que se cierran solos, les pongas o no la barra. Un <code>input</code> es el ejemplo más claro: normalmente se escribe cerrado, pero si le agregás o no el slash el resultado es exactamente el mismo. La barra no cambia la semántica ni el comportamiento; es una ilusión óptica que viene de otros lenguajes o de otros contextos. En HTML, el parser no la interpreta como un cierre: no hay una regla que diga “si hay slash, cerrá acá”.</p>
+<p>Esto no quiere decir que cerrar bien sea opcional. Como el slash no sirve, la única forma de cerrar un div es con <code>&lt;/div&gt;</code>. Si no lo hacés, el navegador va a decidir por vos, y ahí empiezan los problemas. La confusión con los self-closing viene de que muchos lenguajes de marcado sí los aceptan, y de que los frameworks modernos los incorporan en su sintaxis. Pero HTML no es JSX, y el browser no lee JSX: lee HTML.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si venís de React, esto puede llamarte la atención, porque en JSX <code>&lt;div /&gt;</code> funciona y cierra. En React funciona porque el framework permite ese self-closing y hace una pequeña modificación sobre el HTML que genera. Si está bien o mal es una discusión aparte: hay quienes sostienen que React debería ser solo un intérprete o un superset de HTML, y quienes aceptan que arregle cosas que HTML no puede cambiar por retrocompatibilidad. Lo concreto es que en HTML puro ese patrón no existe: es un invento del framework, y sirve para generar un cuadrado, pero no es HTML.</p>
+</blockquote>
+<h3 id="como-interpreta-el-browser-el-html-mal-cerrado">Cómo interpreta el browser el HTML mal cerrado</h3>
+<p>El ejemplo de los divs sin cerrar está peor de lo que podrías imaginar, y sirve para ver cuánto esfuerzo hace el browser por interpretar lo que quisiste hacer. Uno esperaría que dos bloques queden uno arriba del otro y, sin embargo, aparece uno dentro del otro: el contenido que estaba afuera termina adentro del verde, y no dentro del rojo como parecía indicar la estructura. ¿Qué pasó? El browser hizo lo que pudo y dijo: “El indentado no me importa”. Entonces este div cierra este otro, el verde sigue abierto y, por lo tanto, contiene todo lo que viene después.</p>
+<p>No hay una lógica intuitiva en ese resultado. El browser está tratando de darle sentido a lo que escribiste, cerrando los tags que nunca cerraste cuando puede y entendiendo lo mejor que puede tu código. A veces eso genera problemas súper oscuros y difíciles de rastrear, porque el HTML que ves en el editor no es el árbol que el browser terminó construyendo. El indentado, que para vos es una guía visual, para el parser no significa nada: no hay una relación entre los espacios y la jerarquía real.</p>
+<p>El caso típico es este: tenés un contenedor rojo, adentro un bloque verde, y después otro bloque que debería quedar afuera. Si el rojo no está cerrado, el browser no entiende que el bloque siguiente está afuera; el verde sigue abierto y se lo come. Entonces el layout se rompe de una manera que no se explica mirando el CSS: el problema está en el árbol del DOM, no en los estilos. Por eso conviene revisar el HTML antes de sospechar de Flex, Grid o cualquier propiedad.</p>
+<p>Ese margen de interpretación es propio de HTML, y quedó medio legacy de épocas en que se programaba mal. En CSS es distinto: si no decís exactamente qué querés modificar, no lo hace; no hay un esfuerzo equivalente por adivinar. HTML, en cambio, hace un esfuerzo histórico por entenderte, y por eso puede pasar que un documento roto se vea casi bien hasta que algo se desarma de una manera rara. La recomendación práctica es ser lo más estricto posible al escribir: cuanto más prolijo y cerrado esté el HTML, menor va a ser la cantidad de problemas. HTML puede ser engañoso y traicionero, y la mejor defensa es no darle ambigüedades para resolver.</p>
+<h2 id="reset-css-layers-y-bootstrap">Reset CSS, layers y Bootstrap</h2>
+<p>El browser no te entrega una hoja en blanco. Aunque no escribas una sola línea de CSS, hay estilos que ya están puestos: los botones vienen con fondo gris, un borde negro y un <em>hover</em> que los hace más grises; el <code>body</code> trae un margen que vos no declaraste. Ese margen es el que te arruina el ejemplo clásico de pintar el fondo del <code>body</code> de verde: por más que pongas <code>background: green</code>, alrededor queda un borde blanco horrible que no pediste. Ahí aparece la necesidad de un <strong>reset CSS</strong>: una hoja que dice “sacame todos los estilos que puso el browser y después yo voy poniendo cosas arriba”.</p>
+<p>La clave de un reset está en cómo se escribe. No usa clases: usa selectores de tag, directos. ¿Por qué? Por lo mismo que viste con la especificidad: la de los tags es la más baja posible, así que cualquier clase que agregues después ya lo va a pisar. Incluso hay reglas con especificidad cero, más baja todavía que un selector de tipo. La idea es que el reset no compita con tu código; que sea una base mínima, fácil de sobrescribir, y no una capa de estilos que después tengas que pelear. Si el reset tuviera clases o selectores más específicos, cada componente que armes tendría que luchar contra él.</p>
+<p>Ahora, hay una tendencia que empezó a cambiar un poco la práctica del reset. La pregunta es si realmente querés borrar todo: hay cosas que tienen sentido, como que los <code>headings</code> tengan márgenes para separarse del contenido. Entonces aparece lo que se llama un <strong>soft reset</strong>: en vez de dejar todo en cero, se dejan algunas bases más lógicas. La lógica es que no importa si el CSS del browser varía un poco entre navegadores, mientras sea consistente; no hace falta aplastar cada detalle. Un ejemplo de eso es <code>text-wrap: pretty</code>, que se usa para evitar que quede una palabra sola en el último renglón de un párrafo: trae una palabra de arriba para que esa línea no quede fea. No está mal si querés seguir usando el reset clásico, pero conviene que sepas que hoy conviven las dos prácticas.</p>
+<p>El reset también importa cuando armás una librería de componentes. Me tocó dos veces hacer una <em>library</em> de React con componentes y apoyarnos en Bootstrap. El problema es que Bootstrap ya te modifica los botones: te los hace más redonditos, les agrega animaciones al botón por defecto de HTML. Entonces, al instalar la librería, todos los demás botones de la aplicación que no tenían nada que ver también se modificaban, porque la librería estaba cambiando el CSS general. Por eso las buenas prácticas de las librerías de React suelen pedir un reset: que instalar la librería no te altere los componentes de toda la aplicación. El reset no es un capricho estético; es una herramienta de aislamiento.</p>
+<h3 id="layers">Layers</h3>
+<p>Para ese mismo problema hoy existe otra solución: las <strong>layers</strong> (capas). La idea es simple pero poderosa: una layer tiene precedencia sobre otra siempre. Imaginá que tenés la layer de una librería y la layer de tu aplicación. Podés hacer que el código de tu aplicación esté en una layer que pise a la de la librería cuando vos quieras. Así, la librería no te mete un estilo que interrumpa cosas fuera de lo que tiene que hacer, y no necesitás recurrir a <code>!important</code> ni a nada raro. La precedencia queda declarada de antemano: esta capa gana sobre aquella, sin importar demasiado qué selectores uses dentro.</p>
+<p>Podés pensar el <code>!important</code> como una primera forma de layer. Durante mucho tiempo hubo dos niveles: lo normal y lo importante. Todo lo que tiene <code>!important</code> compite entre sí y después compite el resto, lo cual funciona en la práctica como una capa. Las layers llevan eso a varios niveles de precedencia, cuatro o cinco, en lugar de dos. Eso sí: entre dos declaraciones <code>!important</code>, la que gana se decide por especificidad; el <code>!important</code> no elimina la especificidad, solo la pone en otra categoría. Las layers son un concepto que ya existía en la web aunque no tuvieras acceso directo: el browser tiene su propia layer de estilos, con especificidad más baja que la tuya. La fuente por defecto que configura el navegador es un ejemplo; los botones grises también. El browser agrega estilos con especificidad de tag, así que no son tan difíciles de pisar, pero incluso si escribís la misma especificidad, tu regla gana porque tu layer está por encima de la del browser.</p>
+<p>También existía una layer de estilos de usuario, intermedia y medio rara: vos podías decir “si algo no está estilado, quiero poner mis propios estilos”, y todos los botones que estilaba el navegador pasaban a tener tu estilo. Si el desarrollador decidía estilarlos, pisaba los tuyos. Hoy esa layer se quiere deprecar porque complica las cosas y casi nadie la usa. La idea general de las layers, en cambio, se está adoptando cada vez más para resolver el choque entre librerías y código propio.</p>
+<h3 id="bootstrap-important-y-especificidad">Bootstrap, <code>!important</code> y especificidad</h3>
+<p>El problema grande de muchas librerías de estilos, y Bootstrap es el caso típico, es que internamente usan <code>!important</code>. Eso significa que no importa qué selectores armes: la declaración de Bootstrap va a tener más precedencia que cualquier cosa normal que pongas. Por eso, en varias ocasiones, la única solución termina siendo desinstalar Bootstrap. Modifica todo y después hay que empezar a hacer CSS que contrarreste, lo cual es un problema real. Me pasó también con Tailwind, con los resets y demás. Por eso está bueno aprender a hacer buen CSS: para no necesitar instalar algo como Bootstrap, que trae comportamientos por defecto y a veces altera todo, y termina complicando las cosas.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Un reset te ayuda con los estilos del browser, y las layers te ayudan a ordenar la precedencia entre librería y aplicación. Pero si una librería ya metió <code>!important</code> en sus declaraciones, un selector normal no le gana. Ahí no alcanza con “escribir un poquito más de CSS”: tenés que entender qué está pasando en la cascada.</p>
+</blockquote>
+<p>Si alguna vez te cruzás con que Bootstrap te está pisando algo, hay un truco medio <em>hacky</em>. Primero mirá el selector exacto que está usando Bootstrap. Si querés pisarlo y no querés agregar una clase nueva solo para ganar especificidad, podés repetir la misma clase en tu selector. Por ejemplo, si Bootstrap usa una clase para el botón, podés escribir esa clase dos veces. No importa que sea la misma clase dos veces: son dos clases en el selector, y eso tiene más especificidad que una sola. Es un recurso para entender cómo funciona la especificidad, no una práctica ideal. Lo mejor es no tener que llegar a eso: usar un reset cuando corresponde, ordenar las capas cuando el proyecto lo permite y, sobre todo, saber qué estilos está metiendo cada librería antes de que te sorprenda.</p>
+<h2 id="selectores-css-modules-y-hacer-todo-lo-posible-por-css">Selectores, CSS modules y hacer todo lo posible por CSS</h2>
+<p>Hay un momento en el que los selectores dejan de ser esa sintaxis que copiás de un ejemplo y se vuelven una herramienta que necesitás entender de verdad. Al principio parece que alcanza con saber que <code>.clase</code> agarra un elemento y que <code>#id</code> agarra otro, pero cuando te toca debuggear código legacy, o cuando un estilo que juraste que aplicaba no aplica, te das cuenta de que la dificultad no estaba en escribir selectores sino en leerlos y en entender por qué ganan o pierden. La <strong>especificidad</strong> es relevante únicamente en CSS, y si no la tenés clara vas a perder un montón de tiempo tratando de arreglar cosas que en realidad son un conflicto de precedencia. Pero si no tenés claros los selectores, también vas a perder tiempo por otro lado: nunca falta el código viejo que de repente te mete un <code>querySelector</code> raro y te obliga a debuggear.</p>
+<p>Ese <code>querySelector</code> no es otra cosa que un selector CSS usado desde JavaScript. Cuando ves algo como <code>document.querySelector('.button')</code>, el navegador recibe exactamente la misma gramática que usarías en una hoja de estilos: “traeme el elemento que tiene la clase <code>button</code>”. Por eso conviene entender los selectores como un lenguaje compartido entre CSS y JS. En código legacy se hacen cosas raras, y muchas veces el problema no está en la lógica del componente sino en un selector que agarra más de lo que debería o depende de una estructura que cambió. Saber cómo funciona te permite navegar ese tipo de cuestiones y hacer cosas más copadas con menos código.</p>
+<p>El problema se nota más cuando venís de un mundo que te esconde estas decisiones. Si trabajaste toda la vida con React y con Styled Components, donde no tenés que pelear con selectores ni con especificidad, es fácil sentir que CSS es trivial. Hasta que te sacan de ese entorno y te encontrás con una hoja global, con clases que se pisan y con un <code>!important</code> metido en el medio. Ahí te sentís ahogado aunque tengas un montón de conocimiento de Frontend y hayas hecho páginas exitosas.</p>
+<h3 id="el-selector-no-es-solo-css">El selector no es solo CSS</h3>
+<p>Conviene mirar los selectores como una herramienta de precisión. No es lo mismo agarrar todos los <code>button</code> del documento que agarrar solo los que están dentro de un contexto, y no es lo mismo escribir un selector que agregue especificidad de más que uno que no agregue nada. Un caso chiquito: si querés aplicar estilos a un botón y usás <code>button, :where(button)</code>, el resultado es equivalente a usar solamente <code>button</code>. ¿Por qué? Porque <code>:where</code> tiene especificidad cero. La parte <code>button</code> aporta su valor, y la parte <code>:where(button)</code> no suma nada, así que el selector combinado no gana peso extra. Es un detalle fino que sirve para bajar la especificidad de un selector o para escribir reglas que no compitan por precedencia.</p>
+<p>Existen otros selectores funcionales que permiten agrupar condiciones y que sí aportan especificidad. La idea es la misma: escribir una regla que diga “esto aplica a tal conjunto de elementos” sin repetir la lista completa. Cuando trabajás con componentes y con estados, esos selectores te evitan ensuciar el HTML con clases extra.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No se trata de memorizar una fórmula y aplicarla como una receta. La especificidad se entiende cuando la usás: al principio cuesta, después uno empieza a calcularla mentalmente y dice “ah, claro, gana precedencia por tal cosa”. Pero si no entendés el porqué, cualquier librería que meta estilos por atrás te va a desordenar la cancha.</p>
+</blockquote>
+<h3 id="css-modules-encapsular-sin-pelear">CSS Modules: encapsular sin pelear</h3>
+<p><strong>CSS Modules</strong> aparece justamente para bypassar, para pasar por encima de este problema de la especificidad. La idea es simple: en vez de tener una hoja global donde un <code>.button</code> puede afectar a todos los botones de la aplicación, cada archivo de módulo define sus propios estilos y esos estilos toman precedencia dentro de su contexto. Podés tener cinco clases <code>button</code> en cinco archivos distintos, cada una con estilos diferentes, y no hay conflicto. En CSS tradicional eso sería un problema, porque un botón podría anular al otro; en un módulo, cada definición queda encapsulada.</p>
+<p>Lo interesante es que CSS Modules no es magia que el navegador entienda de forma nativa. Si el navegador no soporta esa sintaxis, hay un paso de procesamiento que genera CSS normal, igual que ocurre con CSS-in-JS. Lo que termina creando es una clase con un nombre único: en vez de dejar <code>button</code> tal cual, le agrega un hash que no va a coincidir con el de otro módulo. Ese hash puede ir adelante, atrás o combinado con el nombre del contexto —por ejemplo, <code>navigation</code>— y cada herramienta decide cómo armarlo. Lo importante es que vos escribís <code>button</code> en el archivo y el sistema se encarga de que en el DOM ese botón tenga una clase interna distinta a la de cualquier otro botón.</p>
+<p>Por eso, cuando inspeccionás el DOM, no ves <code>button</code> sino algo como <code>button_hash</code> o <code>navigation_button_hash</code>. Ni siquiera vos podés saber de antemano cuál va a ser ese nombre, porque el hash se asigna en runtime. Esa es justamente la garantía: si todos los módulos llaman <code>button</code> a su botón, después cada uno termina siendo una clase completamente distinta. Así se evita que un estilo pise a otro y se reduce uno de los principales dolores de cabeza de CSS.</p>
+<table>
+<thead>
+<tr>
+<th>CSS global</th>
+<th>CSS Modules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Una clase <code>.button</code> puede afectar a todos los botones</td>
+<td>Cada archivo define su <code>.button</code> y se genera una clase única</td>
+</tr>
+<tr>
+<td>La precedencia depende del orden y de la especificidad</td>
+<td>El encapsulamiento evita que dos módulos se pisen</td>
+</tr>
+<tr>
+<td>El nombre de la clase es el que escribís</td>
+<td>El nombre final incluye un hash generado en runtime</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cuando-la-app-es-un-monolito">Cuando la app es un monolito</h3>
+<p>En un proyecto chiquito como los que se muestran en una demo, CSS Modules o cualquier otra solución alcanzan y no te complican la vida. El problema aparece en una mega aplicación, donde hay decenas de personas tocando cosas y donde cada equipo elige su librería. Ahí es donde Bootstrap mete sus estilos, en otra parte alguien usa Bulma para manejar los estilos de sus componentes, y de repente los dos se pisan. Empiezan a aparecer líos que no sabés de dónde vienen, estilos que ganan sin que sepas por qué, y terminás haciendo magia negra para descubrir qué sobrescribe a qué.</p>
+<p>La raíz es que CSS de base no está encapsulado para nada: es una escopeta, le pega a todo lo que puede. Por eso hay tantas aproximaciones que intentan resolver más o menos la misma problemática: Sass, Less, Styled Components, CSS Modules, Tailwind, y también los layers de CSS3, que buscan ordenar la cascada de una forma más explícita. No es que una sea la bala de plata; son enfoques distintos para un problema que aparece cuando la aplicación crece.</p>
+<h3 id="css-primero-javascript-como-ultimo-recurso">CSS primero, JavaScript como último recurso</h3>
+<p>Hay una recomendación que vale la pena llevarse: todo lo que puedas arreglar por CSS, hacelo por CSS. Los estilos que tengas que resolver con JavaScript deberían ser el último recurso. Un caso concreto es un tooltip complejo. La primera versión se puede hacer con JS porque parece más cómodo, pero cuando el tooltip depende de un evento de hover y de que el DOM esté renderizado, aparece una latencia que no se siente orgánica: hacés hover y tarda en aparecer, o tenés que esperar a que se monte el componente. Al pasarlo a CSS, la interacción anda instantáneamente, con menos condiciones de carrera y sin depender del ciclo de render.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Llevar esto al extremo también es un error. Hay gente que para no usar JavaScript arma un menú que se abre con un checkbox oculto y el estado <code>checked</code>, y eso termina siendo más frágil que la solución simple. La regla no es “nunca uses JS”, sino “no uses JS para algo que CSS ya resuelve bien”.</p>
+</blockquote>
+<p>Las animaciones son otro terreno donde conviene agotar CSS antes de saltar a JavaScript. Si la interacción se puede expresar con transiciones, estados de hover o animaciones declarativas, el navegador se encarga mejor y el resultado se siente más fluido. JavaScript queda para la lógica que realmente lo necesita: manejar datos, coordinar estados complejos o responder a eventos que CSS no puede escuchar. Cuanto más puedas resolver en la hoja de estilos, menos superficie tenés para bugs de render y menos código tenés que mantener.</p>
+<h2 id="html-default-semantica-y-animaciones-para-destacarse">HTML default, semántica y animaciones para destacarse</h2>
+<p>Cuando armás una interfaz, la tentación es resolver todo con JavaScript. Hay interacciones que no lo necesitan: un checkbox que se mueve de un lado al otro según su estado de chequeado se puede hacer solo con CSS, sin una línea de JavaScript. Eso está bien, pero llevar el extremo de querer páginas con nada de JavaScript tampoco es la idea. La regla más razonable es que JavaScript no sea una dependencia obligatoria por defecto: si dependemos de JavaScript, que sea porque lo decidimos y porque la alternativa sin JavaScript es más compleja. Ese es el criterio: la herramienta se usa cuando aporta, no por obligación.</p>
+<h3 id="html-tiene-estilos-por-default-pero-no-son-para-usar">HTML tiene estilos por default, pero no son para usar</h3>
+<p>HTML trae estilos por default, y usarlos como si fueran diseño es un error. Si querés poner algo en negrita, no está bueno recurrir a la etiqueta bold ni a otras que quedaron de épocas viejas de HTML. Si querés la letra más grande, tampoco pongas heading 1: heading 1 representa un título, no un tamaño de letra. En el momento parece cómodo, pero estás usando la estructura para conseguir un efecto visual y mezclás responsabilidades. Aunque como programadores nos quede más cómodo, no lo hagas con HTML.</p>
+<p>HTML mutó justamente para separar esas cosas: tenés bold y tenés strong. Cuando necesitás decir que algo es importante, usás strong. No necesariamente significa negrita: strong expresa importancia, y en tu web podría tener otro estilo. Lo importante es que HTML se encargue solamente de dar información semántica, de estructura y significado. strong dice “esto es importante”; si después eso se ve en negrita, es una decisión de CSS. La separación es siempre la misma: HTML, contenido; CSS, estilos; JavaScript, interacción.</p>
+<h3 id="semantica-y-selectores-lo-minimo-que-no-podes-dejar-flojo">Semántica y selectores, lo mínimo que no podés dejar flojo</h3>
+<p>Para cerrar, hay dos cosas que no se pueden dejar flojas: los selectores y la semántica HTML. De selectores, mínimo saber qué se usa y cuándo. De semántica, tener una idea de cómo funciona y, ante la duda, cuando decís “voy a usar un div”, fijarte antes si hay algo más semántico para lo que querés hacer. A veces, aunque sea un contenedor, hay un contenedor mejor, como article o section. No es cambiar por cambiar: article y section comunican algo distinto de un div.</p>
+<h3 id="animaciones-y-transiciones-como-diferencial">Animaciones y transiciones como diferencial</h3>
+<p>Si querés destacarte un poco más, en una entrevista o en un trabajo, las animaciones con transiciones son un diferencial real. No hay muchos programadores que las tengan claras; suele quedar como “de eso se encarga el diseñador”. Pero alguien tiene que implementar lo que el diseñador imagina. No es tan complicado: una transición es una pavada, la podés entender y aplicar a casi cualquiera de tus proyectos, y con muy poco código quedás mucho mejor. Muchas veces, cuando querés hacer algo, encontrás el CSS que lo resuelve y podés entenderlo y cambiarlo un poquito. Aprenderlo y entender cómo funciona cambia el nivel de un desarrollador a otro en una entrevista: una cosa es que te pregunten “¿Sabés animaciones? ¿Hiciste alguna?” y respondas con ejemplos, y otra es decir “no, la verdad, eso se encarga otro”.</p>
+<p>Animista.net es una herramienta para probar animaciones locas y ver el CSS que generan. También sirve para aprender por ingeniería inversa: mirás cómo está hecha, te preguntás qué es cada parte y empezás a entenderla. Está muy bueno para chusmear y perderle el miedo.</p>
+<p>Para layout, también hay herramientas que te arman una grilla: elegís, por ejemplo, una de 3 por 4 y te escupen el CSS que necesitás. Sirven sobre todo cuando querés aprender a usar Grid, porque a veces no es tan trivial.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>HTML semántico: main, header, footer, article, section, aside y headings jerárquicos; no div para todo.</li>
+<li>El orden semántico lo define HTML: revertir con CSS elementos interactuables rompe el tab y obliga a tabindex=hacks.</li>
+<li>tabindex se usa solo con 0 o -1; valores positivos rompen el orden natural de tabulación.</li>
+<li>Selectores como :has, +, ~, :empty, :focus-visible y :focus-within permiten resolver hover, date range pickers y foco sin JavaScript.</li>
+<li>Especificidad: !important &gt; inline &gt; ID &gt; clase &gt; tag; si empatan gana el último; :where tiene especificidad cero.</li>
+<li>transition va de A a B ante un cambio de estado; animation usa keyframes, es más flexible pero más compleja y puede verse mal si se cancela.</li>
+<li>Stacking context aísla z-index; variables CSS, clamp/min/max, Flex/Grid, Reset CSS, layers y CSS Modules ayudan a mantener CSS predecible.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué ventajas tiene usar HTML semántico frente a construir toda la página con divs?</li>
+<li>¿Cuántos main puede haber en una página y qué diferencia hay entre article, section y aside?</li>
+<li>¿Qué hacen tabindex=0 y tabindex=-1, y por qué no se recomiendan valores positivos?</li>
+<li>¿Cómo se puede pintar el resto de los ítems al hacer hover en uno y cómo se selecciona el hermano anterior con CSS?</li>
+<li>¿Qué diferencia hay entre :focus y :focus-visible, y para qué sirve :focus-within?</li>
+<li>¿Cómo se resuelve la especificidad y qué papel juegan :where, layers y CSS Modules?</li>
+<li>¿Cuándo conviene usar transition y cuándo animation, y qué problema aparece si se cancela una animation a mitad de camino?</li>
+<li>¿Qué es un stacking context y qué propiedades pueden crearlo?</li>
+<li>¿Qué hacen var(), clamp(), min() y max() en CSS?</li>
+<li>¿Cuál es la diferencia práctica entre Flex y Grid según quién decide el tamaño de los hijos y qué pasa con los self-closing tags en HTML?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="01-1-introduccion-conceptos-generales.html"><small>← clase 01</small>Frontend de punta a punta: semántica, arquitectura, renderizado y criterio profesional</a>
+      
+      
+        <a href="03-3-rendering-strategies-local-storage-cookies.html"><small>clase 03 →</small>Browser storage y estrategias de renderizado</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

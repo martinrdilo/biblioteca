@@ -1,0 +1,481 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API keys, autenticación y variables de entorno · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>06 · Entrevistas técnicas: back</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 19 de 24</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>06 · Entrevistas técnicas: back</b>
+      clase 19 de 24
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#api-keys-autenticacion-y-robo-de-sesion" data-toc-target="api-keys-autenticacion-y-robo-de-sesion">
+          API keys, autenticación y robo de sesión
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#api-key-la-contrasena-entre-servicios" data-toc-target="api-key-la-contrasena-entre-servicios">
+          API key: la contraseña entre servicios
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#autenticacion-el-token-que-representa-al-usuario" data-toc-target="autenticacion-el-token-que-representa-al-usuario">
+          Autenticación: el token que representa al usuario
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#robo-de-sesion" data-toc-target="robo-de-sesion">
+          Robo de sesión
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#tipos-de-ataques-y-credenciales-fuera-del-codigo" data-toc-target="tipos-de-ataques-y-credenciales-fuera-del-codigo">
+          Tipos de ataques y credenciales fuera del código
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#los-ataques-mas-comunes" data-toc-target="los-ataques-mas-comunes">
+          Los ataques más comunes
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#credenciales-urls-y-conexiones-afuera-del-codigo" data-toc-target="credenciales-urls-y-conexiones-afuera-del-codigo">
+          Credenciales, URLs y conexiones afuera del código
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#por-que-las-variables-de-entorno-no-se-versionan" data-toc-target="por-que-las-variables-de-entorno-no-se-versionan">
+          Por qué las variables de entorno no se versionan
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#como-usamos-y-obtenemos-las-env-vars" data-toc-target="como-usamos-y-obtenemos-las-env-vars">
+          Cómo usamos y obtenemos las env vars
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#archivos-env-y-gitignore" data-toc-target="archivos-env-y-gitignore">
+          Archivos `.env` y `.gitignore`
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#como-obtener-las-variables-de-entorno" data-toc-target="como-obtener-las-variables-de-entorno">
+          Cómo obtener las variables de entorno
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#formas-de-tener-las-variables-de-entorno-funcionando" data-toc-target="formas-de-tener-las-variables-de-entorno-funcionando">
+          Formas de tener las variables de entorno funcionando
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#configuracion-para-testing-y-para-la-aplicacion" data-toc-target="configuracion-para-testing-y-para-la-aplicacion">
+          Configuración para testing y para la aplicación
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#tres-alternativas-para-manejar-la-base-de-datos-en-testing" data-toc-target="tres-alternativas-para-manejar-la-base-de-datos-en-testing">
+          Tres alternativas para manejar la base de datos en testing
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#prohibita-en-vivo-env-y-variables-de-entorno" data-toc-target="prohibita-en-vivo-env-y-variables-de-entorno">
+          Prohibita en vivo: .env y variables de entorno
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-archivo-que-queda-fuera-de-git" data-toc-target="el-archivo-que-queda-fuera-de-git">
+          El archivo que queda fuera de Git
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#del-env-al-codigo" data-toc-target="del-env-al-codigo">
+          Del `.env` al código
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#testing-y-servidores" data-toc-target="testing-y-servidores">
+          Testing y servidores
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#env-testing-ternario-de-python-y-os-getenv" data-toc-target="env-testing-ternario-de-python-y-os-getenv">
+          .env.testing, ternario de Python y os.getenv
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-ternario-de-python" data-toc-target="el-ternario-de-python">
+          El ternario de Python
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#leer-variables-del-sistema-operativo-con-os" data-toc-target="leer-variables-del-sistema-operativo-con-os">
+          Leer variables del sistema operativo con `os`
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#los-tres-casos" data-toc-target="los-tres-casos">
+          Los tres casos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-correccion-que-decide-cada-variable" data-toc-target="la-correccion-que-decide-cada-variable">
+          La corrección: qué decide cada variable
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#api-key-y-tokens-ambientes-y-accesos" data-toc-target="api-key-y-tokens-ambientes-y-accesos">
+          API key y tokens, ambientes y accesos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#ambientes-y-accesos" data-toc-target="ambientes-y-accesos">
+          Ambientes y accesos
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#nunca-hardcodear-urls-ni-configuracion" data-toc-target="nunca-hardcodear-urls-ni-configuracion">
+          Nunca hardcodear URLs ni configuración
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 06 · Entrevistas técnicas: back · 29 min de lectura</p>
+      <h1>API keys, autenticación y variables de entorno</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a distinguir autenticación de usuario con token de la comunicación entre microservicios con API keys.
+Vas a entender por qué las credenciales y URLs externas nunca se hardcodean ni se versionan.
+Vas a aprender a manejar .env, variables de entorno del sistema y configuraciones separadas para testing y aplicación.
+Vas a ver cómo probar localmente versus servidor y por qué cada ambiente necesita su propia configuración.
+Vas a poder explicar medidas básicas contra robo de sesión, ataques comunes y errores de configuración.</p>
+<hr />
+<h2 id="api-keys-autenticacion-y-robo-de-sesion">API keys, autenticación y robo de sesión</h2>
+<p>¿Alcanza con que el usuario haya puesto usuario y contraseña para que todo el sistema quede protegido? No. En el backend hay que separar dos cosas: la <strong>autenticación</strong> del usuario y la <strong>API key</strong> que protege la comunicación entre microservicios. Si el frontend recibe un <strong>token</strong> después de validar credenciales, ese token lo tiene que revisar el <strong>API Gateway</strong> en cada request. No importa si es un <em>Bearer token</em> o si el flujo es OAuth: lo que importa es que hay un token y que el API Gateway valida que sea válido. Recién después, entre microservicios, se usan API keys únicas dedicadas a cada microservicio.</p>
+<h3 id="api-key-la-contrasena-entre-servicios">API key: la contraseña entre servicios</h3>
+<p>Una <strong>API key</strong> es un valor que se manda por header en el HTTP request y funciona como la contraseña con la que un servicio se identifica contra otro. Si el request no trae la key correcta, la respuesta tiene que ser 403: te están diciendo que el request no está autorizado porque no traés la credencial que valida que sea válido. La comunicación entre microservicios conviene que pase por un API Gateway para agregar seguridad y garantizar que la comunicación se establece correctamente.</p>
+<p>También sirve para detectar errores entre ambientes. Si tenés el microservicio de facturación, la API key de Dev no debería ser la misma que la de QA ni la de producción. Si te equivocás de key, el request falla con 403 y te das cuenta en el momento. Esa separación garantiza que cada microservicio se comunique con las credenciales válidas del ambiente que corresponde.</p>
+<h3 id="autenticacion-el-token-que-representa-al-usuario">Autenticación: el token que representa al usuario</h3>
+<p>La <strong>autenticación</strong> valida que un usuario es legítimo. El usuario manda sus credenciales —usuario y contraseña, más doble factor si hace falta—, un servidor las revisa y devuelve un token. Desde el frontend hacia el backend, ese token viaja en el header en los próximos requests para que el backend sepa de qué usuario se trata y confirme que está autorizado y logueado. Ese token no es lo mismo que la API key: el token representa a la persona, la API key identifica al servicio.</p>
+<h3 id="robo-de-sesion">Robo de sesión</h3>
+<p>Acá aparece el <strong>robo de sesión</strong>. Como el backend solo necesita el token para atenderte, si un atacante te lo roba puede hacer requests como si fuera vos, sin haber tenido nunca tu usuario y contraseña. No importa que no sepa tu clave: con el token alcanza para consultar, por ejemplo, el balance de tu banco. Hay hackers —o <em>black hat hackers</em>— que se dedican a robar ese token. Ese es uno de los grandes problemas de la informática, porque una vez que alguien toma control de tu computadora y roba la sesión, no hay demasiado que puedas hacer para defenderte.</p>
+<p>Algo se puede hacer. Si cambiás la contraseña, lo habitual es invalidar todos los tokens generados y cerrar las sesiones abiertas; el que te robó la sesión deja de poder operar. Pero durante todo ese tiempo ya te robó la sesión. Desde el backend hay contramedidas, aunque cada una se puede sortear: hecha la ley, hecha la trampa.</p>
+<p>Una es el <strong>blueprint</strong>: el token se emitió para usarse, por ejemplo, en una macOS con Safari; si el request llega desde Windows con Chrome, el blueprint no coincide y el request no se permite. El problema es que el atacante puede copiar el blueprint y simular que viene de una Mac con Safari. Otra es chequear la IP: si siempre te conectaste desde Argentina y de golpe aparecen requests desde Rusia, el backend puede considerar la actividad sospechosa e invalidar el token. Por eso a veces entrás a Instagram o a otra aplicación y te cierran la sesión sin que se la hayas pedido: puede haber detectado una ubicación extraña. Igual, una VPN puede simular que estás en Argentina cuando en realidad estás en Rusia.</p>
+<p>Cuando pensamos en hackeos imaginamos a un francotirador apuntando a un objetivo específico, pero la seguridad informática suele funcionar al revés: se hace algo genérico para agarrar a la mayor cantidad de personas. Eso se conoce como <strong>spear hacking</strong>, el hackeo dirigido: simulan la VPN, simulan el blueprint, roban la sesión o mandan un mail perfectamente armado con datos personales para hacerte caer. Es lo que se le hace a un CEO de una gran empresa; la mayoría de los hackeos no son de spear hacking, sino ataques genéricos donde las medidas de seguridad específicas quedan por fuera.</p>
+<h2 id="tipos-de-ataques-y-credenciales-fuera-del-codigo">Tipos de ataques y credenciales fuera del código</h2>
+<p>La mayoría de los hackeos que vas a ver no son sofisticados: son básicos y apuntan a volumen. Si un ataque se lanza contra un millón de personas y caen veinte mil, al atacante le sirve; sabe que el resto no va a morder el anzuelo. Por eso las plataformas grandes como Mercado Libre, Instagram o Amazon suman varios controles para confirmar que la persona es quien dice ser, mientras que en la mayoría de las páginas web alcanza con un token para dar por sentada la identidad, aunque ese token haya sido robado. Aplicar estas medidas evita la gran mayoría de los hackeos; el problema aparece cuando el ataque es dirigido.</p>
+<h3 id="los-ataques-mas-comunes">Los ataques más comunes</h3>
+<p>Entre los ataques masivos aparecen las <strong>inyecciones SQL</strong>, que buscan sacar información de la base de datos de muchas personas a la vez; los <strong>ataques rainbow</strong>, que prueban contraseñas comunes que la gente suele elegir; los <strong>ataques de fuerza bruta</strong>; el <strong>phishing</strong>; y el <strong>robo de sesión</strong>. No apuntan a quien más sabe de seguridad informática, sino justamente a quien menos sabe: alcanza con que un grupo considerable caiga. También se explota el software desactualizado: el atacante analiza las dependencias instaladas en tu servidor, detecta cuál está vieja, busca vulnerabilidades conocidas de esa versión y ataca por ahí. Si descubre que alguien usa una versión vieja de Arable y que esa versión permite acceso de superusuario al mandarle cierto input, el ataque es trivial. Por eso se recomienda mantener todo actualizado: si la vulnerabilidad ya está parcheada, no hay nada que explotar.</p>
+<p>Cuando el ataque es dirigido, las medidas básicas no alcanzan. Eso es <strong>spear hacking</strong>: un ataque pensado para una persona u organización concreta, donde los controles tienen que reforzarse mucho más. El doble factor de autenticación ayuda, pero sobre todo protege como usuario; acá el foco está en la seguridad del backend y en qué información dejás expuesta.</p>
+<h3 id="credenciales-urls-y-conexiones-afuera-del-codigo">Credenciales, URLs y conexiones afuera del código</h3>
+<p>Todo lo que son <strong>credenciales</strong>, API keys, URLs externas y conexiones a bases de datos nunca va en el código ni en archivos versionados en el repositorio de git. El caso típico es un archivo de configuración versionado que tiene puestas las contraseñas, el link para conectarse a la base, la URL y todos esos datos. Eso está mal. En un código Python, por ejemplo, el valor de la base se trae de una variable de entorno llamada <code>DATABASE_URL</code>; no está hardcodeado. El timeout, en cambio, puede quedar hardcodeado si no cambia; ahora, si el timeout de dev es muy alto y el de producción muy bajo, conviene una env var para modificarlo sin tocar el código. En TypeScript se hace lo mismo: se accede a <code>DATABASE_URL</code> desde la variable de entorno. Esto aplica a todos los lenguajes de programación, no solo a Python.</p>
+<p>El error que hay que evitar es el opuesto: tener hardcodeados el nombre de la base, el usuario, la contraseña y el puerto. Todo eso debería ir en variables de entorno, igual que la database URL. La razón es simple: en dev no te vas a conectar a la misma base que en test, y en test no te vas a conectar a la misma que en producción. Por eso todo lo que son URLs para conectarte con otro microservicio, con una API externa o con una base de datos, y todo lo que son usuario, contraseña, token y puertos, va en variables de entorno sí o sí. Además, si mañana cambia la base, con todo hardcodeado tenés que tocar el código; con una env var cambiás el valor y listo.</p>
+<h3 id="por-que-las-variables-de-entorno-no-se-versionan">Por qué las variables de entorno no se versionan</h3>
+<p>Las <strong>variables de entorno</strong>, o <strong>env vars</strong>, o <strong>config vars</strong>, tienen una diferencia clave: viven en memoria. Al no estar versionadas, no están en texto plano ni quedan expuestas en el repositorio. Si en cambio hardcodeás las credenciales de cada ambiente, o ponés en un archivo versionado “si estamos en prod, estas son las credenciales; si estamos en dev, estas otras”, ya tenés las credenciales en texto plano para que cualquiera las lea. Y hay un problema peor: si después las borrás, igual quedan en los commits. Hay ataques que justamente consiguen acceso a un repositorio, revisan los commits buscando contraseñas y después prueban si esas contraseñas siguen siendo válidas.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Nunca, bajo ninguna excepción, se versiona este tipo de información. Borrar el archivo y hacer un commit nuevo no alcanza: el secreto sigue en el historial.</p>
+</blockquote>
+<p>Si hackean el servidor y quieren leer las variables del servidor, van a poder hacerlo, pero eso es bastante más complicado que hackearle el repositorio a un developer y leer los commits. Por eso las env vars son la vía para todo lo que cambia de ambiente en ambiente y para todo lo que no querés que quede escrito en el código.</p>
+<h2 id="como-usamos-y-obtenemos-las-env-vars">Cómo usamos y obtenemos las env vars</h2>
+<p>Pensá en el caso más común: cambia la URL de la base de datos. No cambió una sola línea de código, cambió una configuración. Si el proyecto está bien hecho, tocás la <em>env var</em> y listo, no abrís el editor. Si está mal hecho, terminás armando un commit y un pull request para corregir variables, y eso no es correcto: estás versionando algo que no es código y que además es sensible.</p>
+<p>Entonces la pregunta es cómo hacemos para que la configuración viva afuera del código y no termine nunca en el repositorio del proyecto.</p>
+<h3 id="archivos-env-y-gitignore">Archivos <code>.env</code> y <code>.gitignore</code></h3>
+<p>La forma más difundida es un archivo <strong><code>.env</code></strong>: un archivo que no se versiona en git, que tenés localmente en tu computadora pero que no viaja al repositorio. En un proyecto bien armado existe el <code>.env</code>, pero no está versionado, así que no corrés ningún riesgo: está en el <code>.gitignore</code>.</p>
+<p>Por eso es tan importante aprender a usar git. Lo primero que tenés que poner en el <code>.gitignore</code> es la exclusión de todos los <code>.env</code>, justamente para que por accidente no termines enviando las variables de entorno. Puede pasar que localmente quieras conectarte al servidor de dev o al servidor de QA y obviamente tengas que setear las variables, pero eso lo hacés en un archivo que solo está en tu máquina. Así simulás las variables de entorno sin exponerlas.</p>
+<h3 id="como-obtener-las-variables-de-entorno">Cómo obtener las variables de entorno</h3>
+<p>Si clonás el repositorio, el <code>.env</code> no viene con él. ¿De dónde sacás esas variables? Hay tres caminos: pedírselas a alguien que las tenga, ir al clúster de Kubernetes si es así como está estructurado el proyecto, o entrar al <em>cloud provider</em>. Por ejemplo, Heroku es un cloud provider como AWS y tiene <strong>config variables</strong>: ahí ves cada config var con el valor que tiene guardado. Si querés saber el link de conexión a la base de datos, te metés en la nube, en el clúster, o se las pedís a un developer que las tenga, idealmente de una forma segura.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El típico «Jorjito, ¿me pasás las env vars para conectarme al servidor?» seguido de un «dale, bárbaro» y las credenciales volando por Slack. Mandarlas por Slack es lo mismo que versionarlas: Slack tiene historial, y hay hackeos dirigidos específicamente a revisar el historial buscando credenciales que un developer le pasó a otro.</p>
+</blockquote>
+<p>Para eso existen plataformas como SendSecure o Pastebin, que te permiten generar un link con <em>paste expiration</em> y <em>burn after read</em>. Creás el paste con la contraseña, se lo pasás a tu compañero, él lo abre una vez y después el link expira. Si alguien revisa el historial de Slack, encuentra el link, entra y recibe un error: la página ya no está habilitada. Así te garantizás que solo lo leyó el developer que tenía que leerlo. Un recaudo extra: no sabés qué tan seguro es un servicio gratuito; lo ideal es usar uno pago que resguarde la información.</p>
+<h3 id="formas-de-tener-las-variables-de-entorno-funcionando">Formas de tener las variables de entorno funcionando</h3>
+<p>Más allá del <code>.env</code>, hay distintas maneras de dejar la configuración disponible para la aplicación:</p>
+<ol>
+<li><strong>Archivos <code>.env</code></strong>, accediendo después de forma directa con <code>process.env.NOMBRE_DE_LA_VARIABLE</code>.</li>
+<li><strong>Libraries de config</strong>, parecidas a los <code>.env</code> pero más sofisticadas. En lugar de leer variable por variable, tenés una carpeta <code>config</code> donde definís <em>custom environment variables</em> y declarás, por ejemplo, que cuando alguien llame a <code>port</code> en realidad se está refiriendo a tal valor. Convertís las env vars en algo así como un JSON y accedés a la config en vez de a <code>process.env</code>; en TypeScript directamente entrás por la variable del JSON de configuración.</li>
+<li><strong>En el sistema operativo a través del deployment.</strong> Así se configuran los deployments: en Heroku vas al apartado de <em>config variables</em> y cargás todo ahí —el GitHub username, la contraseña, lo que necesites— y después la aplicación accede.</li>
+<li><strong>Variables del sistema operativo directamente.</strong> En Linux podés hacer <code>Jose=55</code> y después imprimir <code>$Jose</code> por consola: la variable quedó guardada, y de ahí en adelante cualquier lugar que llame a <code>$Jose</code> la encuentra.</li>
+</ol>
+<p>Lo que hacen Heroku o Lens al configurar esto es exactamente lo mismo que la cuarta forma: por debajo escriben variables en el sistema operativo. Si usás Kubernetes directamente, vas a encontrar un apartado con el nombre de la env var y abajo el valor, donde podés cambiar la contraseña o ajustar cada cosa que quieras configurar. Todo depende del proyecto que estés manejando: por eso estas decisiones de seguridad varían de proyecto en proyecto.</p>
+<h2 id="configuracion-para-testing-y-para-la-aplicacion">Configuración para testing y para la aplicación</h2>
+<p>No es la misma configuración la que necesitás para testing que la que necesitás para la aplicación. Una aplicación con unit testing e integration testing tiene que tener dos configuraciones separadas. Esto no es un capricho: es lo que evita que un test te borre datos de producción.</p>
+<p>Empezá por la config de development. Ahí definís, por ejemplo, el <em>debug mode</em>: en falso para producción, en true para testing y development. Y definís también una <em>database URL</em> para la aplicación y una <em>testing database URL</em> distinta para los tests. De esa forma te asegurás de que nunca, por accidente, termines usando para testing la base de datos de la aplicación.</p>
+<p>¿Por qué es tan importante separarlas? Si estás testeando bien, cada test tiene que ser completamente independiente del otro, y eso significa borrar toda la base test a test. Si usás la misma base para todo, cada vez que corrés los tests vas a terminar borrando la base de la aplicación. No es un escenario teórico: pasa cuando se hacen mal las cosas.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Hay gente que, en vez de separar bases, usa una tabla para testing y otra para la aplicación dentro de la misma base. No te lo recomiendo: lo ideal es tener una base para testing y otra para la aplicación, y listo.</p>
+</blockquote>
+<p>Una duda razonable es si hace falta levantar una nueva instancia de base de datos para cada test de integración. No hace falta. Para manejar lo que tiene que ver con la base de datos en testing tenés tres alternativas.</p>
+<h3 id="tres-alternativas-para-manejar-la-base-de-datos-en-testing">Tres alternativas para manejar la base de datos en testing</h3>
+<p>La primera, y la ideal, son las <strong>in-memory DBs</strong>. Creás una base de datos en memoria para cada test, así cada test tiene la suya completamente. Lleva mucho trabajo y no se suele hacer casi nunca. Tiene dos problemas: a veces es poco realista, porque en la in-memory database anda bien y después en una base de verdad anda mal o tiene comportamientos que no esperabas. Lo bueno es que es bien paralelizable: podés correr todos los tests al mismo tiempo sin problema.</p>
+<p>La segunda es la <strong>shared local DB</strong>, la que se suele hacer: es muy realista y poco paralelizable. Tenés una base de datos local, generalmente levantada en Docker, y corrés los tests sobre esa base. Test a test borrás la información de las tablas, pero no matás la base completa ni levantás una desde cero —eso sería muy pesado—: las tablas quedan vacías y la base sigue activa.</p>
+<p>La tercera es <strong>moquear la base de datos</strong>. Como en la primera, es poco realista —moqueando casi todo anda bien siempre— y muy paralelizable, porque no compartís ningún recurso. La forma 1 y la forma 3 son las más rápidas, pero las menos realistas: si hay un problema con la base de datos, algún tipo de dato que no se puede guardar o que se está guardando distinto de lo esperado, en esas dos no te vas a enterar nunca.</p>
+<p>La forma 2 es lo más parecido a la realidad, pero tiene un costo: tenés que correr los tests de a uno. Si un test está escribiendo y otro está borrando la misma base, se arma un lío y los tests empiezan a andar mal. Por eso, cuando elegís esta opción, la más habitual, corrés los tests de uno en uno. Es más lento, pero más realista. Y acá aplicás la regla de siempre: en el testing se moquea todo menos la base de datos; en las formas 1 y 3 la estás moqueando también.</p>
+<p>Más allá de todo, el beneficio de usar una config es que podés acceder directamente a la config en lugar de acceder directamente a la variable de entorno. No hay mucho más beneficio que ese, pero alcanza para justificar mantener la configuración separada por ambiente: según qué estés haciendo, la aplicación va a terminar tomando una u otra variable.</p>
+<h2 id="prohibita-en-vivo-env-y-variables-de-entorno">Prohibita en vivo: .env y variables de entorno</h2>
+<p>El problema aparece cuando la aplicación necesita la URL de la base, el puerto del backend, la URL de un microservicio o una API key. Si esos valores viven dentro del código, se repiten en cada archivo, se mezclan entre ambientes y terminan versionados. En Prohibita la configuración se centraliza en un archivo <code>.env</code> que no se versiona; el código versionado solo pide variables de entorno. Así, cambiar a qué base te conectás o qué API key usa el servicio de facturación no obliga a tocar la lógica ni a subir secretos al repositorio.</p>
+<h3 id="el-archivo-que-queda-fuera-de-git">El archivo que queda fuera de Git</h3>
+<p>Cuando el <code>.env</code> aparece en gris en el editor, está ignorado por Git: no se versiona. Ahí configurás los valores que antes estaban dispersos: la <code>database URL</code>, el <code>database name</code>, el <code>database port</code>, el <code>database username</code>, el <code>database password</code>, el puerto del backend —por ejemplo <code>4040</code>—, la <code>URL microservicio facturación</code> —por ejemplo <code>localhost:9091</code>— y la <code>API key microservicio de facturación</code>. Esa es toda la configuración de las cosas: a qué base te conectás, cuáles son las URL de los endpoints de los microservicios desplegados y cuáles son las API keys de cada uno. Lo que se versiona es el código; lo que no se versiona es este archivo.</p>
+<pre><code class="language-bash"># .env (no versionado)
+DATABASE_URL=localhost:9090
+DATABASE_NAME=prohibita
+DATABASE_PORT=&lt;puerto&gt;
+DATABASE_USERNAME=&lt;usuario&gt;
+DATABASE_PASSWORD=&lt;password&gt;
+BACKEND_PORT=4040
+BILLING_SERVICE_URL=http://localhost:9091
+BILLING_SERVICE_API_KEY=&lt;api_key_secreta&gt;
+ENV=dev
+</code></pre>
+<p>El <code>.env</code> simula lo que en el sistema operativo serían variables de entorno. Podrías cargarlas por consola, una por una, pero no es escalable y además las nubes y Kubernetes ya te dan medios para hacer esa tarea sin tanta manipulación manual. Por eso el archivo local es la forma cómoda de trabajar, y en producción se resuelve con la infraestructura.</p>
+<h3 id="del-env-al-codigo">Del <code>.env</code> al código</h3>
+<p>En el código importás la librería <code>dotenv</code> y cargás el archivo. El import trae la funcionalidad de la librería, no va a buscar valores por su cuenta: los valores están en el <code>.env</code>. Después, cuando la aplicación necesita la <code>database URL</code>, no la escribe de nuevo; la lee como variable de entorno. Todas las partes que acceden a la base o a un microservicio usan esa misma configuración centralizada.</p>
+<pre><code class="language-python">import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+database_url = os.getenv(&quot;DATABASE_URL&quot;)
+billing_api_key = os.getenv(&quot;BILLING_SERVICE_API_KEY&quot;)
+</code></pre>
+<h3 id="testing-y-servidores">Testing y servidores</h3>
+<p>Si tenés testing, necesitás una base distinta de la original: por ejemplo, una <code>testing database URL localhost:9092</code>. Podés manejarlo con dos variables separadas o, mejor, con una variable <code>ENV</code> que valga <code>dev</code> en la aplicación. Después preguntás si estás en <code>dev</code> o corriendo tests; si estás en tests, cargás las variables del <code>.env.testing</code>, y si estás en la aplicación, las del <code>.env</code>. Así no mezclás datos de prueba con datos reales y sabés qué configuración levantar según el ambiente. Localmente, la forma fácil es el <code>.env</code> o una librería de configuración que abstraiga un poco más.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El <code>.env</code> es para local. En el servidor no creás ese archivo por SSH: primero porque no está versionado en Git y segundo porque la configuración se maneja a través de la nube o de Kubernetes. Si lo subís al repositorio, estás filtrando credenciales.</p>
+</blockquote>
+<h2 id="env-testing-ternario-de-python-y-os-getenv">.env.testing, ternario de Python y os.getenv</h2>
+<p>Ya tenés el <code>.env</code> de desarrollo andando. El problema aparece cuando querés correr lo mismo contra una base de testing: no querés tocar el archivo de desarrollo cada vez, ni tampoco duplicar el código. La solución es un archivito más, <code>.env.testing</code>, con el mismo formato pero otros valores: la base de datos testing, el usuario testing, el microservicio apuntando a otro lado. Todo lo que en el <code>.env</code> común era <code>my user</code> y <code>localhost:9090</code>, acá pasa a ser la versión de test.</p>
+<p>Este archivo sí se puede versionar. Las variables de entorno que <strong>definitivamente</strong> no se versionan son las de desarrollo, las de QA y las de producción; las de testing suelen usar cosas locales y no molestan tanto. Igual, la regla fina es otra: el <code>.env</code> es un recurso para cuando no estás en un servidor que ya tiene las variables configuradas. Si el sistema operativo te las da, no necesitás archivo.</p>
+<h3 id="el-ternario-de-python">El ternario de Python</h3>
+<p>Para elegir entre un archivo y otro hace falta una condición en una sola línea, y acá Python rompe el molde respecto de JavaScript. En JavaScript escribís condición, valor verdadero, valor falso, en ese orden. En Python el orden es al revés: primero el valor que querés si se cumple la condición, después el <code>if</code> con la condición, y después el <code>else</code> con el valor alternativo.</p>
+<pre><code class="language-python">&quot;.env.testing&quot; if modo == &quot;testing&quot; else &quot;.env&quot;
+</code></pre>
+<p>Se lee como una frase en castellano: usá este archivo si el modo es testing, si no usá este otro. Es raro la primera vez que lo ves, pero una vez que lo internalizás es más legible que la versión de JavaScript.</p>
+<h3 id="leer-variables-del-sistema-operativo-con-os">Leer variables del sistema operativo con <code>os</code></h3>
+<p>Hay un caso que el <code>.env</code> no cubre: el servidor. Ahí las variables ya están cargadas por el entorno y no tiene sentido pasar por <code>dotenv</code>. Para acceder directo al sistema operativo desde Python usás <code>os</code>, la librería estándar de interacción con el sistema, y en particular <code>os.getenv</code>, que recibe el nombre de la variable y te devuelve su valor.</p>
+<pre><code class="language-python">os.getenv(&quot;envMode&quot;)
+</code></pre>
+<p>Eso es exactamente lo mismo que hacía <code>dotenv</code>, pero leyendo del entorno real. Si la variable no existe en tu máquina, <code>os.getenv</code> devuelve <code>None</code>, el equivalente al <code>null</code> o al <code>undefined</code> de otros lenguajes. Ese <code>None</code> es la señal que usás para distinguir servidor de local.</p>
+<h3 id="los-tres-casos">Los tres casos</h3>
+<p>La lógica completa tiene dos niveles. Primero preguntás si <code>envMode</code> está definida en el sistema operativo. Si está definida, estás en un servidor y tomás todo de ahí, sin archivos. Si no está definida, estás corriendo localmente, así que levantás el <code>.env</code> y dentro de ese nivel elegís entre <code>.env.testing</code> y <code>.env</code> según el modo.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El orden importa y es fácil escribirlo al revés. La condición que decide si usar el sistema operativo es &quot;la variable está definida&quot;, no &quot;la variable vale testing&quot;. Si invertís esa comparación, en el servidor terminás leyendo un archivo local que no existe.</p>
+</blockquote>
+<p>Para probarlo por consola alcanza con imprimir el valor que sale de la configuración. Corriendo <code>python probita.py</code> sin nada más, <code>envMode</code> no existe y <code>os.getenv</code> devuelve <code>None</code>, así que el código cae en la rama local y levanta el <code>.env</code> de testing: por eso imprime el puerto <code>9092</code>. Si querés simular el servidor, le pasás la variable por delante del comando y el proceso la ve definida al arrancar:</p>
+<pre><code class="language-bash">envMode=produccion python probita.py
+</code></pre>
+<p>Ahí entra por la primera rama y busca la variable de base de datos en el sistema operativo, que tampoco configuraste, así que devuelve <code>None</code>. Si además se la pasás completa, con <code>localhost:9091</code>, funciona y te devuelve ese valor. Así quedan cubiertos los tres escenarios: servidor con todo definido, local en testing y local en modo aplicación (este último te trae el <code>localhost:9090</code> del <code>.env</code> común).</p>
+<table>
+<thead>
+<tr>
+<th>Situación</th>
+<th><code>envMode</code> en el SO</th>
+<th>Qué usa</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Servidor</td>
+<td>definida</td>
+<td>Variables del sistema operativo</td>
+<td><code>localhost:9091</code></td>
+</tr>
+<tr>
+<td>Local, modo aplicación</td>
+<td><code>None</code></td>
+<td><code>.env</code></td>
+<td><code>localhost:9090</code></td>
+</tr>
+<tr>
+<td>Local, modo testing</td>
+<td><code>None</code></td>
+<td><code>.env.testing</code></td>
+<td><code>localhost:9092</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="la-correccion-que-decide-cada-variable">La corrección: qué decide cada variable</h3>
+<p>Hay un detalle que conviene ajustar. No conviene que el ternario pregunte &quot;¿es testing o no es testing?&quot;, porque eso deja el modo aplicación como el caso por defecto y mezcla dos decisiones distintas. Lo correcto es separar: el primer chequeo es si <code>envMode</code> está definida, y eso solo decide entre sistema operativo y archivo. El segundo chequeo, ya dentro del caso local, compara el valor del modo para elegir el archivo.</p>
+<p>Con esa estructura, si corrés localmente en modo aplicación caés en el <code>9090</code>, y si corrés localmente en testing caés en el <code>9092</code>. En ambos casos estás en tu máquina y en ambos <code>envMode</code> llega por fuera del código, como cualquier otra variable de entorno. Esa variable de modo también debería venir por <em>env var</em> y no estar hardcodeada, porque es justamente lo que cambia entre una ejecución y otra.</p>
+<h2 id="api-key-y-tokens-ambientes-y-accesos">API key y tokens, ambientes y accesos</h2>
+<p>Apenas se nombran las dos cosas aparece la duda: ¿una API key es una especie de token? Son parecidas en la superficie —las dos son un string que viaja en un header y habilita el paso— pero resuelven problemas distintos. El <strong>token</strong> autentica al usuario: lleva información del usuario, su vencimiento y todo lo necesario para verificar que quien hace el request es quien dice ser. La <strong>API key</strong>, en cambio, es estática y sirve para otra cosa: acredita que quien llama es un servicio autorizado. Confundirlas lleva a poner en el lugar equivocado la lógica de seguridad.</p>
+<p>La API key la maneja el propio framework. Todos los frameworks te permiten configurar una API key en el microservicio: lo que se le dice es que, cada vez que llegue un request, mire el header que se llama API key o <code>x-api-key</code> y verifique que coincida con el valor definido. Ese valor es una variable de entorno más, igual que cualquier otra configuración. Vas a tener, por ejemplo, <code>myTestingApiKey</code> para el entorno de testing y la API key del servidor de aplicación para el resto; y en el deployment de dev, en el de QA y en el de producción cada uno va a tener su propia variable de entorno con su propia API key. No hay nada más que eso.</p>
+<p>El orden de las validaciones explica por qué existen las dos cosas. Primero está la autenticación del usuario, que va con token: si el token es inválido, el API Gateway corta con un &quot;este token es inválido, no existe el usuario&quot; o lo que corresponda. Si ya pasaste esa línea, sos un usuario válido. Después viene la comunicación entre microservicios, porque un servicio le puede pedir algo a otro, y todas esas llamadas internas se hacen con API key. La razón es que no sean APIs abiertas: es cierto que no están expuestas a internet y que viven en una red interna, pero la API key es una capa de seguridad más. Solo te van a hacer requests los servicios que tengan guardada tu API key; si un servicio no la tiene, no puede llamarte.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Como todo, esto tiene pros y contras. Mezclar API keys entre ambientes traba las cosas: pasar de testing a un servicio de producción, o al revés, falla si no se respeta la key correcta. Es habitual configurar mal y terminar usando la key de testing en desarrollo, y obviamente anda mal. Pero esa dureza es justamente el beneficio: si te olvidaste y mandaste <code>localhost</code> o la key local a un deployment, el microservicio te va a responder &quot;¿qué es esto? Esta no es la API key válida&quot;, y no te va a dejar hacer nada. Te protege contra tu propia mala configuración.</p>
+</blockquote>
+<h3 id="ambientes-y-accesos">Ambientes y accesos</h3>
+<p>Hay un patrón muy habitual en las empresas: a los developers les dan acceso a ver las env vars de dev, de RC, de QA o de testing —según cómo le llame cada organización a ese ambiente—, pero no les dan acceso a las de producción. A producción no tenemos acceso, y si la empresa tiene sandbox, muchas veces tampoco. La cuestión es que va a haber ambientes a los que accedés y ambientes a los que no, y la configuración tiene que reflejar esa realidad.</p>
+<p>Sin API keys, esa separación se cae. Si un developer puede meterse en la red de producción, puede hacerle un request a cualquier microservicio desde cualquier índole, y eso no debería pasar: debería poder hacerlo solamente quien tenga la API key válida. Y esa key, en los ambientes altos, probablemente la tenga solo el líder de equipo. En los ambientes bajos la tiene cualquier developer; en los altos, únicamente gente autorizada.</p>
+<p>Ese esquema también sirve para reconstruir qué pasó cuando algo sale mal. Supongamos que en producción se crearon cuentas y se borró una cuenta que no se tendría que haber borrado. Uno ya sabe que un developer no pudo haber sido, porque el único con acceso a las API keys de producción era el Technical Leader. Ahí es donde está la responsabilidad. Por eso vale la pena tener en cuenta estas cuestiones de seguridad, y sobre todo diferenciar la configuración de testing de la de la aplicación.</p>
+<h2 id="nunca-hardcodear-urls-ni-configuracion">Nunca hardcodear URLs ni configuración</h2>
+<p>Si estás escribiendo un <code>get</code>, un <code>post</code> o cualquier request y la URL a la que le vas a pegar aparece como un string literal dentro del código, eso está mal. No importa si es una API externa, un microservicio interno o un endpoint de terceros: la base de esa URL tiene que venir por variable de entorno. La configuración no se hardcodea; se cambia por configuración, no editando el código.</p>
+<p>El ejemplo clásico es un cliente de Etherscan. Fijate que la primera parte de la URL —el dominio— va como env var. Después, el cliente arma el request con esa base. ¿Qué ganás con eso? Que si estás probando localmente podés apuntar a la URL real de la API externa o a cualquier otra. Y si estás levantando dos microservicios en tu máquina, le ponés la URL de <code>localhost</code> en la env var y los conectás entre sí sin tocar una línea de la aplicación. No tenés que modificar el código para que deje de conectarse a un lado y se conecte al otro: cambiás la variable y listo.</p>
+<p>El beneficio es concreto: cambiás la env var, reiniciás el servidor y ya está. No hay pull request, no hay commit, no hay que volver a desplegar código. Por eso la regla es simple: nada que sea configuración tiene que estar hardcodeado. La única excepción possible es algo que sepas con certeza absoluta que nunca va a cambiar, como un timeout máximo de 10 segundos fijado por una regla de negocio inamovible. Pero incluso ahí, no cuesta nada poner una env var.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No tomes la excepción como regla. La mayoría de las cosas que parecen “nunca van a cambiar” sí cambian, y cuando eso pasa vas a tener que meter un commit para modificar un valor que debería haber sido configurable desde el principio. Si dudás, poné la env var.</p>
+</blockquote>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>La autenticación con token valida al usuario; la API key protege la comunicación entre microservicios.</li>
+<li>El token lo valida el API Gateway; la API key se manda por header y si no coincide debe fallar con 403.</li>
+<li>Cada ambiente debe tener su propia API key y configuración: dev, QA y producción no comparten credenciales.</li>
+<li>Credenciales, URLs, usuarios, contraseñas y puertos van en variables de entorno, nunca hardcodeados ni versionados.</li>
+<li>El archivo .env no se versiona, debe estar en .gitignore, y las variables se obtienen de forma segura desde la nube, Kubernetes o un compañero.</li>
+<li>La configuración de testing debe estar separada de la de aplicación para no borrar por accidente la base de datos real.</li>
+<li>En testing hay tres alternativas para la base de datos: in-memory, shared local DB o mockearla; la shared local es la más realista pero poco paralelizable.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Cuál es la diferencia entre autenticación de usuario y API key entre microservicios?</li>
+<li>¿Quién valida el token del usuario y qué ocurre si el token no es válido?</li>
+<li>¿Qué es el robo de sesión y qué suele pasar con los tokens cuando el usuario cambia la contraseña?</li>
+<li>¿Qué es spear hacking y en qué se diferencia de un ataque masivo?</li>
+<li>¿Qué tipos de datos nunca deben ir hardcodeados ni versionados en Git?</li>
+<li>¿Qué archivo local se usa para simular variables de entorno y qué debe agregarse en .gitignore?</li>
+<li>¿Cómo se pueden obtener las variables de entorno si clonás un proyecto y no las tenés?</li>
+<li>¿Por qué conviene separar la configuración de testing de la configuración de la aplicación?</li>
+<li>¿Cuáles son las tres alternativas para manejar la base de datos en testing y cuál es la más realista?</li>
+<li>¿Qué se debe hacer si cambia la URL de una API externa o de un microservicio?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="18-18-comunicacion-sincronica-y-asincronica.html"><small>← clase 18</small>Comunicación asíncrona versus síncrona: Kafka, HTTP y criterio de elección</a>
+      
+      
+        <a href="20-20-cqrs-arquitectura-etl.html"><small>clase 20 →</small>CQRS, ETL y buenas prácticas: arquitecturas orientadas a datos</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

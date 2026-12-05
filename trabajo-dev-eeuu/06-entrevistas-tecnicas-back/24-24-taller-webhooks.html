@@ -1,0 +1,516 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Webhooks: que el proveedor te avise cuando hay novedades · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>06 · Entrevistas técnicas: back</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 24 de 24</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>06 · Entrevistas técnicas: back</b>
+      clase 24 de 24
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#webhooks-que-el-proveedor-te-avise-cuando-hay-novedades-2" data-toc-target="webhooks-que-el-proveedor-te-avise-cuando-hay-novedades-2">
+          Webhooks: que el proveedor te avise cuando hay novedades
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-solucion-vieja-preguntar-cada-tanto" data-toc-target="la-solucion-vieja-preguntar-cada-tanto">
+          La solución vieja: preguntar cada tanto
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-microondas" data-toc-target="el-microondas">
+          El microondas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-webhook" data-toc-target="el-webhook">
+          El webhook
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#el-ida-y-vuelta-registrar-el-endpoint-y-confirmar-que-procesaste" data-toc-target="el-ida-y-vuelta-registrar-el-endpoint-y-confirmar-que-procesaste">
+          El ida y vuelta: registrar el endpoint y confirmar que procesaste
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#armar-la-api-proveedora-en-python-con-flask-y-swagger" data-toc-target="armar-la-api-proveedora-en-python-con-flask-y-swagger">
+          Armar la API proveedora en Python con Flask y Swagger
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#virtualenv-y-dependencias" data-toc-target="virtualenv-y-dependencias">
+          Virtualenv y dependencias
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#revisar-la-api-de-flask" data-toc-target="revisar-la-api-de-flask">
+          Revisar la API de Flask
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#agregar-swagger-a-la-api" data-toc-target="agregar-swagger-a-la-api">
+          Agregar Swagger a la API
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#registrar-un-webhook" data-toc-target="registrar-un-webhook">
+          Registrar un webhook
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#del-lado-consumidor-endpoint-de-webhooks-en-nest-y-migracion" data-toc-target="del-lado-consumidor-endpoint-de-webhooks-en-nest-y-migracion">
+          Del lado consumidor: endpoint de webhooks en Nest y migración
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-modulo-de-webhook-en-nest" data-toc-target="el-modulo-de-webhook-en-nest">
+          El módulo de webhook en Nest
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-swagger-y-los-endpoints" data-toc-target="el-swagger-y-los-endpoints">
+          El Swagger y los endpoints
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-migracion" data-toc-target="la-migracion">
+          La migración
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#adaptarse-al-contrato-del-proveedor-y-probar-de-punta-a-punta" data-toc-target="adaptarse-al-contrato-del-proveedor-y-probar-de-punta-a-punta">
+          Adaptarse al contrato del proveedor y probar de punta a punta
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#disparar-el-primer-update-y-leer-el-error" data-toc-target="disparar-el-primer-update-y-leer-el-error">
+          Disparar el primer update y leer el error
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#leer-que-espera-el-receptor-antes-de-mandar" data-toc-target="leer-que-espera-el-receptor-antes-de-mandar">
+          Leer qué espera el receptor antes de mandar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-proveedor-define-el-formato-de-la-novedad" data-toc-target="el-proveedor-define-el-formato-de-la-novedad">
+          El proveedor define el formato de la novedad
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-recorrido-completo-paso-a-paso" data-toc-target="el-recorrido-completo-paso-a-paso">
+          El recorrido completo, paso a paso
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#confirmar-que-la-novedad-quedo-guardada" data-toc-target="confirmar-que-la-novedad-quedo-guardada">
+          Confirmar que la novedad quedó guardada
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#webhooks-para-cosas-asincronicas-pending-kyc-mail-y-depositos" data-toc-target="webhooks-para-cosas-asincronicas-pending-kyc-mail-y-depositos">
+          Webhooks para cosas asincrónicas: pending, KYC, mail y depósitos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#operaciones-con-estado-de-pending-a-aprobado-o-denegado" data-toc-target="operaciones-con-estado-de-pending-a-aprobado-o-denegado">
+          Operaciones con estado: de pending a aprobado o denegado
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#verificacion-manual-cuando-hay-una-persona-en-el-medio" data-toc-target="verificacion-manual-cuando-hay-una-persona-en-el-medio">
+          Verificación manual: cuando hay una persona en el medio
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#un-ejemplo-de-creacion-pura-depositos-bancarios" data-toc-target="un-ejemplo-de-creacion-pura-depositos-bancarios">
+          Un ejemplo de creación pura: depósitos bancarios
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#polling-webhooks-y-websockets-cuando-usar-cada-uno" data-toc-target="polling-webhooks-y-websockets-cuando-usar-cada-uno">
+          Polling, webhooks y WebSockets: cuándo usar cada uno
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#polling-preguntar-cada-tanto" data-toc-target="polling-preguntar-cada-tanto">
+          Polling: preguntar cada tanto
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#webhooks-el-endpoint-que-recibe-el-aviso" data-toc-target="webhooks-el-endpoint-que-recibe-el-aviso">
+          Webhooks: el endpoint que recibe el aviso
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#websockets-la-conexion-que-queda-abierta" data-toc-target="websockets-la-conexion-que-queda-abierta">
+          WebSockets: la conexión que queda abierta
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#como-elegir" data-toc-target="como-elegir">
+          Cómo elegir
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#novedades-desde-el-front-polling-long-polling-sse-y-push" data-toc-target="novedades-desde-el-front-polling-long-polling-sse-y-push">
+          Novedades desde el front: polling, long polling, SSE y push
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#polling-preguntar-a-mano" data-toc-target="polling-preguntar-a-mano">
+          Polling: preguntar a mano
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#long-polling-escalonar-los-intentos" data-toc-target="long-polling-escalonar-los-intentos">
+          Long polling: escalonar los intentos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#server-sent-events-el-backend-empuja-por-http" data-toc-target="server-sent-events-el-backend-empuja-por-http">
+          Server-sent events: el backend empuja por HTTP
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#push-notifications-el-service-worker" data-toc-target="push-notifications-el-service-worker">
+          Push notifications: el service worker
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#sacar-el-ejemplo-del-take-home-challenge-y-dejarlo-en-una-branch" data-toc-target="sacar-el-ejemplo-del-take-home-challenge-y-dejarlo-en-una-branch">
+          Sacar el ejemplo del take home challenge y dejarlo en una branch
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 06 · Entrevistas técnicas: back · 32 min de lectura</p>
+      <h1>Webhooks: que el proveedor te avise cuando hay novedades</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Entender qué es un webhook y cuándo conviene usarlo en lugar de polling o WebSockets.
+Reconocer la secuencia de registro, notificación, procesamiento y confirmación con reintentos.
+Ver cómo se implementa un endpoint consumidor en Nest y una API proveedora didáctica en Flask.
+Identificar casos asincrónicos típicos, como pagos pendientes, KYC, verificación de mail y depósitos.
+Distinguir webhooks de alternativas del frontend como long polling, server-sent events y push notifications.</p>
+<hr />
+<h2 id="webhooks-que-el-proveedor-te-avise-cuando-hay-novedades-2">Webhooks: que el proveedor te avise cuando hay novedades</h2>
+<p>Cuando tu backend le pide algo a una API externa, muchas veces la respuesta no llega en el mismo momento. El proveedor acepta el pedido, te devuelve un identificador y te dice que está trabajando; el resultado final viene después. Ahí aparece la pregunta que ordena toda esta sección: ¿cómo te enterás de que hay novedades? Hay tres mecanismos posibles. Uno es el <strong>polling</strong>, otro es el <strong>webhook</strong> y el tercero son los <strong>WebSockets</strong>, que consisten en mantener una conexión viva con el otro servicio, como si fuera un chat. Los WebSockets quedan fuera de lo que vas a ver acá; las otras dos son las que importan.</p>
+<h3 id="la-solucion-vieja-preguntar-cada-tanto">La solución vieja: preguntar cada tanto</h3>
+<p>Pensá en un caso concreto: tu backend quiere cobrarle a un cliente con tarjeta de crédito y para eso usa una API externa de un proveedor que se encarga de ese cobro. Tu backend manda el <em>request</em> y la API te devuelve un ID de operación, el número que identifica ese cobro, junto con el estado <strong>pending</strong>. Eso significa que la operación ya se creó, pero todavía no se sabe si el banco la aprueba o la rechaza: está en tratativa, sin resolución. Vos, desde tu backend, necesitás saber en qué termina.</p>
+<p>La forma más antigua de resolverlo es el polling: tener un procesito que, cada cierto tiempo —típicamente cada 5 minutos, o cada hora, eso hay que revisarlo según el caso—, le pregunte novedades a la API. Ese procesito se armaba con un <strong>cronjob</strong>, y ahí hay una diferencia importante que conviene tener clara. El backend normalmente se dispara porque alguien le pega a un <strong>endpoint</strong>: sin request HTTP no pasa nada. El cronjob es la excepción, porque su disparador no es un request sino el tiempo. Cuando pasan cinco minutos hace algo, cuando vuelven a pasar cinco minutos lo vuelve a hacer.</p>
+<p>Con ese cronjob, tu backend hace un GET a la API pidiendo novedades y la API le responde: «¿Te acordás de esa operación que quedó en pending? Ya está». En la jerga financiera ese estado final se llama <strong>settled</strong>, que es cuando el dinero ya se acreditó. Con esa respuesta actualizás tu base de datos: la operación que tenías en pending ahora está settled. Y listo.</p>
+<h3 id="el-microondas">El microondas</h3>
+<p>El polling funciona, pero es poco eficiente. Para verlo, pensá cómo calentás la comida en el microondas. ¿Te quedás mirándolo cada segundo a ver si ya está? Lo ponés, te vas a hacer otra cosa y cuando suena la chicharra sabés que terminó; recién ahí volvés a buscarlo. Nadie se queda vigilando el microondas, salvo que sea un asesino serial. El polling es exactamente eso: mirar el microondas una y otra vez, y casi siempre encontrarlo todavía calentando.</p>
+<p>Ese mismo mecanismo del microondas es el que se aplica con webhooks. Si no querés estar todo el tiempo yendo a fijarte si hay novedades, y solo querés ir cuando ya sabés que las hay, para eso existen.</p>
+<h3 id="el-webhook">El webhook</h3>
+<p>Un <strong>webhook</strong> es un mecanismo que te provee otra API externa para informarte de novedades. Vos le decís al proveedor: «Mirá, te voy a disponibilizar un endpoint para que me envíes las novedades cuando las tengas». Y te sacás de encima la tarea de preguntar cada X cantidad de tiempo. Cuando hay algo nuevo, la API te avisa por ese canal y vos procesás lo que llega; para volver al microondas, le dijiste que te informe por el canal auditivo y seguís con otra cosa hasta que suena la alarma.</p>
+<p>Es lo mismo que pasa con la curso. Yo no les pregunto todos los días «¿hay novedades?, ¿hay novedades?». Cuando ustedes tienen algo para contarme, me hablan por WhatsApp o lo traen a la sesión de los jueves, y ahí me entero y les digo qué hay que hacer. Eso es un webhook: un acuerdo de que el otro lado avisa cuando corresponde.</p>
+<p>La diferencia entre polling y webhook no es de estilo, es de recursos. Con polling te evitás... bueno, no te evitás nada: te comés el cronjob y todos los requestings que hagas, la mayoría de las veces para recibir la misma respuesta de siempre, que todavía no hay nada. Con webhooks, en cambio, solo hay tráfico cuando efectivamente hay una novedad, y eso lo vuelve mucho más eficiente.</p>
+<h2 id="el-ida-y-vuelta-registrar-el-endpoint-y-confirmar-que-procesaste">El ida y vuelta: registrar el endpoint y confirmar que procesaste</h2>
+<p>¿Qué tiene que pasar para que el proveedor te avise cuando hay novedades y, al mismo tiempo, vos no te quedes con datos viejos? El ida y vuelta entre una API externa y tu backend se entiende mejor como un diagrama de secuencia entre dos sistemas. Del lado tuyo, el consumidor, creás un <strong>endpoint de updates</strong> de tipo POST: es la dirección donde la API proveedora va a postear las novedades. Una vez que existe ese endpoint, le avisás a la API externa que querés que te registre; a ese endpoint de registro se lo suele llamar <strong>register</strong>. Le estás diciendo “cuando tengas algo para informarme, mandalo ahí”, y la API te contesta que ya registró el endpoint y que va a mandarte las novedades a esa dirección.</p>
+<p>A partir de ese momento, cuando la API tenga novedades, en lugar de que vos tengas que preguntarle, te va a informar de forma proactiva: te va a postear en <code>updates</code>. No todas las APIs mandan igual. Algunas te informan uno a uno: por ejemplo, si hay updates de una transacción, te mandan un update, después otro, después otro. Otras juntan todos los updates y te los mandan juntos. Generalmente existen las dos variantes. En cualquier caso, la API te está mandando la información y vos tenés que hacer algo con ella.</p>
+<p>Un webhook es, en el fondo, una implementación del patrón <strong>observer</strong> a nivel de arquitectura, no solo de código: en lugar de estar preguntando todo el tiempo, te quedás a la espera de novedades. Esa es la razón por la que el flujo no termina cuando recibís el POST. Cuando te llega la novedad, lo único que tenés que hacer es contestarle a la API algo tan simple como “perfecto, me llegaron tus novedades y las pude procesar”. Esa respuesta es la confirmación de que el mensaje llegó y se procesó bien.</p>
+<p>¿Por qué es tan importante esa respuesta? Porque, si no le confirmás que pudiste procesar bien las novedades, la API asume que quizás a vos no te llegó la novedad, que no la pudiste procesar o que perdiste el mensaje. Entonces te lo va a seguir mandando, porque el riesgo que corre es que te quedes desactualizado. Pensá en un caso concreto: vos tenés un registro en estado pending y la API te manda una novedad de que ahora pasó a Settle. Si no la pudiste procesar porque tu backend estaba caído, tenía un error o estaba recibiendo demasiados requests, te estás perdiendo información. Tu base de datos queda desactualizada, y eso es justamente lo que querés evitar.</p>
+<p>Por eso las APIs suelen tener un <strong>protocolo de reintento</strong> para cuando no contestaste que pudiste procesar correctamente las novedades. Si ya les confirmaste que las procesaste, la API asume que esa novedad quedó resuelta y no te la vuelve a mandar. Así es como mantenés actualizada tu base de datos con las novedades de una API externa. Lo mismo puede aplicarse a un microservicio, aunque es bastante raro implementar webhooks entre microservicios; lo habitual es que el proveedor sea una API externa.</p>
+<h2 id="armar-la-api-proveedora-en-python-con-flask-y-swagger">Armar la API proveedora en Python con Flask y Swagger</h2>
+<p>Para probar un webhook de punta a punta necesitás las dos puntas: el consumidor que recibe y el proveedor que avisa. La API proveedora es la que registra el endpoint del consumidor y después dispara novedades. Podrías usar una API existente, pero para practicar sin pagar un servicio de terceros conviene levantar un servidor propio. Flask alcanza para eso: es un microframework, comparable a Express frente a Nest o a Micronaut frente a Spring Boot; no necesitás un framework grande para exponer unos pocos endpoints. La API tiene un POST para registrar el webhook, un GET para consultarlo, un DELETE para borrarlo y un endpoint para disparar eventos manualmente con un payload custom. <strong>Swagger</strong> suma una interfaz visual para probar todo sin escribir comandos a mano. Esta parte rara vez te va a tocar en un trabajo real —lo habitual es suscribirte al webhook de otro proveedor—, pero tener el servidor propio te deja experimentar el ida y vuelta completo.</p>
+<h3 id="virtualenv-y-dependencias">Virtualenv y dependencias</h3>
+<p>Antes de correr la API, el proyecto Python necesita un <strong>virtualenv</strong>. Un virtualenv encapsula la versión de Python, las librerías y las dependencias para no instalarlas globalmente en tu máquina. Lo creás, lo activás con <code>source</code> y recién ahí instalás los requirements. El orden importa: si ejecutás <code>pip -r requirements.txt</code> sin activar el entorno, el comando falla o termina instalando donde no querés. La secuencia correcta es hacer el <code>source</code> del virtualenv y después instalar con <code>pip -r requirements.txt</code>, que baja todas las dependencias del proyecto.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El error típico es acordarse del <code>pip -r requirements.txt</code> y olvidarse del <code>source</code> previo. Si el comando falla, revisá primero si el entorno está activado.</p>
+</blockquote>
+<p>El proyecto también trae un script para correr la API desde el virtualenv. Está bien tenerlo: es exactamente lo que harías a mano para no depender de la activación manual en cada terminal.</p>
+<h3 id="revisar-la-api-de-flask">Revisar la API de Flask</h3>
+<p>Una vez instaladas las dependencias, corrés la aplicación y revisás qué generó. La API está armada con Flask y tiene <code>threading</code> habilitado, que es la base de paralelismo y concurrencia; para este caso probablemente no hacía falta, pero no molesta. El endpoint principal es un POST llamado <code>webhooks</code>: recibe en <code>request.JSON</code> la URL y nada más, y registra el webhook que le mandás. También hay un GET para traer el webhook registrado y un DELETE para borrarlo, por si querés cambiarlo o modificarlo.</p>
+<p>Además, la API incluye un endpoint para <strong>disparar webhooks manualmente con un payload custom</strong>. Eso es lo que realmente necesitás para probar: en vez de esperar a que ocurra un evento real, lo forzás desde Swagger y verificás que del otro lado llegue bien. También aparece un listado de eventos de webhook, con filtrado opcional (<code>List Webhook Events</code>, <code>Optional Filtering</code>). Es bastante más completo de lo que hace falta para el ejercicio, pero sirve para entender el contrato.</p>
+<h3 id="agregar-swagger-a-la-api">Agregar Swagger a la API</h3>
+<p>¿Cómo probás los endpoints sin escribir comandos a mano? Swagger es una interfaz visual para explorar y ejecutar los endpoints. Pedís agregarlo con algo tan simple como “Can you add Swagger to this API?” y el proyecto instala las dependencias correspondientes. Como ya estaban instaladas, no hay que hacer nada extra. La ruta de acceso es <code>/Swagger</code>; puede aparecer una doble barra en la URL, un detalle raro pero que no impide usar la interfaz.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si la API no arranca porque el puerto ya está ocupado, cambiá el puerto o liberá el que está en uso. No es un problema de Flask ni de Swagger: es otro proceso escuchando en el mismo lugar.</p>
+</blockquote>
+<p>Con Swagger abierto ves el POST para registrar webhooks, el GET para listarlos, el DELETE para borrar y el endpoint de trigger manual. Ahí podés cargar la URL del consumidor y ejecutar cada operación sin escribir comandos.</p>
+<h3 id="registrar-un-webhook">Registrar un webhook</h3>
+<p>Para registrar un webhook necesitás la URL de destino. En el ejemplo se usa el backend Node que representa al consumidor: hay que levantarlo con <code>npm start</code> y, antes, correr el container de la base de datos. Si Node da error, es un clásico: hay que cambiar la versión de Node. Una vez que el backend responde, la URL de destino es <code>localhost/API</code>, donde están todos los endpoints del consumidor.</p>
+<p>Volvés a Swagger, abrís el GET y confirmás que no hay ningún webhook registrado: la lista viene vacía. Después usás el POST <code>webhooks</code> con esa URL y el proveedor queda con el registro hecho. A partir de ahí podés usar el trigger manual con un payload custom para disparar una novedad de prueba y comprobar que del lado consumidor llega correctamente. Ese disparo manual es la pieza que te permite iterar sin depender de eventos externos. Con el webhook registrado y el trigger funcionando, la API proveedora ya está lista para el ida y vuelta.</p>
+<h2 id="del-lado-consumidor-endpoint-de-webhooks-en-nest-y-migracion">Del lado consumidor: endpoint de webhooks en Nest y migración</h2>
+<p>La API proveedora en Python ya está armada. De acá en adelante el trabajo ocurre del otro lado, el que vas a hacer casi siempre: el <strong>consumidor</strong>. Salvo que estés construyendo la API de algún proveedor de servicios, vas a estar registrando un endpoint y recibiendo novedades, no emitiéndolas. Por eso conviene detenerse en cómo se arma ese endpoint y qué estructura de datos necesita del lado de tu backend.</p>
+<p>Cuando le pedís a la herramienta que genere la parte de recepción, lo que aparece es una carpeta <code>webhooks</code> y una <strong>entidad</strong> que se traduce en una tabla SQL llamada <code>webhook update</code>. Esa tabla tiene un ID, un <code>type</code>, un <code>source</code> que la herramienta inventó, un <code>payload</code> que es un JSON, un booleano que indica si la novedad se procesó o no, y un campo con el momento en que se envió el update. Eso es todo lo que se guarda: la novedad tal como llegó, más el estado de su procesamiento.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Esto no es lo que se hace habitualmente. En general no registrás el webhook crudo en la base: lo que hacés es usar la novedad para actualizar algo que ya tenés guardado, como el estado de un usuario o una operación. Acá se guarda directo a propósito, porque el foco está en el ida y vuelta. Tu backend registró un endpoint en el que va a recibir novedades, la otra API se las manda, vos las procesás y le avisás que las pudiste procesar bien. Qué hacés después con la información queda de tu lado: si con esa novedad tenés que actualizar, por ejemplo, el campo de estado de un usuario, vos sabés cómo hacerlo. Eso excede esta parte, que es la comunicación.</p>
+</blockquote>
+<h3 id="el-modulo-de-webhook-en-nest">El módulo de webhook en Nest</h3>
+<p>La estructura que genera es la misma de siempre: un módulo, un controller, un repository y un service, con todos sus métodos. La sintaxis es idéntica a la que usás para usuarios, solo que aplicada a webhooks, así que no hay nada nuevo que aprender en ese sentido.</p>
+<p>Lo que sí conviene aclarar es que, típicamente, no crearías un módulo aparte para webhooks. Si las novedades te sirven para actualizar usuarios, lo natural es crear un endpoint dentro de usuarios que las reciba, y listo. Acá se hace un módulo separado porque se está guardando el webhook directamente en su propia tabla.</p>
+<h3 id="el-swagger-y-los-endpoints">El Swagger y los endpoints</h3>
+<p>En el Swagger de tu API aparecen los endpoints nuevos. Uno de ellos es el de crear un webhook update, que recibe por <code>POST</code> una actualización de webhook. El nombre queda medio raro, pero la idea es esa: recibir novedades por un endpoint de <code>POST</code>. Con ese endpoint listo, lo que tenés que hacer es avisarle a la API externa: toda novedad que tengas me la mandás en <code>POST /webhooks</code>, y ahí la recibo. Y le especificás la forma que va a tener esa novedad.</p>
+<h3 id="la-migracion">La migración</h3>
+<p>Como el proyecto ya tiene migraciones, agregar una tabla nueva implica crear una migración. Las modificaciones de la base ya no pasan por el <code>synchronize</code>: ahora se hacen automáticamente con las migraciones. La herramienta detecta la entidad nueva y genera la migración que crea la tabla donde se almacenan los webhooks. La corrés y en la base aparece la tabla <code>webhook updates</code> con toda la información relativa a un webhook update.</p>
+<blockquote>
+<p><strong>Ojo con la herramienta.</strong> Cursor acelera muchísimo el trabajo, pero funciona porque vos ya sabés hacer las cosas. Si no sabés cómo se arma un módulo, una entidad o una migración, conviene hacerlo a mano primero. Reemplazar el conocimiento con la herramienta no es el camino.</p>
+</blockquote>
+<h2 id="adaptarse-al-contrato-del-proveedor-y-probar-de-punta-a-punta">Adaptarse al contrato del proveedor y probar de punta a punta</h2>
+<p>Ya tenés el endpoint registrado y el proveedor sabe a dónde mandar la novedad. La pregunta que sigue es distinta: cuando esa novedad llegue, ¿tu backend puede guardarla tal como viene? Casi nunca la respuesta es que sí a la primera. Lo que viaja es un JSON con la forma que decidió el proveedor, y del otro lado hay un <code>create</code> que espera campos concretos. La distancia entre esos dos formatos se recorre a golpes de error y de log, y es exactamente el trabajo que vas a terminar haciendo con Mercado Pago, con Stripe o con el banco que te toque integrar.</p>
+<h3 id="disparar-el-primer-update-y-leer-el-error">Disparar el primer update y leer el error</h3>
+<p>Para probar necesitás dos cosas corriendo a la vez: la API de Python, que hace de proveedor de servicios, y tu servicio consumidor. En la Python API registrás la URL de tu API —<code>localhost:3000/webhooks</code>— y le das execute. Con eso el proveedor ya tiene guardado que, cuando haya novedades, tiene que avisarle a esa persona. Fijate el detalle: no le estás pidiendo nada, le estás dejando una dirección.</p>
+<p>Ahora hay que generar una novedad. En la API de Python conviene tener un endpoint que simule el update, una forma manual de mandar novedades a mano para probar. Disparás con un <code>type</code>, un <code>payment system</code> y un <code>payload</code>, y del lado de Node pasa algo: hay un error, pero lo importante es que <strong>algo se activó</strong>. El mensaje es <code>null value in column type of relation webhook</code>: el consumidor quiso insertar la novedad y el <code>type</code> le llegó nulo. Ese primer error ya te está diciendo dos cosas: el webhook llegó y el problema es de forma, no de red.</p>
+<p>Repetís con valores bien distintivos —un <code>action</code>, un usuario como <code>12345</code>, un tipo que se note en el log— y el error cambia: <code>null value in column payload of relation webhook_updates</code>. Cada intento llega más lejos y el mensaje se vuelve más específico. Primero faltaba el <code>type</code>, ahora falta el <code>payload</code>. Ese es el ritmo normal de una integración de webhooks: no falla todo junto, falla el campo siguiente.</p>
+<h3 id="leer-que-espera-el-receptor-antes-de-mandar">Leer qué espera el receptor antes de mandar</h3>
+<p>En vez de seguir adivinando, andá a mirar el <code>create webhook update</code> del lado consumidor y leé el contrato. El endpoint espera un <code>type</code>, un <code>source</code> que puede venir o no, y un <code>payload</code> que a su vez espera un <code>user ID</code> y un <code>action</code>. Con eso a la vista, el error se explica solo: estabas mandando la información bajo la clave <code>data</code>, cuando el receptor la busca bajo <code>payload</code>. Cambiás el nombre de la clave, borrás lo que sobra —lo único que necesita es <code>type</code> y <code>payload</code>— y el insert pasa.</p>
+<blockquote>
+<p><strong>Ojo.</strong> En este ejercicio sos las dos puntas, así que podés cambiar el emisor o el receptor y cualquiera de los dos arreglos sirve. En la vida real eso no existe: el proveedor te dice &quot;yo te mando las novedades así&quot; y te adaptás vos. El endpoint que se ajusta es el tuyo.</p>
+</blockquote>
+<h3 id="el-proveedor-define-el-formato-de-la-novedad">El proveedor define el formato de la novedad</h3>
+<p>Si querés novedades de Mercado Pago, no le vas a escribir para preguntarle si puede cambiar la forma en que manda los eventos. Mercado Pago te muestra el formato y listo: un <code>id</code>, un <code>type</code>, una <code>entity</code>, un <code>action</code>, una fecha, una versión y una <code>data</code>. Y arriba de eso te aclara qué representa cada caso —por ejemplo, la cancelación de una vinculación entre el integrador y Mercado Pago, o la actualización del medio de pago de una vinculación—. Vos preparás un endpoint capaz de recibir eso como viene, y nada más.</p>
+<p>Stripe, la procesadora de pagos más grande del mundo, funciona igual: en la documentación tenés la parte de webhooks, el registro del endpoint, los <code>event types</code> y el formato exacto con el que llega cada evento. Twitter también publica una <code>webhook based API</code> con el mismo diagrama que corresponde a este patrón: tu aplicación registra un endpoint, Twitter lo valida y después te manda las novedades directamente a tu aplicación. Casi todo proveedor grande te da webhooks; lo que tenés que verificar, en cada caso, es si las novedades que manda son las que necesitás.</p>
+<h3 id="el-recorrido-completo-paso-a-paso">El recorrido completo, paso a paso</h3>
+<p>Con el payload ya adaptado, el circuito queda así:</p>
+<ol>
+<li>Se produce una novedad en la API de Python. La simulás con el endpoint manual que acepta cualquier novedad.</li>
+<li>Esa API hace un <code>POST</code> al endpoint que tiene registrado, <code>POST /webhooks</code>.</li>
+<li>Tu API recibe el <code>POST</code> del proveedor con el update.</li>
+<li>Procesa el pedido y lo registra en la base de datos.</li>
+</ol>
+<p>Ahí está el cambio de fondo: el backend recibió una novedad de forma <strong>pasiva</strong>. No preguntó nada, no pidió permiso; en el momento en que se activa la novedad, llega sola. La alternativa era la de siempre: que tu backend, cada tantos minutos, le haga un <code>GET</code> a la API de Python pidiendo novedades y actualice si hay. Con webhooks, el proveedor te avisa y el polling desaparece del diseño.</p>
+<h3 id="confirmar-que-la-novedad-quedo-guardada">Confirmar que la novedad quedó guardada</h3>
+<p>Volvés a disparar y revisás la base. Ahí están los registros: el <code>type</code> que mandaste, el <code>payload</code> con el usuario y el <code>action</code>. Si ves un error, no cantes derrota todavía.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Mirá a qué intento corresponde el error. Un <code>Row contains</code> en pantalla puede ser de un intento viejo que quedó en el log; el intento posterior con otro número de usuario puede haber pasado sin problema. Antes de tocar el código, contá los intentos.</p>
+</blockquote>
+<p>También conviene agregar el campo <code>source</code>, que existe justamente para registrar de dónde viene la modificación: un <code>user update</code> con tu nombre te deja identificado el origen en la base. Con eso, el <code>type</code>, el <code>payload</code> y el <code>source</code> quedan guardados y el circuito está cerrado: tu backend recibe novedades de manera pasiva, sin pedir nada, y así es como vas a integrarte con Mercado Pago, con Stripe, con un banco o con cualquier proveedor de servicios que exponga webhooks.</p>
+<h2 id="webhooks-para-cosas-asincronicas-pending-kyc-mail-y-depositos">Webhooks para cosas asincrónicas: pending, KYC, mail y depósitos</h2>
+<p>La pregunta que ordena todo es esta: ¿qué cosas de tu sistema no sabés cuándo van a terminar? Cada vez que aparece un proceso que depende de un tercero, de un usuario o de una validación que puede tardar cinco minutos o una semana, tenés un candidato natural a webhook. El webhook es lo que te evita adivinar el momento: en lugar de preguntar, esperás el aviso.</p>
+<p>Conviene tener presente que no todo proveedor te da esa comodidad. En una entrevista, mientras se diagramaba la solución, el cliente planteaba crear un token en la blockchain. La pregunta era obligada: ¿y la blockchain te da webhooks? No. Sin webhooks, la única salida es hacer <em>polling</em> todo el tiempo para ver si hay novedades. Con webhooks, en cambio, el proveedor te avisa él cuándo hay algo nuevo.</p>
+<h3 id="operaciones-con-estado-de-pending-a-aprobado-o-denegado">Operaciones con estado: de pending a aprobado o denegado</h3>
+<p>El caso más típico son las operaciones con estado. Una transferencia arranca en <em>pending</em> y en algún momento pasa a aprobada o denegada. Vos no controlás cuándo ocurre ese cambio: lo controla el banco, el proveedor de pagos, la red. Lo que hacés es crear la operación en <em>pending</em> y esperar el evento que la mueve al estado final.</p>
+<p>Otro caso es el registro de un usuario con KYC. KYC es <em>Know Your Customer</em>, un requerimiento legal que pide el gobierno para poder registrar efectivamente a la persona. Por eso las aplicaciones te piden sacarte una selfie y subir una foto de tu documento. Muchas veces, cuando creás el usuario, lo dejás en un estado de KYC <em>pending</em>; recién cuando el usuario completa el KYC lo pasás a <em>created</em>. Ahí el usuario ya está validado y verificado.</p>
+<p>El tercero es la verificación de mail. No sabés si el mail lo va a verificar en los próximos cinco minutos o la semana que viene. Mientras no lo hizo, el usuario queda en <em>mail Verification pending</em>; cuando lo verifique —en el momento que sea—, te llega el evento que lo deja en <em>created</em>. Ya está verificado.</p>
+<p>La lista sigue con la misma lógica: no sabés cuándo el banco termina de aprobar una transacción y te dice si salió o no salió; no sabés cuándo la blockchain termina de asentar una transferencia de cripto, porque eso requiere que ciertos validadores validen si la transacción fue válida. Con blockchain, en particular, se hace <em>polling</em> porque no hay mecanismo de webhook, aunque conceptualmente podría existir.</p>
+<h3 id="verificacion-manual-cuando-hay-una-persona-en-el-medio">Verificación manual: cuando hay una persona en el medio</h3>
+<p>Hay procesos que directamente no se automatizan, porque requieren que alguien mire. Si querés comprar una casa, hacés el pago, pero después hay una persona que tiene que revisar la escritura y decir: &quot;sí, ya envió el dinero y acá está la escritura, lo apruebo&quot;. Eso es una verificación manual y no va a ser automática. Y probablemente requiera un webhook: cuando la persona termina la verificación y dice que está todo bien, te manda la novedad de que el usuario, la transacción o lo que sea quedó aprobada.</p>
+<p>Entonces, el patrón general es este: en la enorme mayoría de los casos creás algo en <em>pending</em> y después lo pasás a verificado, <em>created</em>, <em>succeeded</em>, <em>rejected</em> o el estado que corresponda. La otra variante es usar el webhook para crear cosas nuevas, por ejemplo notificaciones. En definitiva, sirve para crear cosas nuevas o para actualizar cosas que ya existen.</p>
+<h3 id="un-ejemplo-de-creacion-pura-depositos-bancarios">Un ejemplo de creación pura: depósitos bancarios</h3>
+<p>En una plataforma de inversión, la empresa era intermediaria entre el usuario y el banco. El dinero no estaba en la plataforma: lo tenía el banco, que era el proveedor. Para fondear la cuenta, el usuario hacía una transferencia bancaria directo al banco, no a la plataforma. La plataforma le daba las instrucciones, pero la transferencia se dirigía al banco.</p>
+<p>Cuando el banco recibía el dinero, avisaba: &quot;mirá que de este usuario ya tengo el dinero&quot;. Ahí la plataforma se enteraba de que el usuario había depositado y lo registraba en su base de datos. Fijate que en ese caso no se actualizaba nada: se creaba un nuevo depósito a partir de que el usuario le mandó dinero al proveedor directamente. Puede parecer un caso extraño, pero es el ejemplo de un webhook que crea información en lugar de cambiar un estado.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si el proveedor no ofrece webhooks —blockchain es el caso clásico—, no te queda otra que el <em>polling</em>. Y si el evento puede tardar días, el webhook te ahorra estar preguntando en el vacío: el aviso llega cuando realmente hay algo que contar.</p>
+</blockquote>
+<h2 id="polling-webhooks-y-websockets-cuando-usar-cada-uno">Polling, webhooks y WebSockets: cuándo usar cada uno</h2>
+<p>Cuando tu sistema necesita enterarse de que pasó algo —un pago acreditado, un KYC que cambió de estado, un mensaje nuevo— hay tres mecanismos: <strong>polling</strong>, <strong>webhooks</strong> y <strong>WebSockets</strong>. No son intercambiables. El polling es la forma antigua: tu sistema pregunta cada tanto. El webhook es la forma moderna: el proveedor te avisa. WebSockets aparece solo cuando necesitás <strong>real time</strong>, es decir, información que cambia segundo a segundo y no se resuelve con una consulta cada tanto.</p>
+<p>La realidad es que casi todos los servicios grandes tienen webhooks. Si trabajás con algo legacy o con la API de un proveedor pequeño, puede que no los tengan y no te quede otra que hacer polling. Esa es la primera decisión práctica: si el proveedor ofrece webhook, usalo; si no, polling.</p>
+<h3 id="polling-preguntar-cada-tanto">Polling: preguntar cada tanto</h3>
+<p>El polling aparece cuando el proveedor no te avisa y tenés que averiguar vos. No tiene mucho misterio: programás una tarea que cada X cantidad de tiempo consulta si hay novedades. Esa tarea es un <strong>cron job</strong>, algo que se dispara solo por tiempo, no porque un usuario consumió un endpoint. La diferencia es importante: en polling el disparador es el reloj; en webhook el disparador es un hecho externo. La contra es que preguntás aunque no haya pasado nada nuevo; por eso funciona bien para cosas que no necesitan urgencia y para proveedores que no te ofrecen otra cosa.</p>
+<h3 id="webhooks-el-endpoint-que-recibe-el-aviso">Webhooks: el endpoint que recibe el aviso</h3>
+<p>El webhook aparece cuando querés que el proveedor te avise y no tener que preguntar. Es un endpoint como cualquier otro de tu backend. La diferencia está en quién lo activa: no lo llama el usuario que hizo algo ni otro microservicio tuyo, lo llama un servicio externo que te manda novedades al endpoint que vos dejaste disponible. En la práctica es como un request POST: el proveedor hace un POST a tu URL y ahí te enterás. El backend es reactivo: solo procesa lógica cuando le pedís algo; no se despierta un día y te manda información. Por eso el webhook necesita que el proveedor te avise; si no, no hay forma de que el backend se entere.</p>
+<h3 id="websockets-la-conexion-que-queda-abierta">WebSockets: la conexión que queda abierta</h3>
+<p>WebSockets aparece cuando lo que tenés cambia todo el tiempo y ninguna consulta cada tanto alcanza. Si necesitás que el backend te informe segundo a segundo, sin que vos preguntes, necesitás una conexión viva entre cliente y servidor. Ahí no hay request-response: la conexión queda abierta y las dos partes pueden mandar información. Los casos típicos son un chat, un videojuego online, una plataforma de trading, una videollamada, un live stream o una edición colaborativa como Google Docs, donde varias personas editan el mismo documento al mismo tiempo. También puede pasar con la subida de un archivo, aunque no es el caso más obvio.</p>
+<p>Imaginate una plataforma de trading de cripto: el precio cambia en menos de un segundo. Si cada actualización de cada moneda tuviera que ser un request HTTP, tendrías cientos y cientos de requests por segundo en el inspector de Chrome. Con WebSockets no ves esos requests y la información se sigue actualizando. Lo mismo pasa con un juego online: hacerlo con HTTP sería mega lento, andaría todo mal. Por eso, cuando el problema es de esa naturaleza, no hay mucho para elegir.</p>
+<p>Esto también explica el límite del front. El backend es reactivo y el front funciona con acciones del usuario: el usuario hace algo, el front dispara un request al back, el back responde y el front lo muestra. Para que el front reciba novedades sin haber preguntado, esa dinámica tiene que romperse. La opción que conozco para eso es WebSockets, una conexión viva; las notificaciones de Facebook funcionan así. Puede que existan otras variantes de push, pero la lógica de fondo es la misma: mantener un canal abierto para que el backend pueda mandar información sin que el front la pida. En un chat hay dos frontends conectados al mismo backend; no sabés quién va a escribir primero, y cuando uno manda un mensaje, el backend le avisa al otro que le contestaron.</p>
+<h3 id="como-elegir">Cómo elegir</h3>
+<p>Para elegir, mirá primero qué te ofrece el proveedor y después qué latencia necesita el problema. Si el proveedor te ofrece webhooks, usalos, porque te avisa cuando hay novedades y no tenés que preguntar de más. Si no los ofrece y la novedad no es urgente, polling con un cron job. Si necesitás real time, WebSockets. Y si dudás, pensá en la naturaleza del problema: muy pocos problemas requieren actualización segundo a segundo. Lo más habitual en backend y frontend es polling o webhooks; casi todo lo demás es HTTP y bastante más estático. Si te toca hacer algo real time, no va a haber lugar a la duda: las otras opciones van a ser demasiado lentas o directamente inviables. WebSockets tiene su propia complejidad y merece un desarrollo aparte; acá importa que sepas cuándo aparece.</p>
+<blockquote>
+<p><strong>Ojo.</strong> WebSockets no es la opción “mejor” de las tres: es la opción para un problema específico. Si lo usás para algo que cambia cada tanto, sumás complejidad sin necesidad.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Cómo funciona</th>
+<th>Cuándo usarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Polling</td>
+<td>Tu sistema consulta cada X tiempo con un cron job</td>
+<td>El proveedor no tiene webhooks y no necesitás real time</td>
+</tr>
+<tr>
+<td>Webhook</td>
+<td>El proveedor hace un POST a tu endpoint</td>
+<td>El proveedor lo ofrece y querés que te avise</td>
+</tr>
+<tr>
+<td>WebSockets</td>
+<td>Conexión abierta y bidireccional</td>
+<td>Necesitás real time: chat, trading, juego online, edición colaborativa</td>
+</tr>
+</tbody>
+</table>
+<h2 id="novedades-desde-el-front-polling-long-polling-sse-y-push">Novedades desde el front: polling, long polling, SSE y push</h2>
+<p>Un webhook llega al backend, no al frontend. El proveedor le manda la novedad a tu servidor, y el servidor es el que sabe que algo cambió. Pero la persona que tiene que ver eso está mirando el navegador. Cuando el backend recibe el webhook, actualiza al frontend interesado: como no sabés cuál de los dos frontend te va a pedir algo primero ni en qué orden, el backend centraliza y le pasa la novedad al que corresponda.</p>
+<p>¿De qué formas puede el frontend enterarse de esas novedades? Hay cinco: <strong>polling</strong>, <strong>long polling</strong>, <strong>WebSockets</strong>, <strong>server-sent events</strong> (SSE) y <strong>push notifications</strong>. Los primeros tres ya los conocés. Los últimos dos son los que más se parecen a los webhooks, porque el backend envía eventos unidireccionales al frontend por HTTP.</p>
+<h3 id="polling-preguntar-a-mano">Polling: preguntar a mano</h3>
+<p><strong>Polling</strong> es la forma más directa. Agregás algo a tu portafolio, querés ver lo nuevo y le das a actualizar: el front vuelve a hacer un <code>GET</code> al backend y te trae la información nueva. Es simple y funciona, pero tiene un costo.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si hacés polling cada un segundo, podés colapsar el backend, porque recibe infinitos pedidos. Pensalo para frecuencias bajas o para consultas que dispara el usuario.</p>
+</blockquote>
+<h3 id="long-polling-escalonar-los-intentos">Long polling: escalonar los intentos</h3>
+<p><strong>Long polling</strong> aparece justamente por eso. En lugar de repetir a intervalo fijo, escalonás: la primera consulta al segundo, la segunda a los dos, la tercera a los cuatro, la cuarta a los ocho. Así esperás cada vez más entre intentos y no saturás el backend mientras el frontend sigue enterándose.</p>
+<h3 id="server-sent-events-el-backend-empuja-por-http">Server-sent events: el backend empuja por HTTP</h3>
+<p><strong>Server-sent events</strong> es una de las dos formas nuevas. Acá el backend envía eventos unidireccionales al frontend a través de HTTP: mantiene el canal abierto y va mandando novedades. Para que funcione, el navegador tiene que soportar algo que se llama <strong>event source</strong>. Está pensado para flujos livianos, como las notificaciones. Por eso es un buen intermedio entre una conexión viva todo el tiempo (como WebSockets) y hacer polling a lo bruto, y es parecido a los webhooks: el backend toma la iniciativa.</p>
+<h3 id="push-notifications-el-service-worker">Push notifications: el service worker</h3>
+<p><strong>Push notifications</strong> es la otra forma nueva. Acá entra un <strong>service worker</strong>, que se registra y recibe las notificaciones. Es un mecanismo distinto y conviene investigarlo a fondo si lo vas a usar. Lo importante es que también se parece a los webhooks: el backend empuja algo hacia el frontend.</p>
+<p>Mirá el caso de Facebook: estás navegando y en tiempo real te aparece una notificación de alguien que le puso me gusta a algo tuyo. Esa lógica responde al mismo problema y probablemente esté resuelta con WebSockets, o quizás con SSE, porque para un flujo tan liviano como las notificaciones conviene un intermedio entre la conexión viva y el polling. Un webhook, en definitiva, nunca llega directo al frontend: siempre pasa por tu backend, que después decide cómo avisarle al navegador.</p>
+<h2 id="sacar-el-ejemplo-del-take-home-challenge-y-dejarlo-en-una-branch">Sacar el ejemplo del take home challenge y dejarlo en una branch</h2>
+<p>Con el ida y vuelta ya probado de punta a punta, queda una decisión que no es técnica sino de criterio: qué hacés con todo ese código. La respuesta es sacarlo del take home challenge. El endpoint que agregaste, la migración que corriste y la mención en el README vuelven atrás, y el proyecto queda exactamente como estaba antes de arrancar. Nada de eso se versiona sobre la rama principal del challenge: el ejemplo completo vive en una branch aparte, que es donde lo vas a poder mirar cada vez que lo necesites.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Implementar webhooks no es una buena práctica dentro de un take home challenge. El código sirve como ejemplo, no como entrega.</p>
+</blockquote>
+<p>Vale la pena entender por qué se armó igual. El take home challenge funcionó como vehículo porque ya conocés ese codebase: agregar el webhook ahí te obliga a pensar dónde va el endpoint, cómo entra la migración, qué se toca del contrato existente, sin la distracción de aprenderte una aplicación nueva. No sería rarísimo que en un take home challenge te pidieran algo así, pero lo cierto es que te toca conocerlo a nivel código.</p>
+<p>Puede pasar que en tu trabajo nunca te lo pidan. Aun así, tenerlo en el radar es importante por dos motivos: aparece seguido en entrevistas de diseño y arquitectura, y si algún día te toca implementarlo en serio, ya sabés por dónde empezar en lugar de descubrirlo sobre la marcha. Por eso el ejemplo queda guardado en su branch: la rama principal del challenge queda limpia y el material sigue disponible cuando lo necesites.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Diferenciar polling, webhook y WebSockets, y elegir según la urgencia y el grado de tiempo real.</li>
+<li>Explicar la secuencia: crear endpoint POST, registrarlo en el proveedor, recibir la novedad, procesarla y confirmar que se procesó.</li>
+<li>Adaptar el endpoint al contrato del proveedor: Mercado Pago, Stripe o Twitter definen la forma en que mandan las novedades.</li>
+<li>Implementar del lado consumidor: endpoint dentro del dominio correspondiente, persistencia o procesamiento de la novedad y migración si hace falta.</li>
+<li>Reconocer casos asincrónicos típicos: operaciones pending, KYC, verificación de mail, transferencias, depósitos y verificaciones manuales.</li>
+<li>Entender que un webhook es un observer a nivel arquitectura y que el frontend no recibe webhooks: usa WebSockets, SSE, push o polling.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué es un webhook y qué problema resuelve frente a polling?</li>
+<li>¿Qué es polling y cómo se dispara típicamente con un cronjob?</li>
+<li>¿Por qué la analogía del microondas ayuda a explicar los webhooks?</li>
+<li>¿Qué pasos tiene el ida y vuelta entre proveedor y consumidor para registrar y recibir un webhook?</li>
+<li>¿Por qué el consumidor debe responder que procesó la novedad y qué pasa si no lo hace?</li>
+<li>¿Qué diferencia hay entre los webhooks que mandan una novedad por vez y los que mandan varias juntas?</li>
+<li>¿Qué datos guardó el ejemplo en la tabla webhook_updates y por qué era didáctico guardar el webhook tal cual?</li>
+<li>¿Qué error apareció al probar el trigger y cómo se resolvió adaptando el payload?</li>
+<li>¿Para qué casos asincrónicos se usan webhooks según la clase? Mencioná al menos cuatro.</li>
+<li>¿Cuándo conviene WebSockets en lugar de webhooks y por qué no se usa un webhook en el frontend?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="23-23-seguridad-contrasena.html"><small>← clase 23</small>Persistir usuario y contraseña: errores comunes, hash con sal y pepper, y qué estamos protegiendo</a>
+      
+      
+        <a href="../07-entrevistas-tecnicas-front/01-1-introduccion-conceptos-generales.html"><small>clase 01 →</small>Frontend de punta a punta: semántica, arquitectura, renderizado y criterio profesional</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

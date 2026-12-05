@@ -1,0 +1,236 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Single responsibility: una clase, un motivo para cambiar · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>08 · Entrevistas técnicas: general</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 07 de 25</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>08 · Entrevistas técnicas: general</b>
+      clase 07 de 25
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#single-responsibility-una-clase-un-motivo-para-cambiar-2" data-toc-target="single-responsibility-una-clase-un-motivo-para-cambiar-2">
+          Single responsibility: una clase, un motivo para cambiar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#nivel-microservicios" data-toc-target="nivel-microservicios">
+          Nivel microservicios
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-riesgo-de-no-respetarlo" data-toc-target="el-riesgo-de-no-respetarlo">
+          El riesgo de no respetarlo
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 08 · Entrevistas técnicas: general · 5 min de lectura</p>
+      <h1>Single responsibility: una clase, un motivo para cambiar</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a entender el principio de single responsibility como una única razón para cambiar, aplicada a clases, funciones y microservicios.
+Vas a reconocer el acoplamiento cuando un cambio en facturación obliga a tocar usuarios.
+Vas a identificar code smells o red flags en la división y comunicación de microservicios.
+Vas a justificar por qué separar responsabilidades reduce el riesgo de romper otras partes.
+Vas a relacionarlo con la lógica de divide y conquistarás y con funciones que expresan una sola acción.</p>
+<hr />
+<h2 id="single-responsibility-una-clase-un-motivo-para-cambiar-2">Single responsibility: una clase, un motivo para cambiar</h2>
+<p>El problema aparece cuando un cambio chico te obliga a tocar código que no tiene nada que ver. Si tenés una clase <code>Empleado</code> que además de manejar empleados maneja socios y un montón de comportamientos más, cada vez que necesites ajustar algo del empleado vas a estar abriendo y modificando también el código del socio, y quizás eso no te interesa. El <strong>single responsibility principle</strong> dice justamente eso: una clase debería tener un solo motivo para cambiar.</p>
+<p>Aunque el principio se pensó para el paradigma orientado a objetos, aplica a todo. Si creás una función —las funciones comunes y corrientes que existen desde C, y desde antes también—, esa función debe cumplir un solo objetivo. No podés tener una función que traiga un usuario, actualice los datos y mande un mail. Cada una de esas cosas es un motivo distinto de cambio, y mezclarlas significa que un cambio en el envío de mails te hace revisar código que solo debía leer datos.</p>
+<p>Lo que sí podés tener es una función agrupadora de otras funciones, y su responsabilidad es exactamente esa: agrupar y nada más. Cada una de las que está adentro hace lo suyo: la que manda el mail manda el mail, la que trae el usuario trae el usuario. En la línea de <em>clean code</em>, el nombre debería arrancar con un verbo, tipo <code>GetUser</code>: queda claro qué traés y qué hace la función. Y eso también obedece a una sola responsabilidad. Si antes mandabas un mail y ahora hay que mandar dos, no deberías tener que ir a modificar <code>GetUser</code>; si tenés que hacerlo, es porque la función hace más de una cosa y estás rompiendo el principio.</p>
+<h3 id="nivel-microservicios">Nivel microservicios</h3>
+<p>El mismo razonamiento se traslada a la arquitectura. Si tenés un microservicio de facturación y un microservicio de usuarios o cuentas, debería haber un solo motivo para modificar el de facturación: que cambió la facturación. Que cambie el usuario no debería obligarte a tocar facturación. Si eso pasa, los servicios están acoplados: por más que parezcan separados, uno depende del otro, y termina siendo más sano tenerlos juntos que mantener dos piezas que en realidad son una sola.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Cuando cambiás un microservicio y por eso tenés que cambiar otro que no tiene nada que ver, eso es un <strong>code smell</strong>: una bandera roja. Probablemente planteaste mal la división de microservicios, o está mal resuelta la comunicación entre ellos. En cualquiera de los dos casos, algo no se está haciendo bien.</p>
+</blockquote>
+<h3 id="el-riesgo-de-no-respetarlo">El riesgo de no respetarlo</h3>
+<p>¿Qué pasa si ignorás el principio? Que un cambio de facturación puede dejar de hacer andar el microservicio de usuarios, porque está todo acoplado. Vivís con la incertidumbre de si modificar una cosa rompe otra, y eso no es nada bueno. Los tests automáticos salvaguardan bastante esta cuestión, pero igual es mucho mejor tener las cosas claramente separadas y delimitar las responsabilidades de cada pieza. Así, si se rompe algo del empleado, tocás el empleado y listo: el socio ni se entera.</p>
+<p>De eso se trata el principio, en cualquiera de sus escalas: una clase, una función, un microservicio. Es probablemente el más fácil de entender de todo SOLID, y en el fondo es lo que se enseña en programación básica: una función, un objetivo; hacer las cosas lo más atómicas posible en lugar de un bloque enorme de tareas, con la famosa lógica de divide y conquistarás.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Single responsibility: una clase, función o microservicio debe tener un único motivo para cambiar.</li>
+<li>Evitar mezclar responsabilidades como empleados, socios o envío de mails en una misma unidad.</li>
+<li>En funciones, usar nombres con verbo y una sola tarea; si agrupás, que la función agrupadora solo agrupe.</li>
+<li>En microservicios, si cambiar uno obliga a cambiar otro sin relación, hay acoplamiento y probable mala división.</li>
+<li>Un cambio en un módulo no debería romper otro por dependencia oculta.</li>
+<li>Code smell o red flag: modificar siempre dos servicios juntos o plantear mal la comunicación entre ellos.</li>
+<li>Los tests automáticos ayudan, pero no sustituyen la separación clara de responsabilidades.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué significa que una clase debería tener un solo motivo para cambiar?</li>
+<li>¿Por qué no conviene que una clase Empleado también maneje Socios?</li>
+<li>¿Cómo se aplica single responsibility a una función común?</li>
+<li>¿Cuál es la responsabilidad de una función agrupadora?</li>
+<li>¿Por qué una función que trae un usuario debería llamarse GetUser y no hacer además envío de mails?</li>
+<li>¿Qué sucede si al cambiar un microservicio de facturación hay que cambiar el de usuarios?</li>
+<li>¿Qué es un code smell o red flag en el ejemplo de microservicios?</li>
+<li>¿Qué dos problemas puede indicar que dos microservicios siempre se modifiquen juntos?</li>
+<li>¿Cuál es el riesgo de no respetar single responsibility principle entre facturación y usuarios?</li>
+<li>¿Por qué los tests automáticos no reemplazan la separación clara de responsabilidades?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="06-6-introduccion-a-solid.html"><small>← clase 06</small>SOLID: mucho más que una sigla de buenas prácticas</a>
+      
+      
+        <a href="08-8-o-open-closed.html"><small>clase 08 →</small>Open-closed principle: abierto a extensión, cerrado a modificación</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

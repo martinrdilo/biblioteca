@@ -1,0 +1,546 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cómo encaré un live code challenge de Coderbyte: errores, cuestionario y ejercicios · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>11 · Entrevistas en plataformas</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 01 de 02</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>11 · Entrevistas en plataformas</b>
+      clase 01 de 02
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#errores-tipicos-no-obsesionarse-leer-enunciados-y-usar-la-consola" data-toc-target="errores-tipicos-no-obsesionarse-leer-enunciados-y-usar-la-consola">
+          Errores típicos: no obsesionarse, leer enunciados y usar la consola
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#no-arranques-por-el-primero-ni-te-obsesiones" data-toc-target="no-arranques-por-el-primero-ni-te-obsesiones">
+          No arranques por el primero ni te obsesiones
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#conoce-a-fondo-el-lenguaje" data-toc-target="conoce-a-fondo-el-lenguaje">
+          Conocé a fondo el lenguaje
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#resolve-primero-refactoriza-despues" data-toc-target="resolve-primero-refactoriza-despues">
+          Resolvé primero, refactorizá después
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#lee-el-enunciado-varias-veces" data-toc-target="lee-el-enunciado-varias-veces">
+          Leé el enunciado varias veces
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#usa-la-consola-y-deja-comentarios" data-toc-target="usa-la-consola-y-deja-comentarios">
+          Usá la consola y dejá comentarios
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#ultimos-consejos-y-cuestionario-teorico-tecnico-git-sistemas-distribuidos-y-alta" data-toc-target="ultimos-consejos-y-cuestionario-teorico-tecnico-git-sistemas-distribuidos-y-alta">
+          Últimos consejos y cuestionario teórico-técnico: Git, sistemas distribuidos y alta disponibilidad
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cerrar-el-ejercicio-antes-de-embellecerlo" data-toc-target="cerrar-el-ejercicio-antes-de-embellecerlo">
+          Cerrar el ejercicio antes de embellecerlo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#git-en-el-cuestionario" data-toc-target="git-en-el-cuestionario">
+          Git en el cuestionario
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#sistemas-distribuidos-y-alta-disponibilidad" data-toc-target="sistemas-distribuidos-y-alta-disponibilidad">
+          Sistemas distribuidos y alta disponibilidad
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#colas-n-1-sharding-escalabilidad-y-kubernetes-en-el-cuestionario" data-toc-target="colas-n-1-sharding-escalabilidad-y-kubernetes-en-el-cuestionario">
+          Colas, N+1, sharding, escalabilidad y Kubernetes en el cuestionario
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#colas-de-mensajeria-y-desacople" data-toc-target="colas-de-mensajeria-y-desacople">
+          Colas de mensajería y desacople
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-problema-de-n-1" data-toc-target="el-problema-de-n-1">
+          El problema de N+1
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#sharding-data-partitioning-y-tipos-de-escalabilidad" data-toc-target="sharding-data-partitioning-y-tipos-de-escalabilidad">
+          Sharding, data partitioning y tipos de escalabilidad
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#kubernetes-en-el-cuestionario" data-toc-target="kubernetes-en-el-cuestionario">
+          Kubernetes en el cuestionario
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#leer-las-instrucciones-y-resolver-sum-multiplier-con-casos-borde" data-toc-target="leer-las-instrucciones-y-resolver-sum-multiplier-con-casos-borde">
+          Leer las instrucciones y resolver sum multiplier con casos borde
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-ejercicio-sum-multiplier" data-toc-target="el-ejercicio-sum-multiplier">
+          El ejercicio sum multiplier
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#los-casos-borde-negativos" data-toc-target="los-casos-borde-negativos">
+          Los casos borde: negativos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-metodologia-resolver-por-partes" data-toc-target="la-metodologia-resolver-por-partes">
+          La metodología: resolver por partes
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#enviar-el-ejercicio" data-toc-target="enviar-el-ejercicio">
+          Enviar el ejercicio
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#reducir-el-string-el-ejercicio-de-mongo-y-el-request-de-node-js" data-toc-target="reducir-el-string-el-ejercicio-de-mongo-y-el-request-de-node-js">
+          Reducir el string, el ejercicio de Mongo y el request de Node.js
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#splice-slice-y-el-for-con-indice" data-toc-target="splice-slice-y-el-for-con-indice">
+          Splice, slice y el for con índice
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-ejercicio-de-mongo" data-toc-target="el-ejercicio-de-mongo">
+          El ejercicio de Mongo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-request-con-node-js" data-toc-target="el-request-con-node-js">
+          El request con Node.js
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#recursividad-para-el-json-scopes-del-contador-y-react-en-tres-minutos" data-toc-target="recursividad-para-el-json-scopes-del-contador-y-react-en-tres-minutos">
+          Recursividad para el JSON, scopes del contador y React en tres minutos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#traer-el-objeto-y-recorrerlo-con-object-entries" data-toc-target="traer-el-objeto-y-recorrerlo-con-object-entries">
+          Traer el objeto y recorrerlo con `Object.entries`
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-contador-y-los-scopes" data-toc-target="el-contador-y-los-scopes">
+          El contador y los scopes
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#react-en-tres-minutos" data-toc-target="react-en-tres-minutos">
+          React en tres minutos
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#reemplazar-con-splice-comentar-lo-que-anda-y-el-do-while" data-toc-target="reemplazar-con-splice-comentar-lo-que-anda-y-el-do-while">
+          Reemplazar con splice, comentar lo que anda y el do while
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#reemplazar-dos-caracteres-por-uno" data-toc-target="reemplazar-dos-caracteres-por-uno">
+          Reemplazar dos caracteres por uno
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#refactorizar-sin-romper" data-toc-target="refactorizar-sin-romper">
+          Refactorizar sin romper
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-do-while-y-la-condicion-de-corte" data-toc-target="el-do-while-y-la-condicion-de-corte">
+          El do while y la condición de corte
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-filosofia-del-approach" data-toc-target="la-filosofia-del-approach">
+          La filosofía del approach
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#tests-ocultos-complejidad-algoritmica-y-casos-borde" data-toc-target="tests-ocultos-complejidad-algoritmica-y-casos-borde">
+          Tests ocultos, complejidad algorítmica y casos borde
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-complejidad-tambien-hace-fallar" data-toc-target="la-complejidad-tambien-hace-fallar">
+          La complejidad también hace fallar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#casos-borde-los-negativos-cambian-el-problema" data-toc-target="casos-borde-los-negativos-cambian-el-problema">
+          Casos borde: los negativos cambian el problema
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#la-estrategia-de-los-maximos-el-caso-del-75-y-aprendizajes-para-la-proxima" data-toc-target="la-estrategia-de-los-maximos-el-caso-del-75-y-aprendizajes-para-la-proxima">
+          La estrategia de los máximos, el caso del 75 y aprendizajes para la próxima
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-caso-del-75-mover-el-maximo-antes-de-pisarlo" data-toc-target="el-caso-del-75-mover-el-maximo-antes-de-pisarlo">
+          El caso del 75: mover el máximo antes de pisarlo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-perfil-era-y-que-se-pregunto-en-esa-entrevista" data-toc-target="que-perfil-era-y-que-se-pregunto-en-esa-entrevista">
+          Qué perfil era y qué se preguntó en esa entrevista
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#n-1-eager-loading-paginacion-o-caching" data-toc-target="n-1-eager-loading-paginacion-o-caching">
+          N+1: eager loading, paginación o caching
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#kubernetes-y-los-tipos-de-puesto" data-toc-target="kubernetes-y-los-tipos-de-puesto">
+          Kubernetes y los tipos de puesto
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#aprendizajes-el-envio-anticipado-la-honestidad-y-el-mail-posterior" data-toc-target="aprendizajes-el-envio-anticipado-la-honestidad-y-el-mail-posterior">
+          Aprendizajes: el envío anticipado, la honestidad y el mail posterior
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 11 · Entrevistas en plataformas · 43 min de lectura</p>
+      <h1>Cómo encaré un live code challenge de Coderbyte: errores, cuestionario y ejercicios</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a aprender a encarar un live code challenge sin obsesionarte con un solo ejercicio y a leer las instrucciones de la plataforma antes de empezar.
+Vas a repasar errores típicos, el uso de collections, la consola para debuguear y la importancia de grabar la entrevista.
+Vas a ver cómo se resolvieron ejercicios de sum multiplier, reducción de strings, JSON recursivo, Mongo, Node.js y React.
+Vas a llevarte una metodología: resolver primero, contemplar casos borde, cuidar la complejidad algorítmica y optimizar recién cuando ya anda.</p>
+<hr />
+<h2 id="errores-tipicos-no-obsesionarse-leer-enunciados-y-usar-la-consola">Errores típicos: no obsesionarse, leer enunciados y usar la consola</h2>
+<p>El primer obstáculo de un <strong>live code challenge</strong> no suele ser el algoritmo: es la gestión del tiempo, la lectura y la presión de la plataforma. A diferencia de una entrevista teórico-técnica, acá no hay un entrevistador que te repregunte ni te dé pistas; estás vos contra la consola y un enunciado que, muchas veces, no dice lo que parece. Por eso los errores más caros son de método antes que de código: arrancar por el primer ejercicio y obsesionarte, no leer bien lo que piden, no conocer las operaciones básicas de tu lenguaje o intentar escribir la solución perfecta antes de tener una que pase los tests.</p>
+<h3 id="no-arranques-por-el-primero-ni-te-obsesiones">No arranques por el primero ni te obsesiones</h3>
+<p>Antes de escribir una línea, hacé un paneo general: cuántos ejercicios hay, cuántas preguntas teórico-técnicas, cuánto tiempo tenés y cuáles parecen más accesibles. El error típico es empezar por el primero y quedarse ahí hasta quemarse. En una prueba de seis ejercicios y veinte preguntas, quedarse 45 o 50 minutos en el primero es carísimo: puede pasar que ese sea el más difícil y que después haya otros bastante más sencillos. Si un challenge no sale, pasá al próximo y volvé más tarde; a veces alcanza con salir quince minutos, tomar aire y encararlo de nuevo para resolverlo en diez.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Muchas plataformas trackean si googleás en otra pestaña o si copiás y pegás de una ventana a otra. No lo hagas. Si necesitás una orientación externa —por ejemplo, consultar una IA para llevarte una idea—, usá otra computadora y no pegues código.</p>
+</blockquote>
+<p>Tampoco te des por vencido antes de tiempo. Hay pruebas en las que los primeros ejercicios parecen imposibles y, sin embargo, al final sobra media hora. Seguí hasta el final, aunque el arranque haya sido duro: el cansancio y la frustración te hacen creer que no vas a llegar, pero el tiempo suele alcanzar si administrás bien el recorrido.</p>
+<h3 id="conoce-a-fondo-el-lenguaje">Conocé a fondo el lenguaje</h3>
+<p>No conocer a fondo el lenguaje con el que trabajás es otro error clásico. Tenés que manejar con soltura las <strong>collections</strong>: recorrer una lista con <code>for</code> y cortar con <code>break</code> o saltear con <code>continue</code>; parsear y serializar JSON; convertir un string en lista y volver; mapear, filtrar y reducir. En JavaScript, eso incluye <code>splice</code>, <code>slice</code> y el <strong>spread operator</strong>; en Python, la librería <code>collections</code>, que trae <code>group</code> y muchas otras utilidades. Si no sabés cómo hacer esa operación básica, el ejercicio no sale nunca, por más que entiendas la lógica.</p>
+<h3 id="resolve-primero-refactoriza-despues">Resolvé primero, refactorizá después</h3>
+<p>Querer escribir código perfecto de entrada es una trampa. Primero resolvé el ejercicio, aunque quede feo, con código duplicado o con una solución rudimentaria. Una vez que pasa todos los tests automáticos, ahí sí extraés la lógica repetida a una función, renombrás y ordenás. Es mucho peor intentar hacer todo lindo desde el principio y no llegar a resolver nada. Si la solución de punta a punta no sale, reducila a la esencia más básica y después empezá a agregar los casos borde.</p>
+<h3 id="lee-el-enunciado-varias-veces">Leé el enunciado varias veces</h3>
+<p>Leer extremadísimamente bien los enunciados parece obvio, pero no lo es. Muchas veces te piden cosas medio raras y necesitás leer cuatro o cinco veces hasta entender qué quieren. Si leés rápido, podés estar resolviendo una cosa mientras te pidieron otra. Siempre mirá todo lo que hay por hacer de antemano, no avances en secuencia sin saber qué te espera.</p>
+<h3 id="usa-la-consola-y-deja-comentarios">Usá la consola y dejá comentarios</h3>
+<p>Cuando algo no anda y no entendés por qué, no te quedes mirando el código: imprimí resultados intermedios en la consola. Eso te muestra en qué paso los datos se rompen. En el primer ejercicio, por ejemplo, simplificar la solución e imprimir valores intermedios fue lo que permitió ver el bug; una vez corregido, anduvo. La consola no es para imprimir saludos: es para depurar.</p>
+<p>También comentá y explicá lo que hacés. Si escribís algo críptico, dejá un comentario; si no llegaste con un ejercicio, dejá asentado que sabés por dónde va la solución aunque no hayas podido terminarla. En un <strong>take-home challenge</strong> sí tenés que lucirte con las máximas buenas prácticas; en un live code challenge, primero resolvés, después embellecés, y siempre dejás registro de tu razonamiento.</p>
+<p>Grabá la entrevista sí o sí: si no sale, te queda la grabación para resolverlo después con todo el tiempo del mundo. Tener dos computadoras ayuda muchísimo para no mezclar la máquina de la prueba con una búsqueda externa. Y aceptá que la práctica es irreemplazable: la recursividad no se aprende leyendo; te equivocás, grabás, volvés a intentar. No hay Matrix que te descargue el conocimiento de golpe.</p>
+<h2 id="ultimos-consejos-y-cuestionario-teorico-tecnico-git-sistemas-distribuidos-y-alta">Últimos consejos y cuestionario teórico-técnico: Git, sistemas distribuidos y alta disponibilidad</h2>
+<h3 id="cerrar-el-ejercicio-antes-de-embellecerlo">Cerrar el ejercicio antes de embellecerlo</h3>
+<p>Antes de pasar al cuestionario conviene fijar una prioridad que ordena todo lo demás: en una prueba con tiempo, pesa más resolver el problema en tiempo y forma y con buena complejidad algorítmica que entregar el código más declarativo y expresivo posible. Si no llegás a delegar en cinco funciones prolijas, dejá al menos un comentario que diga qué hace cada bloque; después, con más aire, se puede refactorizar. La estética del código es deseable, pero es lo último de la lista.</p>
+<p>De ahí salen tres consejos que valen para casi cualquier ejercicio. Primero, hacete amigo de la <strong>recursividad</strong>: hay ejercicios que no tienen solución razonable sin ella, y conviene llegar con el patrón ya incorporado. Segundo, entendé muy bien los <strong>scopes</strong> de las variables, sobre todo cuando usás un contador que se modifica dentro de la función recursiva: si la variable se redeclara en cada llamada, el contador avanza puertas adentro pero el valor global nunca cambia, y la recursión devuelve resultados que no cierran. Tercero, sabé calcular la <strong>complejidad algorítmica</strong> de lo que escribís, aunque nadie te la pida en el enunciado: sirve para justificar por qué elegiste ese camino y para descartar soluciones que funcionan pero escalan mal.</p>
+<p>Sumá dos hábitos. La optimización va siempre después de que el <em>issue</em> está resuelto: primero que ande, después que sea elegante. Y practicá mucho, porque las lógicas se repiten de un ejercicio a otro y el reconocimiento de patrones termina ahorrando minutos.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Empezá siempre por los casos borde: ¿qué pasa si el array viene vacío, si el número es negativo, si hay un solo elemento? Es habitual que la solución cubra bien el ejemplo básico y se rompa con esos escenarios. Y no te vayas de la plataforma a copiar y pegar desde ChatGPT o Stack Overflow: las pruebas suelen bloquear el portapapeles, y aunque no lo hagan, el ejercicio se evalúa con lo que escribís vos.</p>
+</blockquote>
+<h3 id="git-en-el-cuestionario">Git en el cuestionario</h3>
+<p>El cuestionario arranca con Git y la primera trampa no es técnica sino de lectura: terminá de leer todas las opciones antes de clickear. El apuro por avanzar hace que marques la primera que suena razonable cuando había una mejor dos líneas más abajo. Ahí te preguntan qué es un conflicto de Git o qué hace <code>git stash</code>, que guarda los cambios no comiteados para dejarlos apartados.</p>
+<p>Hay preguntas bastante más específicas. Una muestra una opción con <code>git diff-tree</code> y la resolución posible es, por descarte. Si la pregunta es qué hace una opción de <code>diff-tree</code> en un commit particular, descartá la que dice que lista todos los archivos que empiezan con la letra R: el <code>-r</code> que aparece ahí es un argumento de recursividad, no una inicial. También descartá cualquier opción que hable de otro usuario, porque en el enunciado no hay usuarios. Queda elegir entre dos, y la respuesta más probable es que lista todos los archivos modificados en un commit dado; la otra variante hacía referencia a una <em>branch</em> particular junto con un hash. Es un comando que en la vida diaria casi no se usa, así que conviene tenerlo visto al menos una vez.</p>
+<p>Otra pregunta describe un comando que incorpora los commits nuevos en <code>master</code> y reescribe la historia creando un commit nuevo por cada commit de la <em>branch</em> original. Las opciones mezclan <code>git stash</code>, <code>git push</code> y alguna variante rara tipo <code>git combine</code>. La que cumple todo eso es <code>git rebase</code>: funciona parecido a <code>git merge</code>, pero en lugar de generar un único <em>merge commit</em> que junta la rama entera, integra cada commit individualmente en la historia de la rama destino, que puede ser <code>master</code> o cualquier otra.</p>
+<h3 id="sistemas-distribuidos-y-alta-disponibilidad">Sistemas distribuidos y alta disponibilidad</h3>
+<p>Después vienen las preguntas de <strong>sistemas distribuidos</strong>, y una clásica es cuál es el principal beneficio del <strong>consistent hashing</strong>. La pregunta, traducida al problema real, es a quién le derivás cada pedido y por qué. Con tres nodos y todo el tráfico cayendo en uno solo, el sistema no está distribuyendo nada. Entonces el beneficio que se busca es que las solicitudes se redistribuyan de la forma más equitativa posible entre los nodos, incluso cuando se agregan o se caen instancias.</p>
+<p>En <strong>alta disponibilidad</strong> aparece una pregunta sobre qué técnica de redundancia implica crear múltiples instancias de un mismo componente para manejar muchos <em>requests</em> en paralelo. La respuesta más directa es el <strong>load balancer</strong>: tenés varias instancias idénticas del servicio y el balanceador va derivando cada request a una distinta, que es exactamente lo que el enunciado describe. La duda legítima es si se busca el nombre de esa técnica de redundancia o el del componente que la implementa; conviene leer el enunciado completo antes de decidir.</p>
+<p>Estas preguntas pueden ser mucho más específicas de lo que uno espera: Kubernetes a nivel de detalle, sistemas distribuidos, comandos de Git poco frecuentes. La respuesta honesta es que no siempre se contestan bien, y lo útil no es taparlo sino anotar cada pregunta fallada y estudiarla después, porque esas son las que vuelven. Nadie es infalible, y el cuestionario se usa también para detectar los huecos propios.</p>
+<h2 id="colas-n-1-sharding-escalabilidad-y-kubernetes-en-el-cuestionario">Colas, N+1, sharding, escalabilidad y Kubernetes en el cuestionario</h2>
+<p>Cuando el cuestionario pasa de Git y alta disponibilidad a sistemas distribuidos y Kubernetes, aparecen preguntas que se responden con el mismo criterio en casi cualquier entrevista: no hace falta saber la definición de memoria, hace falta reconocer qué opción ataca la causa del problema y cuál suena técnica pero no tiene nada que ver. La mayoría de estas preguntas se pueden resolver por descarte, y ese es el hábito que conviene entrenar.</p>
+<h3 id="colas-de-mensajeria-y-desacople">Colas de mensajería y desacople</h3>
+<p>El principal propósito de una <strong>cola de mensajería</strong> en un sistema distribuido es desacoplar los componentes y permitir que se comuniquen de forma asincrónica. Si se crea una cuenta nueva, el microservicio que la crea no tiene que llamar de forma directa a B, C y D; publica el evento &quot;se creó una cuenta nueva&quot; y cada consumidor lo procesa cuando puede. El productor no conoce a los consumidores, no depende de que estén arriba y no se bloquea esperando la respuesta. Ese desacople es la respuesta correcta, y también es la razón por la que las colas aparecen una y otra vez en las preguntas sobre consistencia eventual y sobre pub/sub.</p>
+<p>Con la <strong>consistencia eventual</strong> pasa lo mismo: se consigue propagando las actualizaciones de forma asincrónica, emitiendo el cambio por una cola para que el resto del sistema se vaya actualizando. Las otras opciones se descartan solas si prestás atención a las palabras: un algoritmo de hashing no tiene nada que ver con la consistencia, sincronizar todas las réplicas con un <strong>global lock</strong> es justamente lo contrario —te acopla y te bloquea— y un <strong>distributed transaction protocol</strong> apunta a consistencia fuerte, no eventual.</p>
+<h3 id="el-problema-de-n-1">El problema de N+1</h3>
+<p>El caso de <strong>N+1</strong> es el típico problema de los ORM: por cada registro que traés de la consulta principal, el ORM dispara una consulta adicional para resolver la relación, y terminás haciendo cientos de queries por cambios chicos. La pregunta pide cómo solucionarlo, y acá el descarte hace casi todo el trabajo. El <strong>horizontal scaling</strong> no lo arregla: si multiplicás servidores, multiplicás consultas. El <strong>eager loading</strong> de datos relacionados es una alternativa plausible porque ataca la causa, pero la respuesta que el cuestionario espera está entre el <strong>caching</strong> y la <strong>paginación</strong>.</p>
+<blockquote>
+<p><strong>Ojo.</strong> La paginación reduce el volumen de datos por request, no la cantidad de queries por registro. Quedarse con la primera opción que suena razonable es el error más común en estas preguntas: conviene leer las cuatro alternativas antes de marcar.</p>
+</blockquote>
+<p>Y ahí aparece la estrategia que sirve para todo el examen: aunque no sepas la respuesta exacta, si identificás dos opciones que seguro no son, quedás en un 50% de probabilidades. Eso es mucho mejor que elegir al azar, y se consigue con contexto y sentido común, no con conocimiento específico.</p>
+<h3 id="sharding-data-partitioning-y-tipos-de-escalabilidad">Sharding, data partitioning y tipos de escalabilidad</h3>
+<p>Cuando preguntan el motivo más común para implementar <strong>sharding</strong>, la respuesta siempre va por el mismo lado: distribuir una base de datos en varias bases para mejorar performance y escalabilidad. El <strong>data partitioning</strong> es un concepto parecido aunque no idéntico —hay quien los considera lo mismo y quien no—, y la idea es tener distintas bases para distintos tipos de datos: los clientes del último año en una, los del año pasado en otra, el histórico en una tercera; o los clientes de la A a la D en una y de la E a la J en otra. El sharding, en cambio, se suele presentar como un clúster de bases iguales, donde el balanceo de carga decide a qué servidor mandar cada request.</p>
+<p>La <strong>escalabilidad vertical</strong> tiene una definición que no admite confusión: asignarle más recursos a la misma computadora. La máquina va lenta, le ponés más CPU y más memoria, y listo. Con eso en mente, opciones como usar una <strong>CDN</strong> —una Content Delivery Network, que sirve para tener contenido disponible en distintos lugares del globo y que una película cargue rápido en Brasil y en España—, agregar más máquinas o implementar una cola no tienen nada que ver. Agregar máquinas es, precisamente, escalabilidad horizontal.</p>
+<p>La <strong>tolerancia a fallos</strong> es la capacidad de seguir dando servicio aunque algo se rompa. La respuesta correcta es la que describe múltiples instancias: si se cae una, el tráfico se redirige a la otra y el servicio no se interrumpe. Y el caso de uso normal de <strong>publisher/subscriber</strong> en un sistema distribuido es el mismo razonamiento de las colas: emitir mensajes y eventos para que múltiples suscriptores los consuman sin acoplarse al emisor. Si mañana hay tres microservicios interesados en saber que se creó una cuenta y pasado mañana hay cien, con pub/sub no cambia nada; el emisor queda abstraído de cuántos ni quiénes escuchan.</p>
+<h3 id="kubernetes-en-el-cuestionario">Kubernetes en el cuestionario</h3>
+<p>Las preguntas de Kubernetes son las más específicas del examen y las que más dependen de la experiencia real con el cluster. Los <strong>config maps</strong>, por ejemplo, son difíciles de responder de memoria si siempre se trabajó con una herramienta como Lens, que te muestra el estado sin obligarte a recordar el objeto por dentro.</p>
+<p>La que sí se puede razonar es la función primaria del <strong>horizontal pod autoscaler</strong>. Un <strong>pod</strong> es un conjunto de containers, y Kubernetes maneja muchos pods con muchos containers cada uno. Lo que hace el HPA es, cuando la demanda sube, desplegar automáticamente más instancias del mismo servicio —escalar el número de pods dentro de un <strong>replica set</strong>— para atender ese tráfico adicional.</p>
+<p>El resto son preguntas de detalle: cómo verificar que el estado de un recurso es el correcto, qué son los <strong>labels</strong> y <strong>selectors</strong>, qué es un <strong>persistent volume claim</strong>, cómo se hace el <strong>rollback</strong> de un <strong>deployment</strong>. Son cosas que se googlean o se consultan en el momento, y no vale la pena frenar el examen por ellas.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No importa tanto qué respondiste en estas últimas como cómo encaraste el conjunto. Y algo práctico: el cuestionario teórico es solo la primera parte. Después de esas veinte preguntas empieza la sección de <em>challenges</em>, así que administrá el tiempo en consecuencia y no te quedes scrolleando para ver cuántas faltan.</p>
+</blockquote>
+<h2 id="leer-las-instrucciones-y-resolver-sum-multiplier-con-casos-borde">Leer las instrucciones y resolver sum multiplier con casos borde</h2>
+<p>Cuando entrás a un challenge con seis ejercicios y el último parece el más fácil, es tentador arrancar por ahí. Pero ese puede ser justamente el más complicado. Antes de escribir una línea, leé las instrucciones completas. No es un trámite: en esta plataforma hay reglas que, si las salteás, te hacen fallar aunque la lógica esté bien. La primera es no copiar y pegar código de otro lado sin revisarlo. La segunda es más específica y menos obvia: la plataforma depende mucho de <code>console.log</code> para mostrar cómo va saliendo el código. Si agregás logs para depurar y los dejás, el ejercicio no anda. Los tenés que sacar antes de enviar.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Dejá los <code>console.log</code> solo mientras estás probando. Si el test falla y no sabés por qué, revisá primero que no te haya quedado un log de debug. Más de una vez el código estaba bien y el problema era ese.</p>
+</blockquote>
+<p>Las instrucciones también te dicen que, si te olvidás una sintaxis, podés buscar en el buscador que está a la izquierda. Usalo: no pierdas minutos tratando de recordar de memoria un método de array. Leer estas cosas en detalle parece pérdida de tiempo, pero es lo que te evita errores tontos después.</p>
+<h3 id="el-ejercicio-sum-multiplier">El ejercicio sum multiplier</h3>
+<p>El ejercicio pide escribir una función <code>sum multiplier</code>. Te dan un array de números y tenés que verificar si la sumatoria de todos los números, multiplicada por 2, es menor al máximo producto que se puede lograr multiplicando dos números del array. Es decir: <code>2 * sum(array) &lt; max(a[i] * a[j])</code> para dos posiciones distintas. Leelo más de una vez porque la primera lectura no alcanza.</p>
+<p>Un ejemplo claro: con <code>[1, 1, 2, 10, 3, 1, 12]</code>, la suma es <code>1 + 1 + 2 + 10 + 3 + 1 + 12 = 30</code>. El doble de la suma es <code>60</code>. El producto más grande sale de <code>10 * 12 = 120</code>. Como <code>120</code> es mayor que <code>60</code>, la condición se cumple. En un array de números chicos como <code>[2, 2, 2, 2]</code>, la suma es <code>8</code>, el doble es <code>16</code> y el producto máximo es <code>2 * 2 = 4</code>; como <code>4</code> no supera a <code>16</code>, la condición no se cumple. La dificultad no está en la fórmula sino en los casos borde.</p>
+<h3 id="los-casos-borde-negativos">Los casos borde: negativos</h3>
+<p>El caso que rompe la solución ingenua son los números negativos. Si el array tiene <code>-90</code> y <code>-80</code>, la suma puede dar baja, pero el producto de esos dos negativos es positivo y grande: <code>(-90) * (-80) = 7200</code>. Entonces el máximo producto no siempre sale de los dos números más altos; también puede salir de los dos más bajos. Si solo mirás los positivos, el ejercicio pasa los ejemplos y falla en los tests ocultos.</p>
+<p>La solución es guardar dos candidatos: los dos números más altos y los dos más bajos. Con un solo recorrido mantenés <code>max1</code>, <code>max2</code>, <code>min1</code>, <code>min2</code> y un acumulador de suma. Al final comparás <code>max1 * max2</code> y <code>min1 * min2</code>, te quedás con el mayor de esos dos productos y lo comparás contra <code>2 * suma</code>.</p>
+<p>El bug típico aparece al actualizar los máximos. Si llega un número más grande que <code>max1</code>, el viejo <code>max1</code> tiene que pasar a ser <code>max2</code>, y recién ahí el nuevo número ocupa <code>max1</code>. Si no hacés ese corrimiento, pisás el máximo y perdés el segundo. Lo mismo pasa con los mínimos: si llega un número más bajo que <code>min1</code>, el viejo <code>min1</code> pasa a <code>min2</code> y el nuevo queda como <code>min1</code>. Sin ese cuidado, los máximos y mínimos se pisan y el resultado queda mal aunque la idea general sea correcta.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Inicializar los máximos en cero funciona mientras todos los números sean positivos, pero falla si el array es todo negativo. Para un array de negativos, el producto máximo es positivo y sale de los dos más negativos. Si arrancás en cero, nunca los considerás.</p>
+</blockquote>
+<h3 id="la-metodologia-resolver-por-partes">La metodología: resolver por partes</h3>
+<p>Lo importante no es tanto la solución final como la metodología. Si intentás resolver positivos y negativos al mismo tiempo, la lógica se enreda: tenés que pensar si la condición es <code>OR</code>, si es <code>AND</code>, si ambos tienen que ser mayores o menores. Es fácil confundirse y perder tiempo. En vez de eso, reducí el problema: resolvelo primero solo para números positivos, con los dos máximos y el acumulador. Cuando eso anda, agregá los negativos y los dos mínimos. Es más lento en apariencia, pero te da una base que podés probar.</p>
+<p>También conviene recorrer el array con un <code>for</code> clásico en lugar de encadenar <code>map</code>, <code>filter</code> o <code>reduce</code>. No es que lo funcional esté mal, pero en este tipo de ejercicio el recorrido manual te deja ver claramente qué pasa con cada máximo y cada mínimo, y evita aumentar la complejidad algorítmica sin necesidad. La solución queda en O(n), que es lo que buscás.</p>
+<p>En el medio del ejercicio, los <code>console.log</code> te sirven para imprimir los resultados intermedios: qué máximo estás guardando, cuánto da la suma multiplicada por 2, qué producto estás comparando. Eso te permite ver si el problema está en la lógica de los máximos o en la comparación final. Acá se perdieron casi 36 minutos en un solo ejercicio, y en ese momento parecía que no se llegaba. Aun así, seguir fue la decisión correcta: el ejercicio terminó funcionando.</p>
+<h3 id="enviar-el-ejercicio">Enviar el ejercicio</h3>
+<p>Cuando el ejercicio pasa todos los tests, todo queda en verde y lo enviás. Pero atención: una vez que lo enviás, no lo podés volver a enviar. Si después te sobra tiempo, no vas a poder rehacer ese ejercicio aunque te haya quedado una duda. Por eso, antes de mandarlo, asegurate de que no queden <code>console.log</code>, de que los casos borde estén cubiertos y de que la solución no dependa de un ejemplo puntual. Si tenés varios ejercicios, también podés entrar y salir con <code>back to assessment</code> para ver cuáles son más fáciles antes de encerrarte en uno. En este caso se arrancó por el último, que parecía el más simple, y resultó ser uno de los más complicados.</p>
+<h2 id="reducir-el-string-el-ejercicio-de-mongo-y-el-request-de-node-js">Reducir el string, el ejercicio de Mongo y el request de Node.js</h2>
+<p>El ejercicio de reducción parece simple y no lo es: te dan un string de letras A, B y C, aplicás reducciones entre caracteres distintos y tenés que devolver la longitud del string más reducido posible. La regla es que dos letras diferentes se reducen a la tercera: AB se convierte en C, CA en B, CB en A. El enunciado no pregunta cuántas reducciones podés hacer, sino cuánto te queda: la longitud mínima. Esa diferencia es la que hace que leas dos veces antes de escribir código.</p>
+<p>Con ABCABC, reducís AB a C y seguís; en algún punto te queda CA, que es B, después CB, que es A, y volvés a ABC. ABC se reduce a CC y CC ya no se puede reducir: quedan 2 caracteres. El objetivo es retornar ese 2, no la cantidad de pasos. Si te apurás y devolvés el contador de reducciones, el ejercicio queda mal aunque la lógica de reducción esté bien.</p>
+<h3 id="splice-slice-y-el-for-con-indice">Splice, slice y el for con índice</h3>
+<p>Para implementarlo, lo natural es partir el string en un array de caracteres y recorrerlo comparando pares. Si los dos caracteres son iguales, no hay nada que hacer: un <code>continue</code> dentro de un <code>for</code> te evita seguir analizando ese par. Si son distintos —A y C, o C y A, el orden no importa—, tenés que reemplazar esos dos por una B. La primera versión suele quedar con mucho código repetido y un <code>while true</code>, que es una mala práctica: primero resolvé de la forma que puedas y después mejorá.</p>
+<p>El problema es que mucha gente intenta con <code>forEach</code>, <code>map</code>, <code>filter</code> o <code>reduce</code>. Esos iteradores no están pensados para agarrar un elemento y el siguiente o el anterior; para comparar pares conviene un <code>for</code> tradicional con índice. Ahí sí podés mirar la posición <code>i</code> y la <code>i+1</code>, y decidir.</p>
+<p>Con <strong>splice</strong> se puede hacer lo que parece imposible: eliminar el segundo elemento de una lista y correr todos los que siguen a la izquierda, sin dejar un hueco. Al googlear aparece gente diciendo que no se puede y que hay que usar <strong>slice</strong>; eso te puede desviar. La lógica con <code>splice</code> es quedarte con la primera parte del array, sacar dos elementos y poner uno nuevo en su lugar. Una versión mejor es reemplazar el valor de uno de los dos y eliminar el otro: si tenés A y B y va C, ponés C donde estaba A, eliminás B y corrés el resto a la izquierda. Es mejor a nivel de complejidad algorítmica que borrar dos e insertar, porque no tenés que correr tantos elementos. Aun así, la solución puede no salir de una; el índice y el orden de las operaciones te juegan en contra.</p>
+<h3 id="el-ejercicio-de-mongo">El ejercicio de Mongo</h3>
+<p>Después viene un ejercicio de Mongo sobre una collection de alumnos. La consigna pide filtrar los que tienen más de 25 años, ordenar por edad y quedarte con tres columnas. Podés resolverlo con Mongoose, con un ORM, con el driver de Mongo o con el <strong>aggregate framework</strong>, pero la trampa es que la consigna usa una forma de <code>find</code> que no es la habitual. La sintaxis se entiende probando y leyendo la documentación oficial; no alcanza con saber los operadores de memoria.</p>
+<p>El filtro correcto es greater than, o sea GT, no GTE. GTE significa greater than or equal y te deja adentro a los de 25, que no deberían pasar. También falta el order by age. Son dos detalles que se corrigen en diez segundos si revisás antes de enviar, pero que se pasan por alto cuando estás apurado.</p>
+<blockquote>
+<p><strong>Ojo.</strong> GTE incluye los iguales: si el enunciado dice “más de 25”, va GT. Y si pide ordenar por edad, el order by no es opcional.</p>
+</blockquote>
+<p>Para quedarte con tres columnas, <strong>Project</strong> es lo primero que aparece, pero en ese contexto no funcionaba; ahí la solución se complica y terminás enviando como puedas. La lección no es la sintaxis: es no enviar sin releer la consigna, porque las correcciones que ves después ya no las podés aplicar.</p>
+<h3 id="el-request-con-node-js">El request con Node.js</h3>
+<p>El último tramo es Node.js. No hace falta ser especialista, pero conviene conocer la librería core <strong>HTTPS</strong>, que sirve para mantener una conexión abierta y traer la información de a poco. Es críptica y complicada de usar: hasta que no entendés cómo llega la información, el request no devuelve lo que esperás. Una vez que lográs traerla, te dan un objeto con una forma determinada y hay que sacar los valores que dicen NA. Ahí el trabajo es de manipulación de datos más que de red.</p>
+<p>En los tres ejercicios aparece el mismo patrón: la lógica no es lo más difícil, sino la sintaxis específica y la presión del reloj. Cuando ya gastaste una hora y veinte y te quedan cinco ejercicios, cambiás de estrategia. Pasar a otro ejercicio puede destrabarte, pero también puede hacer que entregues uno incompleto. Lo ideal es dejar los detalles para el final, revisar GT, order by y las columnas, y no confiar en que el primer intento con splice o con Project va a funcionar.</p>
+<h2 id="recursividad-para-el-json-scopes-del-contador-y-react-en-tres-minutos">Recursividad para el JSON, scopes del contador y React en tres minutos</h2>
+<p>Tenés un JSON que representa un nombre: <code>firstName</code>, <code>middleName</code>, <code>lastName</code>. En <code>middleName</code> el valor es <code>&quot;NA&quot;</code>, que es como se suele marcar &quot;not available&quot;. La consigna pide eliminar esa clave del objeto y devolver, además, un campo <code>items remove</code> con la cantidad de ítems que removiste. El problema es que no sabés de antemano cuántos niveles de anidamiento hay: <code>name</code> puede venir como string directo, como objeto con esas tres claves, o como un objeto cuyos valores son a su vez otros objetos. Como no podés saber hasta qué profundidad tenés que bajar para encontrar el string, la única forma razonable de resolverlo es con <strong>recursividad</strong>.</p>
+<p>La lógica es siempre la misma: la función se llama a sí misma con cada valor que va encontrando. Si el valor que estás mirando es un string, revisás si es <code>&quot;NA&quot;</code>. Si lo es, lo borrás del objeto con un <code>delete</code> y sumás uno al contador. Si el valor es un objeto, en cambio, volvés a invocar la función sobre él para repetir el proceso un nivel más abajo. Ese chequeo de tipo es el <strong>caso base</strong>: cuando el valor es un string, la recursión se detiene; cuando es objeto, se profundiza. Sin ese corte, la función seguiría bajando indefinidamente.</p>
+<h3 id="traer-el-objeto-y-recorrerlo-con-object-entries">Traer el objeto y recorrerlo con <code>Object.entries</code></h3>
+<p>Antes de poder modificar nada, tenés que traerte la respuesta HTTP y parsearla. Ahí apareció un problema lateral que consumió bastante tiempo: la respuesta no quedaba bien. La solución fue usar <code>res.setEncoding</code>, que es parte de la librería core de HTTPS de Node.js. Tiene un <em>side effect</em> que no vale la pena analizar en detalle porque es muy específico de Node; lo importante es que, con esa línea, el objeto llega en condiciones de ser manipulado.</p>
+<p>Con el objeto en mano, la herramienta para recorrerlo es <code>Object.entries</code>. Lo que hace es devolverte una lista de pares <code>[key, value]</code>: te separa las claves de los valores y te los entrega juntos. Si el <code>value</code> de un par es un objeto, la recursión vuelve a entrar ahí; si es un string, se evalúa. Ese patrón se repite hasta llegar a las hojas del árbol. Por eso conviene tener bien fresco el manejo de <em>Collections</em>: sin <code>Object.entries</code> (o su equivalente en cada lenguaje) el recorrido se vuelve mucho más torpe.</p>
+<h3 id="el-contador-y-los-scopes">El contador y los scopes</h3>
+<p>La parte fina del ejercicio no es la recursión en sí, sino dónde vive el contador. La primera versión que escribí declaraba el contador como una variable más dentro de la función, y el resultado era siempre cero. La razón está en cómo funcionan los <strong>scopes</strong>. La función <code>parseJSON</code> se llama a sí misma muchas veces: cada invocación abre un scope nuevo con sus propias variables locales. Si el contador es local, cada nivel de profundidad tiene <em>su</em> contador, y cuando la recursión vuelve, ese contador se pierde. El nivel más alto nunca se entera de lo que sumaron los niveles internos.</p>
+<p>El objeto, en cambio, se comporta distinto. Como los objetos en JavaScript y en Python se pasan por referencia, si hacés <code>delete</code> sobre un objeto que recibiste como argumento, el efecto alcanza al objeto original en todos los niveles. No estás borrando una copia local: estás modificando la misma estructura que te pasaron desde arriba. La contraposición es la clave: el <code>delete</code> funciona &quot;globalmente&quot;, pero el <code>count++</code> sobre un primitivo local no.</p>
+<p>La solución es declarar un objeto <code>global counter</code> con un atributo <code>count</code>, y pasarlo como argumento a <code>parseJSON</code> en cada llamada recursiva. Cuando querés sumar, hacés <code>global counter.count++</code>. Al ser siempre el mismo objeto, todos los niveles de la recursión incrementan el mismo contador. No importa en qué profundidad estés: al final tenés el total de ítems removidos. Con eso armás el objeto de retorno: todos los campos correctamente actualizados más el campo <code>items remove</code> con el valor final del contador.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si declarás el contador como número y lo pasás por argumento, cada llamada recibe una copia y las sumas se descartan al volver. Necesitás una referencia compartida —un objeto, una propiedad, o una variable en un scope exterior— para que todos los niveles escriban sobre lo mismo.</p>
+</blockquote>
+<p>Este ejercicio concentró tres dificultades a la vez: primero, el manejo de la librería core de HTTPS para traer la respuesta; segundo, reconocer que el enunciado pedía recursividad; tercero, entender los scopes para que el contador diera bien. Que saliera no fue casualidad: ya lo había resuelto en una entrevista anterior, mal, y de esos errores salió el aprendizaje. Sin ese antecedente, era muy difícil que saliera en el momento.</p>
+<h3 id="react-en-tres-minutos">React en tres minutos</h3>
+<p>Después vino el ejercicio de React, con 40 minutos en el reloj y dos ejercicios todavía pendientes. La consigna: un botón que muestre <code>on</code> u <code>off</code> según su estado, y que al hacer clic alterne. Es lo más básico que hay en React, pero es útil verlo entero.</p>
+<p>Declarás el estado con <code>useState</code> y le pasás el valor inicial, <code>true</code>, entre paréntesis. El hook devuelve dos cosas: el valor del estado y el setter. En este caso el estado es un booleano y el setter es <code>setTool</code>. El botón renderiza <code>on</code> si el estado es <code>true</code> y <code>off</code> si es <code>false</code>. Para que cambie, agregás un <code>onClick</code> que dispare una función <code>handleClick</code>; esa función lo único que hace es llamar al setter con el valor negado del estado actual: si era <code>true</code>, lo pasa a <code>false</code>, y al revés. Con eso el botón alterna entre los dos textos.</p>
+<p>Lo resolví en 3 minutos. Y el mérito no fue mío en ese momento: fue haber abandonado antes el ejercicio del <code>splice</code> que no estaba pudiendo resolver. Si me hubiese quedado peleando con ese, no habría llegado a este ni con el tiempo ni con la cabeza. Abandonar a tiempo no es rendirse: es una decisión de asignación de recursos. Lo que dejás atrás lo podés retomar después, con más tiempo y menos presión, y el episodio del <code>splice</code> —que terminó saliendo mucho más simple cuando volví— es la mejor prueba de que el orden también se elige.</p>
+<h2 id="reemplazar-con-splice-comentar-lo-que-anda-y-el-do-while">Reemplazar con splice, comentar lo que anda y el do while</h2>
+<h3 id="reemplazar-dos-caracteres-por-uno">Reemplazar dos caracteres por uno</h3>
+<p>El ejercicio pide reemplazar dos caracteres por uno solo. Con <strong>splice</strong> lo resolvés en dos pasos: en la posición inicial reemplazás un carácter por el nuevo, y en la posición siguiente eliminás uno solo, sin insertar nada. Al borrar, todo lo que está a la derecha se corre una posición a la izquierda y el string queda con un carácter menos. La sintaxis del splice es medio complicada, pero la idea es esa: <code>splice(inicio, 1, char)</code> para reemplazar y <code>splice(inicio + 1, 1)</code> para borrar.</p>
+<p>Lo que el ejercicio estaba probando, en el fondo, era si conocías o no las <strong>collections</strong> del lenguaje. Si no sabés que existe el splice, probablemente nunca se te ocurra esta solución. Por eso importa tanto entender bien las collections: sin ese conocimiento, ni siquiera podés imaginar el camino. Una forma de aprenderlas es hacer estos ejercicios, equivocarte, fallar y después ir a ver cómo era la solución. Acá había que usar un splice; qué es el splice, lo investigás. Conocer el slice, el spread operator y el splice te abre varias puertas: por algún lado vas a salir.</p>
+<h3 id="refactorizar-sin-romper">Refactorizar sin romper</h3>
+<p>Cuando la solución ya anda y queda bastante bien, pero tiene código repetido, extraés una función <code>ReduceToChars</code> que recibe el char por argumento y devuelve el resultado. Ahí hay un cuidado importante: si ponés un <code>if</code> y adentro llamás a la función pero no ponés el <code>return</code> afuera, el valor se pierde. Por más que el <code>return</code> esté adentro de la función llamada, si no hacés el <code>return</code> del <code>return</code>, no sirve. Es un error frecuente en entrevistas.</p>
+<p>La otra regla de oro es no borrar el código que ya anda hasta tener otro que ande igual de bien. Es típico tener una solución funcionando, borrarla para mejorarla y después no poder lograr la mejora ni recuperar lo que ya tenías. Entonces comentás lo que andaba, probás la mejora y, recién cuando la mejora funciona, borrás lo viejo. Así la lógica queda mucho más chica: iterás el string, hacés las modificaciones y devolvés el string reducido.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si dejás un <code>console.log</code> en el medio, la solución no anda. Las instrucciones de la plataforma lo decían: los console.log intermedios rompen la ejecución. Sacalos.</p>
+</blockquote>
+<h3 id="el-do-while-y-la-condicion-de-corte">El do while y la condición de corte</h3>
+<p>Para la reducción final usás un <strong>do while</strong>: ejecutás una vez y después repetís mientras se cumpla una condición. La condición compara la longitud del string reducido con la longitud de reducir otra vez ese string reducido. Si tenés <code>CC</code> y ya no se puede reducir, <code>reduceString</code> te devuelve <code>CC</code>, y reducir el reducido da otra vez <code>CC</code>: las longitudes coinciden, la condición da falsa y cortás. Mientras siga pudiendo reducirse, el while vuelve a entrar.</p>
+<p>Se podría objetar que llamás a <code>reduceString</code> en el <code>if</code> y después otra vez adentro de la función. Guardar ese resultado en una variable evitaría reducir dos veces el mismo string. No es un cambio enorme en complejidad algorítmica, así que queda como mejora opcional. Lo importante es que mientras se siga pudiendo reducir, reducís, y cuando ya no se puede, devolvés la longitud correctamente.</p>
+<p>Una aclaración sobre el último ejercicio: no es recursividad. Es un while que sigue aplicando la misma función sobre el string hasta que el string reducido sea igual al string por reducir. Recursividad había solamente en el de JSON. En la primera iteración reducís y llamás al método ya creado, pero eso es un while del que no salís hasta que se cumple la condición de corte, no una llamada recursiva.</p>
+<h3 id="la-filosofia-del-approach">La filosofía del approach</h3>
+<p>Más allá de cada ejercicio, lo que te tenés que llevar es la filosofía: no obsesionarte con un problema, pasar al siguiente y mejorar el código una vez que ya anda. Comentar lo que funciona antes de tocarlo, sin romper. Hasta no tener algo mejor y probado, no borrás lo anterior.</p>
+<h2 id="tests-ocultos-complejidad-algoritmica-y-casos-borde">Tests ocultos, complejidad algorítmica y casos borde</h2>
+<p>Puede pasar que todos los tests que ves pasen y el ejercicio igual quede mal. Ahí entran en juego los <strong>tests ocultos</strong>: no te dicen con qué entrada probaron, pero te avisan que hay una entrada que está dando mal. “Fijate qué es”, te dicen. La diferencia con los tests visibles es grande: si te muestran la entrada exacta, podés inducir la respuesta, intuir qué número esperan y acomodar el código a ese caso. Si no te la muestran, tenés que entender de verdad qué está fallando.</p>
+<p>A veces el aviso es todavía más indirecto: “con estos dos inputs anda bien, pero con otros seis que no te puedo decir cuáles, anda mal”. Ahí empieza la adivinanza real. No alcanza con que el ejemplo del enunciado pase; los tests ocultos están para verificar que la solución sea general. Y muchas veces lo que falla no es la lógica del resultado, sino el tiempo que tarda en llegar a ese resultado.</p>
+<h3 id="la-complejidad-tambien-hace-fallar">La complejidad también hace fallar</h3>
+<p>La <strong>complejidad algorítmica</strong> es cuánto crece el trabajo que hace tu solución cuando crece la entrada. No se mide en segundos, se mide en cómo escala: si para una entrada chica hace pocas operaciones y para una entrada grande hace muchísimas más, el problema aparece cuando el test corre con datos grandes. Los tests no solo comparan el resultado; también tienen un tiempo límite. Si tu solución hace demasiadas operaciones, el test no llega a terminar y falla.</p>
+<p>El caso de Fibonacci recursivo contra Fibonacci iterativo es el ejemplo más claro. Si te toman eso, los tests básicos pasan con la versión recursiva, porque resuelve el problema. Pero después te ponen un input de mil y ahí se tilda la computadora o el test falla. No falla porque no sepas Fibonacci: falla porque la complejidad se dispara. Lo mismo pasa con una solución que se ve más linda a nivel de escritura, con <code>map</code> y <code>filter</code>, pero que recorre la estructura 500 millones de veces. El código queda elegante, sí, pero el algoritmo termina siendo hiperineficiente.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Que pasen los tests visibles no significa que el ejercicio esté resuelto. Los tests ocultos suelen incluir entradas grandes y casos borde; si no contemplás los dos frentes, uno te va a fallar por tiempo y el otro por lógica.</p>
+</blockquote>
+<p>Muchas veces los últimos tests que corren son los pesados, y si fallan no siempre es porque tu código esté mal por lógica. Puede ser que esté bien, pero que no escale. Por eso importa no solo resolver el ejercicio, sino resolverlo con una complejidad algorítmica razonable. Hay mil formas de resolver lo mismo, y no todas pasan los tests ocultos.</p>
+<h3 id="casos-borde-los-negativos-cambian-el-problema">Casos borde: los negativos cambian el problema</h3>
+<p>Los <strong>casos borde</strong> son esas situaciones que el enunciado no destaca y que, sin embargo, rompen la solución. Un ejemplo típico es el de los números negativos. El enunciado te da todos positivos, parece que la solución va por un lado, y desde que te dicen “mirá que pueden ser números negativos” se te tiene que ocurrir que hay un caso borde. Es muy común no contemplar que menos por menos es más.</p>
+<p>Pensá en una lista como -90, -80, 0, 4, 3 y 9. La suma total puede dar un número medio bajo, pero -90 por -80 da un número enorme y cambia todo. Por eso tenés que preguntarte qué pasa si tenés un negativo y un positivo: el producto da negativo, así que más alto no va a ser. ¿Y si tenés negativo por negativo? Puede dar positivo. ¿Y si tenés positivo por positivo? También da positivo. Esa es la lógica que hay que encarar.</p>
+<p>Ese caso borde te obliga a mirar los dos mayores y los dos menores, no solo el mayor y el menor. Si para cubrir todos los bordes probás todos los pares, la solución puede ser correcta pero demasiado lenta, y ahí se conectan los tres temas: el test oculto te mete una entrada con negativos o una entrada grande, la complejidad hace que no llegues, y el caso borde hace que el resultado sea incorrecto aunque el código “funcione”. Eso se gana con práctica: acostumbrate a preguntarte qué entrada falta, qué caso no estás contemplando y cuántas operaciones hace tu solución cuando la entrada crece.</p>
+<h2 id="la-estrategia-de-los-maximos-el-caso-del-75-y-aprendizajes-para-la-proxima">La estrategia de los máximos, el caso del 75 y aprendizajes para la próxima</h2>
+<h3 id="el-caso-del-75-mover-el-maximo-antes-de-pisarlo">El caso del 75: mover el máximo antes de pisarlo</h3>
+<p>La estrategia de los dos máximos parece trivial hasta que aparece un caso borde que la rompe. Recorrés el array manteniendo dos variables, <code>max</code> y <code>secondMax</code>, y por cada elemento comparás: si el valor supera a <code>max</code>, actualizás <code>max</code>. El detalle que se olvida es que antes de pisar <code>max</code>, el valor viejo tiene que bajar a <code>secondMax</code>. Sin ese pasaje, el segundo máximo que devolvés es mentira.</p>
+<p>El caso concreto: en un momento del recorrido el 75 llegó a ser el máximo, y después no vino ningún valor más grande que lo destronara. Si en ese momento no moviste el 75 a <code>secondMax</code>, terminás con el 72 como segundo máximo, cuando el segundo máximo real es 75. La comparación que falta es la del <code>else</code>: si el valor no supera a <code>max</code> pero sí a <code>secondMax</code>, entonces es el nuevo <code>secondMax</code>. Ese <code>else</code> es el que rescata al 75.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Este es el típico caso que no se te ocurre mientras escribís el algoritmo pensando en el camino feliz. No hace falta memorizarlo, pero sí hace falta la costumbre de preguntarte, para cada variable que actualizás, qué pasa con el valor anterior.</p>
+</blockquote>
+<h3 id="que-perfil-era-y-que-se-pregunto-en-esa-entrevista">Qué perfil era y qué se preguntó en esa entrevista</h3>
+<p>El Code Challenge era para un puesto <strong>Full Stack</strong>, senior, pero con un foco claramente backend. De ahí la mezcla: preguntas de Git, que aplican a cualquier rol de desarrollo; preguntas de DevOps y Kubernetes bastante específicas; una pregunta de Node.js sobre cómo hacer un HTTP request con la library core; y una de React, el hook <code>useState</code>, que es de las cosas más fáciles que te pueden tomar. Si programás en React y no sabés eso, estás por debajo de junior: es el ejemplo que viene después del Hola Mundo.</p>
+<p>La plataforma dejaba resolver con Ruby, Go, Python o JavaScript, y la elección de JavaScript fue por comodidad y por el puesto, no porque el ejercicio lo exigiera. Gran parte del contenido era agnóstico del lenguaje: el ejercicio del string, el de la multiplicación, la mitad del JSON y todo lo de Mongo, que es igual en cualquier lenguaje. Lo único realmente atado a JavaScript era traer la información del request con la library core de Node y el <code>useState</code> de React.</p>
+<p>La dificultad no vino por el lado de la algoritmia. Un challenge grabado y automático de tres horas es raro: lo habitual es una hora y ejercicios más simples. Con el ejercicio de Mongo encima, es probable que se fueran las tres horas completas. Y las preguntas de Kubernetes fueron las primeras de ese nivel de especificidad en toda la trayectoria de entrevistas, lo que dice bastante sobre cuánto conviene generalizar a partir de un solo caso.</p>
+<h3 id="n-1-eager-loading-paginacion-o-caching">N+1: eager loading, paginación o caching</h3>
+<p>La pregunta era cómo se resuelve el problema N+1, y quedaron dos candidatas en el aire: <strong>eager loading</strong> y paginación. El <strong>eager loading</strong> carga anticipadamente las entidades asociadas, así tenés todo en memoria y te evitás una query cada vez que accedés al objeto asociado mientras leés el principal. Eso ataca directo el N+1, porque el problema justamente es una query extra por cada elemento de la lista. La paginación, en cambio, reduce la cantidad de elementos que traés, pero no elimina la query por asociación: si traés veinte filas y cada una dispara su consulta, seguís teniendo el mismo patrón, solo que más chico.</p>
+<p>La respuesta más probable, sin embargo, era <strong>caching</strong>: guardar el resultado y no volver a buscarlo cada vez que lo necesitás, con la misma lógica que <code>useMemo</code> en React, que evita recalcular en cada re-render. Vale la pena quedarse con el razonamiento más que con la etiqueta: identificar si el problema es de cantidad de queries, de volumen de datos o de recálculo repetido te orienta a la solución correcta aunque el nombre exacto del patrón no lo tengas fresco. Y sirve como recordatorio de que tener muchas entrevistas encima no te blinda: hay temas que hace mucho no te toman y que respondés peor de lo que esperabas.</p>
+<h3 id="kubernetes-y-los-tipos-de-puesto">Kubernetes y los tipos de puesto</h3>
+<p>Las preguntas de Kubernetes no eran de uso, eran de configuración: cómo se llama el daemon que manipula los config maps, cómo cambiar un clúster por consola. Eso es lo más avanzado que hace un DevOps, y para un puesto Full Stack es, como mucho, un <strong>nice to have</strong>. Hay que distinguir dos perfiles. Está el full stack de backend y frontend, y está el backend con DevOps, donde sí te van a pedir Docker, Kubernetes, AWS, SQS, S3 y Lambda como parte del día a día. Pedirle Kubernetes a nivel de configuración a alguien que hace backend y frontend es tomarle lo más difícil a un rol que no es el suyo.</p>
+<p>De ahí la advertencia central: no te claves tres meses estudiando Kubernetes porque en una entrevista lo preguntaron. Lo más probable es que no te lo evalúen nunca, y aunque te lo evalúen, podés estudiar las respuestas puntuales de esas preguntas sin aprender a operar Kubernetes de verdad, que lleva meses. La estrategia razonable es cubrir el término y la respuesta conceptual, no simular una expertise que no tenés.</p>
+<h3 id="aprendizajes-el-envio-anticipado-la-honestidad-y-el-mail-posterior">Aprendizajes: el envío anticipado, la honestidad y el mail posterior</h3>
+<p>El error más caro de esa instancia no fue técnico, fue de manejo del tiempo. El ejercicio de Mongo se envió antes de terminarlo por miedo a que se acabara el tiempo, y cuando apareció media hora libre ya no se pudo reenviar: la plataforma había avisado que una vez enviado no se podía volver a enviar. En esa media hora se podían haber arreglado varias cosas y dejado el ejercicio bastante mejor.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si la plataforma te avisa que el envío es irreversible y todavía tenés tiempo, no envíes. Guardá, seguí con otra cosa y volvé. El miedo a olvidarte de enviar se resuelve con una alarma, no con un envío apurado.</p>
+</blockquote>
+<p>Lo que sí se puede hacer después es mandar un mail aclarando qué pasó y cuál era la respuesta que no llegaste a completar. Es una cuestión actitudinal: mostrás que te preocupaste, que lo investigaste y que tenés la respuesta. Y en el momento, la respuesta honesta vale mucho más que el silencio: decir &quot;esto así, con esta query específica, nunca lo hice y googleando no lo encuentro, pero iría por acá&quot; deja un ejercicio parcialmente bien resuelto, que es muchísimo mejor que dejarlo vacío.</p>
+<p>Hay dos aprendizajes más que se desprenden de la experiencia. El primero es que tener una herramienta como ChatGPT en otra computadora para chequear una respuesta puntual es una jugada válida y no se aprovechó; con eso, las cuatro o cinco preguntas que quedaron en duda se respondían bien, y cuatro de los cinco ejercicios ya estaban perfectos. El segundo es que conviene grabar las entrevistas: la herramienta más conocida para grabar pantalla es <strong>OBS</strong>, y sirve para revisar después qué se dijo, qué se podría haber dicho mejor y en qué momento se trabó la explicación. Ninguna de estas cosas se aprende leyendo: se aprende yendo a entrevistas, equivocándose y no repitiendo el mismo error la próxima vez.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Los errores típicos: arrancar por el primer ejercicio y obsesionarse, no leer bien los enunciados, querer código perfecto antes de resolver y no conocer a fondo las collections.</li>
+<li>La recomendación de mirar todos los ejercicios, pasar al siguiente si te trabás, volver después y administrar el tiempo.</li>
+<li>Que la plataforma puede trackear googleo y copiado, que conviene tener dos PCs y que hay que grabar la entrevista.</li>
+<li>El valor de la consola para imprimir resultados intermedios y de quitar los console.log cuando la plataforma lo prohíbe.</li>
+<li>Cómo usar splice para reemplazar un carácter, eliminar el siguiente y correr los elementos, y cómo comentar el código que ya anda antes de optimizar.</li>
+<li>La recursividad para recorrer JSON, el contador global por scopes y la estrategia de los dos máximos y dos mínimos para casos borde.</li>
+<li>Que la complejidad algorítmica importa y que los tests ocultos pueden fallar por ineficiencia, no solo por incorrectitud.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Por qué fue un error obsesionarse con el primer ejercicio y qué hizo el docente cuando le pasó?</li>
+<li>¿Qué conviene hacer antes de empezar a resolver y qué trackea la plataforma si se googlea o copia y pega?</li>
+<li>¿Qué significa conocer a fondo las collections y qué ejemplos de operaciones se mencionaron?</li>
+<li>¿Qué hace git rebase y en qué se diferencia de un merge según la clase?</li>
+<li>¿Cuál es el propósito de una cola de mensajería en un sistema distribuido?</li>
+<li>¿Qué es escalabilidad vertical y qué ejemplo dio el docente?</li>
+<li>¿Por qué los números negativos eran un caso borde en sum multiplier y cómo se encaró la solución?</li>
+<li>¿Qué problema causaban los console.log en la plataforma y cómo se solucionó?</li>
+<li>¿Cómo se evitó que el contador de items removidos se actualizara solo dentro de la función recursiva?</li>
+<li>¿Cómo se actualiza el primer y segundo máximo cuando un número supera al primero, y qué caso del 75 mostró el problema?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="../10-entrevistas-de-algoritmia/13-12-ocurrencias-doble-sort.html"><small>← clase 13</small>Ordenar un array de enteros basado en dos criterios</a>
+      
+      
+        <a href="02-tips-y-ejemplos-de-entrevista.html"><small>clase 02 →</small>Corregir una aplicación rota: entrevistas de debugging</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

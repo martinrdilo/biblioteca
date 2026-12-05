@@ -1,0 +1,440 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ordenar un array de enteros basado en dos criterios · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>10 · Entrevistas de algoritmia</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 13 de 13</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>10 · Entrevistas de algoritmia</b>
+      clase 13 de 13
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#ordenar-un-array-de-enteros-basado-en-dos-criterios-2" data-toc-target="ordenar-un-array-de-enteros-basado-en-dos-criterios-2">
+          Ordenar un array de enteros basado en dos criterios
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#primero-una-recorrida-contando-ocurrencias" data-toc-target="primero-una-recorrida-contando-ocurrencias">
+          Primero, una recorrida contando ocurrencias
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#ordenar-primero-los-mas-comunes-y-despues-en-orden-creciente" data-toc-target="ordenar-primero-los-mas-comunes-y-despues-en-orden-creciente">
+          Ordenar primero los más comunes y después en orden creciente
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#una-especie-de-insertion-sort-con-splice" data-toc-target="una-especie-de-insertion-sort-con-splice">
+          Una especie de insertion sort con splice
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-alternativa-de-la-lista-enlazada" data-toc-target="la-alternativa-de-la-lista-enlazada">
+          La alternativa de la lista enlazada
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#volvemos-al-splice" data-toc-target="volvemos-al-splice">
+          Volvemos al splice
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#una-prueba-chica-para-confirmar" data-toc-target="una-prueba-chica-para-confirmar">
+          Una prueba chica para confirmar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#recorrer-la-lista-con-la-triple-comparacion" data-toc-target="recorrer-la-lista-con-la-triple-comparacion">
+          Recorrer la lista con la triple comparación
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#comparar-peras-con-peras" data-toc-target="comparar-peras-con-peras">
+          Comparar peras con peras
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#lo-que-hay-que-preguntarle-al-entrevistador-y-el-bucle-infinito" data-toc-target="lo-que-hay-que-preguntarle-al-entrevistador-y-el-bucle-infinito">
+          Lo que hay que preguntarle al entrevistador y el bucle infinito
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-pregunta-que-va-antes-de-la-primera-linea" data-toc-target="la-pregunta-que-va-antes-de-la-primera-linea">
+          La pregunta que va antes de la primera línea
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#un-cuelgue-no-es-un-error-de-logica" data-toc-target="un-cuelgue-no-es-un-error-de-logica">
+          Un cuelgue no es un error de lógica
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#por-que-el-splice-dentro-del-for-cuelga-el-algoritmo" data-toc-target="por-que-el-splice-dentro-del-for-cuelga-el-algoritmo">
+          Por qué el `splice` dentro del `for` cuelga el algoritmo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-break-arregla-el-cuelgue-pero-no-el-resultado" data-toc-target="el-break-arregla-el-cuelgue-pero-no-el-resultado">
+          El `break` arregla el cuelgue pero no el resultado
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#primero-ordenemos-por-ocurrencias-y-despues-vemos-el-segundo-criterio" data-toc-target="primero-ordenemos-por-ocurrencias-y-despues-vemos-el-segundo-criterio">
+          Primero ordenemos por ocurrencias y después vemos el segundo criterio
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#ahora-que-ya-tenemos-la-lista-ordenada-por-ocurrencias" data-toc-target="ahora-que-ya-tenemos-la-lista-ordenada-por-ocurrencias">
+          Ahora que ya tenemos la lista ordenada por ocurrencias
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#un-dirty-bit-para-saber-si-hay-que-volver-a-ordenar" data-toc-target="un-dirty-bit-para-saber-si-hay-que-volver-a-ordenar">
+          Un dirty bit para saber si hay que volver a ordenar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#mirar-el-siguiente-sin-romper-nada" data-toc-target="mirar-el-siguiente-sin-romper-nada">
+          Mirar el siguiente sin romper nada
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#contamos-ocurrencias-y-ordenamos" data-toc-target="contamos-ocurrencias-y-ordenamos">
+          Contamos ocurrencias y ordenamos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#primera-corrida" data-toc-target="primera-corrida">
+          Primera corrida
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#segunda-y-tercera-corrida" data-toc-target="segunda-y-tercera-corrida">
+          Segunda y tercera corrida
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#del-conteo-al-orden-final" data-toc-target="del-conteo-al-orden-final">
+          Del conteo al orden final
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#complejidad-algoritmica" data-toc-target="complejidad-algoritmica">
+          Complejidad algorítmica
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#separar-el-problema-en-problemas-mas-pequenos" data-toc-target="separar-el-problema-en-problemas-mas-pequenos">
+          Separar el problema en problemas más pequeños
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#probar-con-entradas-mas-dificiles-y-casos-borde" data-toc-target="probar-con-entradas-mas-dificiles-y-casos-borde">
+          Probar con entradas más difíciles y casos borde
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 10 · Entrevistas de algoritmia · 45 min de lectura</p>
+      <h1>Ordenar un array de enteros basado en dos criterios</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a aprender a resolver un ordenamiento con dos criterios: frecuencia decreciente y, en empate, valor creciente.
+Vas a ver cómo contar ocurrencias con un objeto y convertirlas con Object.entries.
+Vas a entender una inserción ordenada con splice, el uso de break/continue y los cuidados para no crear bucles infinitos.
+Vas a aprender a separar el problema en contar, ordenar por ocurrencias y ordenar por valor usando un dirty bit.
+Vas a poder explicar por qué la solución termina con complejidad cuadrática y qué preguntar en una entrevista.</p>
+<hr />
+<h2 id="ordenar-un-array-de-enteros-basado-en-dos-criterios-2">Ordenar un array de enteros basado en dos criterios</h2>
+<p>Tenés un array de enteros y la consigna pide devolver otro array, sin repetidos, ordenado por dos criterios. El primero es la <strong>frecuencia decreciente</strong>: los valores que más aparecen en el array original van primero. El segundo es el <strong>valor creciente</strong>: si dos números tienen la misma frecuencia, va primero el menor. No se trata de ordenar los elementos originales conservando sus repeticiones, sino de obtener una lista de valores únicos y ordenar esos valores según cuántas veces aparecían. Por eso el problema combina conteo y ordenamiento, y conviene separar esas dos partes.</p>
+<p>Un ejemplo ayuda a fijar la idea. Suponé que en el array original el 5 aparece dos veces, el 4 aparece dos veces, el 3 aparece una vez y el 6 aparece una vez. Como el 4 y el 5 son los más frecuentes, tienen que quedar antes que el 3 y el 6. Entre el 4 y el 5 hay un empate en frecuencia, y como el segundo criterio es creciente, el 4 va antes que el 5. Después vienen los valores con una sola ocurrencia; entre el 3 y el 6 también gana el menor, así que el resultado queda 4, 5, 3, 6. Cada valor aparece una sola vez en la salida, aunque en la entrada se repita. Esa es la forma del array resultante que tenés que construir.</p>
+<p>Antes de pensar en el ordenamiento, hacé una recorrida que cuente ocurrencias. Es la parte que te da la materia prima: sin saber cuántas veces aparece cada número, no tenés con qué comparar dos valores para decidir cuál va primero. Además, el conteo transforma un array con repeticiones en una estructura donde cada número distinto aparece una sola vez, asociado a su frecuencia. Recién sobre esa estructura tiene sentido aplicar el primer criterio y, en caso de empate, el segundo.</p>
+<h3 id="primero-una-recorrida-contando-ocurrencias">Primero, una recorrida contando ocurrencias</h3>
+<p>Para contar ocurrencias no hace falta una herramienta sofisticada. Un <code>for</code> viejo de toda la vida alcanza: inicializás <code>i</code> en 0, avanzás mientras <code>i &lt; array.length</code> y en cada vuelta incrementás <code>i++</code>. Adentro del bucle tomás el valor actual, <code>array[i]</code>, y lo usás como clave en un objeto vacío que podés llamar <code>occurrences</code>. Ese objeto va a guardar, para cada número, cuántas veces lo viste. La clave es el número y el valor asociado es el contador.</p>
+<p>La decisión central está en distinguir si ese número ya apareció antes. En JavaScript, si indexás un objeto por una clave que no existe, el acceso devuelve <code>undefined</code>. Podés comprobarlo en la consola con un objeto vacío: al pedirle la propiedad <code>'a'</code>, la respuesta es <code>undefined</code>, no un error. Entonces, en el bucle preguntás si <code>occurrences[array[i]]</code> es distinto de <code>undefined</code>. Si es distinto, significa que el número ya tenía un contador y lo incrementás con <code>++</code>. Si es <code>undefined</code>, es la primera vez que aparece ese número y lo inicializás en 1.</p>
+<p>Ese <code>if</code> cubre los dos casos sin ambigüedad. Si el 4 todavía no está en <code>occurrences</code>, el acceso devuelve <code>undefined</code> y le asignás 1. Si el 4 ya estaba en 1 porque apareció una vez, en la segunda aparición entrás por la rama del incremento y el contador pasa a 2. Lo mismo vale para la tercera, la cuarta o cualquier aparición siguiente. También podrías escribir el incremento de forma más explícita como <code>occurrences[array[i]] + 1</code>; el <code>++</code> hace lo mismo y es más corto.</p>
+<p>Antes de seguir con el ordenamiento, imprimí el objeto de ocurrencias y mirá si los números cierran. En el ejemplo, la salida tiene que mostrar que el 3 aparece una vez, el 4 dos veces, el 5 dos veces y el 6 una vez. Ese control temprano parece trivial, pero evita un problema peor: avanzar con la segunda parte, escribir el ordenamiento y descubrir al final que el conteo estaba mal. Si el conteo no coincide con lo que esperás, no tiene sentido seguir; corregí esa base primero.</p>
+<h3 id="ordenar-primero-los-mas-comunes-y-despues-en-orden-creciente">Ordenar primero los más comunes y después en orden creciente</h3>
+<p>Cuando el conteo está validado, ya tenés resuelta la mitad del problema. El objeto <code>occurrences</code> te dice cuántas veces aparece cada valor, y sus claves son los valores únicos que van a formar la salida. Ahora falta ordenar esos valores. El criterio principal es la frecuencia decreciente: el valor con más ocurrencias va antes. El criterio de desempate es el valor creciente: si dos números tienen la misma frecuencia, va primero el menor. Ordenar por dos criterios no es lo mismo que ordenar por uno y después &quot;acomodar&quot; el otro a mano; tenés que comparar ambos en el mismo ordenamiento.</p>
+<p>JavaScript ofrece una función <code>sort</code>, pero en una entrevista no siempre te la van a permitir. Dependiendo del entrevistador, puede ser que te dejen usarla o que te pidan implementar el ordenamiento a mano. La razón es razonable: si el ejercicio consiste en ordenar, delegar todo en <code>sort</code> puede ocultar si sabés programar un ordenamiento. Si te permiten usarla, tenés que pasarle una función de comparación que contemple los dos criterios; si no, hay que construir el ordenamiento. Esa decisión conviene preguntarla antes de escribir código, porque cambia por completo la solución.</p>
+<p>Sin <code>sort</code>, una opción es recorrer los valores y hacer una especie de <strong>bubble sort</strong>: comparar pares, intercambiar cuando corresponde y repetir hasta que el orden quede establecido. La comparación tiene que mirar primero la frecuencia y, si hay empate, el valor. No es un ejercicio trivial porque hay muchas comparaciones y es fácil equivocarse en el desempate. Otra opción es materializar los pares de valor y frecuencia en una lista, imprimir esos ítems y ordenar la lista de pares en lugar de ordenar directamente las claves del objeto. Esa representación hace más visible qué se está comparando: por un lado el valor, por el otro su cantidad de ocurrencias.</p>
+<p>La idea importante en esta etapa es no mezclar el conteo con el ordenamiento. Primero contás ocurrencias en una recorrida limpia y comprobás que estén bien. Después resolvés el ordenamiento, que admite varias estrategias: <code>sort</code> si está permitido, un bubble sort, una lista de pares o una especie de insertion sort que tome los elementos de a uno y los vaya ubicando. Sin el conteo previo no tenés los datos que necesitás para comparar; sin una comparación que respete frecuencia decreciente y valor creciente, el resultado no cumple la consigna.</p>
+<h2 id="una-especie-de-insertion-sort-con-splice">Una especie de insertion sort con splice</h2>
+<p>Necesitás acomodar cada número en su lugar dentro de un array ordenado. El problema es que insertar en el medio no es como hacer un <code>push</code> al final: si tenés el 1, el 3, el 5 y el 7, y de golpe querés meter el 4 entre el 3 y el 5, no alcanza con agregarlo al final. Hay que correr el 5 y el 7 un lugar a la derecha para hacerle lugar al 4, y recién ahí dejarlo en la posición. Esa es la lógica de la inserción ordenada, y es exactamente lo que hace un <strong>insertion sort</strong>: vas tomando cada elemento y lo insertás en la posición que le corresponde dentro de la parte que ya tenés ordenada, dejando el resto corrido.</p>
+<p>Para eso, la función más directa en JavaScript es <code>splice</code>. Manipula arrays y sirve justo para esta operación: le decís en qué índice insertar y qué meter, y el resto se corre solo. Pero antes de tirarte de cabeza a usarla, hay otra forma de pensarlo que vale la pena mirar, porque es la que en el fondo está pasando por debajo cada vez que insertás.</p>
+<h3 id="la-alternativa-de-la-lista-enlazada">La alternativa de la lista enlazada</h3>
+<p>Una <strong>lista enlazada</strong> resuelve el mismo problema sin correr nada de lugar: en vez de tener los elementos pegados en posiciones contiguas de memoria, cada uno guarda una referencia al siguiente. Imaginá que tenés el 3 con una ocurrencia y lo dejás como primer nodo. Ahora te llega un 4 con dos ocurrencias. Te preguntás dónde va: como tiene más ocurrencias que el 3, va a la izquierda. Entonces el puntero de inicio de la lista pasa a apuntar al 4, y el 4 apunta al 3. No hubo que mover nada, no hubo que correr el 3; simplemente reconectás las flechas y listo. Eso es lo que en definitiva sucede por debajo cuando hacés un <code>splice</code>: el array se reacomoda como si fuera una lista enlazada y los elementos aparecen corridos.</p>
+<p>Podés simular una lista enlazada en JavaScript con objetos. Cada nodo es un objeto con un campo para el valor —el número y su cantidad de ocurrencias— y otro campo, <code>next</code>, que es una referencia al próximo objeto. Arrancás con un objeto que representa el inicio de la lista y apunta al primer nodo, y vas encadenando uno detrás de otro. Mientras recorrés, vas mirando el <code>current</code> (el nodo actual) y decidís: si el que traés es más chico o más grande, si va a la derecha, si reemplaza al actual; y si empatan en ocurrencias, desempatás con el criterio de que los valores vayan crecientes. Es una doble comparación en cada paso.</p>
+<p>Ahora, lo cierto es que armar la lista enlazada a mano —con objetos, referencias y punteros que cambian a medida que recorrés— es fácil de enredar. La idea es la más prolija en teoría, pero en la práctica el manejo de punteros te hace perder tiempo y te abre la puerta a errores. Es un lindo ejercicio para otro día, pero para el problema que tenemos entre manos nos complica de más.</p>
+<h3 id="volvemos-al-splice">Volvemos al splice</h3>
+<p>Por eso, para no volvernos locos, conviene ir por el <code>splice</code>. Es una función que no usás todos los días, así que lo normal es que no te acuerdes de la firma exacta —cuántos argumentos lleva y en qué orden—. Y eso está bien: en una entrevista lo habitual es que puedas buscarlo o preguntarlo, incluso a ChatGPT. No pasa nada si decís &quot;no me acuerdo cómo se inserta algo en el medio, déjame verificar&quot;.</p>
+<p>La firma que necesitás es <code>splice(indice, cantidadABorrar, valorAInsertar)</code>. El primer argumento es la posición donde querés meter el valor; el segundo, cuántos elementos querés eliminar a partir de ahí —para insertar sin borrar nada, ponés <code>0</code>—; y el tercero es lo que querés meter. Así, si querés insertar el 3 en el índice 2 sin eliminar nada, escribís <code>lista.splice(2, 0, 3)</code>.</p>
+<h3 id="una-prueba-chica-para-confirmar">Una prueba chica para confirmar</h3>
+<p>Antes de meterlo en el algoritmo, conviene testear que entendiste la dinámica. Suponé que tenés el array <code>[1, 3, 5, 7]</code> y querés insertar el 4 entre el 3 y el 5. Los índices son 0, 1, 2, 3: el 3 está en el índice 1, el 5 en el índice 2, así que el 4 tiene que quedar en la posición 2, empujando al 5 y al 7 a la derecha. Hacés <code>lista.splice(2, 0, 4)</code>.</p>
+<p>Si al principio te sale mal, prestá atención a un detalle que confunde bastante: <code>splice</code> <strong>muta</strong> el array y, además, devuelve un array con los elementos que eliminó. Si hacés <code>const resultado = lista.splice(2, 0, 4)</code> y después imprimís <code>resultado</code>, vas a ver <code>[]</code>, porque no borraste nada, y vas a pensar que no funcionó. Lo que se modificó es <code>lista</code>. Si imprimís <code>lista</code>, ahí está el <code>[1, 3, 4, 5, 7]</code>: el 4 se metió en el medio y el 5 y el 7 se corrieron a la derecha. Ese <strong>side effect</strong> es la clave: la función no te devuelve la lista nueva, te cambia la que ya tenías. Por eso hay que tener presente qué devuelve <code>splice</code> y qué modifica, porque si te confundís terminás mirando el resultado equivocado.</p>
+<p>Con eso confirmado, ya sabés que la dinámica es <code>índice</code> y <code>valor a colocar</code>, y que con <code>splice</code> tenés resuelto el corazón del problema: insertar en el medio y correr lo que sigue.</p>
+<h3 id="recorrer-la-lista-con-la-triple-comparacion">Recorrer la lista con la triple comparación</h3>
+<p>Ahora viene el armado del algoritmo. Tenés un array de ocurrencias —cada entrada con un número y su cantidad de apariciones— y vas a construir la lista ordenada de a uno. Un <code>for</code> exterior recorre las ocurrencias (<code>for (let i = 0; i &lt; occurrences.length; i++)</code>), y por dentro otro <code>for</code> recorre la lista que estás armando (<code>for (let j = 0; j &lt; lista.length; j++)</code>). Ese recorrido interno es el que decide dónde va el elemento que entra.</p>
+<p>El primer caso es el más simple y hay que contemplarlo sí o sí: la lista arranca vacía. Cuando hacés <code>lista[j]</code> y la lista todavía no tiene nada en esa posición, te devuelve <code>undefined</code>. Eso significa que es el primer valor, y como no hay contra qué comparar, va derecho a la lista: <code>lista.splice(j, 0, ocurrencia)</code>. Después de insertar, hacés un <code>continue</code>. El <code>continue</code> corta esa vuelta del <code>for</code> interno y, como ya insertaste, pasás al siguiente elemento del <code>for</code> exterior. No tiene sentido seguir analizando posiciones de una lista en la que ya colocaste el primer valor.</p>
+<p>Si <code>lista[j]</code> no es <code>undefined</code>, hay algo guardado y toca comparar. Acá aparece la comparación con sus distintas capas.</p>
+<p>La primera capa es por cantidad de ocurrencias, y tiene dos direcciones. Si lo que ya está guardado en la lista tiene <strong>más</strong> ocurrencias que lo que acaba de entrar, significa que el que entra es menos común; y si es menos común va a la derecha. En ese caso no lo insertás todavía: hacés <code>continue</code> y avanzás <code>j</code> para seguir mirando más a la derecha. En cambio, si lo que acaba de entrar tiene <strong>más</strong> ocurrencias que lo que está guardado, el que entra es más común, va antes, y ahí sí lo insertás en la posición <code>j</code>.</p>
+<p>La segunda capa es el empate: cuando la cantidad de ocurrencias coincide, hay que desempatar por valor. El criterio es que los valores vayan crecientes, es decir, el más chiquito primero. Entonces te fijás si lo que está guardado en la lista es <strong>mayor</strong> que lo que entra. Si el guardado es mayor, es porque te acaba de llegar un número más chico, y ese más chico tiene que ir antes: insertás en la posición <code>j</code> con <code>lista.splice(j, 0, ocurrencia)</code>, y lo que estaba en <code>j</code> y todo lo de la derecha se corre. Si, en cambio, el guardado ya era más chiquito que el que entra, no hay nada que hacer en esa posición: <code>continue</code> y a seguir avanzando.</p>
+<blockquote>
+<p><strong>Ojo.</strong> En los <code>splice</code> de los casos de empate no te olvides del <code>0</code> como segundo argumento. Si lo omitís, en lugar de insertar terminás borrando el elemento que estaba en esa posición, y el orden se rompe de una forma difícil de ver.</p>
+</blockquote>
+<p>Vamos con un ejemplo para fijar la idea. Suponé que tenés tres números con dos ocurrencias cada uno: el 1, el 4 y el 6, ya ordenados en la lista de menor a mayor. Ahora entra el 3, también con dos ocurrencias. Recorrés: en la posición del 1 comparás ocurrencias —empatan— y desempatás por valor: el 1 es menor que el 3, así que el 3 no va antes del 1; <code>continue</code>. Avanzás al 4: empatan en ocurrencias, y el 4 es mayor que el 3, así que el 3 va antes del 4. Insertás en esa posición y la lista queda <code>[1, 3, 4, 6]</code>: el 4 y el 6 se corrieron a la derecha.</p>
+<p>Y hay un caso más que cierra la lógica: si vas recorriendo y llegás al final porque todos los valores guardados eran menores o más comunes, el siguiente <code>lista[j]</code> te da <code>undefined</code>. Eso te dice que el que entró va a la derecha de todo, porque es más grande o menos común que todos los que ya estaban. Ahí insertás en <code>j</code> y con <code>continue</code> terminás esa vuelta. Es el mismo <code>undefined</code> del arranque, pero ahora aparece al final del recorrido, y por eso conviene tenerlo contemplado una sola vez, al principio de cada iteración.</p>
+<p>Cada rama cubre una situación distinta: primer elemento, más ocurrencias, menos ocurrencias, empate con valor mayor y empate con valor menor. Si tenés claras esas cinco, el flujo queda controlado aunque parezca enredado.</p>
+<p>Esta lógica tiene muchos <code>if</code> encadenados y es muy susceptible a fallos: un caso mal cubierto y el elemento termina en el lugar equivocado, o no se inserta, o se borra uno de más. Después de escribirla conviene leerla condición por condición y probarla con entradas que fuercen cada rama, porque es de esos algoritmos en los que el sentido común te dice que &quot;está bien&quot; y sin embargo puede salir por una condición que no esperabas. Es, de hecho, posiblemente el más difícil de los ejercicios de algoritmia: con el <code>sort</code> podés llegar a resolverlo fácil, pero programándolo a mano, como lo estamos haciendo, tiene bastante más vuelo.</p>
+<h2 id="comparar-peras-con-peras">Comparar peras con peras</h2>
+<p>Cuando armás el algoritmo de ordenamiento por dos criterios de una sola vez y lo ejecutás, es común que la lista salga vacía o mal ordenada. En ese momento no sabés si el problema está en la comparación, en el acceso a las ocurrencias o en el bucle de inserción. La recomendación es no embarcarte directamente en la versión final: en el algoritmo conviene ir testeando <strong>versiones intermedias</strong> hasta llegar a la definitiva. Si escribís todo de corrido, los errores se mezclan y el debugging se vuelve cuestión de ir viendo en tiempo real. Además, cuanto más ifs anidados metés, más alta es la probabilidad de que algo quede raro, dé error o falle. Probar por partes te permite aislar la falla.</p>
+<p>Uno de los errores más frecuentes es comparar cosas distintas. En un ordenamiento que usa dos criterios, el primer criterio compara cantidad de ocurrencias con cantidad de ocurrencias, y el segundo compara valor con valor. Siempre tenés que <strong>comparar peras con peras</strong>. Si en la primera comparación mezclás una ocurrencia con un valor, el orden pierde sentido: podés estar poniendo primero un elemento porque su valor es mayor, cuando en realidad deberías mirar cuántas veces aparece. Lo mismo al revés. Antes de seguir, revisá que ambos lados de cada comparación sean del mismo tipo: dos números de ocurrencias o dos valores.</p>
+<p>La lista vacía también puede venir de un error de acceso. En el ejemplo, <code>occurrences</code> se había definido como un objeto, pero se intentaba recorrer con <code>.items</code>, una costumbre de Python. En JavaScript eso no existe: la forma correcta es <code>Object.entries(occurrences)</code>. Como el método no devolvía nada, la lista quedaba sin elementos. A eso se sumó un doble coma en la definición del objeto, que rompía la sintaxis con un <code>Unexpected string</code>. Son errores que no tienen que ver con la lógica del ordenamiento, sino con la forma de acceder a los datos. Por eso conviene imprimir <code>occurrences.length</code> o <code>Object.entries(occurrences)</code> para verificar que la estructura está bien armada antes de seguir.</p>
+<p>Después de corregir el acceso, <code>occurrences.length</code> devuelve la longitud correcta y eso confirma que la estructura ya tiene los datos esperados. Pero todavía puede fallar el bucle de inserción. Si usás <code>j &lt; lista.length</code> para recorrer la lista mientras insertás el primer elemento, el bucle no se ejecuta porque la lista está vacía (length 0). Entonces el primer valor nunca entra. La solución es mover esa lógica para permitir la primera inserción. Después de eso, el algoritmo al menos ordena algo, aunque sea mal. Ese “algo” es una señal de avance: ya podés ver si el problema está en la comparación o en otra parte.</p>
+<p>También conviene imprimir el índice <code>j</code> para seguir el flujo: si esperás que imprima 1, 2, 3, 4 y no lo hace, ahí tenés otra pista. A medida que debugueás, sacá los <code>console.log</code> que ya no aportan para no confundirte con salidas viejas. El objetivo de las versiones intermedias no es que el algoritmo funcione perfecto de entrada, sino que cada prueba te confirme que una pieza está bien antes de pasar a la siguiente.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No des por sentado que la lista vacía es un problema del algoritmo de ordenamiento. Muchas veces es un error de acceso: una propiedad mal escrita, un método equivocado o un índice que no recorre. Imprimí las estructuras intermedias y verificá que tengan los datos esperados.</p>
+</blockquote>
+<p>Probar versiones intermedias no es perder tiempo; es lo que te permite detectar estos errores cuando el código es chico. Si embarcás directo a la versión final, los errores se mezclan y el debugging se vuelve cuestión de ir viendo en tiempo real. En cambio, si testeás por partes, cada versión te confirma que una pieza funciona antes de pasar a la siguiente. Así, cuando llegás al ordenamiento final, ya sabés que la estructura de ocurrencias está bien, que los accesos son correctos y que las comparaciones son entre valores del mismo tipo.</p>
+<h2 id="lo-que-hay-que-preguntarle-al-entrevistador-y-el-bucle-infinito">Lo que hay que preguntarle al entrevistador y el bucle infinito</h2>
+<p>Hay ejercicios que en el enunciado parecen un trámite y cuando te sentás a escribirlos descubrís que están llenos de pequeñas trampas. Este es uno de esos. La consigna es simple —ordenar una lista de elementos según dos criterios— y con <code>.sort</code> la solución entra en pocas líneas y funciona a la primera. La dificultad aparece cuando el <code>.sort</code> no está permitido y hay que construir el ordenamiento a mano, porque ahí entran en juego una recorrida para contar, una segunda recorrida para comparar contra lo que ya tenés guardado y un montón de condiciones de entrada y salida que pueden fallar en cualquier vuelta.</p>
+<h3 id="la-pregunta-que-va-antes-de-la-primera-linea">La pregunta que va antes de la primera línea</h3>
+<p>Antes de escribir código conviene preguntarle al entrevistador si el uso de <code>sort</code> está permitido. No es una pregunta retórica ni un capricho de estilo: cambia por completo el problema que tenés que resolver. Con <code>sort</code> la solución es mucho más fácil, y saberlo desde el principio te evita construir a mano algo que la plataforma ya te da. Si no está permitido, en cambio, tenés que implementar el orden tú mismo y el ejercicio pasa a otra escala de dificultad.</p>
+<p>Hay una segunda cosa que conviene aclarar en la misma conversación: qué estructura tenés que usar. Con <code>splice</code> sobre un array se remueve bastante complejidad, porque insertar en el medio te sale en una línea. Pero si además te hacen programar la lista enlazada a mano, el ejercicio se complica todavía más, porque tenés que manejar los punteros y los casos de inserción al principio, al medio y al final. Preguntar eso antes de arrancar te ahorra reescribir media solución sobre una estructura que no era la que te pedían.</p>
+<p>También vale la pena decidir qué solución apuntás. Hay dos caminos: ordenar todo una vez por el primer criterio y después volver a recorrer para reordenar por el segundo, que son como dos ordenamientos, o hacer una especie de <strong>insertion sort</strong>, donde cada elemento lo vas insertando directamente en la posición que le corresponde. La segunda es más óptima porque estás literalmente insertando en orden y te ahorra una pasada completa, pero también es más complicada de escribir. Si el entrevistador te da libertad, es una decisión que conviene tener pensada antes de tipear.</p>
+<p>Incluso con las reglas claras, el ejercicio tiene su gracia. Parece bien fácil al principio y después, cuando te ponés, te das cuenta de que tiene un montón de pequeñas dificultades. Tenés que hacer una primera recorrida para contabilizar, y después una doble recorrida en base a <code>occurrences</code> y en base a la lista que tenés guardada, comparando y viendo dónde colocás cada cosa. Ahí es donde se rompe todo.</p>
+<h3 id="un-cuelgue-no-es-un-error-de-logica">Un cuelgue no es un error de lógica</h3>
+<p>Cuando el programa se tilda, el navegador se traba y la computadora empieza a andar lenta, no estás frente a un bug de lógica: estás frente a un <strong>bucle infinito</strong>. Me pasó con un playground que se llama <strong>RunJS</strong>, y la tentación es culpar al playground, pero no es el playground. Es el código: entró en un ciclo que no termina y se está comiendo todos los recursos mientras corre. Chrome se traba, el editor se traba, y hasta la máquina entera se pone pesada, así que el síntoma te está hablando del problema aunque todavía no sepas dónde está.</p>
+<p>Cuando eso pasa, lo primero es aislar. Si sospechás de un <code>for</code> en particular, comentalo y fijate si el resto funciona. En este caso, comentando el segundo <code>for</code> el programa anduvo directamente, sin vueltas. Eso ya te dice dónde está el problema aunque todavía no sepas por qué, y es una hipótesis que se confirma sola: el segundo <code>for</code> tiene una condición que lo hace caer en el infinito.</p>
+<p>El paso siguiente es verificar la parte de la que sí estás seguro, en vez de confiar en la intuición. Si imprimís los índices del <code>for</code> que recorre <code>occurrences</code> y sale <code>0, 1, 2, 3</code>, y si además la longitud que te da es 4, entonces ese primer recorrido está bien y no hay nada que buscar ahí. La conclusión es que el problema está en el segundo <code>for</code>, que era, además, el que tenía más probabilidades de error: son todas las comparaciones y todas las condiciones que pueden fallar en cada vuelta.</p>
+<blockquote>
+<p><strong>Ojo.</strong> La forma más rápida de encontrar un cuelgue es comentar el bloque sospechoso y volver a correr. Si con el bloque comentado anda, el problema está ahí adentro. No pierdas tiempo leyendo el código de arriba y de abajo del que se cuelga.</p>
+</blockquote>
+<h3 id="por-que-el-splice-dentro-del-for-cuelga-el-algoritmo">Por qué el <code>splice</code> dentro del <code>for</code> cuelga el algoritmo</h3>
+<p>El diagnóstico, cuando lo ves, es obvio. El <code>for</code> tiene como condición <code>j &lt; lista.length</code>, y <code>lista.length</code> se reevalúa en cada vuelta. Adentro del <code>for</code> hay un <code>splice</code> que inserta un elemento en la lista, y al insertar, la lista crece. Si en cada vuelta se cumple la condición que dispara el <code>splice</code>, el <code>length</code> crece todo el tiempo y <code>j</code> nunca llega a alcanzar el final. Es exactamente el mismo problema que tenés si hacés <code>push</code> mientras recorrés el array con un <code>for</code> clásico: el array siempre crece y el ciclo nunca termina.</p>
+<p>No es un problema del <code>splice</code> en sí, es un problema de cambiar el límite del <code>for</code> mientras lo estás recorriendo. La regla es simple: no toques el <code>length</code> que usás como condición mientras el <code>for</code> está corriendo.</p>
+<p>El arreglo mínimo a esa idea es no cambiar el límite mientras estirás: una vez que insertás el elemento, tenés que salir del <code>for</code> de <code>j</code>. Eso se hace con un <code>break</code>, y con eso te asegurás también de no meter el mismo elemento mil veces. Cada vez que insertaste algo en la posición <code>j</code>, <code>break</code> y se terminó la historia. Siempre que modifiques la lista dentro del <code>for</code>, acordate del <code>break</code>.</p>
+<p>Para confirmar el diagnóstico, pedirle a ChatGPT que mire el código y busque &quot;debugging infinite loop caused by splice&quot; te devuelve exactamente eso: estás usando <code>j &lt; lista.length</code> y adentro del <code>for</code> estás cambiando <code>lista.length</code>. Es tan literal que da un poco de vergüenza no haberlo visto antes, y encima la consulta tarda porque la herramienta también se tilda intentando ejecutar el mismo código. Es típico de estos ejercicios: literalmente una pequeña cosita te arruina todo.</p>
+<h3 id="el-break-arregla-el-cuelgue-pero-no-el-resultado">El <code>break</code> arregla el cuelgue pero no el resultado</h3>
+<p>Con el <code>break</code> puesto, el programa deja de colgarse y ordena por <code>occurrences</code>. Ahí aparece el segundo síntoma, que es mucho más silencioso: en vez de cuatro elementos quedan tres. Ordena, pero falta uno; se quedó en una vuelta menos. Eso ya no es un cuelgue, es un error de límite, un off-by-one en la condición del recorrido: la comparación final está dejando afuera el último caso posible.</p>
+<p>La lección de todo esto es que un cuelgue y un resultado incompleto son dos bugs distintos que se tapan entre sí. Mientras el <code>for</code> no termine, no ves que además te falta un elemento. Recién cuando le ponés el <code>break</code> y el algoritmo termina podés mirar el resultado y descubrir que la condición de comparación tiene que aceptar el caso de igualdad para no dejar el último afuera. Hasta que no arreglás el primero, el segundo es invisible.</p>
+<h2 id="primero-ordenemos-por-ocurrencias-y-despues-vemos-el-segundo-criterio">Primero ordenemos por ocurrencias y después vemos el segundo criterio</h2>
+<p>El ordenador rompe en ejecución, y el error es siempre el mismo: en algún punto el código intenta leer una propiedad que no existe. Pasa cuando el índice avanza hasta el final del array y la comparación con el elemento siguiente lo deja fuera de rango. Ahí no hay nada guardado, así que leer <code>lista[occurrences + j]</code> es leer sobre la nada y el motor te devuelve el error. La solución es cuidar ese borde antes de tocar el valor: si cuando estás analizando <code>j</code> lo próximo que sigue ya es <code>undefined</code>, agregás el elemento y metés un <code>break</code>, igual que se hace en el otro extremo del bucle. Con eso el recorrido deja de explotar.</p>
+<p>Pero hay una decisión más importante que ese arreglo puntual. Tenés dos criterios para resolver: la cantidad de ocurrencias y, cuando dos elementos empatan, el valor. La tentación es atacar los dos a la vez, y ahí es donde el código se vuelve ilegible: cuando aparece un bug no sabés si viene de una mitad o de la otra. Conviene separar los problemas. Primero que el ordenador ande bien por ocurrencias, y después que ande bien el desempate. Si no, te ponés con la complejidad de solucionar dos cosas al mismo tiempo, y cualquier falla se vuelve mucho más difícil de aislar.</p>
+<p>Con esa separación hecha, aparece el bug de la comparación. En el <code>if</code> que pregunta si dos elementos tienen la misma cantidad de ocurrencias no va <code>j + 1</code>: va directamente <code>j</code>. Con el <code>+ 1</code> el índice se corre y el 3 termina duplicado, sin explicación a la vista. La razón de fondo es que esa comparación tiene tres salidas posibles —menor, mayor o igual— y en alguna de las tres el valor cae mal. Corregido eso queda un problema más profundo: el <code>for</code> de <code>j</code> no tiene ningún valor guardado con el que arrancar, así que no puede entrar a iterar la primera vez. Hay que darle una condición de entrada que funcione desde el principio, y esa condición es empezar a contar desde <code>occurrences</code>. Ahí el 3 deja de duplicarse y el ordenamiento por el primer criterio queda cerrado.</p>
+<p>Vale la pena registrar lo que se consiguió con eso: costó bastante, pero ya está resuelto el primer criterio, que es el 66% de todo el problema. Primero contar las ocurrencias, después ordenar por cantidad de mayor a menor.</p>
+<h3 id="ahora-que-ya-tenemos-la-lista-ordenada-por-ocurrencias">Ahora que ya tenemos la lista ordenada por ocurrencias</h3>
+<p>Con la lista ya ordenada por ocurrencias, el segundo criterio se vuelve mucho más simple. No es una solución más performante a nivel de algoritmia, pero sí bastante más prolija a nivel de código, que es lo que importa en este punto. Ahora es simplemente recorrer un array de arrays y nada más: los elementos ya están agrupados por cantidad de ocurrencias, así que solo hay que mover cosas de lugar dentro de cada grupo de empatados.</p>
+<p>Eso cambia las condiciones del recorrido. El <code>for</code> va con <code>i &lt; list.length</code> y la longitud no se toca: no hay que agregar ni quitar elementos, solo reubicarlos. Por eso el bucle infinito que aparecía cuando el array crecía no puede volver a pasar, o no debería. El <code>splice</code>, igual, tiene que ser distinto del anterior, porque ahora no se trata de insertar un elemento nuevo sino de intercambiar dos posiciones existentes.</p>
+<p>La comparación del caso feliz es directa: si <code>lista[i][1]</code> —la ocurrencia del elemento en el que estás parado— es igual a <code>lista[i + 1][1]</code>, esos dos empatan y hay que desempatarlos por el segundo criterio. Es lo que pasa, por ejemplo, con un 5 de 2 ocurrencias y un 4 de 2 ocurrencias. Antes de meterte con eso conviene pensar el algoritmo para varios elementos y dejar el caso de un solo elemento para más adelante: con un único elemento el acceso a <code>i + 1</code> se rompe, y no querés mezclar ese borde con la lógica del desempate.</p>
+<p>Y hay un detalle que obliga a iterar más de una vez. Una primera pasada puede dejar ordenado un par, pero ese par puede quedar desordenado respecto de otro grupo de tres elementos que tienen la misma cantidad de ocurrencias. Por eso el desempate no alcanza con un único recorrido, y ahí es donde entra la necesidad de un <strong>dirty bit</strong>: una marca que arranca en uno, sostiene un <code>while</code> mientras haya cambios y te avisa si hay que volver a ordenar.</p>
+<h2 id="un-dirty-bit-para-saber-si-hay-que-volver-a-ordenar">Un dirty bit para saber si hay que volver a ordenar</h2>
+<p>Empezás con una pregunta: ¿cómo sabe el algoritmo que ya terminó de ordenar? Si ya ordenaste por ocurrencias y ahora querés subordenar por valor dentro de cada bloque, no alcanza con recorrer la lista una sola vez. Necesitás repetir pasadas hasta que no haya nada para cambiar. Pero repetir sin control te puede llevar a un bucle infinito. La solución es un <strong>dirty bit</strong>: una bandera que arranca en cero, se pone en uno cuando hacés un intercambio y te dice si tenés que volver a entrar.</p>
+<p>La mecánica es así. Ponés el dirty bit en cero antes de empezar el <code>for</code>. Recorrés la lista comparando pares. Si en algún momento intercambiás algo, ponés el dirty bit en uno. Al terminar el <code>for</code>, si el dirty bit quedó en cero, significa que pasaste por toda la lista sin cambiar nada: ya está ordenada y podés salir del <code>while</code>. Si quedó en uno, hubo cambios, así que el <code>while</code> vuelve a entrar y hacés otra pasada. La condición del <code>while</code> es que el dirty bit esté en uno: mientras haya cambios, seguís; cuando una pasada completa termina sin cambios, el dirty bit queda en cero y el algoritmo corta. Es la misma idea que un ordenamiento con corte temprano: no hace falta dar vueltas de más si una pasada no movió nada.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El dirty bit tiene que volver a cero al principio de cada pasada. Si lo dejás en uno de la vuelta anterior, el <code>while</code> nunca va a encontrar la condición de corte y no salís más. Reiniciarlo en cada iteración es lo que permite detectar una pasada limpia.</p>
+</blockquote>
+<p>Ahora, ¿qué comparás dentro del <code>for</code>? Primero te fijás si los dos elementos tienen la misma cantidad de ocurrencias. Si las ocurrencias son iguales, estás dentro del mismo bloque y toca desempatar por valor. Como querés orden ascendente por número, si el valor de la izquierda es menor que el de la derecha, está todo bien: hacés <code>continue</code> y no cambiás nada. Si el valor de la izquierda es más grande que el de la derecha, están al revés y hay que intercambiarlos. Ese intercambio es el que prende el dirty bit. Si son iguales, tampoco hay nada para hacer; no tocás nada y seguís.</p>
+<p>Para intercambiar no alcanza con asignar de un lado al otro: necesitás un <strong>auxiliar</strong>. Guardás el valor de <code>lista[i]</code> en <code>aux</code>, después hacés <code>lista[i] = lista[i + 1]</code> y finalmente <code>lista[i + 1] = aux</code>. Sin el auxiliar perdés el primer valor en cuanto lo pisás: si hacés primero <code>lista[i] = lista[i + 1]</code>, el valor original de <code>lista[i]</code> desaparece y ya no lo podés recuperar. Y fijate que para este caso no hace falta <code>splice</code>: con asignaciones directas alcanza, porque estás moviendo dos posiciones contiguas. El dirty bit se pone en uno justo después de detectar que el orden está mal, para que el <code>while</code> sepa que tiene que volver a recorrer.</p>
+<p>Pero hay un detalle que te puede arruinar el subordenamiento: cuando los dos elementos tienen ocurrencias distintas. Si comparás un elemento de ocurrencia 2 con uno de ocurrencia 1, no tenés que hacer nada. Ya está ordenado por el criterio principal y meterte ahí mezcla los bloques. Por eso va un <code>else continue</code>: si las ocurrencias no son iguales, ignorás ese par y seguís buscando otro par dentro del mismo bloque. Imaginate que terminaron todos los de ocurrencia 2 y empieza uno de ocurrencia 1: si comparás por valor y el de ocurrencia 1 es más chico, lo vas a querer poner antes, y ahí rompés el orden por ocurrencias que ya habías conseguido. Sin ese <code>continue</code>, podrías comparar por valor un elemento de un bloque con otro de otro bloque y mezclar todo. El dirty bit solo debe activarse por intercambios dentro de bloques de igual ocurrencia.</p>
+<h3 id="mirar-el-siguiente-sin-romper-nada">Mirar el siguiente sin romper nada</h3>
+<p>Hay dos trampas cuando mirás hacia adelante. La primera es el final de la lista: en algún momento <code>i</code> va a ser el último índice y <code>lista[i + 1]</code> va a ser <code>undefined</code>. Si intentás comparar contra <code>undefined</code>, el código rompe. La solución es cubrirte: si <code>lista[i + 1] === undefined</code>, hacés <code>break</code> y salís del <code>for</code>. Eso significa que ya recorriste todo lo que había para recorrer. Ese <code>break</code> tiene que estar antes de cualquier comparación de valores, porque si primero intentás leer el valor de <code>lista[i + 1]</code> cuando es <code>undefined</code>, ya rompiste. La segunda trampa es la de las ocurrencias distintas: cuando cambia la ocurrencia, no hay nada para evaluar y conviene un <code>continue</code>. Son dos interrupciones distintas: el <code>break</code> corta el recorrido por falta de siguiente, el <code>continue</code> saltea el par porque no corresponde desempatar. Una te protege de leer fuera de la lista; la otra te protege de mezclar bloques.</p>
+<p>Para ver por qué el dirty bit es necesario, pensá en una lista donde todos los elementos tienen la misma ocurrencia, por ejemplo con valores 7, 8, 4, 5. Un solo recorrido no la deja ordenada. En la primera pasada vas a hacer algunos intercambios, el dirty bit se prende y el <code>while</code> vuelve a entrar. En la segunda pasada quizás hacés otros, y así hasta que una pasada completa termina sin tocar nada. Recién ahí el dirty bit queda en cero y salís. Si no tuvieras esa bandera, o repetirías una cantidad fija de veces sin saber si ya terminaste, o caerías en un bucle infinito. El dirty bit te da la condición de corte exacta: seguir mientras haya cambios, parar cuando no haya ninguno. Es lo que convierte un recorrido ciego en un algoritmo que sabe cuándo terminó.</p>
+<h2 id="contamos-ocurrencias-y-ordenamos">Contamos ocurrencias y ordenamos</h2>
+<p>Ya tenés el conteo de ocurrencias y un array de pares que dice, por ejemplo, <code>3: 2</code>, <code>4: 2</code>, <code>5: 1</code>, <code>6: 1</code>. Ahora falta ordenar ese array dos veces: primero por cantidad de ocurrencias y después por valor. La pregunta es cómo hacerlo sin perderte y cómo saber cuándo parar. Ahí entra el <strong>dirty bit</strong>, una bandera que arranca en 0 y que ponés en 1 cada vez que hacés un intercambio. Si al terminar una pasada completa la bandera sigue en 0, significa que no cambiaste nada y que el array ya está ordenado. Si está en 1, volvés a entrar al <code>while</code>.</p>
+<h3 id="primera-corrida">Primera corrida</h3>
+<p>Tomá un array como <code>[7, 8, 4, 5]</code> y ordenalo de menor a mayor con burbujeo. Comparás el 7 con el 8: como 7 es menor que 8, están bien y no tocás nada. Después comparás el 8 con el 4: como 8 no es menor que 4, están mal y los intercambiás. Ahí ponés el <strong>dirty bit</strong> en 1. El array queda, en esa zona, con el 4 antes que el 8. Seguís con el 8 y el 5: como 8 no es menor que 5, también los intercambiás. De nuevo dirty bit en 1. Al terminar esa primera pasada, el array quedó como <code>[7, 4, 5, 8]</code>.</p>
+<p>Fijate que el 8 fue burbujeando hacia la derecha porque era el más grande de esa parte. Eso es lo que hace el burbujeo: en cada recorrido, los valores grandes se van acomodando al final. Pero el array todavía no está ordenado, porque el 7 quedó antes que el 4 y que el 5. Como hubo intercambios, el dirty bit quedó en 1 y por eso volvés a entrar al <code>while</code>.</p>
+<h3 id="segunda-y-tercera-corrida">Segunda y tercera corrida</h3>
+<p>Cuando volvés a entrar al <code>while</code>, el dirty bit arranca otra vez en 0. Es importante que lo resetees en cada vuelta: si no lo hacés, no podés detectar si la pasada nueva terminó sin cambios. Ahora comparás el 7 con el 4: como 7 no es menor que 4, los intercambiás y dirty bit en 1. El array va quedando como <code>[4, 7, 5, 8]</code>. Después comparás el 7 con el 5: como 7 no es menor que 5, los volvés a intercambiar y dirty bit en 1. Ahora el array es <code>[4, 5, 7, 8]</code>.</p>
+<p>La última comparación de esa pasada, entre el 7 y el 8, ya está en orden y no cambia nada. Pero el dirty bit estaba en 1 por los intercambios anteriores, así que volvés a entrar al <code>while</code>. En esta nueva vuelta lo ponés en 0 y comparás el 4 con el 5: está bien. Comparás el 5 con el 7: está bien. Comparás el 7 con el 8: está bien. No entraste en ninguna condición que cambiara el dirty bit a 1. Cuando terminás la pasada, el dirty bit sigue en 0, el <code>while</code> no vuelve a entrar y el ejercicio termina. El array ya está ordenado.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El dirty bit no es un adorno: si lo olvidás resetear al principio de cada vuelta del <code>while</code>, vas a arrastrar el 1 de la pasada anterior y no vas a poder detectar que el array ya quedó ordenado. La condición de corte depende de que esa bandera vuelva a 0 en cada recorrido.</p>
+</blockquote>
+<h3 id="del-conteo-al-orden-final">Del conteo al orden final</h3>
+<p>Con el conteo ya resuelto, el proceso completo es: contás ocurrencias y armás un array de pares. Por ejemplo, <code>3: 2</code>, <code>4: 2</code>, <code>5: 1</code>, <code>6: 1</code>. Después ordenás por ocurrencia y, al final, ordenás por valor. La idea es la misma que venías usando: comparás pares y, si corresponde, los intercambiás. Cuando las ocurrencias son iguales, la comparación por ocurrencia no alcanza para decidir y ahí entra el segundo criterio, que es el valor. Si un par tiene más ocurrencias que el otro, no lo intercambiás; si tiene menos, sí.</p>
+<p>Supongamos que el array de pares quedó desordenado. Ordenás por ocurrencias con el mismo burbujeo y con el mismo dirty bit. Cuando terminás esa primera parte, ordenás por valor de menor a mayor. Si en una pasada no hacés ningún cambio, el dirty bit queda en 0 y sabés que terminaste. Así llegás a <code>3: 2</code>, <code>4: 2</code>, <code>5: 1</code>, <code>6: 1</code>, con el orden pedido. Primero contaste ocurrencias, después ordenaste por ocurrencias y por último ordenaste por valor. Ahí queda todo resuelto.</p>
+<p>A nivel código, la solución es más complicada de lo que parece a nivel alto porque hay muchos <code>break</code>. Tenés que entender bien qué hace un <code>break</code>, qué hace un <code>continue</code> y cómo se corta cada ciclo. El <code>else</code> también importa: si no ponés un <code>continue</code>, necesitás el <code>else</code> para que el flujo no se mezcle. Si no dominás esas herramientas, es probable que no hayas entendido qué pasó en el código aunque la explicación general te cierre.</p>
+<p>Tampoco hace falta que uses cosas raras. Acá lo único complejo fue el <code>splice</code>. Después usás un <code>for</code> de toda la vida, un <code>HashMap</code>, <code>Arrays</code>, contadores, <code>break</code>, <code>continue</code> y <code>Object.entries</code> para convertir el objeto en un array de arrays. No hay un <code>sort</code> mezclado con <code>reduce</code>, con <code>forEach</code> y con <code>filter</code>. Eso es justamente lo que no conviene hacer, porque cuando escribís esas cadenas no terminás de dominar la complejidad algorítmica de lo que hiciste. No te preocupes si al principio te parece difícil: el dirty bit, el auxiliar para intercambiar dos posiciones, el <code>continue</code> y el <code>break</code> se ganan con la práctica.</p>
+<h3 id="complejidad-algoritmica">Complejidad algorítmica</h3>
+<p>El conteo de ocurrencias es lineal: recorrés el array una vez y por cada elemento actualizás un contador en el <code>HashMap</code>. Eso es <strong>O(n)</strong>. Después tenés dos ordenamientos por burbujeo. El burbujeo tiene complejidad <strong>O(n²)</strong> en el peor caso. Puede tener complejidad lineal en el mejor caso, cuando el array ya está ordenado y lo recorrés una sola vez, pero cuando hablamos de complejidad algorítmica tomamos el peor escenario, no el mejor. Por eso el burbujeo cuenta como cuadrático.</p>
+<p>Entonces la solución tiene una recorrida lineal y dos recorridas cuadráticas. Si querés ser exacto, la función sería algo así como <code>2n² + n</code>, pero en complejidad algorítmica lo que importa es el término de mayor crecimiento. El <code>n²</code> se queda con todo y la lineal queda descartada. La solución completa tiene complejidad <strong>O(n²)</strong>.</p>
+<p>El <strong>insertion sort</strong> tiene la misma complejidad que el burbujeo, así que para este problema da igual. El <strong>quick sort</strong> tiene un rendimiento promedio mejor, pero en el peor caso también es cuadrático. Como la complejidad algorítmica se mide con el peor caso, todos terminan en el mismo orden. Los ejercicios de ordenamiento suelen ser de los más difíciles de algoritmia, justamente porque hay que coordinar comparaciones, intercambios y condiciones de corte. Pero la solución que tenés acá no usa nada del otro mundo: conteo con <code>HashMap</code>, dos burbujeos con dirty bit y listo. La complejidad final es cuadrática.</p>
+<h2 id="separar-el-problema-en-problemas-mas-pequenos">Separar el problema en problemas más pequeños</h2>
+<p>¿Cómo saber si una solución que parece ordenar todo de una pasada contempla los reordenamientos que el problema exige? La pregunta aparece cuando comparás una solución por fases con una propuesta más funcional. La primera separa explícitamente el problema en dos: primero ordena por ocurrencias y termina ese ordenamiento; después ordena por valor y termina el segundo. Esa división fue fundamental. Hacer una búsqueda, contar ocurrencias, tomar una decisión, armar grupitos o manipular un string es fácil; cuando tenés que empezar a ordenar cosas, la cosa se complica. Separar el problema en problemas más pequeños ayuda a nivel cerebral: resolvés una parte, la cerrás, y recién después encarás la otra.</p>
+<p>La alternativa con <strong>hash</strong> es razonable en teoría. Si hasheás los números, obtenés complejidad lineal, más o menos, aunque depende de qué hash uses; si usás <strong>radix</strong>, el análisis cambia. Aun con radix, el worst case puede ser cuadrático. Radix quizás hubiera dado una complejidad algorítmica un poco mejor, sobre todo al tratar los números como strings, pero también exige saber qué es radix, y muy poca gente lo sabe. La decisión depende de qué quieras analizar: si querés mejorar la complejidad algorítmica, la solución por fases puede no ser la mejor; si querés una solución sencilla, entendible y sin algoritmos extraños, la solución por fases está bien y el código se lee con claridad.</p>
+<p>Incluso podés llevar esa separación a tres funciones: una que cuenta ocurrencias, otra que ordena por ocurrencia y otra que ordena por valor. El algoritmo principal queda como una secuencia de esos tres pasos. Tenés tres funciones bien separadas, con la lógica segmentada, y podés testear pasito a pasito dónde están saliendo mal las cosas. Eso es muy valioso. La comparación con el <strong>insertion sort</strong> sirve para verlo: ahí había que solucionar los dos problemas al mismo tiempo, lo cual era mucho más difícil. Lo único que quizás se podía mejorar era pasar de 2n cuadrado a n cuadrado, pero al ser una constante es lo mismo. Por eso conviene quedarse con la solución de un solo doble for y sin tantas condiciones.</p>
+<p>Ahora, la propuesta funcional que pasó un alumno usa <strong>reduce</strong>. En general, en este tipo de ejercicios trato de evitar ese tipo de construcciones. Si estás contando, un reduce puede estar bien porque te ahorra un for; pero un <strong>map</strong>, un <strong>filter</strong>, un <strong>reduce</strong>, un <strong>forEach</strong> o un <strong>flat</strong> en un ejercicio de ordenamiento tienden a ocultar complejidad. En esa solución recorrés el array completo con un map, después usás <strong>Object.keys</strong> y volvés a hacer un map, y además hay un doble for. Se ve más linda, no lo niego, pero es más difícil de seguir.</p>
+<p>La diferencia central está en cómo representa los datos y cómo intercambia. La propuesta guarda un array de objetos y accede con puntos; yo accedo con el índice, que me resulta más visual. Para intercambiar usa condiciones con OR y AND: si el número, si el contador, etcétera. Ahí ya aparece una duda de legibilidad. Esos if con un OR combinado con un AND son difíciles de entender a simple vista; nombres como current y next hubieran ayudado. Pero el problema de fondo no es estético: es saber si esa lógica contempla todos los reordenamientos.</p>
+<p>La propuesta hace una primera ordenada, y es verdad que el array queda más ordenado que al principio. Pero si después hace falta otra ordenada, no me consta que lo contemple. De hecho, en la solución por fases hubo que hacer dos ordenadas: una primera y luego otra. Por eso la duda no es si compila ni si funciona para una entrada feliz, sino si cubre el escenario en el que un primer ordenamiento no alcanza. Si lo contempla, no entiendo bien cómo; me da la sensación de que mete una primera ordenada con doble criterio, pero si es requerido reordenar algo una vez y después volverlo a hacer, eso ya no sucede. No estoy diciendo que no funciona: digo que hay que testearlo con un par de ejemplos que permitan ver si esa lógica se cumple.</p>
+<p>Las pruebas ayudan a separar la intuición del resultado. Con la entrada <code>6 3 5 3 4 3 3 3 2 1</code>, la propuesta queda bien ordenada. Uno mira el resultado y dice “ok, quedó bien”, pero no entiende bien por qué, o mejor dicho, no entiende cómo llegó ahí. Ese es justamente el punto: son diferentes puntos de vista y entradas para la misma solución, y para eso está el doble for. Con una entrada más exagerada, el contador mostró primero un 3, después un 1, después un 2 y al final un 1: como que le está dando más prioridad al número que a la cuenta. Ahí se ve el riesgo. Quizás la solución por fases tampoco lo haga; la intuición era que sí, y por eso había que probar. Con <code>2, 3, 4, 2, 5, 2, 3, 1, 6, 1</code>, la solución por fases funciona en ambos casos. Me parecía que ese caso del doble ordenamiento no estaba contemplado en la otra propuesta y acá sí. Esa es la diferencia que importa cuando separás el problema en problemas más pequeños: no alcanza con que el código sea más corto o más lindo; tiene que contemplar los reordenamientos que el problema exige.</p>
+<h2 id="probar-con-entradas-mas-dificiles-y-casos-borde">Probar con entradas más difíciles y casos borde</h2>
+<p>¿Alcanza con que la solución funcione para un ejemplo cómodo? No. A veces probás con un set básico, todo parece andar, y después le ponés una prueba un poco más difícil y falla. Una solución puede pasar un ejemplo y caerse con el siguiente. El caso cómodo no dice nada sobre los bordes: por eso hay que buscar entradas que fuercen las decisiones raras del algoritmo, no solo las que ya sabés que pasan.</p>
+<p>Separar el problema en problemas más pequeños ayuda a razonar y da confianza en una parte, pero no reemplaza la prueba. El insertion sort parecía sólido; la otra parte no sabíamos si iba a funcionar, y no funcionó. La confianza en el diseño no garantiza el resultado.</p>
+<p>Ahora, los casos borde. Un array de un solo elemento parece el candidato natural a romper, pero funciona bien: no hay comparaciones que hacer y el resultado es ese mismo elemento. En cambio, sin nada, un array vacío, seguro que falla. Ahí hay que decidir si el problema contempla esa entrada o si directamente no se recibe.</p>
+<p>Es un ejercicio real de entrevista, así que no alcanza con que ande para un ejemplo cómodo: hay que probar con entradas que aprieten y reconocer dónde está el límite.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Contar ocurrencias con un objeto auxiliar y convertirlas a pares con Object.entries para poder ordenarlas.</li>
+<li>Ordenar primero por frecuencia decreciente y, solo cuando las frecuencias empatan, por valor creciente.</li>
+<li>Implementar una inserción ordenada con splice o un bubble sort con dirty bit, sin depender de sort.</li>
+<li>Cuidar que splice modifica la lista: si el for depende de lista.length, se puede generar un bucle infinito; al insertar conviene hacer break.</li>
+<li>Intercambiar elementos con una variable auxiliar y cortar con break cuando el siguiente elemento es undefined.</li>
+<li>Ignorar la comparación por valor cuando las ocurrencias son distintas, porque ese caso ya quedó ordenado por frecuencia.</li>
+<li>Preguntar en la entrevista si está permitido usar sort y explicar que la solución final queda con complejidad cuadrática.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Cuál es el criterio de orden cuando dos números tienen la misma frecuencia?</li>
+<li>¿Cómo se detecta en el objeto occurrences si un número aparece por primera vez?</li>
+<li>¿Qué devuelve indexar un objeto vacío con una clave que no existe?</li>
+<li>¿Para qué se usa Object.entries en la solución?</li>
+<li>¿Qué ventaja tiene simular una lista enlazada frente a usar splice?</li>
+<li>¿Qué problema genera hacer splice dentro de un for que itera con j &lt; lista.length?</li>
+<li>¿Para qué sirve el break cuando se inserta un elemento en la lista?</li>
+<li>¿Qué función cumple el dirty bit en el segundo ordenamiento?</li>
+<li>¿Cómo se intercambian dos elementos de un array en la solución?</li>
+<li>¿Por qué la solución final tiene complejidad cuadrática, aunque una parte sea lineal?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="12-11-fila-cola-prioritaria-y-listas-enlazadas.html"><small>← clase 12</small>Queue, queue con prioridad y listas enlazadas</a>
+      
+      
+        <a href="../11-entrevistas-en-plataformas/01-1-entrevista-de-plataformas.html"><small>clase 01 →</small>Cómo encaré un live code challenge de Coderbyte: errores, cuestionario y ejercicios</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

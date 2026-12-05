@@ -1,0 +1,589 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accesibilidad, Storybook, testing y criterio para no sobreingenierizar · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>07 · Entrevistas técnicas: front</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 06 de 06</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>07 · Entrevistas técnicas: front</b>
+      clase 06 de 06
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#diseno-universal-diseno-accesible-y-que-discapacidades-cubrimos-en-una-pagina-we" data-toc-target="diseno-universal-diseno-accesible-y-que-discapacidades-cubrimos-en-una-pagina-we">
+          Diseño universal, diseño accesible y qué discapacidades cubrimos en una página web
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#diseno-universal-y-diseno-accesible" data-toc-target="diseno-universal-y-diseno-accesible">
+          Diseño universal y diseño accesible
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-discapacidades-podemos-cubrir-en-una-pagina-web" data-toc-target="que-discapacidades-podemos-cubrir-en-una-pagina-web">
+          Qué discapacidades podemos cubrir en una página web
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#herramientas-accesibles-y-aria-semantica-label-labelledby-y-describedby" data-toc-target="herramientas-accesibles-y-aria-semantica-label-labelledby-y-describedby">
+          Herramientas accesibles y ARIA: semántica, label, labelledby y describedby
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-semantica-de-html" data-toc-target="la-semantica-de-html">
+          La semántica de HTML
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#aria-label" data-toc-target="aria-label">
+          aria-label
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#aria-labelledby" data-toc-target="aria-labelledby">
+          aria-labelledby
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#aria-describedby" data-toc-target="aria-describedby">
+          aria-describedby
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#aria-hidden-roles-y-tests-que-se-agarran-de-la-accesibilidad" data-toc-target="aria-hidden-roles-y-tests-que-se-agarran-de-la-accesibilidad">
+          aria-hidden, roles y tests que se agarran de la accesibilidad
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#aria-hidden" data-toc-target="aria-hidden">
+          aria-hidden
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#roles" data-toc-target="roles">
+          Roles
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#tests-que-se-agarran-de-la-accesibilidad" data-toc-target="tests-que-se-agarran-de-la-accesibilidad">
+          Tests que se agarran de la accesibilidad
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#checkbox-invisible-contraste-y-primera-mirada-a-storybook" data-toc-target="checkbox-invisible-contraste-y-primera-mirada-a-storybook">
+          Checkbox invisible, contraste y primera mirada a Storybook
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#accesibilidad-en-storybook-vision-borrosa-daltonismo-y-grises" data-toc-target="accesibilidad-en-storybook-vision-borrosa-daltonismo-y-grises">
+          Accesibilidad en Storybook: visión borrosa, daltonismo y grises
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#contraste-el-ratio-que-no-se-negocia" data-toc-target="contraste-el-ratio-que-no-se-negocia">
+          Contraste: el ratio que no se negocia
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#primera-mirada-a-storybook" data-toc-target="primera-mirada-a-storybook">
+          Primera mirada a Storybook
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#landmarks-headings-y-storybook-como-sandbox-de-componentes" data-toc-target="landmarks-headings-y-storybook-como-sandbox-de-componentes">
+          Landmarks, headings y Storybook como sandbox de componentes
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#landmarks-y-headings" data-toc-target="landmarks-y-headings">
+          Landmarks y headings
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#storybook-como-sandbox" data-toc-target="storybook-como-sandbox">
+          Storybook como sandbox
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#controles-publico-y-design-system-para-que-se-usa-storybook" data-toc-target="controles-publico-y-design-system-para-que-se-usa-storybook">
+          Controles, público y design system: para qué se usa Storybook
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#los-controles-jugar-con-el-componente" data-toc-target="los-controles-jugar-con-el-componente">
+          Los controles: jugar con el componente
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#quien-mira-storybook" data-toc-target="quien-mira-storybook">
+          Quién mira Storybook
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#libreria-de-componentes-y-microfrontends" data-toc-target="libreria-de-componentes-y-microfrontends">
+          Librería de componentes y microfrontends
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#design-system-la-abstraccion-entre-diseno-y-comportamiento" data-toc-target="design-system-la-abstraccion-entre-diseno-y-comportamiento">
+          Design system: la abstracción entre diseño y comportamiento
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#storybook-es-el-swagger-del-frontend" data-toc-target="storybook-es-el-swagger-del-frontend">
+          Storybook es el Swagger del frontend
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#distintas-formas-de-usar-storybook-y-como-se-generan-los-casos" data-toc-target="distintas-formas-de-usar-storybook-y-como-se-generan-los-casos">
+          Distintas formas de usar Storybook y cómo se generan los casos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#actions-ver-los-eventos-aunque-el-componente-no-reaccione" data-toc-target="actions-ver-los-eventos-aunque-el-componente-no-reaccione">
+          Actions: ver los eventos aunque el componente no reaccione
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#viewports-y-temas" data-toc-target="viewports-y-temas">
+          Viewports y temas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#como-se-agrupan-los-casos" data-toc-target="como-se-agrupan-los-casos">
+          Cómo se agrupan los casos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#documentacion-automatica" data-toc-target="documentacion-automatica">
+          Documentación automática
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#declarar-stories-con-args" data-toc-target="declarar-stories-con-args">
+          Declarar stories con args
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#mdx-implementacion-y-storybook-en-un-take-home-challenge" data-toc-target="mdx-implementacion-y-storybook-en-un-take-home-challenge">
+          MDX, implementación y Storybook en un take-home challenge
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#mdx-stories-y-documentacion-en-el-mismo-archivo" data-toc-target="mdx-stories-y-documentacion-en-el-mismo-archivo">
+          MDX: stories y documentación en el mismo archivo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#de-donde-sale-el-componente-y-que-queda-para-tu-cuenta" data-toc-target="de-donde-sale-el-componente-y-que-queda-para-tu-cuenta">
+          De dónde sale el componente y qué queda para tu cuenta
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#storybook-como-vidriera-en-un-take-home-challenge" data-toc-target="storybook-como-vidriera-en-un-take-home-challenge">
+          Storybook como vidriera en un take-home challenge
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#overengineering-codigo-muerto-testing-y-herramientas-para-ver-accesibilidad" data-toc-target="overengineering-codigo-muerto-testing-y-herramientas-para-ver-accesibilidad">
+          Overengineering, código muerto, testing y herramientas para ver accesibilidad
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#overengineering-agregar-valor-no-es-hacer-de-mas" data-toc-target="overengineering-agregar-valor-no-es-hacer-de-mas">
+          Overengineering: agregar valor no es hacer de más
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#codigo-muerto-si-no-se-usa-ahora-se-borra" data-toc-target="codigo-muerto-si-no-se-usa-ahora-se-borra">
+          Código muerto: si no se usa ahora, se borra
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#testing-unit-integracion-y-end-to-end" data-toc-target="testing-unit-integracion-y-end-to-end">
+          Testing: unit, integración y end to end
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#herramientas-para-ver-accesibilidad" data-toc-target="herramientas-para-ver-accesibilidad">
+          Herramientas para ver accesibilidad
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 07 · Entrevistas técnicas: front · 47 min de lectura</p>
+      <h1>Accesibilidad, Storybook, testing y criterio para no sobreingenierizar</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a entender qué entra en accesibilidad, la diferencia entre diseño universal y diseño accesible, y qué discapacidades conviene contemplar en una web.
+Vas a poder usar la semántica de HTML y los atributos ARIA sin confundir semántica con comportamiento, y probar con teclado, contraste, escala de grises, landmarks y headings.
+Vas a entender para qué sirve Storybook: sandbox de componentes, controles, documentación, design system y librería de componentes.
+Vas a ver cómo se arman stories y docs con MDX, y por qué Storybook suma en un take-home challenge sin caer en overengineering.
+Vas a distinguir testing unitario, de integración y end to end, y conocer herramientas como Wave, Axe DevTools y Lighthouse.</p>
+<hr />
+<h2 id="diseno-universal-diseno-accesible-y-que-discapacidades-cubrimos-en-una-pagina-we">Diseño universal, diseño accesible y qué discapacidades cubrimos en una página web</h2>
+<p>En las búsquedas de frontend aparece cada vez más seguido el requisito de tener experiencia en accesibilidad. El pedido llega por el lado de las consultoras, que van cediendo perfiles a distintos clientes y arman el equipo según lo que ese cliente pide. Y lo cierto es que muy poca gente tiene esa experiencia: no se exige ser especialista, alcanza con tener una idea básica y haber trabajado un poco con esto. El problema es que mucha gente ni siquiera sabe de qué se habla cuando se habla de accesibilidad, y ahí la conversación se corta antes de empezar.</p>
+<p>Por eso conviene ordenar el vocabulario. Cuando tratás con gente especializada en accesibilidad hay términos que se usan todo el tiempo, y muchas empresas tienen directamente un asesor de accesibilidad al que los desarrolladores le van consultando a medida que avanzan. Ese asesor no hace el trabajo por vos: necesitás el <em>background</em> mínimo como para entender qué te está diciendo y poder implementarlo. Los dos primeros términos que hay que separar son diseño universal y diseño accesible, que a nivel conceptual son distintos aunque en el día a día del desarrollo terminen cayendo bajo el mismo paraguas.</p>
+<h3 id="diseno-universal-y-diseno-accesible">Diseño universal y diseño accesible</h3>
+<p>Los dos apuntan casi a lo mismo: que la mayor cantidad de personas posible pueda usar lo que hacés, normalmente una web. La diferencia está en cómo se llega a esa inclusión. El <strong>diseño universal</strong> (<em>universal design</em>) es una solución pensada para tantos usuarios como sea posible, es decir, inclusión por defecto: el diseño ya de entrada incluye, sin que tengas que prever un caso excepcional para meter a alguien adentro. Lo importante es que no está excluyendo a nadie en su propia concepción.</p>
+<p>La analogía más clara viene de la arquitectura de edificios, no de software. Una escalera no es un diseño universal, porque de por sí deja afuera a alguien en silla de ruedas; una rampa sí lo es, porque las mismas personas que subían la escalera suben la rampa y, además, la puede usar alguien en silla de ruedas sin nada extra. El <strong>diseño accesible</strong>, en cambio, agrega algo para los usuarios que no pueden recorrer el <em>happy path</em> que pensaste. Siguiendo el mismo caso: en vez de reemplazar la escalera por una rampa, tenés la escalera y al lado uno de esos ascensores que suben la silla de ruedas. Ese ascensor lo usa exclusivamente quien va en silla de ruedas; el resto sigue usando la escalera. Como está pensado como caso excepcional, eso es diseño accesible.</p>
+<p>La regla práctica es: siempre que sea posible, la base tiene que ser universal. Si el diseño universal no alcanza, ahí sí atacás los casos específicos con algo accesible. Para el desarrollo convencional esto es todo accesibilidad y no hace falta distinguirlo todo el tiempo, pero la distinción sirve para tomar decisiones: podés señalar que determinada forma de usar un componente no es universal y que, por lo tanto, no va a ser accesible sin un diseño aparte que lo contemple.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Que un diseño sea universal no significa que cubra todo. La base universal resuelve la mayor cantidad de casos, pero los que quedan afuera necesitan igual una solución específica, y esa solución es trabajo concreto que hay que planificar.</p>
+</blockquote>
+<h3 id="que-discapacidades-podemos-cubrir-en-una-pagina-web">Qué discapacidades podemos cubrir en una página web</h3>
+<p>Cuando hablamos de accesibilidad en la web, lo primero que aparece es la ceguera, y es lo más común que se trate: alguien que no puede ver tiene que poder acceder a la página e interactuar con ella como cualquier otro usuario. Para eso existen los <strong>lectores de pantalla</strong> o <em>screen readers</em>, que leen el contenido en voz alta, te van diciendo en orden todo lo que hay en la página y vos vas interactuando a medida que te lo lee. También existe el <strong>modo de alto contraste</strong>, que agarra muchos de los estilos que tengas definidos y los sobreescribe con algo que él interpreta: a un botón le pone un contraste enorme para que resalte sobre el fondo y las letras se lean bien adentro.</p>
+<p>Pero la ceguera está lejos de ser el único caso. Hay gente con pérdida de visión o visión borrosa que ve, pero necesita que la página le permita hacer zoom y que el contenido se redimensione de forma adecuada cuando lo hace. Y hay tipografías que no son accesibles para estas personas porque, al ver borroso, las letras se juntan demasiado y el texto se vuelve ilegible; la elección de <em>font</em> es parte del problema, no un detalle estético.</p>
+<p>El daltonismo es otro caso concreto. Puede pasar que alguien no distinga un color y que justo ese color sea central para tu <em>branding</em>: ahí estás excluyendo a un montón de gente que va a tener dificultades para interactuar, o que directamente no va a ver ciertos elementos porque el contraste entre los colores que percibe es insuficiente. Un truco muy simple para auditar esto es poner la página en blanco y negro, con un <em>plugin</em> o con un filtro a alto nivel: si el contenido sigue siendo distinguible en escala de grises, también lo va a ser para alguien que no percibe ningún color, que es el caso más extremo.</p>
+<p>La dislexia se cubre menos, pero también se puede contemplar: hay tipografías más aptas que otras porque sus letras son más simples y menos confundibles entre sí, y también influye cuántas palabras metés por renglón o por párrafo. Cuando las letras se parecen demasiado, es más fácil reordenarlas o confundirlas al leer.</p>
+<p>Por último, las dificultades motrices: no todo pasa por la visión. Alguien con un temblor en la mano no puede usar bien el mouse y no va a poder hacer clic en un elemento chico. La página tiene que ofrecer otra vía de acceso a ese contenido, una que no dependa del mouse. Estos son los casos más importantes y los que más comúnmente se ven; hay otros, pero con este mapa ya se puede discutir accesibilidad sin quedar afuera de la conversación.</p>
+<h2 id="herramientas-accesibles-y-aria-semantica-label-labelledby-y-describedby">Herramientas accesibles y ARIA: semántica, label, labelledby y describedby</h2>
+<p>Antes de escribir una línea de markup conviene saber con qué llega el usuario a la página, porque cada herramienta de él tiene una contraparte del lado del código. Una de las menos conocidas es <strong>Discover by Touch</strong>: la persona pone el celular o la tablet en un modo en el que va tocando la pantalla y, a medida que toca, una voz le va leyendo qué hay debajo del dedo. Toca y escucha &quot;botón, logueate&quot;: el primer dato es el tipo de elemento sobre el que está parado, el segundo es el texto que ese elemento tiene. La usan principalmente personas no videntes, pero también personas con poca visión. Y ahí ya aparece la primera consecuencia para quien programa: si en lugar de un botón hay un <code>div</code>, Discover by Touch anuncia &quot;elemento genérico&quot;, y eso no le dice nada al usuario sobre qué puede hacer con eso.</p>
+<p>El zoom es la segunda. Pensalo como algo más que agrandar una imagen: cuando alguien con poca visión hace zoom desde el navegador, la página se redimensiona y el browser la interpreta casi como un breakpoint de responsive. No es exactamente lo mismo, pero el efecto es que todo el contenido se reacomoda. Si la página no está preparada para eso, el zoom rompe el layout en vez de ayudar, así que la resiliencia al redimensionado es parte del trabajo.</p>
+<p>La tercera es el teclado, y es una de las principales herramientas de accesibilidad aunque parezca obvia. No es solo por las personas que no pueden usar el mouse por falta de motricidad: los <strong>screen readers</strong> reservan combinaciones de teclas para moverse hacia adelante, hacia atrás y entrar a los componentes. Si reservás esas letras o combinaciones para atajos de tu página, le impedís al lector hacer su trabajo, y el usuario queda encerrado.</p>
+<h3 id="la-semantica-de-html">La semántica de HTML</h3>
+<p>Del lado del desarrollo, la semántica de HTML es la primera herramienta, la primordial, y todo lo demás se apoya sobre ella. Cuando ponés el tag de un botón no estás haciendo algo meramente estético: podría ser un <code>div</code> con los mismos estilos y verse idéntico, pero a nivel semántico estás declarando que ahí hay un botón. Eso se lo decís al browser, al screen reader y a cualquier herramienta que lea la página, incluido Discover by Touch. La mayoría de las cuestiones de accesibilidad se acoplan precisamente a esa semántica, y por eso HTML bien usado ya es accesible en gran parte.</p>
+<h3 id="aria-label">aria-label</h3>
+<p><strong><code>aria-label</code></strong> es la forma de darle un nombre a un componente. Un botón que adentro dice &quot;login&quot; ya tiene ese nombre por defecto; <code>aria-label</code> lo pisa. Por eso el caso típico de uso son los botones sin texto: la lupita de buscar, la X de cerrar, la casita que te lleva al home. Ahí escribís <code>aria-label=&quot;Cerrar menú&quot;</code> para la X o <code>aria-label=&quot;Home&quot;</code> para la casita, y el componente pasa a tener un nombre que antes solo existía como ícono. Poner ese texto adentro del botón o ponerlo en el atributo es semánticamente equivalente; la diferencia es que el texto del contenido se ve en pantalla y el <code>aria-label</code> no cambia nada visual: es puramente semántico.</p>
+<blockquote>
+<p><strong>Ojo.</strong> ARIA agrega semántica, no interacción. Si a un <code>div</code> le ponés <code>role=&quot;button&quot;</code>, el screen reader va a anunciar &quot;esto es un botón&quot;, pero el elemento no va a ser tabiable, no va a responder al Enter ni a la barra espaciadora, y no va a ser clickeable, salvo que implementes esas interacciones a mano. ARIA describe; no hace funcionar nada.</p>
+</blockquote>
+<blockquote>
+<p><strong>Ojo.</strong> No pongas <code>aria-label</code> en todo porquería de &quot;queremos ser accesibles&quot;. Si el control ya tiene texto, el label sobra y lo único que hacés es redundar.</p>
+</blockquote>
+<h3 id="aria-labelledby">aria-labelledby</h3>
+<p><strong><code>aria-labelledby</code></strong> invierte la lógica: en lugar de escribir el texto en el atributo, ponés el <code>id</code> de otro elemento que ya está en la página, y ese elemento pasa a definir el nombre de tu componente. Sirve cuando hay un texto visible que describe el control y no querés duplicarlo. Ahora, hay casos donde no hace falta: si tenés un <code>label</code> con su <code>for</code> apuntando al <code>id</code> de un <code>input</code>, el HTML ya unió ambos a nivel semántico y el input toma el nombre del label automáticamente. <code>aria-labelledby</code> aparece cuando esa unión semántica no existe y hay que fabricarla con ARIA.</p>
+<h3 id="aria-describedby">aria-describedby</h3>
+<p><strong><code>aria-describedby</code></strong> agrega información extra, y es importante que quede claro que no cambia el nombre ni ninguna otra cosa: es solo una descripción del componente. Resulta útil cuando el elemento se comporta de una manera poco típica o tiene una interacción poco común que el usuario no va a poder deducir solo. Ahí apuntás al <code>id</code> del texto que explica eso, y cuando el lector llegue al componente va a anunciar &quot;botón, [nombre]&quot; y a continuación la descripción.</p>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Qué define</th>
+<th>Cuándo usarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aria-label</code></td>
+<td>El nombre, con texto escrito en el atributo</td>
+<td>Controles sin texto visible: íconos de buscar, cerrar, home</td>
+</tr>
+<tr>
+<td><code>aria-labelledby</code></td>
+<td>El nombre, tomado del <code>id</code> de otro elemento</td>
+<td>Ya hay un texto visible que nombra el control y el HTML no los une</td>
+</tr>
+<tr>
+<td><code>aria-describedby</code></td>
+<td>Una descripción adicional, aparte del nombre</td>
+<td>El control tiene una interacción poco común que hay que explicar</td>
+</tr>
+</tbody>
+</table>
+<h2 id="aria-hidden-roles-y-tests-que-se-agarran-de-la-accesibilidad">aria-hidden, roles y tests que se agarran de la accesibilidad</h2>
+<p>Ya sabés cómo nombrar un control con <code>label</code>, <code>aria-label</code> o <code>aria-labelledby</code>. Ahora aparece otra pregunta: ¿qué hacés cuando querés que el lector de pantallas directamente ignore una parte del contenido? ¿Y cómo hacen los tests para encontrar un checkbox entre tantos elementos? Las dos respuestas pasan por la misma base: <code>aria-hidden</code>, los roles y el nombre accesible.</p>
+<h3 id="aria-hidden">aria-hidden</h3>
+<p><strong><code>aria-hidden</code></strong> le dice al lector de pantallas que no lea un elemento. Cuando ponés <code>aria-hidden=&quot;true&quot;</code>, el lector se saltea ese contenido. Lo importante es que el elemento sigue siendo visible en pantalla: ARIA no cambia el comportamiento ni el aspecto, solo la semántica. Le estás diciendo “esto no lo leas, no existe para un lector de pantallas”. Sirve para componentes muy finos, donde necesitás ocultar de la accesibilidad algo que visualmente sí querés mostrar.</p>
+<p>Ahora, no siempre hace falta ponerlo. Si el componente ya está oculto para cualquier usuario, cuenta como que tiene un <code>aria-hidden=&quot;true&quot;</code> implícito. Pasa con <code>display: none</code>, con <code>visibility: hidden</code> y con técnicas de recorte como un <code>clip-path</code> que deja el elemento fuera de la vista. En esos casos el lector de pantallas ya no lo va a leer.</p>
+<blockquote>
+<p><strong>Ojo.</strong> <code>opacity: 0</code> se comporta distinto: el elemento no se ve, pero el lector de pantallas sí lo lee. A efectos prácticos queda con un <code>aria-hidden=&quot;false&quot;</code>, aunque uno esperaría lo contrario. Eso se puede aprovechar para generar interacciones que visualmente están ocultas pero siguen siendo accesibles.</p>
+</blockquote>
+<h3 id="roles">Roles</h3>
+<p>Cada elemento tiene un <strong>rol</strong> implícito. Un <code>button</code> tiene <code>role=&quot;button&quot;</code> por defecto, aunque no lo escribas. Podés cambiarlo, pero en general no conviene: usá siempre el elemento nativo más cercano a lo que querés hacer. Un <code>div</code> con <code>role=&quot;button&quot;</code> puede ser equivalente a nivel semántico, pero no lo hagas: para eso está el <code>button</code>.</p>
+<p>Hay muy pocas situaciones en las que tiene sentido cambiar el rol. Un caso típico son los <code>radio button</code> dentro de un <code>radiogroup</code>: ahí sí necesitás determinar cuál es el grupo y hacerlo de forma accesible. Los roles son muchos y cada componente tiene atributos y comportamientos asociados. La tabla de roles de ARIA que publica la W3C te dice cuál corresponde a cada elemento. A alto nivel, la accesibilidad pasa por ahí; después vienen los casos de uso.</p>
+<h3 id="tests-que-se-agarran-de-la-accesibilidad">Tests que se agarran de la accesibilidad</h3>
+<p>Los tests usan estos mismos conceptos. Una query típica de Testing Library busca por rol y por nombre accesible: “traeme el checkbox que tiene el nombre <code>button text</code>”. El rol es <code>checkbox</code> y el nombre es el que vimos con <code>label</code> o <code>aria-label</code>. Si el label está asociado al input con el <code>for</code> de HTML, el nombre accesible sale de ahí. Por eso el test pasa sin que tengas que agregar nada.</p>
+<p>Podés comprobar tus asunciones cambiando el nombre a mano. Si dejás <code>button text</code>, el test sigue pasando. Si lo cambiás por <code>un nombre</code>, el test falla con un mensaje del estilo “no se pudo encontrar un elemento accesible con el rol checkbox y el nombre «un nombre»”. No existe: el nombre real sigue siendo <code>button text</code>.</p>
+<p>¿Qué pasa si por una razón de diseño querés que el texto visible del label sea distinto del nombre accesible? Podés usar <code>aria-label</code>. Si ponés <code>aria-label=&quot;un nombre&quot;</code>, ese valor tiene prioridad sobre el texto del label nativo y el test vuelve a pasar. Pero es raro y no debería ser la norma: si podés evitar el <code>aria-label</code> y aprovechar la semántica directa de HTML, mejor. Dejalo como estaba.</p>
+<p>El mismo razonamiento aplica a componentes que no parecen lo que son. Un checkbox puede verse como un botón raro, con el texto adentro y color verde cuando está chequeado. Más allá de la apariencia, sigue teniendo rol <code>checkbox</code> y un nombre accesible. Por eso el test lo encuentra: se agarra del rol y del nombre, no de cómo se ve.</p>
+<h2 id="checkbox-invisible-contraste-y-primera-mirada-a-storybook">Checkbox invisible, contraste y primera mirada a Storybook</h2>
+<p>Cuando ves un checkbox personalizado, lo primero que aparece es el cuadrado dibujado. Pero si abrís el inspector, encontrás tres piezas: un <code>input</code>, un <code>label</code> y un <code>div</code> que los engloba. La interacción no es del todo evidente: el <code>input</code> tiene una clase o un estilo que lo vuelve un <strong>checkbox invisible</strong>. No es que no exista: se le saca todo el estilado visual y queda por encima de los elementos que sí ves.</p>
+<p>¿Por qué hacer eso? Porque el clic que das en el dibujo en realidad cae sobre un checkbox de verdad, estilado para no verse, pero accesible. Así, cuando probás el componente, también probás contra un estado chequeado real, no contra una imitación. La alternativa sería usar solo un <code>div</code>, darle un estado visual de chequeado o no chequeado, cambiar ese estado al hacer clic y hasta agregarle <code>role=&quot;checkbox&quot;</code>. El problema es que un checkbox nativo trae interacciones implícitas: qué pasa cuando apretás la barra espaciadora, cuando apretás Enter, cómo interpreta cada navegador esas interacciones.</p>
+<p>Eso se nota más en componentes como un <strong>combo box</strong>. Ahí los navegadores se toman libertades: normalmente te movés con la flechita, después subís, apretás y con Escape se cierra, pero no todo está tan estandarizado. ¿Qué pasa cuando llegás al final de la lista? ¿Te quedás ahí o volvés a entrar para arriba? Distintos usuarios pueden esperar distintas interacciones según lo que hayan usado. Si hardcodeás a mano la experiencia de Chrome en un combo box y un usuario de Firefox entra, lo forzás a vivir una experiencia de Chrome. Cuanto más semánticos y nativos sean los comportamientos, mejor. Por eso el checkbox invisible es un checkbox real que mantiene todo el estado y queda por sobre el resto: si lo tocás, el sistema dice &quot;esto es un checkbox&quot; y ya tiene la semántica y los comportamientos. Es lo que se conoce como <strong>Discover by Touch</strong>.</p>
+<h3 id="accesibilidad-en-storybook-vision-borrosa-daltonismo-y-grises">Accesibilidad en Storybook: visión borrosa, daltonismo y grises</h3>
+<p><strong>Storybook</strong> tiene un plugin de accesibilidad que sirve para probar el componente con distintos tipos de usuario y distintos problemas. Uno puede ser visión borrosa. Si el font que usás es nefasto y no tiene ninguna consideración de accesibilidad, cuando se ve un poco borroso no se llega a leer nada ni a distinguir las letras. El plugin también permite simular tipos de daltonismo. En un componente con un solo color difícilmente aparezca un problema, pero igual conviene mirarlo en <strong>escala de grises</strong>: ahí te das cuenta de si hay dificultades. Y si podés verlo en los distintos estados —chequeado y no chequeado—, mejor. En el ejemplo, el blanco debería distinguirse en ambos, que es lo que importa cuando comparás un estado con otro.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El plugin de accesibilidad no aparece en todos los lugares de Storybook. En este caso está en <strong>Canvas</strong>, no en la vista de documentación; no des por sentado que lo vas a tener en los dos lados.</p>
+</blockquote>
+<h3 id="contraste-el-ratio-que-no-se-negocia">Contraste: el ratio que no se negocia</h3>
+<p>El contraste es lo más importante cuando ves color y, sobre todo, cuando pasás a escala de grises. Necesitás un contraste mínimo entre el fondo y el elemento: si no hay demasiado contraste, en grises se va a ver mal aunque vos, que distinguís colores, lo veas bien. Para medirlo hay herramientas de <strong>contrast checker</strong>: le pasás un valor hex y comparás un color con otro para obtener el ratio. En el ejemplo aparece un verde, un <em>pale green</em>, y la herramienta Axe permite probarlo. Un detalle: como el checkbox es invisible, a veces la herramienta te muestra el color de ese elemento invisible y no el fondo; fijate bien qué par de colores estás comparando.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El ratio no es una impresión. Hay valores establecidos por convenciones internacionales y estándares de accesibilidad; en el ejemplo se manejan números como 3.5 y 4.5, pero el valor exacto depende de si el texto es grande o chico y de la norma que apliques. Algunos de esos ratios se refuerzan a nivel legal en algunos países: en la Unión Europea, no cumplir con un ratio de contraste puede ser motivo para demandar una página por no ser accesible.</p>
+</blockquote>
+<h3 id="primera-mirada-a-storybook">Primera mirada a Storybook</h3>
+<p>Storybook es la herramienta que aparece una y otra vez en distintos trabajos, y a esta altura conviene entender para qué sirve antes de meterse en su configuración. A grandes rasgos, te permite aislar componentes y verlos en distintos estados, probarlos con plugins como el de accesibilidad y revisar cómo se comportan sin levantar toda la aplicación. Storybook cambió mucho en cómo se usa y tiene varias particularidades, pero lo importante es llevarse para qué sirve y por qué es tan común encontrarla en un equipo. No hace falta dominar la configuración para empezar: con aislar el componente y probarlo en sus estados ya tenés una primera mirada útil.</p>
+<h2 id="landmarks-headings-y-storybook-como-sandbox-de-componentes">Landmarks, headings y Storybook como sandbox de componentes</h2>
+<h3 id="landmarks-y-headings">Landmarks y headings</h3>
+<p>Si abrís cualquier página y recorrés con <em>tab</em> cada elemento que hay en ella, vas a llegar a todo: es técnicamente accesible. Pero imaginá a alguien con un <em>screen reader</em> escuchando cada botón, cada link y cada campo hasta encontrar lo que busca. Recorre la página entera, sí, pero de la forma menos eficiente posible. Hay páginas del gobierno estadounidense pensadas justamente para mostrar esto: el orden de tabeo tiene lógica, y aun así nadie quiere pasar por ahí escuchando absolutamente todo.</p>
+<p>Por eso existe la navegación por <strong>landmarks</strong>. Los landmarks son los grandes bloques semánticos de la página: el <code>header</code> (que el lector anuncia como <em>banner</em>), el <code>main</code>, el <code>aside</code>, la navegación. El usuario de tecnología asistiva abre el listado de landmarks, escucha en voz alta los grupos disponibles y salta directo al que le interesa. Si quiere el contenido principal, va al <code>main</code>; si quiere el listado de links, va a la navegación. Se ahorra cientos de <em>tabs</em>.</p>
+<p>La segunda forma de navegar es por <strong>headings</strong>. Toda página tiene un mapa de encabezados, y ese mapa tiene que respetar una jerarquía: un solo <code>h1</code>, después los <code>h2</code> para las secciones, después los <code>h3</code> para lo que está adentro de cada sección, y así. Se escala de a uno, sin saltear niveles. Alguien puede entrar al mapa de headings, escuchar que lo principal es una cosa, que hay un <em>briefing room</em> y una sección de <em>social media</em>, y decidir: leo esto, esto me interesa, esto lo paso de largo. Si el <em>briefing room</em> no le interesa, salta directo a <em>social media</em> sin recorrer nada en el medio.</p>
+<p>De ahí que sea tan importante marcar bien las secciones del contenido y darle a cada una la semántica que le corresponde: qué es un banner, qué es una side, qué es el main. Y que los headings estén en orden y tengan sentido para alguien que los escucha.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Más landmarks y más headings no es mejor. Si una página tiene diez landmarks o treinta headings por tratar de ser súper específica, el usuario termina haciendo el mismo trabajo que con <em>tab</em> por cada cosa y no le solucionaste nada. La idea es que salte a la región que le interesa y recién ahí se mueva con <em>tabs</em> dentro de ella.</p>
+</blockquote>
+<h3 id="storybook-como-sandbox">Storybook como sandbox</h3>
+<p><strong>Storybook</strong> resuelve otro problema: probar y mostrar un componente sin depender de la aplicación entera. La idea es tener el componente en una especie de <em>sandbox</em>, donde existe de forma aislada, independiente de los demás componentes y de si está o no en uso en producción. Es el componente exacto tal como lo usarías en productivo, pero exhibido en un <em>story</em>.</p>
+<p>Pensá en un botón que vive escondido en la aplicación: para verlo deshabilitado tenés que crearte una cuenta, entrar, ir a editar perfil y abrir la segunda pestaña de esa pantalla. Cada cambio que le hacés al botón implica repetir todo ese camino. Con Storybook vas directo al componente y a todas sus variantes.</p>
+<p>Esas variantes se ordenan por criterio. Un componente y, debajo, sus variantes. Si el botón tiene variantes de estilo —uno rojo, uno azul, uno verde— conviene mostrarlas una atrás de la otra; si tiene variantes de estado, también van ahí. En el ejemplo del <em>checkbox</em>, que se ve como un botón pero es un chequeo, las variantes son de estado: no se puede picar porque tiene valores <em>hardcodeados</em>, y agregarle la lógica para que sea interactivo significaría replicar toda la lógica productiva. Como son muestras, no vale la pena: cada estado vive en su propio story.</p>
+<p>Lo valioso es que Storybook también te muestra el código con el que se arma ese estado. Ves el <code>onChange</code> que no hace nada —por eso el checkbox no cambia— y ves que el componente tiene una lista con el valor de uno y un <code>disabled</code>. Como desarrollador, eso te dice exactamente cómo usar el componente en producción para dejarlo en ese estado.</p>
+<p>El código que levanta Storybook es el mismo de la aplicación: estás probando el código que después sale a productivo, no una copia. Lo que se <em>mockea</em> son los datos que vienen de afuera. En lugar de pasar por un login y traer los datos del usuario para decidir qué permisos y qué botones se muestran, le decís al componente: &quot;estos son tus valores, no importa cómo te llegaron&quot;.</p>
+<p>Ahí aparece un problema de diseño: si un componente hace internamente la llamada a la base de datos, no lo podés montar en el sandbox sin extraer esa llamada. La solución es cambiar la abstracción para que los datos lleguen de afuera y el componente quede más independiente, o llenar el <em>state</em> con datos <em>hardcodeados</em>. Por más que los datos sean falsos, el componente es el productivo y con todas sus facultades.</p>
+<h2 id="controles-publico-y-design-system-para-que-se-usa-storybook">Controles, público y design system: para qué se usa Storybook</h2>
+<p>Ver un componente aislado en el navegador ya resuelve la mitad del problema: sabés cómo se ve en el estado que hayas definido. La otra mitad aparece cuando querés ver cómo se ve en <em>otro</em> estado sin tocar una línea de código, sin hacer commit, sin esperar un deploy. Para eso están los <strong>controles</strong> de Storybook.</p>
+<h3 id="los-controles-jugar-con-el-componente">Los controles: jugar con el componente</h3>
+<p>Los controles son el panel que te permite cambiar las props del componente en vivo, como si fuera un tablero de perillas. Le decís al dropdown que tenga otro <em>value</em> y ves el resultado al instante; le decís al botón que esté deshabilitado y lo ves deshabilitado. No hay que recompilar nada ni esperar a que el cambio llegue a producción: la persona que está mirando mueve el control y el componente responde ahí mismo.</p>
+<p>Eso convierte a Storybook en el lenguaje en común entre el <em>frontend developer</em> y el diseñador. Si el botón está deshabilitado, la persona de diseño entra, lo deshabilita desde el control y ve con sus propios ojos cómo queda. No necesita pedirle a nadie que lo releasée ni imaginar el estado a partir de una descripción. Y para los componentes que sí tienen variantes, lo habitual es encontrar una lista con todos los colores primarios, secundarios, solo bordes, formato de link, formato de CTA, y las versiones chica, mediana y grande: puede ser el mismo componente, pero cada opción se ve ligera o totalmente distinta, y ahí se prueban todas.</p>
+<p>Un control con un slider o un checkbox lo puede usar alguien sin ningún conocimiento técnico. Eso habilita dos cosas. La primera, verificar que el componente refleje lo que diseño pidió. La segunda, y quizás la más valiosa, descubrir combinaciones que a nadie se le habían ocurrido: alguna circunstancia que deja al componente en un estado atípico, no previsto, y que conviene ver antes de que aparezca en producción.</p>
+<h3 id="quien-mira-storybook">Quién mira Storybook</h3>
+<p>El público de Storybook se puede agrupar en tres. El primero es <strong>diseño</strong>: entra a ver el componente y a chequear que sea lo que pidió, tanto a nivel visual como de comportamiento. El segundo son los <strong>stakeholders</strong>, que prueban lo que hay y ven con qué componentes cuenta el sistema; adentro de ese grupo entran, por ejemplo, las personas que trabajan con un CMS cuyos componentes después se usan para componer una aplicación de más alto nivel. Esas personas necesitan saber qué botones y qué herramientas tienen disponibles, y el listado de Storybook se los muestra.</p>
+<p>El tercero son los propios <strong>desarrolladores</strong>, por dos razones. Una, ver cómo se usa el componente en un estado determinado, si ese estado ya está documentado. La otra es más de todos los días: cuando una aplicación crece y acumula componentes, te perdés, y ya no sabés si lo que te piden existe o no. Te mandan a hacer una experiencia para un usuario y decís &quot;¿esto ya está hecho?&quot;. Vas a Storybook, buscás el banner con dos CTAs, lo ves, confirmás que no es exactamente lo que te están pidiendo, y entonces sabés que es un desarrollo nuevo; y con eso encima lo podés estimar.</p>
+<h3 id="libreria-de-componentes-y-microfrontends">Librería de componentes y microfrontends</h3>
+<p>Hay un uso muy habitual en aplicaciones grandes, y sobre todo cuando hay <strong>microfrontends</strong>. Imaginá cinco repositorios distintos de frontend: un equipo se hace un botón, otro equipo rehace un botón, y terminás con dos implementaciones de código para un botón que se ve igual. El problema llega después, cuando hay que mantener las versiones de todos esos botones. El equipo que impulsa un cambio tiene el botón actualizado, pero los demás siguen usando el suyo, y cada equipo tiene que hacerse responsable de actualizarlo. Ahí la consistencia de diseño se cae.</p>
+<p>La salida es acordar qué componentes son de base: un botón primario va a ser un botón primario en cualquier lugar de la aplicación, un botón deshabilitado va a ser un botón deshabilitado en cualquier parte. Para esas piezas tan compartibles se arma una <strong>librería de componentes</strong>, un repositorio donde no está la aplicación de React, solo los componentes y nada más. Y esos componentes se prueban con Storybook mientras se desarrollan. Después, en la aplicación real, instalás la librería como instalás cualquier otra, igual que instalás Chakra UI, y ya tenés los componentes listos para usar.</p>
+<p>Las mejores empresas tienen su propia librería de componentes, y algunas hasta la abren al mundo, como Material UI, que te da los componentes y su documentación para que uses los mismos botones que usa Google. Hay muchas empresas con su design system y su librería abiertos, y desde Storybook se puede jugar y ver cómo está todo diagramado. Un detalle que aparece cuando hacés esto: hay que resolver los <em>CSS resets</em> para que, al instalar la librería, no te modifique los estilos de toda la aplicación.</p>
+<h3 id="design-system-la-abstraccion-entre-diseno-y-comportamiento">Design system: la abstracción entre diseño y comportamiento</h3>
+<p>En la última empresa en la que trabajé hicimos un design system y me tocó a mí la tarea de armar la librería. Es bastante complejo, mucho más difícil que hacer una aplicación de React; nos inspiramos fuertemente en otra empresa que ya lo tenía armado y fuimos copiando lo que veíamos en su Storybook.</p>
+<p>Lo importante de ese trabajo es lo que habilita: podés probar un componente sin tener una aplicación de React que lo contenga. Creás un componente y en algún lado de tu aplicación React tenés que usarlo, pero si todavía no lo usaste en ningún lado, ¿dónde lo probás? Con Storybook lo probás sin ninguna aplicación alrededor, porque la herramienta te da el contexto. Y hay un efecto secundario que es casi más valioso que la prueba en sí: cuando sabés que el componente va a vivir en Storybook, empezás a pensarlo distinto. Si lo pensás directamente en React, es muy probable que acoples la lógica con el diseño; si sabés que lo tenés que mostrar aislado, separás el comportamiento de la parte visual. Nunca vas a tener problemas por ese lado.</p>
+<h3 id="storybook-es-el-swagger-del-frontend">Storybook es el Swagger del frontend</h3>
+<p>Hay una comparación que sirve para cerrar: Storybook es el <strong>Swagger</strong> del backend. Vos querés probar los endpoints, pero no querés abrir toda la aplicación de frontend para ver cómo interactúa con ellos; querés probarlos de forma aislada, visual, y ver todo lo que hay. Para eso usás un Swagger. Con Storybook hacés exactamente lo mismo, pero del lado del front.</p>
+<p>Y no es exclusivo de React: Storybook soporta React, React Native, Vue, Angular y Svelte. Tampoco es la única opción, hay otras alternativas para hacer lo mismo, pero es la que más tracción tiene, y eso se explica en parte por su madurez: hay un montón de plugins hechos por sobre Storybook, como el de accesibilidad, que se integran muy fácil y funcionan con las grandes librerías de todos esos frameworks.</p>
+<h2 id="distintas-formas-de-usar-storybook-y-como-se-generan-los-casos">Distintas formas de usar Storybook y cómo se generan los casos</h2>
+<p>Storybook se parece bastante a Swagger, pero para componentes: es la documentación viva de tu librería de UI, donde podés ver cada pieza funcionando, cambiar sus props y comprobar cómo reacciona. Lo que lo vuelve interesante es que es una herramienta grande y compleja, con muchas maneras de hacer lo mismo. El resultado final suele ser simple —una galería navegable de componentes—, pero el camino para llegar ahí tiene variantes que conviene conocer para no terminar con algo ilegible.</p>
+<h3 id="actions-ver-los-eventos-aunque-el-componente-no-reaccione">Actions: ver los eventos aunque el componente no reaccione</h3>
+<p>Una de las cosas más útiles es el panel de <strong>actions</strong>, que registra los eventos que dispara el componente aunque no estén conectados a nada. Pensá en un input de Storybook al que le cambiás el valor: si el componente tiene un <code>onChange</code> que no hace nada (recibe el evento y lo ignora, o ni siquiera está conectado al estado), el valor no se va a actualizar en pantalla. Eso confunde al principio, porque parece que el componente está roto. Pero Storybook igual sabe que el evento se disparó: en el panel de actions vas a ver la llamada <code>change</code> con sus parámetros, y si el componente dispara otras interacciones, también vas a verlas aparecer a medida que las ejecutás. Es decir, sirve aunque el componente no reaccione, porque estás validando que el evento correcto se dispare con la data correcta.</p>
+<h3 id="viewports-y-temas">Viewports y temas</h3>
+<p>Otra función pensada para el trabajo diario es el selector de <strong>viewports</strong>. El mismo componente se puede previsualizar como se vería en mobile, en tablet y en escritorio, cambiando el ancho del iframe que lo contiene. Es útil para agarrar problemas de layout responsive sin abrir el navegador y redimensionar a mano.</p>
+<p>Existe además un addon para alternar entre <strong>modo light y dark</strong>. Si el componente maneja el tema por variables de CSS o por la preferencia del sistema operativo (<code>prefers-color-scheme</code>), podés cambiar entre esos modos desde el panel y ver el resultado sin tocar el código. Si el componente no tiene tema propio, el addon no va a hacer nada, pero vale tenerlo en cuenta cuando sí lo tenga.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Storybook tiene sus propios addons y algunos <em>hacks</em> para ocultar controles que no querés que el usuario toque porque son demasiado técnicos. No es necesario meterse en todos: la mayoría de los proyectos vive con un par de addons bien elegidos.</p>
+</blockquote>
+<h3 id="como-se-agrupan-los-casos">Cómo se agrupan los casos</h3>
+<p>Las empresas organizan los componentes de maneras muy distintas, y no hay una única respuesta correcta. Un patrón común es agrupar por tipo: un grupo para los checkbox, otro para los botones, otro para los inputs, cada grupo con todos sus estados a la vista. Otra convención, igual de válida, es mostrar una sola versión interactiva del componente y dejar que el usuario pruebe los estados desde los controles: que marque <code>disabled</code>, que cambie el <code>value</code>, etc. Todo desde una misma story.</p>
+<p>Cuál elegir depende de lo que necesites. Si tenés pruebas de <strong>comparación visual</strong> —ese plugin que agarra el snapshot de cada estado y lo compara contra la versión anterior de la imagen—, conviene tener cada estado como una story separada, así el test detecta cuándo un estado cambió visualmente. Si no usás comparación visual, podés agrupar más: dejar un caso base y generar combinaciones que dependan de props configurables (primario vs. secundario, link vs. botón, layout en tres o cuatro columnas) en lugar de duplicar estados.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Lo que no funciona es generar nombres como <code>checkButton check</code>, <code>checkButton check disable</code>, <code>checkButton check disable long</code> y esperar que alguien los lea. Eso rompe la jerarquía visual del menú y hace imposible comparar los casos de un vistazo.</p>
+</blockquote>
+<h3 id="documentacion-automatica">Documentación automática</h3>
+<p>Storybook puede generar una página de <strong>docs</strong> a partir de las stories. Con un texto breve por caso —qué se espera, qué se está mostrando— alcanza para que la documentación sea legible. Por ejemplo, una story &quot;Default&quot; para los happy paths, y una &quot;Default e Invalid value&quot; que explique qué pasa cuando el valor no corresponde: el borde rojo indicando error, o el dropdown que scrollea cuando la lista es larga y no cuando es corta. Esa documentación se arma sola con lo que escribís, y sirve tanto para el equipo como para cualquiera que llegue nuevo al proyecto.</p>
+<h3 id="declarar-stories-con-args">Declarar stories con args</h3>
+<p>Todo esto es posible porque cada story se declara con un objeto que le dice a Storybook qué componente renderizar, cómo titularlo, qué tags aplicarle y qué <code>args</code> (las props) va a recibir. Un archivo de stories típico define un <code>default</code> con el componente y el título, le agrega tags como <code>autodocs</code> para que genere la documentación sola, excluye archivos que no son stories (por ejemplo, los que terminan en <code>data</code>) y opcionalmente define <code>args</code> por defecto. Podés no definir args por defecto y pasar todo por cada export, que es lo más común cuando querés control total de cada caso.</p>
+<p>Después, cada caso es un <strong>export</strong> independiente. Un <code>withValue</code> que pasa un texto, un <code>withNumberValue</code> que pasa un número (que se resuelve por índice en vez de por código), y así tantos como necesites. Cada export es una story más que aparece en el menú lateral y que podés abrir por separado.</p>
+<p>Esta forma es la que sugiere Storybook y es la más directa, pero tiene una limitación: los docs autogenerados muestran el título y el componente, uno debajo del otro, y no hay una manera intuitiva de meter texto entre medio de las stories. Eso termina siendo poco distinto de ir viendo cada caso aislado: lo único que ganás es tenerlos juntos en una página. Cuando la documentación necesita narrativa —explicar primero un concepto, después mostrar el componente, después contrastarlo con otro—, esta estructura se queda corta y hay que buscar otras formas de armar las stories.</p>
+<h2 id="mdx-implementacion-y-storybook-en-un-take-home-challenge">MDX, implementación y Storybook en un take-home challenge</h2>
+<p>Cuando armás las stories de un componente, el formato por defecto de Storybook resuelve el problema: escribís un archivo en JavaScript con la API de Storybook y obtenés las variantes. La pregunta aparece cuando necesitás, además, explicar: agrupar casos, contar qué hace cada uno, dejar texto que pueda leer alguien que no programa. Ahí entra <strong>MDX</strong>.</p>
+<h3 id="mdx-stories-y-documentacion-en-el-mismo-archivo">MDX: stories y documentación en el mismo archivo</h3>
+<p>MDX es una mezcla de JavaScript con HTML —JSX— y Markdown. El archivo es un <code>tsx</code>, un archivo de TypeScript que arranca con JSX, y eso permite escribir un título de Markdown, después el texto y después los casos de uso. En el ejemplo de un combo, el resultado se ve más fácil de seguir: los casos quedan agrupados por defecto, inválidos, el largo que tiene el dropdown y los deshabilitados. Si comparás ese archivo con el que se escribe en el formato por defecto de Storybook, el de MDX está más organizado, tiene grupos y tiene texto que podés agregar como documentación. He trabajado en compañías donde se le metía mucho amor a ese texto para que lo entendieran tanto personas técnicas como no técnicas: el patrón de usar MDX convierte a las stories en documentación que acompaña al código.</p>
+<p>Hay una distinción de implementación que importa. En MDX no importás el componente directamente: importás un <strong>template</strong> que vive en otro archivo y que devuelve el componente. La razón es que MDX tiene sus complejidades y sus <em>caveats</em>: si no está bien configurado, puede traer problemas. El template separado da ventajas adicionales: podés cambiar el tipado de lo que recibe, usar el <code>Omit</code> de TypeScript para sacar una propiedad que no querés que se toque —por ejemplo, un <code>Button</code>—, quitar parámetros o agregar alguno para un caso extraño que quieras probar. El costo es que te obliga a mantener cosas separadas del archivo de stories; en el formato por defecto tenés todo en un archivito JavaScript, Storybook genera los componentes y no hay mucha vuelta. Con MDX tenés más control sobre cómo se muestran esas cosas.</p>
+<p>El contenido generado, igual, es el mismo. Cada vez que llamás a una story, MDX la agrega dentro de los <em>canvas</em> exactamente igual que el otro formato, de forma un poco más implícita, y después te da la documentación libre que escribiste. Si comparás la misma story en los dos archivos, en ambos aparecen un <code>label</code> de <code>with value</code>, <code>args</code>, <code>items</code> y un <code>name</code> de <code>with value</code>: es exactamente la misma información. La única diferencia es que una está escrita en MDX y la otra en el formato de React con la API de Storybook usada de la forma más cruda.</p>
+<h3 id="de-donde-sale-el-componente-y-que-queda-para-tu-cuenta">De dónde sale el componente y qué queda para tu cuenta</h3>
+<p>El template, al final del día, llama al componente real. Ese componente tiene toda su lógica, tal cual se usa en el servidor, y después se exporta según cómo armes tu librería de componentes; también lo he visto usado directamente en un monolito, y funciona bien. Storybook en sí no es una aplicación React que puedas levantar: lo único que levanta es Storybook para mostrar los componentes, y esos componentes los consume otra aplicación. Vale la pena tenerlo claro para no confundir el catálogo con el producto.</p>
+<p>La parte de <strong>implementación</strong> —configuración, versiones, adaptadores— va cambiando y se aprende leyendo la documentación. La idea no es que salgas sabiendo configurar Storybook de memoria, sino que sepas qué es, qué podés hacer con él, para qué te sirve y cómo se configura a grandes rasgos. Los pormenores técnicos quedan por tu cuenta cuando lo uses de verdad; no son cosas que se evalúen en una entrevista, pero sí las vas a necesitar para hacerlo funcionar. Tenerlas en el radar y conocer los beneficios te alcanza para decidir si lo usás o no.</p>
+<h3 id="storybook-como-vidriera-en-un-take-home-challenge">Storybook como vidriera en un take-home challenge</h3>
+<p>En un <strong>take-home challenge</strong>, una gran forma de lucirse es que la solución esté testeada, bien testeada y bien documentada; si puede tener tipos estáticos, mejor; si es backend y puede tener un <em>swagger</em>, mejor; dockerizada, mejor; deployada, mejor. Todo lo que mejore la experiencia del entrevistador que va a ver el challenge suma.</p>
+<p>En frontend, casi todo es igual, con un reemplazo obvio: en lugar de un <em>swagger</em>, un Storybook para que el entrevistador pueda probar y ver los componentes y cómo se comportan. El resto es lo mismo: linter, tipos estáticos si se puede, deployment, buenas prácticas, tests unitarios y de integración, y si además le agregás <em>end-to-end testing</em> con Cypress, mejor todavía. Todo lo que ayude a documentar y a mostrar lo que hiciste suma. Storybook funciona como una vidriera de los componentes y, en un take-home de front, el 99% de los developers no lo entrega. Si sos parte de ese 1%, te distinguís: no solo resolviste el problema básico, además lo testeaste, lo deployaste e hiciste un Storybook que nadie te pidió. Es la sensación de &quot;le pedimos uno y nos dio diez&quot;.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Ese &quot;dar diez&quot; solo funciona si los nueve extra suman y son buenas prácticas. Pasa también que a un candidato le pedís uno y hace diez, pero los nueve que sobran no eran cosas pedidas ni aportaban nada: si te piden una librería de componentes y entregás una aplicación entera, eso no es lucirse. El criterio es que cada agregado mejore la experiencia de quien evalúa o demuestre una buena práctica, no que agrande el volumen del entregable.</p>
+</blockquote>
+<h2 id="overengineering-codigo-muerto-testing-y-herramientas-para-ver-accesibilidad">Overengineering, código muerto, testing y herramientas para ver accesibilidad</h2>
+<h3 id="overengineering-agregar-valor-no-es-hacer-de-mas">Overengineering: agregar valor no es hacer de más</h3>
+<p>Cuando resolvés un take-home challenge, el enunciado suele venir con restricciones y esas restricciones están puestas a propósito. Si te piden un buscaminas sobre una grilla de 9x9, con nueve filas y nueve columnas, no es porque al evaluador le falte imaginación: es para que no te embarques en el problema de hacerlo variable, dejar que el usuario elija cuántas filas y cuántas columnas quiere, y después tengas que resolver todo el algoritmo de vecindades para cualquier tamaño. Lo mismo con un reproductor de video en 360: si te lo piden así, y vos decidís que además soporte 4K, 1080 y 8K, te metiste en un problema enorme que te pusiste solo. La restricción existe para que puedas entregar algo sólido en dos o tres días.</p>
+<p>Lo que suma en esos casos no es redefinir el problema, sino hacer crecer lo que ya resolviste bien: agregarle testing, llevar la cobertura a un porcentaje razonable, meterle un Storybook, deployar la solución, escribir un buen README con las decisiones fundamentales que tomaste y por qué, aplicar buenas prácticas, usar un patrón de diseño donde realmente hacía falta. Hay un montón de trabajo alrededor del enunciado que sí aporta, y que además demuestra criterio. Cuando hablamos de una librería de componentes, ese &quot;alrededor&quot; es exactamente lo que la convierte en algo productivo en vez de un ejercicio suelto.</p>
+<p>El <strong>overengineering</strong> es el patrón contrario, y es muy común. Consiste en hacer algo mucho más genérico y abstracto de lo que el problema pedía, para cubrir casos de uso que nadie te pidió. El costo no es cero: todas esas abstracciones son complejidad agregada con ingeniería, y esa complejidad hay que mantenerla después. Si armaste algo mega genérico que resuelve casi cualquier caso, un cambio chico que te piden más adelante condiciona un montón de escenarios genéricos que nunca van a existir. Terminás entregando más tarde, y encima con un código que solo entendés vos, porque tiene lógica en la aplicación que no es lógica del dominio y nadie sabe por qué está ahí.</p>
+<p>El principio que aplica acá es <strong>KISS</strong>, <em>keep it simple, stupid</em>: mantenelo simple. Si de verdad necesitás algo genérico, hacelo cuando lo necesites, no cuando lo imagines. Hay una regla bastante práctica: si no tuviste que repetir el mismo bloque de código tres veces en la aplicación, no lo delegues todavía. Si lo usaste en un solo lugar, o como mucho en dos, no hacía falta convertirlo en un <em>helper</em>; el futuro que imaginaste probablemente nunca llegue. Cuando te toque duplicar código porque no lo hiciste reutilizable, ahí sí preocupate por abstraer.</p>
+<p>Esa diferencia suele ser la que separa a un semi-senior de un senior. El semi-senior aprendió hace poco las buenas prácticas y ahora quiere aplicarlas en todos lados: acá podría ir un <em>factory</em>, después un <em>decorator</em> y así. El senior las aplica a demanda: pone un <em>strategy</em> cuando tiene cinco estrategias distintas que resolver, no por las dudas. Es la versión técnica de &quot;porque aprendimos a manejar un martillo, ahora todo es un clavo&quot;. Con criterio, todo esto se resuelve solo.</p>
+<h3 id="codigo-muerto-si-no-se-usa-ahora-se-borra">Código muerto: si no se usa ahora, se borra</h3>
+<p>El mismo problema aparece con el <strong>código muerto</strong>. Tenías una función que resolvía algo, el requerimiento cambió y esa función dejó de usarse. Quedó ahí, huérfana, con toda su lógica adentro y cero llamadores. La tentación es dejarla porque &quot;capaz que en el futuro la vuelvo a necesitar&quot;, o peor, comentarla para no perderla. Ese futuro casi nunca llega, y lo único que conseguiste es que el próximo que lea el archivo tenga que descifrar si eso se usa o no.</p>
+<p>Si no se está usando ahora, se borra. Estás versionando el código justamente para poder volver atrás: si en algún momento hace falta recuperarlo, vas al historial de Git y lo traés de vuelta. No hace falta comentarlo, ni moverlo a un archivo de <em>utils</em> que nadie importa, ni dejarlo con un <code>// TODO</code>. Aplica igual para un componente que se usa en un solo lugar y ese lugar ya no existe: se borra, y si vuelve a hacer falta se recupera.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Dejar código comentado &quot;por las dudas&quot; no es una forma de protegerte: es la misma deuda que dejarlo activo, pero con la ilusión de que no ocupa lugar. El historial de Git es tu respaldo, no el archivo.</p>
+</blockquote>
+<h3 id="testing-unit-integracion-y-end-to-end">Testing: unit, integración y end to end</h3>
+<p>El testing es donde más se mueve la línea entre agregar valor y sumar cosas que no hacían falta. Tomá un formulario de login con la función de inicio de sesión fakeada contra una API de prueba. La pregunta natural es: ¿para el <em>unit testing</em> alcanza con Jest sobre esa función de login, y para el <em>end to end</em> alcanza con Cypress testeando la UI cuando no pongo usuario o no pongo contraseña? Conceptualmente vas encaminado, pero la respuesta depende de qué definición de <em>unit test</em> estés usando, y por eso conviene ordenar los tipos.</p>
+<p>Lo que mucha gente llama <em>unit test</em> y lo que en la industria se ve más como <strong>integration testing</strong> es probar un componente completo con sus dependencias externas mockeadas: desde el código de la aplicación hacia abajo, con el backend simulado. Ahí probás el comportamiento del componente entero, que suele ser el test que más sentido tiene porque es el que más se parece a lo que el usuario va a hacer. Eso lo hacés con Jest y <strong>React Testing Library</strong>. En cambio, si querés un test más abarcativo, que use las cosas reales y no sepa nada del código que hay abajo, ahí entrás en <strong>end to end</strong> con <strong>Cypress</strong>, <strong>Selenium</strong> o <strong>Playwright</strong>, las tres herramientas que hacen básicamente lo mismo.</p>
+<p>La distinción práctica en la industria es de rol: Cypress, Selenium y Playwright los suele usar un <em>QA automation</em>, mientras que Jest y React Testing Library los usa el developer. No es una regla de oro, y te puede tocar cualquiera de los dos lados: como developer quizás tengas que escribir algo de Cypress, y como QA quizás te pidan meterte en el código a hacer un integration test. Pero el reparto habitual es ese.</p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Herramientas</th>
+<th>Qué mira</th>
+<th>Quién lo escribe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unitario / integración</td>
+<td>Jest + React Testing Library</td>
+<td>Comportamiento del componente, dependencias externas mockeadas</td>
+<td>Developer</td>
+</tr>
+<tr>
+<td>End to end</td>
+<td>Cypress, Selenium, Playwright</td>
+<td>La app real de caja negra, sin conocer el código</td>
+<td>QA automation (a veces el dev)</td>
+</tr>
+</tbody>
+</table>
+<p>Para un caso como el login, la recomendación es cubrir mucho y bien: por un lado, todas las partes del formulario del lado del frontend, mockeando todo el backend; por otro, el backend con todas sus validaciones, devoluciones de estado y combinaciones por las que una contraseña puede ser inválida, para ver qué le llega al front cuando falla. Y después, correr en Cypress los casos más emblemáticos en <em>end to end</em>. Esa combinación te da cobertura de todos lados con el menor costo de <em>performance</em>, porque los tests de Cypress son relativamente caros de correr y conviene reservarlos para lo indispensable.</p>
+<h3 id="herramientas-para-ver-accesibilidad">Herramientas para ver accesibilidad</h3>
+<p>Para auditar accesibilidad sin escribir nada hay dos plugins de Chrome que resuelven el 90% del trabajo rápido: <strong>Wave</strong> (ola en inglés) y <strong>Axe DevTools</strong>. No te dan necesariamente un porcentaje, pero te dicen cuántos componentes tenés con problemas y por qué, con el detalle de cada uno. Funcionan sobre cualquier página, incluso sobre una ajena, y en general la información que devuelven es bastante buena.</p>
+<p>Wave te muestra los problemas superpuestos en la página: por ejemplo, que a un campo le falta un <em>label</em> y por eso no es accesible, o que hay un botón vacío, sin comportamiento accesible. Trabaja sobre el <strong>árbol de accesibilidad</strong>, que podés pensar como un DOM paralelo, específicamente el que consume la tecnología asistiva. Abajo te resume el estado: cuatro errores, dos de contraste, cuatro alertas, y el resto dentro de todo bien. No es un porcentaje, pero te da una idea clara de cuánto te queda por resolver.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Estas herramientas meten elementos en la página para poder superponer los marcadores, y eso puede romper la estructura visual: es esperable que las cosas se desalineen mientras el plugin está activo. Tampoco descartan falsos positivos, porque intentan interpretar la página lo mejor que pueden. Tomá el resultado como indicios, no como veredicto.</p>
+</blockquote>
+<p>Un ejemplo rápido: en una página de cómic con problemas, Wave marca el <em>label</em> faltante y el botón vacío, y también marca lo que está bien. Si corrés la misma herramienta sobre la página de un gobierno, encontrás cero errores y nueve alertas: no es casualidad, porque en varios lugares hay estándares de accesibilidad obligatorios por ley, como en algunos estados de Estados Unidos y en los países de la Unión Europea. Ahí no podés publicar una página inaccesible sin exponerte a una demanda.</p>
+<p>Axe DevTools hace algo parecido desde el inspector: le das <em>scan</em>, corre un rato y te devuelve la cantidad de errores encontrados, con la posibilidad de que algunos se pisen con los de Wave. En la misma página, Axe marcó un problema de buenas prácticas: contenido que no estaba dentro de las <strong>landmarks</strong>. Eso significa que quien navegue por landmarks no va a llegar a ese contenido y por lo tanto es inaccesible. Puede ser intencional, pero la herramienta no lo sabe: no distingue entre una omisión y una decisión de diseño.</p>
+<p><strong>Lighthouse</strong> no es específicamente de accesibilidad, pero conviene tenerlo a mano porque también la evalúa y porque es la referencia para <em>performance</em>. Te dice cuánto tarda en cargar una página y qué podés mejorar, con recomendaciones concretas y explicaciones: ajustar el tamaño de las imágenes al que realmente se muestra, por ejemplo. Sobre una página real con buenos estándares, te va a decir que la carga está bien y que a nivel de accesibilidad no encontró problemas, y te va a listar apenas un par de mejoras posibles. Es el tercer plugin que vale la pena tener instalado si trabajás en frontend.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Qué es accesibilidad y por qué se pide en frontend: no hace falta ser experto, sino entender el vocabulario y haber trabajado con eso.</li>
+<li>Diferencia entre diseño universal, que incluye por defecto como una rampa, y diseño accesible, que agrega una solución para un caso excepcional como un ascensor al lado de la escalera.</li>
+<li>Discapacidades a contemplar: ceguera, baja visión, daltonismo, dislexia y dificultades motrices; herramientas como screen readers, alto contraste, Discover by Touch, zoom y teclado.</li>
+<li>HTML semántico primero; ARIA agrega semántica, no interacción; no hay que redundar con aria-label y hay que cuidar aria-hidden, opacity y roles.</li>
+<li>Landmarks y headings permiten navegar sin tabular todo; conviene un solo h1, orden escalonado y no abusar de landmarks ni headings.</li>
+<li>Storybook es un sandbox para ver componentes aislados, sus variantes y estados, documentarlos y compartirlos con diseño, stakeholders y desarrollo; también sirve para design systems y librerías en microfrontends.</li>
+<li>En un take-home, sumá testing, deploy, Storybook y documentación, pero no rediseñes el enunciado: evitá overengineering y código muerto; usá KISS y borrá lo que no se usa.</li>
+<li>Distinguí unit e integration testing con Jest y Testing Library de end to end con Cypress, Playwright o Selenium; Wave, Axe DevTools y Lighthouse ayudan a detectar problemas de accesibilidad y carga.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué busca un diseño universal y en qué se diferencia de un diseño accesible? Ejemplificá con escalera, rampa y ascensor.</li>
+<li>¿Qué discapacidades menciona la clase que se pueden cubrir en una página web y para qué sirven screen readers, alto contraste, Discover by Touch, zoom y teclado?</li>
+<li>¿Por qué la semántica de HTML es la primera herramienta de accesibilidad y qué pasa si usás un div que parece botón en lugar de un button?</li>
+<li>¿Qué diferencia hay entre aria-label, aria-labelledby y aria-describedby, y cuándo no hace falta usarlos?</li>
+<li>¿Qué hace aria-hidden y por qué opacity: 0 no se comporta igual que display: none para un screen reader?</li>
+<li>¿Por qué no conviene reemplazar un checkbox nativo por un div con role=checkbox? Relacionálo con interacciones implícitas y tests.</li>
+<li>¿Cómo ayudan los landmarks y los headings a navegar una página con tecnologías asistivas, y qué cuidado hay que tener con su cantidad y jerarquía?</li>
+<li>¿Para qué sirve Storybook y cómo lo usarías con diseño, stakeholders, desarrolladores, una librería de componentes o microfrontends?</li>
+<li>¿Qué diferencia hay entre la forma de stories por defecto y MDX para documentar componentes, y qué ventaja menciona la clase de MDX?</li>
+<li>¿Qué es overengineering y qué recomienda la clase sobre KISS, código muerto y agregar cosas en un take-home challenge?</li>
+<li>¿Cómo se diferencian unit testing, integration testing y end to end testing según la clase, y qué herramientas se mencionan para ver accesibilidad y performance?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="05-5-testing-parte-2-hacer-test-de-front-desde-cero.html"><small>← clase 05</small>Testing a fondo: React Testing Library, mocks, tests asíncronos y flaky tests</a>
+      
+      
+        <a href="../08-entrevistas-tecnicas-general/01-1-escalabilidad-del-codigo.html"><small>clase 01 →</small>Escalabilidad y escalabilidad de código</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

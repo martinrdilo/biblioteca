@@ -1,0 +1,411 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Persistir usuario y contraseña: errores comunes, hash con sal y pepper, y qué estamos protegiendo · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>06 · Entrevistas técnicas: back</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 23 de 24</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>06 · Entrevistas técnicas: back</b>
+      clase 23 de 24
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#lo-que-no-hay-que-hacer-texto-plano-base64-y-aes" data-toc-target="lo-que-no-hay-que-hacer-texto-plano-base64-y-aes">
+          Lo que no hay que hacer: texto plano, base64 y AES
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#texto-plano-en-un-archivo-de-texto" data-toc-target="texto-plano-en-un-archivo-de-texto">
+          Texto plano en un archivo de texto
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#texto-plano-en-una-base-de-datos" data-toc-target="texto-plano-en-una-base-de-datos">
+          Texto plano en una base de datos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#base64-una-codificacion-reversible" data-toc-target="base64-una-codificacion-reversible">
+          Base64: una codificación reversible
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#aes-reversible-aunque-suene-serio" data-toc-target="aes-reversible-aunque-suene-serio">
+          AES: reversible aunque suene serio
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#encriptacion-no-reversible-sal-y-verificacion-de-contrasenas" data-toc-target="encriptacion-no-reversible-sal-y-verificacion-de-contrasenas">
+          Encriptación no reversible, sal y verificación de contraseñas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#encriptacion-no-reversible" data-toc-target="encriptacion-no-reversible">
+          Encriptación no reversible
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#sal-y-verificacion-de-contrasenas" data-toc-target="sal-y-verificacion-de-contrasenas">
+          Sal y verificación de contraseñas
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#fuerza-bruta-filtraciones-rondas-de-sal-y-pepper" data-toc-target="fuerza-bruta-filtraciones-rondas-de-sal-y-pepper">
+          Fuerza bruta, filtraciones, rondas de sal y pepper
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#rondas-de-sal" data-toc-target="rondas-de-sal">
+          Rondas de sal
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#pepper" data-toc-target="pepper">
+          Pepper
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#expiracion-factores-de-autenticacion-y-delegar-en-un-proveedor" data-toc-target="expiracion-factores-de-autenticacion-y-delegar-en-un-proveedor">
+          Expiración, factores de autenticación y delegar en un proveedor
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#expiracion-que-el-esfuerzo-del-atacante-caduque" data-toc-target="expiracion-que-el-esfuerzo-del-atacante-caduque">
+          Expiración: que el esfuerzo del atacante caduque
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#segundo-y-tercer-factor" data-toc-target="segundo-y-tercer-factor">
+          Segundo y tercer factor
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#delegar-en-un-proveedor-externo" data-toc-target="delegar-en-un-proveedor-externo">
+          Delegar en un proveedor externo
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#seguridad-contra-user-experience-y-que-estamos-protegiendo" data-toc-target="seguridad-contra-user-experience-y-que-estamos-protegiendo">
+          Seguridad contra user experience y qué estamos protegiendo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-estas-protegiendo" data-toc-target="que-estas-protegiendo">
+          Qué estás protegiendo
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#filtraciones-have-i-been-pwned-y-gestores-de-contrasenas" data-toc-target="filtraciones-have-i-been-pwned-y-gestores-de-contrasenas">
+          Filtraciones, Have I Been Pwned y gestores de contraseñas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#have-i-been-pwned" data-toc-target="have-i-been-pwned">
+          Have I Been Pwned
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#gestores-de-contrasenas" data-toc-target="gestores-de-contrasenas">
+          Gestores de contraseñas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#las-dudas-tipicas" data-toc-target="las-dudas-tipicas">
+          Las dudas típicas
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#fuerza-bruta-offline-colisiones-y-bcrypt-en-un-take-home" data-toc-target="fuerza-bruta-offline-colisiones-y-bcrypt-en-un-take-home">
+          Fuerza bruta offline, colisiones y bcrypt en un take home
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#fuerza-bruta-offline" data-toc-target="fuerza-bruta-offline">
+          Fuerza bruta offline
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#colisiones" data-toc-target="colisiones">
+          Colisiones
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#bcrypt-en-un-take-home" data-toc-target="bcrypt-en-un-take-home">
+          bcrypt en un take home
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 06 · Entrevistas técnicas: back · 27 min de lectura</p>
+      <h1>Persistir usuario y contraseña: errores comunes, hash con sal y pepper, y qué estamos protegiendo</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a distinguir las formas incorrectas de guardar contraseñas: texto plano en archivo o base, y hashes reversibles como base64 o AES.
+Vas a entender cómo funcionan el hashing no reversible, la sal única por contraseña, la verificación rehaciendo el hash y las rondas de sal.
+Vas a incorporar pepper, expiración, segundo/tercer factor y delegación en un proveedor, con sus pros y contras.
+Vas a decidir cuánta seguridad aplicar según lo que protegés y el trade off con la experiencia de usuario.
+Vas a llevarte prácticas de usuario: no reutilizar contraseñas, revisar filtraciones y usar un gestor de contraseñas.</p>
+<hr />
+<h2 id="lo-que-no-hay-que-hacer-texto-plano-base64-y-aes">Lo que no hay que hacer: texto plano, base64 y AES</h2>
+<p>En un <strong>take home challenge</strong> tarde o temprano te toca un login: registrar un usuario, guardarlo y autenticarlo después. Persistir el usuario no tiene mucho misterio; el problema está en la contraseña, que es lo que no es trivial. Antes de ver lo que sí funciona conviene repasar las formas en que la contraseña queda expuesta. Estos son los errores más comunes, y entender por qué exponen las credenciales te va a ahorrar el dolor de cabeza en el próximo proyecto.</p>
+<h3 id="texto-plano-en-un-archivo-de-texto">Texto plano en un archivo de texto</h3>
+<p>El error más burdo es guardar el usuario y la contraseña en texto plano en un <code>.txt</code>. Quien sabe muy poquito de informática tiende a hacer eso, y es un problema tremendo: cualquier persona que acceda al servidor puede abrir el archivo y leer la contraseña. No hace falta ningún conocimiento especial, ni una query, ni nada. La verificación consiste en comparar el usuario y la contraseña recibidos con lo que hay guardado: si coinciden, autenticás; si no, rechazás. El método es trivial de romper y no va.</p>
+<h3 id="texto-plano-en-una-base-de-datos">Texto plano en una base de datos</h3>
+<p>La segunda opción es guardar en texto plano, pero en una base de datos. Tampoco va, y por el mismo motivo: cualquiera con acceso a la base y permiso para tirar una query está viendo usuarios y contraseñas. Ese &quot;cualquiera&quot; no es un atacante remoto: incluye a empleados, programadores, gente de Analytics que tiene acceso de lectura, o quien haya conseguido un dump o un backup de la base. Pensalo un segundo: si un programador del banco tuviera la potestad de leer el usuario y la contraseña de cualquier cliente, podría autenticarse como esa persona. Y la metodología de comprobación vuelve a ser la misma, pero el riesgo es mucho más grande porque la base se copia, se respalda y circula entre más gente de la que imaginás.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Que la contraseña esté en una base de datos y no en un archivo no cambia nada. Un dump, un backup o una query de más y queda expuesta.</p>
+</blockquote>
+<h3 id="base64-una-codificacion-reversible">Base64: una codificación reversible</h3>
+<p>Después aparecen los <strong>hashes</strong> o codificaciones. En el sentido amplio en que se usa el término, un hash agarra un dato de entrada y lo convierte en un dato de salida. <strong>Base64</strong> es el ejemplo típico para cuando no querés guardar algo en texto plano: tomás la contraseña, la encodeás y te queda un código que parece indescifrable. Si alguien lo encuentra y no es informático, lo más probable es que pruebe escribirlo tal cual y no se dé cuenta de que está encodeado; quien reconoce el formato se da cuenta enseguida, entre otras cosas porque base64 suele terminar en un igual. También hay otros encoders menos obvios que base64, así que adivinar cuál se usó puede llevar un rato, pero eso es solo una demora, no una protección.</p>
+<p>El problema de base64 es que es una <strong>encriptación reversible</strong>: el mismo hash lo podés volver atrás sin ningún tipo de problema. Si te das cuenta de que el texto está en base64, abrís un decoder, lo pegás y recuperás la contraseña original. Imaginá a alguien con acceso a la base que reconoce el formato: en dos segundos revierte el proceso y tiene la contraseña. Por eso, aunque es bastante más seguro que texto plano, sigue sin ser una opción válida.</p>
+<h3 id="aes-reversible-aunque-suene-serio">AES: reversible aunque suene serio</h3>
+<p><strong>AES</strong> es otro algoritmo para encodear, más seguro que base64 pero con el mismo problema de fondo: es reversible. Encima te pide una <strong>secret key</strong>, un dato más que hay que gestionar. Y no importa cuánto encadenes: podés agarrar la salida de base64 y pasarla por un encoder AES, o hacer AES y después base64. Si alguien conoce el orden de los pasos y tiene la clave, agarra el hash, lo va revirtiendo y llega a la contraseña. Un programador malicioso ya sabe que primero pasaste por AES y después por base64; no le cuesta nada deshacer el camino.</p>
+<p>Para autenticar con cualquiera de estos métodos el flujo es siempre el mismo: llega el usuario y la contraseña, buscás el hash guardado, lo decodeás y comparás si coincide. O al revés: encodeás la contraseña recibida y la comparás con el hash almacenado. El problema no es el flujo, es que la contraseña sigue siendo recuperable. Y el objetivo final es que ni siquiera nosotros mismos sepamos cuál es la contraseña del usuario.</p>
+<h2 id="encriptacion-no-reversible-sal-y-verificacion-de-contrasenas">Encriptación no reversible, sal y verificación de contraseñas</h2>
+<p>¿Cómo guardás una contraseña de modo que ni vos puedas leerla, pero igual puedas verificar si el usuario la escribió bien? La respuesta está en la encriptación no reversible, la sal y un mecanismo de verificación que no necesita conocer la contraseña original. Sobre esa base se arma todo el almacenamiento de credenciales.</p>
+<h3 id="encriptacion-no-reversible">Encriptación no reversible</h3>
+<p>La encriptación no reversible funciona como una puerta que se puede cerrar con una llave pero que esa misma llave no sirve para abrir. Pensá en los camiones blindados que llevan dinero: tienen una caja con dos ranuras. Con una llave cerrás la caja, pero la llave con la que la cerraste no la podés abrir; para abrir necesitás otra llave, la del destinatario. Así se aseguran de que la persona que guardó el dinero no pueda sacarlo. Con las contraseñas querés exactamente lo mismo: que la forma en que encriptás no te sirva para desencriptar.</p>
+<p>Hay varios algoritmos no reversibles; uno muy conocido es RSA, pero hay varios y van cambiando con el tiempo. Lo importante es que convierten una entrada en un resultado del que no podés volver. Por ejemplo, convertís una X en YZQA, y aunque tengas el algoritmo y todo lo que usaste para codificar, no podés decodearlo. La razón es que muchísimas entradas distintas pueden generar el mismo hash, así que no hay forma de saber cuál era la original. De hecho, no es posible deshacer esto.</p>
+<h3 id="sal-y-verificacion-de-contrasenas">Sal y verificación de contraseñas</h3>
+<p>Un hash solo no alcanza. Si dos usuarios eligen la misma contraseña, el hash da igual, y eso le da ventaja a quien quiera atacarte. Por eso se agrega una <strong>sal</strong> (salt), un string aleatorio que se suma a la contraseña antes de hashear. El usuario manda su contraseña X, le sumás la sal Y, queda XY, y a eso lo pasás por el algoritmo no reversible y obtenés un hash. Guardás el hash y también la sal que usaste.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Usar la misma sal para todo es una mala práctica. Cada contraseña debería tener una sal única.</p>
+</blockquote>
+<p>En la tabla de usuarios guardás el usuario, el hash y la sal. Supongamos que el usuario es <code>x@gmail.com</code>, el hash es <code>xyz</code> y la sal es <code>qrs</code>. Cuando alguien intenta loguearse te manda usuario y contraseña, pero no podés deshacer el hash para comparar. Lo que sí podés hacer es rehacerlo: si la contraseña ingresada es F, le agregás la sal QRS, le aplicás el mismo algoritmo con el que creaste el hash y comparás el resultado con el hash guardado.</p>
+<p>Si la contraseña es la correcta, después de sumarle la sal y encodearla con el mismo algoritmo te tiene que dar el mismo hash que tenés guardado. Si te da uno distinto, la contraseña es incorrecta. Por ejemplo, si a F le sumás QRS y lo encodeás con RCA y te da JFK, pero el hash guardado es otro, no coincide: la contraseña ingresada no es la misma con la que se generó ese hash.</p>
+<p>De esta forma ni vos mismo sabés qué contraseña está guardada. Lo único que tenés es el hash y la sal, y ante una contraseña candidata repetís el proceso con la misma sal y el mismo algoritmo para ver si coincide. Si coincide, la contraseña es la misma; si no, no. Y si te roban la base de datos, o un empleado malicioso se la descarga entera, lo único que se lleva son sales y hashes, no las contraseñas.</p>
+<h2 id="fuerza-bruta-filtraciones-rondas-de-sal-y-pepper">Fuerza bruta, filtraciones, rondas de sal y pepper</h2>
+<p>Aun guardando la contraseña con hash y sal, existe un riesgo residual: que alguien, con el tiempo y la paciencia suficientes, dé por fuerza bruta con tu usuario y contraseña. Es rarísimo, y por eso podés decir que incluso si te roban la base de datos estás bastante seguro. Pero hay algo que conviene hacer cuando te avisan de una filtración: cambiar la contraseña. Si la cambiás, el hash que tienen pasa a ser un hash obsoleto, y la sal que tienen probablemente también. Con eso solo, ya los dejás sin material.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Cambiar la contraseña después de una filtración no es un detalle administrativo: es lo que invalida de golpe todo el trabajo que el atacante haya podido hacer sobre el hash viejo.</p>
+</blockquote>
+<h3 id="rondas-de-sal">Rondas de sal</h3>
+<p>Hay variantes más extremas que también se usan y que están bien. Una de ellas gira alrededor de lo que se llaman <strong>rondas de sal</strong>: en lugar de hacer el proceso con una sola sal, con un solo string, lo hacés con diez rondas. Cada pasada vuelve el resultado un poco más aleatorio y bastante más difícil de recuperar. No hace falta indagar demasiado en el mecanismo, porque esto lo resuelve directamente una library: vos le decís cuántas rondas de sal querés y listo, no hay mucho más que darle vueltas.</p>
+<h3 id="pepper">Pepper</h3>
+<p>Hay una forma todavía más segura de persistir una contraseña, que combina todo lo anterior y le suma una pieza más: el <strong>pepper</strong>. El nombre es literal, es pimienta, con doble P. Se trata de una suerte de contraseña general, una <em>server key</em>, un seguro extra que se aplica junto con la sal.</p>
+<p>La clave es dónde vive esa pieza. Suponé que te roban la base de datos: el pepper utilizado generalmente no está ahí, sino que se guarda en el servidor, probablemente como una variable de entorno. Entonces, aunque te roben la base, te falta esa contraseña general del servidor que termina de cerrar todo.</p>
+<p>Mirá la dinámica. Cuando guardo el usuario, me mandan la contraseña, le sumo la sal —pongamos que la sal es <code>YZ</code>— y le sumo también el pepper; sobre todo eso aplico RSA y obtengo un hash. Lo que persisto es ese hash y, por otro lado, la sal. El pepper no lo guardo en la base. Fijate el resultado: si te robás la base tenés el hash, tenés la sal, incluso sabés que el algoritmo es RSA, pero te falta la contraseña del servidor. No tenés todas las variables ni siquiera para empezar a hacer fuerza bruta, porque te falta un componente.</p>
+<p>Y aunque también se roben el pepper, el panorama no se resuelve solo. Con el pepper lo único que consiguen es reunir todas las componentes para <em>empezar</em> a probar combinaciones; no les dice &quot;la contraseña era tal&quot;. Igual tienen que hacer fuerza bruta, y ahí estamos hablando de miles o millones de años de procesamiento. Por eso se dice que esta es la opción más segura: nosotros mismos no sabemos el password, el proceso no es reversible, y aunque se roben la base faltan componentes. Si además se roban el pepper, siguen necesitando un tiempo de cómputo que en la práctica no existe.</p>
+<p>Ahí llegás a un punto interesante: ningún sistema es completamente infalible, pero hay sistemas con un nivel de complejidad tal que, si en teoría son hackeables, en la práctica son inhaqueables. En teoría, con fuerza bruta se puede deshacer esto; en la práctica necesitás miles de años de procesamiento, y probablemente no vas a vivir tanto como para que te importe que esa contraseña sea adivinable en mil años. Sumale que, si la empresa es consciente de la filtración, puede mandar a todo el mundo a cambiar la contraseña y el trabajo del atacante se cae completo. La contraseña con hash y una sola sal ya es una muy buena opción y con eso estás súper seguro; si querés un nivel de seguridad realmente serio, el pepper te cubre del todo.</p>
+<h2 id="expiracion-factores-de-autenticacion-y-delegar-en-un-proveedor">Expiración, factores de autenticación y delegar en un proveedor</h2>
+<h3 id="expiracion-que-el-esfuerzo-del-atacante-caduque">Expiración: que el esfuerzo del atacante caduque</h3>
+<p>Si alguien está haciendo fuerza bruta contra una contraseña durante meses, el peor escenario es que ese esfuerzo termine dando frutos. La <strong>expiración de contraseñas</strong> ataca justamente eso: cada X cantidad de días la contraseña deja de ser válida y hay que volver a empezar. Del lado del atacante, todo el tiempo invertido se invalida; del lado tuyo, el costo es un pequeño fastidio para el usuario. Es una medida sencilla y un muy buen nivel de seguridad, y se combina bien con lo que viene después.</p>
+<h3 id="segundo-y-tercer-factor">Segundo y tercer factor</h3>
+<p>Binance es el ejemplo claro: además de usuario y contraseña, pide el famoso <strong>Two Factor Authentication</strong>, una contraseña temporal generada por Google Authenticator. Y algunos sistemas agregan un tercer factor: después del código del autenticador, un código que te mandan al mail. Cada capa extra hace el acceso más robusto.</p>
+<p>La gracia es que, aunque te roben usuario y contraseña —por el motivo que sea—, sin el código del autenticador no pueden entrar. Eso te cubre bastante. Pero acá hay una trampa: que el segundo factor te cubra no es excusa para persistir mal la contraseña. Podrías pensar &quot;total, si roban la base, el 2FA los frena, guardo todo en texto plano&quot;. Es cierto que el atacante no va a pasar, pero no deberías caer en eso. Y si te toman un take home challenge donde hay que guardar usuario y contraseña, hay que hacerlo con buenas prácticas y saber explicar por qué, que es lo que realmente se evalúa.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El segundo factor no reemplaza el hasheo. Son capas independientes: si una falla, la otra tiene que seguir en pie.</p>
+</blockquote>
+<h3 id="delegar-en-un-proveedor-externo">Delegar en un proveedor externo</h3>
+<p>Hay una forma más de guardar usuario y contraseña, muy segura aunque no esté bajo tu control: delegárselo a un <strong>provider</strong>. Cognito de AWS hace exactamente eso. Le das el usuario y la contraseña, los guarda, y cada vez que querés autenticar le pasás las credenciales y te dice si están bien o no. Vos no tenés las credenciales en tu base. Podés guardar datos del usuario, lo que necesites, pero usuario y contraseña viven del lado del proveedor. Por más que te roben la base de datos, ahí no hay contraseñas.</p>
+<p>Los pros son claros. AWS probablemente lo haga mejor que vos. Y hay una capa extra: no sabés con qué algoritmo se encodeó, no sabés qué sal usaron, no sabés qué pepper, ni siquiera tenés el hash. Solo sabés que le das usuario y contraseña y te responde sí o no. Esa ignorancia juega a favor: no hay nada que puedas filtrar por descuido.</p>
+<p>Las contras también existen. La primera es que perdés el control: no sabés qué nivel de seguridad tenés, porque lo delegaste. Un empleado descontento del proveedor podría tener acceso a la sal o al pepper; igual tendría que hacer fuerza bruta y podría tardar muchísimo, pero no sabés qué tan resguardado estás ante esa situación.</p>
+<p>La segunda contra es más estructural. Si Cognito hace más o menos lo mismo para todos sus clientes —que sería lo lógico—, una vulnerabilidad en Cognito compromete potencialmente a todas las empresas que lo usan, porque todas están encodeando de la misma manera. En cambio, si tu empresa tiene su propio método, ese método es tuyo y una vulnerabilidad no se propaga a nadie más. Ahora, el otro lado de la moneda: Cognito tiene miles de millones de usuarios y está mucho más expuesto a que alguien busque activamente una vulnerabilidad para explotarla; tu empresa no tiene millones de usuarios, así que salvo que alguien esté haciendo inteligencia específicamente contra vos, es raro que lleguen a ese nivel. Y con método propio te tenés que encargar vos de protegerte de un empleado descontento, cosa que con el proveedor queda de su lado.</p>
+<p>Las dos cosas tienen pros y contras, y conviene tenerlas sobre la mesa. De todas las variantes, las dos más sólidas son el pepper del servidor y delegar en un proveedor: una te da control total sobre el esquema, la otra te saca de encima la responsabilidad de guardar credenciales.</p>
+<h2 id="seguridad-contra-user-experience-y-que-estamos-protegiendo">Seguridad contra user experience y qué estamos protegiendo</h2>
+<p>¿Qué tan seguro puede ser un sistema? Tanto como quieras. Si además de usuario y contraseña le pedís a la persona que se escanee el iris cada vez que quiere entrar, tenés un sistema prácticamente inviolable. El problema está del otro lado: cada vez que necesitás el código de Google Authenticator es un parto, y escanearse el iris para revisar el mail directamente hace que nadie use el sistema. La seguridad es altísima y la <strong>user experience</strong> es horrible, y un sistema que nadie quiere usar termina siendo un sistema inseguro, porque la gente busca la vuelta para evitarlo.</p>
+<p>El extremo opuesto tiene el mismo problema al revés. &quot;Usuario, contraseña y adentro&quot; es una experiencia buenísima: cero fricción, cero pasos extra. Pero te vieron teclear, te metieron un <strong>keylogger</strong>, se filtró algo, y ya estás expuesto. Ahí la experiencia es perfecta y la protección es nula.</p>
+<p>Por eso la seguridad y la user experience muchas veces no van de la mano, y por eso hay dos tribus tirando para lados opuestos. Los de seguridad quieren que todo sea súper seguro; los de experiencia de usuario responden que está todo bien con que sea seguro, pero que si es molesto la gente no lo va a usar. Lo que hay que buscar es un <strong>trade off</strong>: hasta qué punto lo hacés amigable y hasta qué punto lo hacés seguro. Ese balance no existe en abstracto; cambia en cada caso.</p>
+<h3 id="que-estas-protegiendo">Qué estás protegiendo</h3>
+<p>Para saber cuál es el balance justo, primero tenés que responder una sola pregunta: qué estás protegiendo. Si estás protegiendo Binance, tiene todo el sentido del mundo hacerlo mega seguro. Si vas a transferir 5 mil dólares, preferís que te pidan usuario, contraseña, Google Authenticator, código temporal por mail, SMS, todos los controles posibles. Porque si es fácil que alguien se meta en tu billetera y te robe 5 mil dólares, sería una locura. Cuando lo que está detrás tiene acceso directo al dinero, se justifica hasta un tercer factor de autenticación y la máxima seguridad disponible.</p>
+<p>Ahora, si lo que protegés es la contraseña de Steam, la biblioteca de jueguitos, ¿qué es lo peor que te puede pasar? Que se queden con tus juegos y tengas que resetear la contraseña. No es terrible. Ahí, con un <strong>segundo factor de autenticación</strong> estás bien y no hace falta más.</p>
+<p>Hay casos todavía más claros. En Argentina hay una aplicación para alquilar bicicletas en la que ponés usuario y contraseña y listo: no tiene acceso a nada sensible. ¿Qué es lo peor que puede hacer alguien con esa aplicación? Rentar una bicicleta en tu nombre, y ni siquiera te cobran por usar la bici. Alguien usa una bicicleta gratis a tu nombre y ya está. Por una cuestión de user experience, ahí conviene directamente usuario y contraseña, y si te hackearon, reseteás la contraseña. Ni siquiera vale la pena pedir doble factor, aunque hoy la tendencia sea pedirlo en todos lados.</p>
+<p>Pasa lo mismo con la tarjeta SUBE, que en Argentina sirve para pagar el transporte público. Existe un portal donde ves todos tus consumos, pero es solo de lectura: en qué línea de metro gastaste, qué día, cuánta plata. Te está diciendo que gastaste 3 pesos argentinos en tomarte un bus, nada más. Ponerle doble o triple factor ahí sería una tontería, porque no estás protegiendo nada: aunque te encuentren el usuario y la contraseña, lo único que van a poder ver es eso, y eso no te molesta.</p>
+<p>La cosa cambia cuando entra en juego el dinero o alguna cuestión legal. Si te hackean el usuario y la contraseña de tu seguro médico y alguien empieza a robar tu identidad, el daño puede ser grande, y ahí sí se justifica un segundo factor. Si el perjuicio es nulo, con resetear la contraseña alcanza. Por eso es clave mirar qué estás queriendo proteger y si realmente vale la pena protegerlo: muchas veces ni siquiera hace falta, porque aunque te hackeen no te pueden hacer daño. Todo esto es un balance, y por sobre todas las cosas, un consejo.</p>
+<h2 id="filtraciones-have-i-been-pwned-y-gestores-de-contrasenas">Filtraciones, Have I Been Pwned y gestores de contraseñas</h2>
+<p>Cada vez que te registrás en un sitio, ese sitio guarda tu mail y tu contraseña en una base de datos. Tarde o temprano, alguno de esos sitios es hackeado y la base se filtra: no se filtra solo tu dirección de correo, se filtra el par usuario-contraseña tal como lo escribiste. Si ese par es el mismo que usás en tu banco, en tu casilla de mail o en GitHub, el atacante no necesita romper nada: prueba la combinación en todos los servicios que pueda y entra donde le funcione. Ese es el motivo por el que reutilizar contraseñas es el hábito más peligroso que existe, incluso más que elegir una contraseña corta.</p>
+<h3 id="have-i-been-pwned">Have I Been Pwned</h3>
+<p><strong>Have I Been Pwned</strong> mantiene un registro de los sitios que fueron hackeados y cuyas bases de datos se filtraron. Entrás con un mail y te devuelve la cantidad de filtraciones en las que ese mail apareció. Vale la pena hacerlo con la cuenta que usás a diario para ver el panorama, y con esa dirección vieja con la que te registraste en plataformas hace años: es habitual que el resultado sea de diez sitios o más. El servicio también permite dejar una notificación para que te avise si tu mail aparece en una filtración nueva, y da el detalle de qué campos se comprometieron en cada caso: mail, usuario, contraseña, fecha de nacimiento, nombres, hasta la dirección IP.</p>
+<p>Un ejemplo real de lo que devuelve: una filtración de Twitter en 2023, otra de Fotolog, otra de MyData en abril de 2025 con mail y contraseña comprometidos, y varias más en sitios de juegos y emuladores —KaYo Emu Paradise, para PlayStation 1 y 2, una página de Pokémon Negro, Gamigo—, además de cosas como exploit.in. La mayoría son servicios viejos que ya no importan, y justamente ahí está el riesgo: esas contraseñas seguro se repitieron en las cuentas que sí importan. Una filtración de un foro de emuladores de 2010 es la punta de lanza para entrar a tu correo principal hoy.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Que el sitio de la filtración no te importe no te salva. Lo que se filtró es el par completo, y ese par viaja.</p>
+</blockquote>
+<p>Parte del detalle de qué sitios específicos te comprometieron está detrás de un plan pago; el conteo y la notificación siguen siendo gratuitos. Aun así, con saber que tu mail fue comprometido ya alcanza para tomar la decisión importante: cambiar esa contraseña y no volver a usarla en ningún otro lado.</p>
+<h3 id="gestores-de-contrasenas">Gestores de contraseñas</h3>
+<p>El problema real es que memorizar una contraseña distinta y fuerte para cada servicio es humanamente imposible, y por eso la gente reutiliza. Un <strong>gestor de contraseñas</strong> resuelve exactamente eso: guarda todas tus credenciales cifradas y solo tenés que recordar una, la contraseña maestra. El gestor genera contraseñas largas y aleatorias por vos, y las completa en el navegador o en la app.</p>
+<p>Las opciones más conocidas son <strong>LastPass</strong> y <strong>1Password</strong>, que son servicios externos especializados y llevan años en el mercado; Avira también tiene el suyo. <strong>Bitwarden</strong> es una alternativa gratuita y de almacenamiento local, aunque tiene algunas limitaciones. <strong>KeePass</strong> es la opción clásica de escritorio, con más trabajo manual de configuración.</p>
+<p>Lo que no conviene usar es el gestor que viene integrado en Chrome, en Firefox o en Apple. La recomendación es ir a un servicio externo que se dedique a esto como negocio central: si el guardado de contraseñas es una función accesoria de un navegador, la prioridad que le dan no es la misma.</p>
+<p>Un gestor bien usado guarda más que usuario y contraseña. Guardá también los <strong>códigos de recuperación del segundo factor</strong>: cuando configurás el autenticador, el servicio te da un conjunto de palabras —doce o dieciséis, según el caso— que sirven para recuperar el acceso si perdés el teléfono. Ese código hay que guardarlo, porque si el celular se rompe, se pierde o te lo roban, es la única forma de volver a entrar. Google Authenticator hoy permite recuperar los códigos con la misma cuenta de Google, pero no todos los autenticadores lo hacen —con Microsoft Authenticator, por ejemplo, perder el teléfono puede significar perder todos los accesos—. Con el código de respaldo guardado en el gestor, el problema desaparece. El gestor también sirve para guardar tarjetas de crédito y datos de ese tipo.</p>
+<h3 id="las-dudas-tipicas">Las dudas típicas</h3>
+<p><strong>¿Y si inicio sesión con Google o GitHub?</strong> Ahí estás delegando: confiás en la seguridad que le puso Google al guardado de la contraseña para no tener vos la responsabilidad de guardarla. Es una decisión legítima y perfectamente válida.</p>
+<p><strong>¿Es más seguro un login solo con OTP, sin contraseña?</strong> Un código temporal es más seguro que usuario y contraseña a secas, sí, pero si podés tener los dos factores, mejor: cada factor extra que se pide sumás una barrera. Pedir más accesos siempre es mejor que pedir menos.</p>
+<p><strong>¿Qué pasa con el magic link?</strong> Mandás el usuario y el servicio te devuelve una URL única para entrar, sin contraseña. Funciona, pero tiene un punto débil: con que alguien tenga acceso a tu mail, ya tiene acceso a todo lo demás.</p>
+<h2 id="fuerza-bruta-offline-colisiones-y-bcrypt-en-un-take-home">Fuerza bruta offline, colisiones y bcrypt en un take home</h2>
+<p>En un take home challenge donde te piden login, lo que te distingue no es guardar la contraseña en texto plano y anotar en el README &quot;hay que mejorar esto&quot;, sino mostrar que sabés persistirla con un mecanismo real. Eso es re clave: estás demostrando que sabés algo de seguridad. Y para eso alcanza con una librería como bcrypt.js, siempre que entiendas qué está haciendo por vos.</p>
+<h3 id="fuerza-bruta-offline">Fuerza bruta offline</h3>
+<p><strong>Fuerza bruta</strong> es probar todos los usuarios y todas las contraseñas hasta dar con la combinación correcta. Si tengo el usuario <code>x@gmail.com</code>, empiezo probando &quot;A&quot;, después &quot;B&quot;, y así hasta el infinito. Durante años, eso se hacía directamente contra el sitio: le pegabas al formulario de login una y otra vez. Hoy la mayoría de las páginas con un mínimo de seguridad te bloquean la cuenta después de tres o cinco intentos fallidos, y ahí se termina la fuerza bruta online.</p>
+<p>El problema es otro: si a vos te roban las cuatro piezas —el hash, la sal, el pepper y el algoritmo con el que se generó todo—, el atacante ya no necesita tu sitio. El usuario no importa. Puede montar un script en su propia computadora con una librería que implemente el mismo algoritmo, cargar tu sal y tu pepper, y empezar a probar contraseñas hasta que alguna genere el mismo hash que tiene guardado. No hay formulario, no hay bloqueo, no hay quinto intento. Es fuerza bruta <strong>offline</strong>, y contra eso no hay protección que puedas aplicar desde tu backend: es información y un algoritmo conocido, con infinidad de librerías que lo resuelven.</p>
+<p>La diferencia con la fuerza bruta de hace quince años es esa. Antes, si querías probar infinitamente usuarios y contraseñas contra una página, podías hacerlo y no pasaba nada. Hoy el sitio te frena. Pero si te llevaste el hash, la sal, el pepper y el algoritmo, corrés el ataque en tu casa sin que nadie te interrumpa.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El bloqueo por intentos fallidos protege el login online, no la base de datos. Si te filtran los hashes, la protección desaparece.</p>
+</blockquote>
+<h3 id="colisiones">Colisiones</h3>
+<p>Una <strong>colisión</strong> es que dos contraseñas distintas produzcan el mismo hash con la misma sal, el mismo pepper y el mismo algoritmo. Es ultra improbable, pero posible. Los hashes son largos, así que la probabilidad es bajísima, pero no es cero. Y si pasa, el atacante puede probar contraseñas hasta encontrar una que, después de todo el proceso, coincida con el hash guardado. Esa contraseña puede no ser la tuya, y aun así el sistema lo deja pasar: compara el hash resultante con el guardado, le da igual, y le abre la puerta como si tuviera un usuario y contraseña válidos. Mucha gente no lo sabe, pero una persona podría entrar a tu cuenta con una contraseña que no es la tuya.</p>
+<p>Pensalo así: una contraseña de 130 caracteres podría colisionar con otra de 42, con distintos caracteres y distinta longitud. Andá a cruzar esas dos cosas. Por eso digo que es estadísticamente posible pero probabilísticamente mega improbable. Podría llevar cientos o miles de años, y en veinte años probablemente tu usuario y contraseña ya no importen, y seguramente ya la hayas cambiado. Pero como posibilidad, existe, y es la razón por la que decimos que si te roban las cuatro piezas, el atacante puede intentar infinitas combinaciones hasta dar con una que valide.</p>
+<h3 id="bcrypt-en-un-take-home">bcrypt en un take home</h3>
+<p>Para un take home challenge, bcrypt.js alcanza y está muy bien. No hace falta que implementes tu propia librería de criptografía —aunque hacerlo no estaría mal como ejercicio—, pero sí está bueno que entiendas qué hace la librería con la sal, las rondas y el algoritmo. bcrypt.js te resuelve el hashing y la verificación; vos te encargás de guardar el resultado y de comparar en el login.</p>
+<p>Lo importante es que en el README expliques cómo guardaste la contraseña y qué se podría mejorar. No es lo mismo guardar en texto plano y anotar &quot;esto hay que mejorarlo&quot; que usar bcrypt y dejar asentado por qué elegiste esa librería, cómo manejás la sal y qué límites tiene tu implementación. Un junior o un semi-senior muchas veces no tocó nunca un sistema de login, y hasta perfiles senior pueden no tener idea de seguridad. Mostrar que sabés persistir una contraseña con una librería real y que podés explicar el proceso te pone por encima de la mayoría.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Por qué guardar usuario y contraseña en texto plano —en un txt o en una base— es un error grave.</li>
+<li>Por qué base64 y AES no alcanzan: son reversibles y permiten recuperar la contraseña.</li>
+<li>Cómo se usa un hash no reversible con sal única y cómo se verifica una contraseña rehaciendo el hash.</li>
+<li>Qué agregan las rondas de sal, el pepper del servidor y la expiración de contraseñas.</li>
+<li>Cómo se combinan segundo/tercer factor y delegación en un proveedor como Cognito, con pros y contras.</li>
+<li>Cómo decidir el balance entre seguridad y experiencia de usuario según lo que estás protegiendo.</li>
+<li>Por qué no reutilizar contraseñas y cómo ayudan Have I Been Pwned y los gestores de contraseñas.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Por qué guardar usuario y contraseña en texto plano en un txt o en una base de datos es un error grave?</li>
+<li>¿Por qué base64 y AES no se consideran soluciones seguras aunque oculten la contraseña a simple vista?</li>
+<li>¿Qué significa que un hash sea no reversible y cómo se verifica una contraseña si no se puede deshacer el hash?</li>
+<li>¿Qué es la sal, por qué conviene que sea única por contraseña y qué se guarda junto al hash?</li>
+<li>¿Qué es el pepper, dónde se guarda y qué protección extra aporta si roban la base de datos?</li>
+<li>¿Cómo ayuda la expiración de contraseñas frente a un ataque de fuerza bruta prolongado?</li>
+<li>¿Qué pros y contras tiene delegar el guardado de usuario y contraseña en un proveedor externo como Cognito?</li>
+<li>¿Cómo se decide el balance entre seguridad y experiencia de usuario según lo que se está protegiendo?</li>
+<li>¿Por qué no conviene reutilizar la misma contraseña en varios sitios y qué permite revisar Have I Been Pwned?</li>
+<li>¿Qué es la fuerza bruta offline, qué es una colisión y por qué se menciona bcrypt en un take home challenge?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="22-22-patron-circuit-breaker.html"><small>← clase 22</small>Circuit breaker: estados, demo y código en Nest</a>
+      
+      
+        <a href="24-24-taller-webhooks.html"><small>clase 24 →</small>Webhooks: que el proveedor te avise cuando hay novedades</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

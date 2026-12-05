@@ -1,0 +1,284 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acoplamiento, abstracción e indirección · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>08 · Entrevistas técnicas: general</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 02 de 25</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>08 · Entrevistas técnicas: general</b>
+      clase 02 de 25
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#acoplamiento-y-abstraccion" data-toc-target="acoplamiento-y-abstraccion">
+          Acoplamiento y abstracción
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-misma-idea-en-el-acceso-a-datos" data-toc-target="la-misma-idea-en-el-acceso-a-datos">
+          La misma idea en el acceso a datos
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#indireccion-acoplamiento-y-capas-de-abstraccion" data-toc-target="indireccion-acoplamiento-y-capas-de-abstraccion">
+          Indirección, acoplamiento y capas de abstracción
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#indireccion" data-toc-target="indireccion">
+          Indirección
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#acoplamiento-a-proveedores" data-toc-target="acoplamiento-a-proveedores">
+          Acoplamiento a proveedores
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#capas-de-abstraccion" data-toc-target="capas-de-abstraccion">
+          Capas de abstracción
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#wrappers-y-orm-como-capas-de-abstraccion" data-toc-target="wrappers-y-orm-como-capas-de-abstraccion">
+          Wrappers y ORM como capas de abstracción
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#wrappers" data-toc-target="wrappers">
+          Wrappers
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#orm-y-capas-de-abstraccion" data-toc-target="orm-y-capas-de-abstraccion">
+          ORM y capas de abstracción
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 08 · Entrevistas técnicas: general · 12 min de lectura</p>
+      <h1>Acoplamiento, abstracción e indirección</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Entender qué es la abstracción y cómo permite ocultar detalles de implementación.
+Diferenciar indirección, acoplamiento y capas de abstracción con ejemplos como ORM, providers y wrappers.
+Reconocer por qué conviene desacoplar la lógica de negocio de bases de datos, librerías y servicios externos.
+Relacionar el desacoplamiento con arquitecturas resistentes a cambios.</p>
+<hr />
+<h2 id="acoplamiento-y-abstraccion">Acoplamiento y abstracción</h2>
+<p>Si una capa superior tiene que liquidar los sueldos de toda la planta de empleados, ¿necesita saber si cada uno es gerente, vendedor o administrativo? No. Necesita saber que a todos les puede pedir lo mismo y que todos van a responder bien. Eso es <strong>abstracción</strong>: abstraerse de cómo se hacen las cosas, porque ya sabés que esas cosas van a estar resueltas con solo pedirlas. La definición suena poco académica, pero es exactamente la operatoria que hay detrás del concepto.</p>
+<p>Pensá en tres clases, A, B y C, que cumplen la misma interfaz: calcular sueldo, sin argumentos. El gerente cobra un bonus según cuántos empleados tiene contratados, el vendedor una comisión por cada una de las ventas, el administrativo ningún extra. El detalle de implementación de cada una es diferente, y sin embargo a vos no te importa: lo único que te importa es que a cualquiera de las tres le podés preguntar calcular sueldo y te lo va a saber resolver correctamente. Ese es el punto: el mecanismo interno es un problema de la clase, no tuyo. En el paradigma orientado a objetos eso es el <strong>encapsulamiento</strong>, no meterte en los detalles de implementación internos de la clase.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Abstraerse del cómo no es desentenderse de todo. Lo que se conserva —y es lo que hace que la abstracción sirva— es la garantía de que lo que le pedís lo puede resolver.</p>
+</blockquote>
+<p>La ganancia se ve en la capa de arriba. Si estás liquidando los sueldos de todos los empleados, esa capa no necesita saber de qué tipo son los objetos que tiene adentro: sabe que todos resuelven el método, y con eso alcanza. Podés sumar un tipo nuevo de empleado sin tocar la lógica de liquidación.</p>
+<h3 id="la-misma-idea-en-el-acceso-a-datos">La misma idea en el acceso a datos</h3>
+<p>El <strong>ORM</strong> hace lo mismo del lado de la persistencia. Te abstraés del mapeo entre la entidad —la tabla de la base de datos— y el objeto —la clase con su instancia en el backend—: ese mapeo lo resuelve el ORM y listo. Y al abstraerte del mapeo te abstraés también del motor: no te importa si atrás hay una Postgre, una Oracle o lo que sea, porque el código que escribís va a ser exactamente el mismo.</p>
+<p>La abstracción casi nunca aparece sola: viene de la mano del <strong>acoplamiento</strong>, y para discutir capas de abstracción hay que tener claros los dos conceptos a la vez.</p>
+<h2 id="indireccion-acoplamiento-y-capas-de-abstraccion">Indirección, acoplamiento y capas de abstracción</h2>
+<p>Cuando cambia una pieza externa del sistema —un banco, una base de datos, una cola de mensajes—, lo peor que puede pasar es tener que reescribir la lógica de negocio para acompañar ese cambio. Muchas soluciones se comunican directamente con quien les provee el servicio, y cualquier modificación del proveedor arrastra todo el backend. Para evitarlo hay que entender dos ideas que suelen confundirse —la indirección y el acoplamiento— y la herramienta que las conecta: la <strong>capa de abstracción</strong>.</p>
+<h3 id="indireccion">Indirección</h3>
+<p>La <strong>indirección</strong> aparece cuando dejás de preguntarle algo directamente a quien te interesa que te responda y se lo preguntás a través de un mediador. En un juicio, no te comunicás con la persona que te está haciendo juicio: hablás con tu abogado, tu abogado habla con el abogado de la otra parte, y ese abogado habla con su cliente. Así, vos y la contraparte se abstraen de cómo se hace un juicio en el país de cada uno, porque esa responsabilidad queda delegada en el abogado. No hay comunicación directa, sino una cadena de intermediarios que sostiene la relación y que permite que cada extremo ignore los detalles del otro.</p>
+<p>Un ejemplo más cotidiano lo da la gente que sabe de inversiones. Lo típico es comprar la casa y vivir ahí: comprás la propiedad, te mudás y listo. El problema es que no te abstraés de nada. Si mañana el barrio ya no te gusta, tenés que vender la casa, lo cual lleva tiempo y esfuerzo; y si necesitás el dinero justo cuando el mercado está bajo, perdés todavía más. Estás casado con esa propiedad. La recomendación habitual es distinta: si tenés la plata para comprar una casa, comprá una propiedad para poner en alquiler y con el dinero del alquiler pagás el lugar donde vivís. Así, si tenés un hijo y necesitás una habitación más, si empeora el barrio o si querés emigrar, simplemente dejás de alquilar ahí y alquilás en otro lado, usando el mismo dinero que ya te generaba la propiedad. Seguís siendo propietario, pero no estás acoplado a la casa que compraste.</p>
+<h3 id="acoplamiento-a-proveedores">Acoplamiento a proveedores</h3>
+<p>El <strong>acoplamiento</strong> ocurre cuando la solución de software que programás no es independiente de las cosas externas que usa. Si te comunicás directamente con la base de datos, estás acoplado a esa base; con Oracle y ODBC, sin ninguna capa de indirección en el medio, quedás atado a Oracle. Lo mismo pasa con el <strong>provider</strong>, que es el proveedor de tu servicio: si sos una billetera online, tus providers seguramente sean bancos, y no querés que tu lógica dependa de cuál es el banco de turno. Y lo mismo con una <strong>message queue</strong>, como podría ser Kafka, RabbitMQ o SQS de AWS. No querés acoplarte a ninguna de esas piezas.</p>
+<p>El costo aparece cuando el proveedor cambia, algo que pasa seguido. Si programaste todo pensando en un proveedor y después cambiás a otro, el ajuste es dramático: en general se termina borrando el backend entero y volviendo a programarlo desde cero. Y si al tiempo volvés a cambiar de proveedor, repetís la operación. Es un trabajo gigantesco que se podría haber evitado con una sola decisión de diseño.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El acoplamiento no se mide por cuánto usás una herramienta, sino por cuánto depende tu lógica de sus detalles concretos. Si tu código conoce la API específica del proveedor, cambiar el proveedor te obliga a tocar la lógica. Ese es el acoplamiento que querés evitar.</p>
+</blockquote>
+<h3 id="capas-de-abstraccion">Capas de abstracción</h3>
+<p>Para no quedar atado, agregás una capa de abstracción: en lugar de comunicarte directamente con el proveedor, establecés un contrato con esa capa. El contrato no lo modificás nunca; la comunicación de tu backend con la capa es siempre exactamente igual. La capa, en cambio, sabe cómo hablarle al proveedor concreto. Si mañana cambiás de banco, la API del nuevo banco seguramente sea distinta, pero solo cambiás la capa de abstracción y toda tu lógica de negocio sigue intacta, porque nunca supo con qué banco estaba hablando. Todo lo que tiene que ver con la solución de negocio queda desacoplado del provider.</p>
+<p>Ese mismo esquema se aplica a la base de datos y a la message queue: ponés una capa que abstrae Postgres, Kafka, RabbitMQ o SQS, y tu solución de negocio queda desacoplada de esos detalles. El principio se puede llevar más lejos, incluso a la infraestructura. <strong>Terraform</strong> funciona como una capa de abstracción de la nube: escribís tu infraestructura independientemente del cloud provider y no te importa cómo se despliega una base de datos en AWS o en Azure, porque Terraform se encarga de traducir la misma orden a cada proveedor. No es tan sencillo como cambiar de cloud y listo, pero la idea de fondo es esa. Mientras más abstraída y desacoplada esté la solución, mejor se adapta a los cambios, y eso es justamente lo que define a una buena arquitectura: no la más rápida, sino la que mejor resiste el cambio.</p>
+<h2 id="wrappers-y-orm-como-capas-de-abstraccion">Wrappers y ORM como capas de abstracción</h2>
+<p>Más allá de los atributos de calidad que persigas en una arquitectura, hay uno que en el software se busca casi siempre: que sea resistente a los cambios. Si ante un cambio menor tenés que reescribir todo el backend o toda la lógica de negocio, el diseño está mal planteado desde el principio. Y esto pasa mucho con gente sin experiencia en estos temas: cada mínimo cambio representa tirar todo y arrancar de cero, algo extremadamente costoso. Cuando las cosas se hacen bien, en cambio, se evita justamente ese acoplamiento y se trabaja de una forma mucho mejor. La <strong>indirección</strong> y los <em>wrappers</em> son las herramientas para lograrlo.</p>
+<h3 id="wrappers">Wrappers</h3>
+<p>Un <strong>wrapper</strong> es, como en inglés, algo que envuelve a otra cosa. El caso más claro aparece en el frontend: si estás usando una <strong>library</strong>, ponele React, y querés hacer un formulario, muchas veces la lógica para armarlo es bastante densa. Lo más fácil sería usar la library de formularios directamente desde React y listo, pero ahí ya estás acoplado a esa library. Si mañana la library no te gusta, hubo un problema de seguridad importante, descubrís que no resuelve el problema que querías resolver o se le dejó de dar soporte, tenés que cambiarla. Y si tenés formularios por toda la aplicación, ese cambio te obliga a recorrer la aplicación entera y acoplarla a la nueva library. Lo mismo vale para la library de request HTTP: si estás acoplado a axios y querés pasarte a otra, el concepto es idéntico.</p>
+<p>Para desacoplarte, armás una capa de abstracción, que en este caso es el wrapper. El wrapper no es más que establecer un contrato entre el front y esa capa: si te digo &quot;crear formulario&quot;, me va a entender siempre, no importa qué library haya atrás. Adentro de esa capa vive la lógica de cómo comunicarse con la library. Si hoy usás una —ponele Formik— y mañana pasás a Redux Form o a la que sea, el día del cambio es cuestión de actualizar esa capa y nada más. No tocás toda la lógica del front, que es exactamente lo que buscás evitar.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El wrapper puede resultar molesto, porque uno querría usar la library directamente y ahorrarse el trabajo. Pero ese pequeño tiempo ahorrado al no poner la capa de abstracción se paga después con un tiempo enorme si hay que hacer un cambio de este estilo.</p>
+</blockquote>
+<p>Esto importa porque toda arquitectura nueva, desde que arranca hasta que termina, lo más probable es que sufra muchos cambios. Si cambiar es extremadamente costoso, terminás con una mala arquitectura, porque nadie quiere tocar nada. Lo ideal es lo contrario: si la library no sirve, no volverse loco por haber elegido mal y arrastrarlo hasta el final, sino decir &quot;bueno, hacemos las actualizaciones acá, nos llevará un par de días, y todo el resto sigue funcionando&quot;.</p>
+<p>Al hacer esto además ganás independencia y encapsulamiento. Si mañana cambia la library de formularios, no podés romper el frontend: como mucho romperás la capa de abstracción. No vas a mostrar información incorrecta, ni las cosas desorganizadas, ni vas a disparar un request mal, porque solo estás cambiando esa capa. Tener las cosas encapsuladas y bien delimitadas acota el margen de error que podés llegar a cometer.</p>
+<h3 id="orm-y-capas-de-abstraccion">ORM y capas de abstracción</h3>
+<p>El <strong>ORM</strong> ya es, por así decirlo, un wrapper sobre ODBC: en lugar de comunicarte con la base hablando el protocolo directo, le hablás al ORM, aunque internamente haga más lógica. Pero así como envolviste la library de formularios, también podés envolver el ORM. Si querés abstraerte de él, podés armar algo altamente desacoplado: el backend con la lógica de negocio, después una capa de abstracción que define el contrato con el ORM, después el ORM <em>per se</em> y después la comunicación con la base de datos.</p>
+<p>Fijate qué ganás con ese esquema. Si solo tenés la solución inicial, sin la capa sobre el ORM, cambiar la base de datos no es problema, pero sí lo es cambiar el ORM, que en definitiva es una library más, igual que la de formularios. Con la capa de por medio, si el día de mañana cambiás tanto de ORM como de base de datos no te importa, porque estás muy abstraído. Lo programado por vos sigue igual y, si cambia el ORM, solo hay que tocar el extremo de esa capa.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Explicar la abstracción con el ejemplo de calcular sueldo: no importa cómo cada clase lo resuelve, sino que todas respondan al mismo contrato.</li>
+<li>Diferenciar abstracción, indirección y acoplamiento, y dar un ejemplo de cada uno.</li>
+<li>Justificar el ORM como capa de indirección que permite cambiar de base de datos sin reescribir el backend.</li>
+<li>Reconocer el acoplamiento a una base de datos, a un provider o a una message queue como un problema de diseño.</li>
+<li>Explicar qué es un wrapper y cómo protege al frontend ante un cambio de librería de formularios o de requests HTTP.</li>
+<li>Describir cómo agregar una capa de abstracción sobre el ORM para no quedar acoplado ni siquiera a esa librería.</li>
+<li>Relacionar el desacoplamiento con la idea de que la mejor arquitectura es la que mejor se adapta a los cambios.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué es la abstracción según la clase y qué ejemplo se usa con calcular sueldo?</li>
+<li>¿Qué ventaja da el ORM frente a comunicarse directamente con ODBC?</li>
+<li>¿Qué es un nivel de indirección y qué ejemplo del abogado se menciona?</li>
+<li>¿Qué problema tiene comprar la casa donde uno vive frente a comprar una propiedad para alquilar, según la analogía de la clase?</li>
+<li>¿Qué significa estar acoplado a una base de datos o a un provider?</li>
+<li>¿Qué contrato establece el backend con una capa de abstracción y qué sucede si cambia el provider?</li>
+<li>¿Qué es un wrapper y qué ejemplo de frontend se da en la clase?</li>
+<li>¿Qué beneficio trae encapsular una librería detrás de un wrapper ante un cambio de librería?</li>
+<li>¿Cómo se puede abstraer también del ORM y qué esquema de capas se propone?</li>
+<li>¿Por qué la clase afirma que la mejor arquitectura es la que mejor se adapta a los cambios?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="01-1-escalabilidad-del-codigo.html"><small>← clase 01</small>Escalabilidad y escalabilidad de código</a>
+      
+      
+        <a href="03-3-aprender-git.html"><small>clase 03 →</small>Si no dominás Git, tenés que aprenderlo y aprenderlo bien</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

@@ -1,0 +1,2 @@
+# El manifiesto del export se regenera en cada corrida: no ensucia los commits.
+.thub-export.json

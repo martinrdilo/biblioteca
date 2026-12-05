@@ -1,0 +1,522 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitFlow y un workflow prolijo: de mandar todo a master a tener dev, testing y producción · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>08 · Entrevistas técnicas: general</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 24 de 25</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>08 · Entrevistas técnicas: general</b>
+      clase 24 de 25
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#gitflow-de-mandar-todo-a-master-a-tener-dev-testing-y-produccion" data-toc-target="gitflow-de-mandar-todo-a-master-a-tener-dev-testing-y-produccion">
+          GitFlow: de mandar todo a master a tener dev, testing y producción
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#como-se-trabaja-mal" data-toc-target="como-se-trabaja-mal">
+          Cómo se trabaja mal
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#dos-ambientes-dev-y-produccion" data-toc-target="dos-ambientes-dev-y-produccion">
+          Dos ambientes: dev y producción
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#tres-ambientes-dev-testing-y-produccion" data-toc-target="tres-ambientes-dev-testing-y-produccion">
+          Tres ambientes: dev, testing y producción
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#ramas-y-ambientes-ci-cd-y-pull-requests" data-toc-target="ramas-y-ambientes-ci-cd-y-pull-requests">
+          Ramas y ambientes: CI-CD y pull requests
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#ci-cd-y-pull-requests" data-toc-target="ci-cd-y-pull-requests">
+          CI-CD y pull requests
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#dependencias-y-variables-de-entorno" data-toc-target="dependencias-y-variables-de-entorno">
+          Dependencias y variables de entorno
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#linter-sonarqube-complejidad-ciclomatica-y-qa-de-caja-negra" data-toc-target="linter-sonarqube-complejidad-ciclomatica-y-qa-de-caja-negra">
+          Linter, SonarQube, complejidad ciclomática y QA de caja negra
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#complejidad-ciclomatica-la-montana-y-la-llanura" data-toc-target="complejidad-ciclomatica-la-montana-y-la-llanura">
+          Complejidad ciclomática: la montaña y la llanura
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#sonarqube-y-los-code-smells" data-toc-target="sonarqube-y-los-code-smells">
+          SonarQube y los code smells
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#primero-lo-automatico-despues-el-humano" data-toc-target="primero-lo-automatico-despues-el-humano">
+          Primero lo automático, después el humano
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#qa-la-prueba-de-caja-negra" data-toc-target="qa-la-prueba-de-caja-negra">
+          QA: la prueba de caja negra
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#pasar-a-produccion" data-toc-target="pasar-a-produccion">
+          Pasar a producción
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#feature-flags-y-las-formas-de-mergear-merge-squash-y-rebase" data-toc-target="feature-flags-y-las-formas-de-mergear-merge-squash-y-rebase">
+          Feature flags y las formas de mergear: merge, squash y rebase
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#feature-flags-subir-codigo-que-todavia-no-se-ejecuta" data-toc-target="feature-flags-subir-codigo-que-todavia-no-se-ejecuta">
+          Feature flags: subir código que todavía no se ejecuta
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#merge-squash-y-rebase" data-toc-target="merge-squash-y-rebase">
+          Merge, squash y rebase
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#riesgos-del-rebase-y-un-proceso-tipico-de-trabajo" data-toc-target="riesgos-del-rebase-y-un-proceso-tipico-de-trabajo">
+          Riesgos del rebase y un proceso típico de trabajo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#rebase-squash-y-merge-el-riesgo-de-cada-uno" data-toc-target="rebase-squash-y-merge-el-riesgo-de-cada-uno">
+          Rebase, squash y merge: el riesgo de cada uno
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#un-proceso-de-trabajo-documentado" data-toc-target="un-proceso-de-trabajo-documentado">
+          Un proceso de trabajo documentado
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#proceso-prolijo-sandbox-criterios-de-aceptacion-y-que-es-una-feature-flag" data-toc-target="proceso-prolijo-sandbox-criterios-de-aceptacion-y-que-es-una-feature-flag">
+          Proceso prolijo, sandbox, criterios de aceptación y qué es una feature flag
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#responsables-hasta-donde-llega-cada-rol" data-toc-target="responsables-hasta-donde-llega-cada-rol">
+          Responsables: hasta dónde llega cada rol
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#sandbox-un-cuarto-ambiente" data-toc-target="sandbox-un-cuarto-ambiente">
+          Sandbox: un cuarto ambiente
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#criterios-de-aceptacion-y-revision-de-pr" data-toc-target="criterios-de-aceptacion-y-revision-de-pr">
+          Criterios de aceptación y revisión de PR
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-es-una-feature-flag" data-toc-target="que-es-una-feature-flag">
+          Qué es una feature flag
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#feature-flags-en-frontend-backend-ramas-y-versiones-de-ambientes" data-toc-target="feature-flags-en-frontend-backend-ramas-y-versiones-de-ambientes">
+          Feature flags en frontend/backend, ramas y versiones de ambientes
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#ramas-por-funcionalidad" data-toc-target="ramas-por-funcionalidad">
+          Ramas por funcionalidad
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#staging-rc-y-versiones-de-ambientes" data-toc-target="staging-rc-y-versiones-de-ambientes">
+          Staging, RC y versiones de ambientes
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#ambientes-que-se-reconstruyen-migrations-y-practicas-de-equipo" data-toc-target="ambientes-que-se-reconstruyen-migrations-y-practicas-de-equipo">
+          Ambientes que se reconstruyen, migrations y prácticas de equipo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cada-merge-tira-abajo-el-ambiente-y-lo-arma-de-nuevo" data-toc-target="cada-merge-tira-abajo-el-ambiente-y-lo-arma-de-nuevo">
+          Cada merge tira abajo el ambiente y lo arma de nuevo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#migrations-versionar-la-estructura-de-la-base" data-toc-target="migrations-versionar-la-estructura-de-la-base">
+          Migrations: versionar la estructura de la base
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#practicas-de-equipo-por-que-no-hay-un-estandar-unico" data-toc-target="practicas-de-equipo-por-que-no-hay-un-estandar-unico">
+          Prácticas de equipo: por qué no hay un estándar único
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#automatizar-la-simulacion-de-build-en-el-pr" data-toc-target="automatizar-la-simulacion-de-build-en-el-pr">
+          Automatizar la simulación de build en el PR
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 08 · Entrevistas técnicas: general · 36 min de lectura</p>
+      <h1>GitFlow y un workflow prolijo: de mandar todo a master a tener dev, testing y producción</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a entender por qué mandar todo directo a master es precario y cómo separar dev, testing/QA y producción.
+Vas a ver cómo un pull request se convierte en un punto de control con build, tests, dependencias y env vars.
+Vas a distinguir merge commit, squash y rebase, y cuándo cada uno conviene o genera riesgos.
+Vas a poder describir un proceso de trabajo con feature flags, QA, criterios de aceptación y pasaje a producción.</p>
+<hr />
+<h2 id="gitflow-de-mandar-todo-a-master-a-tener-dev-testing-y-produccion">GitFlow: de mandar todo a master a tener dev, testing y producción</h2>
+<p>Todos los proyectos de programación tienen un <strong>workflow</strong>, una forma de trabajar que se respeta para que las cosas salgan bien. A ese flujo muchas veces se lo llama <strong>pipeline de CI-CD</strong>. Acá nos importa el CI más que el CD. Para entenderlo necesitás tener claros algunos conceptos de git: el <strong>remote</strong>, el repositorio local y las ramas. Con eso claro, podés ver si estás trabajando mal o bien.</p>
+<h3 id="como-se-trabaja-mal">Cómo se trabaja mal</h3>
+<p>La forma más precaria es tener un solo <strong>remote</strong>, una sola rama <strong>master</strong> y mandar todo ahí desde tu computadora. Terminás de trabajar y pusheás a master, que sea lo que Dios quiera. Eso trae problemas infinitos. Si dos personas quieren pushear al mismo tiempo a la misma rama, aparecen conflictos. Y cada cambio que hacés se está mandando directamente a <strong>producción</strong>, lo cual es un peligro. Así se trabaja precariamente. Si querés algo aún más precario, directamente no usás git: cambiás el código en la computadora donde se va a ejecutar. Es un desastre, pero hay empresas que trabajan así.</p>
+<h3 id="dos-ambientes-dev-y-produccion">Dos ambientes: dev y producción</h3>
+<p>Una versión mejor es tener una rama de <strong>dev</strong> y una rama de producción, que se suele llamar master. Programás en tu computadora y, cuando terminás, mandás el cambio a dev. Dev puede ser otro remote o el mismo, da igual. Lo importante es que es un ambiente o <strong>stage</strong>: ahí hay una versión de la aplicación deployada, pero no es la versión final que ve el usuario. La ventaja es que si agregando una funcionalidad rompés otra cosa, en dev deberías darte cuenta antes de pasar a producción. Mandás un segundo <strong>pull request</strong> con la corrección y, cuando está funcionando bien, recién ahí pasás el cambio a producción. El usuario final ve el cambio al final, no en cada paso intermedio.</p>
+<p>El circuito concreto es así: te traés el código de dev con un <code>git pull</code>, hacés tus cambios y abrís un pull request para enviarlos a dev. Si en dev está todo bien, hacés otro pull request para pasar de dev a producción. Ahí termina el pasaje. Lo importante es que si introduciendo un cambio rompés lo anterior, no deberías enterarte recién cuando el usuario lo ve. Te enterás antes.</p>
+<h3 id="tres-ambientes-dev-testing-y-produccion">Tres ambientes: dev, testing y producción</h3>
+<p>Una versión mejor todavía, y bastante clásica, tiene tres <strong>stages</strong>: dev, <strong>testing</strong> o <strong>QA</strong>, y producción. Programás en local; si en local anda todo bien, pasás a dev. Si en dev anda todo bien, pasás a testing o QA. Y si en testing anda todo bien, pasás a producción. Testing tiene una particularidad: lo tiene que probar alguien que no sea el programador.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si vos, como programador, estás testeando en el ambiente de testing, está mal. Muchos dirán que en su empresa lo hacen así, y sí, pasa, pero está mal.</p>
+</blockquote>
+<p>La razón es que el que programó ya tiene manías y prueba las cosas de una forma que probablemente funcione. Alguien de QA las prueba como las probaría un usuario final que no sabe cómo se programaron. Por eso importa que lo pruebe otra persona. Con tres stages tenés un doble chequeo: funcionó en local, funcionó en dev, y lo probó alguien que no sos vos y también funcionó. Cada vez es menos probable que el usuario final vea un error.</p>
+<p>En definitiva, de eso se trata: de poner estadios anteriores a producción para que el usuario final no vea un error en la aplicación. Así el desarrollo es más seguro y avanzás sobre pasos sólidos, no sobre pasos medio blandos, medio inestables, que después pueden hacer tirar todo abajo.</p>
+<h2 id="ramas-y-ambientes-ci-cd-y-pull-requests">Ramas y ambientes: CI-CD y pull requests</h2>
+<p>Ya tenés el esquema de ramas. Ahora la pregunta es cómo esas ramas se convierten en algo que la gente realmente usa. La respuesta habitual son tres ramas y tres <em>deployments</em>: una rama de <strong>dev</strong> con su deployment de dev, una rama de <strong>testing</strong> con su deployment de testing y una rama de <strong>prod</strong> con su deployment de producción. Cada rama, cuando recibe cambios, dispara el despliegue del ambiente que le corresponde.</p>
+<p>Hay un detalle que no es menor y que mucha gente pasa por alto: testing y dev suelen vivir dentro de una <strong>VPN</strong>. No están expuestos al público. Vos no podés copiar la URL de dev y entrar, porque no tiene sentido que el público conozca esos ambientes; lo único que el usuario final va a ver es producción. Producción es una IP pública a la que cualquiera puede entrar. Los otros ambientes, lo normal y lo más seguro, es que estén protegidos detrás de una VPN, de modo que nadie de afuera pueda ver una versión preliminar de lo que estás haciendo. Esto trae muchos beneficios, y encima hay bastante más que se puede hacer para que el esquema sea todavía mejor.</p>
+<h3 id="ci-cd-y-pull-requests">CI-CD y pull requests</h3>
+<p>Acá es donde entran las herramientas de <strong>CI-CD</strong>: <em>Continuous Integration</em> y <em>Continuous Deployment</em>. La parte de integración continua consiste en ir poniendo, paso a paso, chequeos que te permitan saber si lo que estás agregando al código es seguro o no. El primer estadio de control es el <strong>pull request</strong>, que es una solicitud de introducir tus cambios a la rama. En esa solicitud otros programadores pueden decirte &quot;mirá, tenés que cambiar X cosas&quot;. Cambiás todo lo que haya que cambiar y volvés a mandar las actualizaciones del PR hasta que nadie tenga ninguna objeción. Recién ahí se mergea.</p>
+<p>El segundo estadio es el <strong>build</strong>. Podés configurar Travis, CircleCI, Jenkins, GitHub Actions, Bitbucket Pipeline: da igual cuál elijas, todos hacen lo mismo. Se trata de una máquina virtual que intenta buildear la aplicación, correrla y ver si pasan los tests. ¿Por qué hacer esto? Porque antes de mergear a dev podés hacer una <strong>simulación de merge</strong>: en un universo paralelo, si yo mergease este PR en dev, ¿qué pasaría con el build en una computadora que no es la mía?</p>
+<p>El ejemplo clásico es una dependencia que instalaste sin darte cuenta. Supongamos que en tu máquina tenés la librería Pandas de Python instalada globalmente y todo funciona sin problemas, pero nunca especificaste esa dependencia en las configuraciones del proyecto. Mandás el código a la máquina virtual, que es una computadora aparte, y al tratar de correr todo te dice: &quot;Error, no está instalado Pandas&quot;. Ahí anticipás el problema en lugar de que le llegue al usuario final. Si lo mandás directo a producción, donde Pandas tampoco está instalado, falla todo.</p>
+<p>En un build se chequea que estén todas las dependencias correctamente, que el tipado estático esté bien si lo usás, y que todos los tests pasen. Si hay un test fallando, se frena todo. Si querés mergear algo que tiene tests en error, no lo deberías mergear: estás tratando de introducir código que tiene errores, o el test está mal programado. Por eso es peligroso evadir estos chequeos y no ponerlos.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El build no valida que tu lógica de negocio sea correcta. Valida que el código <em>pueda</em> correr. Son dos cosas distintas y confundirlas te hace bajar la guardia.</p>
+</blockquote>
+<h3 id="dependencias-y-variables-de-entorno">Dependencias y variables de entorno</h3>
+<p>Además de las dependencias y el tipado estático, el build chequea las <strong>variables de entorno</strong>. Imaginate que para la funcionalidad que acabás de programar necesitás una env var que dice cantidad máxima de transacciones por minuto. La introducís, la configurás en tu computadora local con un archivito <code>.env</code> y todo anda bien. Pero te olvidás de cargarla en el deployment de dev. Cuando ese código corra, en algún punto va a intentar leer la variable y va a fallar porque no existe.</p>
+<p>Fijate lo que lograste: el error no llegó ni siquiera a dev. Lo atajaste a mitad de camino entre local y dev, gracias al pull request que te simula el build, corre los tests y verifica que estén las env vars. No lo pudiste ver en local, pero tampoco contaminaste el ambiente. Y hay todavía más chequeos que se le pueden sumar a la cadena —el linter, SonarQube—, que es de lo que nos ocupamos a continuación.</p>
+<h2 id="linter-sonarqube-complejidad-ciclomatica-y-qa-de-caja-negra">Linter, SonarQube, complejidad ciclomática y QA de caja negra</h2>
+<p>Un pull request puede tener el build en verde y aun así traer código que nadie va a poder leer dentro de tres meses. La revisión humana sola no alcanza: hay problemas de forma y de estructura que conviene detectar antes de que otro programador siquiera abra el diff. De eso se ocupan los chequeos automáticos que se suman como <em>steps</em> del pipeline, y después el QA, que mira el sistema desde afuera.</p>
+<h3 id="complejidad-ciclomatica-la-montana-y-la-llanura">Complejidad ciclomática: la montaña y la llanura</h3>
+<p>Pensá en un código con muchos <code>if</code>/<code>else</code> anidados. Si tenés un <code>if</code>, dentro otro <code>if</code>, adentro otro <code>if</code>, con sus <code>else</code> colgando de cada nivel, en un archivo largo se vuelve imposible de seguir: estás adentro de este <code>if</code> y de este otro, pero en el <code>else</code> del tercer <code>if</code>, pero en el <code>if</code> del tercer <code>else</code>. Nadie sostiene ese razonamiento en la cabeza, ni siquiera el que lo escribió.</p>
+<p>Hay una imagen que sirve más que cualquier definición: si dibujás la forma de tu código y se parece a una montaña —una montaña acostada, donde cada anidamiento suma un escalón—, peor está a nivel de <strong>complejidad ciclomática</strong>. Cuanto más se parezca a una llanura, mejor. La métrica se puede calcular con una fórmula, pero lo que importa es la intuición: menos anidamiento significa código más fácil de leer, y eso es bueno por donde lo mires.</p>
+<p>¿Cómo se aplana la montaña? Una opción es combinar condiciones: en vez de tres <code>if</code> encadenados, un solo <code>if</code> con dos <code>and</code>, si la lógica lo permite. Otra es el polimorfismo, que permite reemplazar ramificaciones por tipos que saben comportarse distinto. Y la más directa son los <strong>guards</strong>: chequeás arriba si algo da error y, si da error, lanzás la excepción; si no da error, todo el código de abajo asume que esa condición ya está resuelta y sigue en la misma línea. En lugar de &quot;si el usuario existe y si la cuenta existe y si el saldo alcanza, entonces hacé la operación&quot;, escribís &quot;si el usuario no existe, error; si la cuenta no existe, error; seguí&quot;. El resultado ocupa menos niveles y se lee de arriba abajo.</p>
+<h3 id="sonarqube-y-los-code-smells">SonarQube y los code smells</h3>
+<p><strong>SonarQube</strong> es una herramienta bastante completa que analiza el código y marca, entre otras cosas, <strong>code smells</strong>: cosas que se ven raras, que no deberían estar ahí aunque compilen. Sumado a un linter, que se ocupa de cuestiones de estilo y consistencia, te da un control más sobre el PR que no depende de que un compañero tenga ganas de señalarte cada detalle.</p>
+<h3 id="primero-lo-automatico-despues-el-humano">Primero lo automático, después el humano</h3>
+<p>El orden de los <em>steps</em> no es casual. Mandás el PR y lo primero que mirás es si el build funciona y si SonarQube pasa. Recién cuando esas dos cosas están en verde tiene sentido pedirle a otro programador que revise el código. La razón es práctica: si el build falló o SonarQube marcó algo, no tiene sentido que alguien invierta tiempo leyendo el diff, porque cuando corrijas vas a volver a cambiar el código y esa revisión va a quedar vieja. En cambio, si los <em>steps</em> pasaron, el pedido de revisión es concreto: &quot;mandé un PR, avisenme si está bien para aprobarlo o qué cambiar&quot;.</p>
+<p>Que el build pase, además, ya implica que muchas cosas salieron bien. Podés tener más controles o menos, pero el build y el análisis estático son los más fuertes que se suelen aplicar en <strong>Continuous integration</strong>, y son el primer filtro antes de que el cambio llegue siquiera a dev, que es una rama pensada para que los desarrolladores prueben tranquilos.</p>
+<h3 id="qa-la-prueba-de-caja-negra">QA: la prueba de caja negra</h3>
+<p>Cuando el cambio ya funciona en dev, se hace el PR a QA. Y en el ambiente de QA aparecen otros chequeos, que pueden correr en Jenkins o en otra herramienta, pero que responden a otra lógica: ahí ya no está mirando alguien que conoce el código.</p>
+<p>Conviene distinguir dos formas de testear. En <strong>caja blanca</strong> ves el código, o al menos testeás sabiendo qué hay adentro; un <em>integration test</em> suele ser una mezcla de ambas. En <strong>caja negra</strong> no tenés idea de cómo está programado por dentro: te importa que dado este <em>input</em> salga este <em>output</em>, y cualquier otra cosa es un test fallado. Las pruebas de QA son cien por ciento de caja negra, y las escribe un <strong>QA automation</strong>. Se les suele llamar pruebas <strong>end-to-end</strong>, y las herramientas más conocidas para programarlas son Selenium, Playwright y Cypress.</p>
+<p>El planteo es: pasaron todos los controles que armamos nosotros, que conocemos el código por dentro. Ahora viene alguien que no sabe nada de esa implementación, programó pruebas que solo comparan entradas y salidas, y vamos a ver cómo le va. Por supuesto, en QA también se vuelve a simular el merge desde dev y a correr el build y SonarQube. Normalmente si pasaste SonarQube una vez lo volvés a pasar, pero el build puede fallar por una razón que no tiene nada que ver con el código.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El caso típico es olvidarse de cargar las <strong>env vars</strong> de QA. En dev anda todo perfecto, pasás el cambio a QA y se rompe sin explicación aparente: faltaba la variable de entorno. Cuando introducís un cambio, agregá las env vars en todos los ambientes de una vez, porque el código es el mismo y la diferencia está en la configuración.</p>
+</blockquote>
+<p>A eso se le suma el <strong>QA manual</strong>: una persona entra al frontend de QA y usa la aplicación como la usaría el usuario final, sin automatización de por medio, recorriendo los flujos con criterio humano. Si las pruebas automatizadas dieron bien y la revisión manual también, el QA da el ok y se hace el PR para pasar a producción.</p>
+<h3 id="pasar-a-produccion">Pasar a producción</h3>
+<p>Producción es el ambiente que puede arruinar la aplicación y afectar a los usuarios finales, así que las credenciales y las env vars de producción muchas veces las manejan el técnico o el líder del proyecto, mientras que los programadores tienen acceso hasta dev y QA. Recién después de todos los estadios anteriores —build, análisis estático, revisión de compañeros, pruebas de caja negra, QA manual— el cambio queda en condiciones de llegar al usuario final.</p>
+<h2 id="feature-flags-y-las-formas-de-mergear-merge-squash-y-rebase">Feature flags y las formas de mergear: merge, squash y rebase</h2>
+<h3 id="feature-flags-subir-codigo-que-todavia-no-se-ejecuta">Feature flags: subir código que todavía no se ejecuta</h3>
+<p>Supongamos que querés mantener los ambientes sincronizados y mergear a producción todos los días, pero la funcionalidad que estás programando todavía no está lista para que la use un usuario. ¿Cómo hacés para mandar código a producción que no está terminado? Ahí entran las <strong>feature flags</strong>: variables de entorno que configurás y que el código consulta antes de habilitar una funcionalidad.</p>
+<p>El ejemplo típico es la venta de dólares de un banco. La funcionalidad existe y el código está desplegado, pero solo se habilita si la variable de entorno «venta de dólares» está en <code>true</code>. Si está en <code>false</code>, el <code>if</code> no se cumple y el usuario no ve la opción de comprar dólares, por más que el código esté ahí.</p>
+<p>La razón de fondo es una idea bastante instalada: cuanto más tiempo pasa entre el momento en que programás algo en tu local y el momento en que eso llega a producción, más probable es que aparezcan errores, diferencias y disparidades. En un proceso muy optimizado, con gente muy senior y todo hecho bien, se habla de deployment todos los días: en el mismo día pasás de local a dev, de dev a QA y de QA a producción. Así tu local se parece bastante a producción. Si en cambio producción tiene el código de hace un mes y tu local el de un mes hacia adelante, esa distancia es la que después genera otro tipo de problemas.</p>
+<p>Las feature flags son lo que permite sostener ese ritmo sin romper nada. Volviendo a la compra de dólares: la funcionalidad puede estar compuesta de cuatro partes, y vos mandás la primera de las cuatro con la flag en <code>false</code>. El código ya está en producción, pero no se ejecuta, y la diferencia entre local y producción se mantiene chica. Es más ordenado, más prolijo y trae menos problemas. La contra es que no siempre es fácil ir tan rápido.</p>
+<h3 id="merge-squash-y-rebase">Merge, squash y rebase</h3>
+<p>Cuando terminás una rama, tenés tres formas habituales de integrarla. Partamos del dibujo: estás en el commit 1, en el commit 2 abrís una branch —una bifurcación que se queda con todo el código— y ahí hacés cambios, cambios y cambios.</p>
+<p>El <strong>merge</strong> de toda la vida crea un nuevo commit cuyo único propósito es unir esa rama con la principal. Si en tu rama hiciste tres commits, esos tres se suman a la principal junto con un cuarto commit, el de unión. El historial queda mostrando la bifurcación y la vuelta a unir: es la forma clásica y la que refleja con más fidelidad lo que pasó.</p>
+<p>El <strong>squash</strong> comprime todo. Si hiciste cinco commits en la rama, agarra los cambios de los cinco y los fusiona en un único commit que se agrega a la principal. Los cuatro commits del caso anterior —los tres de cambios más el de fusión— terminan siendo uno solo. Ganás un historial más limpio, pero perdés el detalle de cómo fuiste construyendo el cambio.</p>
+<p>El <strong>rebase</strong> es la opción que recomiendan los puristas cuando querés un historial perfecto, y en ese punto tienen razón: coloca los commits de tu rama sobre la principal sin ningún commit de fusión, como si hubieran nacido ahí. Te evita los commits fantasma de unión y deja todo bien secuencial. El problema es que el rebase reescribe la historia en lugar de agregar commits nuevos, y por eso solo lo recomiendo para equipos altamente senior que entienden exactamente lo que están haciendo.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El rebase no es «el merge pero más prolijo». Modifica la historia, y por eso es una fuente inagotable de problemas cuando se usa sin entender el impacto.</p>
+</blockquote>
+<p>Para fijar la diferencia:</p>
+<table>
+<thead>
+<tr>
+<th>Estrategia</th>
+<th>Qué queda en el historial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Merge</td>
+<td>los commits de la rama más un commit de fusión</td>
+</tr>
+<tr>
+<td>Squash</td>
+<td>un único commit con todos los cambios de la rama</td>
+</tr>
+<tr>
+<td>Rebase</td>
+<td>los commits de la rama, sin commit de fusión, reescritos sobre la principal</td>
+</tr>
+</tbody>
+</table>
+<h2 id="riesgos-del-rebase-y-un-proceso-tipico-de-trabajo">Riesgos del rebase y un proceso típico de trabajo</h2>
+<p>¿Por qué el <strong>rebase</strong>, que deja una historia tan prolija, puede ser peligroso? Porque reescribe la historia: mueve commits, los vuelve a aplicar sobre otra base y puede dejar afuera commits que parecían parte de la rama. Si tenés commit 1, commit 2 y commit 3, y en el commit 2 hiciste cambios que el commit 3 necesita, un rebase que elimina el commit 2 deja la historia como 1, 3. Se ve ordenada, pero el commit 3 ya no funciona: le falta el código que aportaba el 2. Es como quedarte con un auto sin motor: falta un componente irrecuperable.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Un junior, un trainee o alguien que no entiende bien Git puede hacer rebase “para ordenar” y borrar la mitad de los commits de una rama. No es un detalle cosmético: podés perder progreso real y romper funcionalidades que parecían terminadas.</p>
+</blockquote>
+<p>Por eso, aunque el rebase sea la opción más linda y más prolija, se desaconseja bastante salvo que el equipo sea muy senior. Siempre hay excepciones —gente que en su primer trabajo ya usaba rebase—, pero lo importante es hablar de generalidades: lo que suele pasar en la mayoría de los equipos. Si el equipo no tiene experiencia, el rebase como norma es un riesgo innecesario.</p>
+<h3 id="rebase-squash-y-merge-el-riesgo-de-cada-uno">Rebase, squash y merge: el riesgo de cada uno</h3>
+<p>Conviene no confundir rebase con <strong>squash</strong>. En el squash agregás un commit nuevo a la rama principal que agrupa todos los cambios de la feature; no reescribís los commits originales. En el rebase, en cambio, movés esos commits y cambiás su base: es como si la feature branch dejara de ser una rama aparte y sus commits pasaran a continuar directamente main. Ese movimiento puede generar conflictos, porque main también cambió mientras trabajabas; si resolvés mal un conflicto, el error puede quedar metido en la historia.</p>
+<p>El squash también tiene su costo. Si necesitabas retroceder a un punto intermedio de la funcionalidad —porque el último commit no estaba bien y querías corregir desde ahí—, una vez que todo se fusionó en un solo commit ya no podés hacerlo. Perdiste ese punto intermedio. Por eso el squash deja un historial limpio, pero sacrifica granularidad.</p>
+<p>El <strong>merge commit</strong> tradicional suele ser la opción más usada y la que se recomienda en la mayoría de los casos. Su punto negativo es que el historial se llena de bifurcaciones y retroceder se vuelve incómodo. Ninguna forma de mergear es gratis: hay que elegir el costo que el equipo puede sostener.</p>
+<h3 id="un-proceso-de-trabajo-documentado">Un proceso de trabajo documentado</h3>
+<p>Además de la herramienta, hay un proceso: cómo comunicás los cambios y en qué orden los movés entre ambientes. Ese proceso conviene documentarlo en el equipo. Un flujo típico es este:</p>
+<ol>
+<li>Programar la feature, la funcionalidad.</li>
+<li>Crear el PR y revisar los checks: que pase el build, que pase SonarQube, el test coverage y todo lo que el equipo exija.</li>
+<li>Si pasaron todos los checks, avisar en Slack que revisen el PR.</li>
+<li>Gestionar los cambios: si te pidieron corregir X cosa en el PR, corregirla.</li>
+<li>Persistir secrets y env vars. Si la funcionalidad necesita un secret nuevo o una env var nueva, dejarlos persistidos en todos los ambientes.</li>
+<li>Mergear los cambios.</li>
+<li>Probarlo a mano en dev.</li>
+<li>Mergearlo a QA.</li>
+<li>Avisar por Slack a QA; incluso podés automatizar ese aviso, según el equipo.</li>
+<li>Merge a prod.</li>
+</ol>
+<p>El orden no es caprichoso. Primero programás y juntás los checks automáticos; después pedís revisión humana; recién después mergeás. Y no pasás a QA hasta haber probado a mano en dev, porque QA no debería descubrir un error básico que vos podías ver antes. Lo de avisar por Slack a QA es una cuestión de coordinación: si nadie avisa, el cambio queda esperando en una rama y el ambiente no se actualiza. Cada equipo puede automatizar partes, pero el esqueleto —feature, PR, checks, revisión, secrets, merge, prueba en dev, QA, aviso, prod— es un proceso normal y fácil de explicar.</p>
+<h2 id="proceso-prolijo-sandbox-criterios-de-aceptacion-y-que-es-una-feature-flag">Proceso prolijo, sandbox, criterios de aceptación y qué es una feature flag</h2>
+<p>¿Cómo se hace para que el código llegue a producción sin depender de la memoria de alguien ni de un pasamanos desordenado? La respuesta es un <strong>proceso prolijo</strong>: un workflow con pasos, ambientes, responsables y controles que se repiten siempre. No alcanza con que el código compile en la máquina de quien lo escribió; el proceso tiene que garantizar que pasó por los lugares correctos y que alguien lo revisó. Ese es el problema que resuelve el esquema que sigue.</p>
+<p>El proceso arranca antes de escribir código. El paso cero es definir y configurar las <strong>feature flags</strong> en todos los ambientes. Si las dejás para el final, es fácil olvidarte de una y terminar con una funcionalidad activa donde no corresponde. Después programás la funcionalidad con sus tests, abrís el PR y verificás que pasen todos los checks. Avisás en Slack, gestionás los cambios, persistís los <strong>secrets</strong> y las <strong>env vars</strong> en todos los ambientes y recién ahí mergeás.</p>
+<p>Los pasos, en orden, son estos:</p>
+<ol start="0">
+<li>Definir y configurar las feature flags en todos los ambientes.</li>
+<li>Programar la funcionalidad con sus tests.</li>
+<li>Abrir el PR y confirmar que pasan todos los checks.</li>
+<li>Avisar en Slack.</li>
+<li>Gestionar los cambios.</li>
+<li>Persistir los secrets y las env vars en todos los ambientes.</li>
+<li>Mergear los cambios a dev.</li>
+<li>Probar a mano en dev.</li>
+<li>Mergear a QA.</li>
+<li>Avisar por Slack a QA.</li>
+<li>Si QA da el OK, mergear a prod.</li>
+</ol>
+<p>Ese es un proceso de código prolijo, seguro y probado. Incluye medidas de seguridad como una VPN que expone solamente producción, chequeos de build, linter, tipado estático, SonarQube y, en el ideal, pruebas automatizadas de QA. No todas las empresas lo implementan igual, pero cuando se trabaja bien el esquema se parece bastante a esto. Si siempre trabajaste en lugares donde se hace todo mal, esto puede sonar a lujo; en una empresa ordenada, es el esquema habitual.</p>
+<h3 id="responsables-hasta-donde-llega-cada-rol">Responsables: hasta dónde llega cada rol</h3>
+<p>¿Quién hace cada paso? Ahí es donde aparecen las variantes. Hay empresas donde la responsabilidad del programador llega hasta mergear en dev; después QA prueba a mano en dev, mergea a QA, prueba en QA y avisa que está todo listo para producción. En ese esquema, el <strong>TL</strong> —technical leader o team leader— da el clic final para pasar a producción. En otros lugares el programador hace casi todo y el TL solo firma el último paso.</p>
+<p>En un trabajo anterior el proceso era literalmente este: el programador hacía desde el paso 0 hasta el paso 9, no testeaba en QA pero sí pasaba el código a QA, y el último clic para producción lo hacía el TL. Ese clic final es como cuando el arquitecto firma un edificio: no pone un ladrillo, pero se responsabiliza de que todo pasó por los controles que tenía que pasar. Los cambios de proceso y de responsables son infinitos; lo importante es que estén definidos.</p>
+<h3 id="sandbox-un-cuarto-ambiente">Sandbox: un cuarto ambiente</h3>
+<p>¿Y si QA no alcanza porque el dueño de la empresa quiere ver algo parecido a producción antes de que salga al público? Ahí aparece el <strong>sandbox</strong>, un cuarto ambiente que funciona como simulación de producción. Tiene IP pública y todo, y se usa antes de pasar a producción. En un trabajo anterior había sandbox y producción: antes de salir a producción, el cambio pasaba primero por sandbox, donde podía probarlo el dueño de la empresa o quien tuviera que dar el visto bueno.</p>
+<p>Sandbox es la versión más parecida a producción que va a existir antes de la producción de verdad, la que accede el usuario. No es un ambiente más para acumular; es una instancia de validación con las mismas condiciones de exposición. Las variantes de ambientes son infinitas, pero un esquema ordenado suele incluir dev, QA, sandbox cuando hace falta y producción.</p>
+<h3 id="criterios-de-aceptacion-y-revision-de-pr">Criterios de aceptación y revisión de PR</h3>
+<p>¿Cómo sabe quien revisa un PR si la funcionalidad está completa? No alcanza con mirar que el código compile. Cada PR tiene <strong>criterios de aceptación</strong>: los checks funcionales que tiene que cumplir según la story. Por ejemplo, al final de todos los cambios tiene que poder crearse un usuario desde cero y tiene que poder gestionarse el error si el usuario no se puede crear. Todas las combinaciones que la story haya definido tienen que estar cubiertas.</p>
+<p>Cuando revisás el pull request de otro, entrás en la story que acaba de programar, leés los criterios de aceptación y te preguntás si la funcionalidad los cumple todos. Si cumple, perfecto. Si hay una parte que no te queda clara —por ejemplo, dónde se maneja el error cuando falla la creación—, preguntás. Si la respuesta es “me lo olvidé”, pedís que lo agregue, porque sin eso no podés aprobar el PR. Esa revisión no es un trámite: es el punto donde los criterios se convierten en una condición real para mergear.</p>
+<p>Las stories no aparecen solas. Las empresas suelen organizar el trabajo en <strong>epics</strong>, que son funcionalidades gigantes; las epics se dividen en stories, que son funcionalidades grandes pero no tanto; y las stories se dividen en <strong>subtasks</strong>, que son los hitos que tiene que cumplir cada programador para que la funcionalidad quede hecha. Los criterios de aceptación viven en la story y bajan hasta el PR.</p>
+<h3 id="que-es-una-feature-flag">Qué es una feature flag</h3>
+<p>¿Qué es una feature flag? No tiene ninguna mística: es un <code>if</code> que pregunta si una funcionalidad está habilitada. Supongamos que el banco tiene una funcionalidad para comprar dólares y gana un gobierno que permite comprar dólares. El banco pone un <code>if</code> que pregunta “¿se puede comprar dólares?”. Esa pregunta se responde con una env var, una variable definida en el sistema operativo. Si está en <code>true</code>, el código entra al <code>if</code> y permite la operación; si está en <code>false</code>, no entra y no muestra la opción.</p>
+<p>Esa bandera se suele poner a nivel de frontend y a nivel de backend. En el frontend, si el <code>if</code> de “se puede comprar dólares” está en <code>false</code>, la opción no se muestra. En el backend, la misma bandera habilita o no la operación para que no dependa solo de lo que ve el usuario en la pantalla. Por eso las feature flags son clave para refactorear código y para mantener la versión vieja y la versión nueva al mismo tiempo: podés dejar el código nuevo detrás de la bandera, probarlo en un ambiente y activarlo recién cuando está listo.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si definís la feature flag después de programar, es fácil olvidarte de configurarla en algún ambiente y terminar con comportamientos distintos entre dev, QA y producción. Por eso el paso cero es definirla y configurarla en todos los ambientes antes de escribir la funcionalidad.</p>
+</blockquote>
+<h2 id="feature-flags-en-frontend-backend-ramas-y-versiones-de-ambientes">Feature flags en frontend/backend, ramas y versiones de ambientes</h2>
+<p>¿Qué pasa si implementás una <strong>feature flag</strong> solo del lado del frontend? Que cualquiera con el inspector del navegador puede cambiar la variable de <code>false</code> a <code>true</code> y hacer que el botón que estaba apagado aparezca activo. El caso típico: el botón para comprar dólares está en gris porque la flag vale <code>false</code>, pero un usuario curioso abre las herramientas de desarrollo, la cambia y lo ve clickeable. El frontend es territorio del usuario. Por eso el backend tiene que controlar la misma flag.</p>
+<p>Cuando clickeás ese botón, el backend revisa su propia copia. Si está en <code>false</code>, no entra en el <code>if</code> y te devuelve un error. El botón se puede prender visualmente, pero la operación no se ejecuta. Y está bien que así sea: es el comportamiento esperado de una flag bien hecha. Si el control viviera solo en el cliente, lo que tendrías es una sugerencia, no una restricción.</p>
+<p>La flag también resuelve otro problema: qué hacer con una funcionalidad a medio hacer. Supongamos que &quot;comprar dólares&quot; van a ser 500 líneas y vos llevás 150. En vez de esperar a tenerlas todas para mandar a producción, ponés la flag en <code>false</code> y pusheás el código como está. Ese 30% viaja sin que nadie pueda ejecutarlo, porque la flag corta el acceso antes de que llegue. El día que termines el 100%, cambiás a <code>true</code> y los usuarios empiezan a operar. La ventaja es concreta: cuanto más tiempo pasa sin integrar, más se separa tu local de producción y más difícil se vuelve el merge. Mandar todos los días con la flag apagada mantiene las dos ramas alineadas, y el lanzamiento no depende de un deploy grande y riesgoso: es un cambio de variable.</p>
+<p>Lo bueno es que las flags permiten prender y apagar funcionalidades sin tocar el código. En aplicaciones grandes cada función tiene su flag, y hasta un manager que no programa puede desactivarla. Si hay que dejar de permitir una operación, no hace falta borrar código ni mandar un commit: se pone <code>false</code> y listo. Cuando vuelve la normalidad, <code>true</code> de nuevo. La funcionalidad no se borra, se esconde.</p>
+<h3 id="ramas-por-funcionalidad">Ramas por funcionalidad</h3>
+<p>Una confusión común es pensar que a cada desarrollador le toca una rama. No funciona así: las ramas se crean por funcionalidad, no por persona. Un mismo desarrollador puede tener cuatro ramas para cuatro funcionalidades distintas, aunque sea raro que las haga todas en paralelo. Lo que importa es que cada una tenga un alcance claro, porque eso es lo que después permite mergear sin mezclar cosas que no tienen nada que ver.</p>
+<h3 id="staging-rc-y-versiones-de-ambientes">Staging, RC y versiones de ambientes</h3>
+<p>El nombre del ambiente anterior a producción varía según la empresa. Hay lugares donde se lo llama <strong>staging</strong>, en otros <strong>RC</strong> (<em>Release Candidate</em>), y a veces se solapan. Lo que no cambia es la función: tiene que correr una versión muy parecida a la de producción, con pruebas end-to-end incluidas. En algunas vacantes preguntan si eso lo hacés vos o QA; en la práctica suele encargarse QA, aunque el dev tiene que entender qué se espera de cada ambiente.</p>
+<p>El problema serio aparece con las versiones intermedias. Probes lo que probes en staging, no tenés la certeza de que lo que se instaló en producción sea exactamente esa versión y no una intermedia olvidada por ahí. Mientras existan esas dudas, cada incidente se vuelve una investigación para saber qué versión quedó en cada máquina.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si los ambientes no se reconstruyen desde cero, terminás probando una versión que no es la que va a salir a producción. El test pasa, pero no significa nada.</p>
+</blockquote>
+<p>Hace 25 años esto era moneda corriente. En un retailer había que pedirle de rodillas al que manejaba los servidores que dejara la versión de testing lo más parecida posible a dev. Al principio eran iguales, pero después pasaba el tiempo, alguien actualizaba uno, otro quedaba atrás, y las dos versiones se separaban cada vez más. Cuando eso pasa, ningún test vale: estás probando algo que en producción no existe.</p>
+<p>La forma de trabajar hoy apunta a lo contrario: ambientes que se reconstruyen desde cero con cada deploy. En vez de arrastrar servidores que se degradan con el tiempo, cada nueva versión arma un ambiente limpio a partir del código versionado. Ahí se cierra el círculo entre los tres mecanismos: las ramas se mergean seguido, las flags te dejan desplegar código a medias sin exponerlo, y los ambientes reconstruidos garantizan que lo que probaste es exactamente lo que se va a instalar.</p>
+<h2 id="ambientes-que-se-reconstruyen-migrations-y-practicas-de-equipo">Ambientes que se reconstruyen, migrations y prácticas de equipo</h2>
+<p>¿Cómo hacés para que el ambiente de testing o de producción tenga exactamente las dependencias que el código necesita, ni una más ni una menos? La respuesta vieja era tener una máquina fija a la que alguien le iba instalando cosas a mano. Eso es como se hacían las cosas hace veinte años y es la fuente clásica del &quot;en mi máquina anda&quot;. La respuesta actual es distinta: el ambiente no se parchea, se reconstruye.</p>
+<h3 id="cada-merge-tira-abajo-el-ambiente-y-lo-arma-de-nuevo">Cada merge tira abajo el ambiente y lo arma de nuevo</h3>
+<p>Cada vez que mergeás a dev, se tira abajo todo lo que había en dev y se hace completamente nuevo; con testing pasa lo mismo. No es un servidor que va acumulando cambios: cada PR destruye el ambiente anterior y arranca desde cero con las especificaciones que ese ambiente tiene declaradas, más o menos como si fuera Docker. Si en los documentos del ambiente está indicado que testing necesita tal dependencia, cuando pasa el PR esa dependencia se instala sola y el ambiente queda en condiciones. Ya no depende de que el sysadmin se acuerde de entrar a instalar pandas en testing: si está declarado, se instala; si no está declarado, no anda, y eso es un error de configuración, no un misterio.</p>
+<p>En producción pasa igual: no te tenés que tomar el trabajo de actualizar producción a mano. Mergeás y, si todo está bien definido, el sistema lee los documentos del proyecto y arma el ambiente. En JavaScript va a leer el package.json e instalar todas las dependencias; también va a revisar el Dockerfile y poner lo que haga falta. En Java será Maven, en Python el requirements.txt. Cada lenguaje tiene su documento donde declara qué necesita: &quot;necesito un Linux con Git instalado y Python 3&quot;, y de ahí en adelante se instalan las dependencias. El ambiente se construye desde cero.</p>
+<h3 id="migrations-versionar-la-estructura-de-la-base">Migrations: versionar la estructura de la base</h3>
+<p>Para los cambios de base de datos, el ideal entre ambientes son las <strong>migrations</strong>. Si una migration funcionó en dev, seguramente va a funcionar en QA; es la forma estándar de mover cambios de esquema entre ambientes. Conviene distinguir dos cosas que a veces se confunden: meterle más información a una base no es un cambio de base de datos, es llenarla de datos. Un cambio de base de datos es estructural: esta tabla tenía esta columna y ahora tiene otra nueva, o esta tabla se agrega, o esta columna se va. Eso es lo que se versiona con migrations.</p>
+<p>Una <strong>migration</strong> es, programáticamente y a través del ORM, decirle a la base cómo modificarse. Se avanza y se retrocede por versiones, igual que Git: son cambios incrementales. Suponé que en una versión vieja de la base solo tenías usuarios. Después creaste facturación, y la migration agrega la tabla facturación. Más tarde le sacaste a la tabla usuario la columna nombre, y la tercera migration es quitar esa columna. Después borraste la tabla usuario, y la cuarta migration es borrarla. Cada paso es un cambio chico y reversible.</p>
+<p>Que sean incrementales es lo que te permite moverte en la historia. Si te das cuenta de que la tabla usuarios la seguís necesitando, retrocedés la última migration y volvés al punto anterior. Eso sí: si borraste una tabla, la información que tenía adentro ya la perdiste, pero la estructura (qué columnas tenía, qué tipos de datos) la recuperás.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Podés modificar la estructura de la base directamente con sentencias DDL, incluso escribiendo SQL casi puro dentro de una migration. Es válido y hasta prolijo, pero más manual y rudimentario, y tenés que acordarte de ejecutar ese código en la base con una migration. La idea es que el ORM tenga un comando que corra las migrations solo.</p>
+</blockquote>
+<h3 id="practicas-de-equipo-por-que-no-hay-un-estandar-unico">Prácticas de equipo: por qué no hay un estándar único</h3>
+<p>Cuando preguntás por &quot;el estándar de buenas prácticas&quot;, la respuesta es que no hay uno solo: hay infinidad. Están Clean Code, Clean Architecture, SOLID, DRY, y después todo lo que corresponde a DevOps, que es otro campo. Es raro encontrar un lugar que te explique todas juntas; lo habitual es que cada curso, cada equipo y cada empresa te dé un pedazo y tengas que armarte el mapa por tu cuenta. Esa es la primera razón por la que el workflow varía de equipo en equipo: cada uno adopta un subconjunto distinto y lo defiende como si fuera el estándar.</p>
+<p>Un buen ejemplo de práctica que condiciona el workflow es dónde vive la lógica de negocio. Si tu equipo tiene un montón de código metido en <strong>store procedures</strong>, probablemente esté mal, salvo que estés armando un data warehouse de millones de datos. En líneas generales no es buena idea porque la lógica de la aplicación queda distribuida entre varias aplicaciones: después es imposible de debuggear, te volvés loco. Aparecen cambios inesperados que no entendés de dónde salen, y es porque la base también tiene lógica de negocio. Es un desastre.</p>
+<p>Otro caso típico: un equipo que facturaba y que los últimos días del mes tenía que parar la facturación lo resolvía con una <strong>feature flag</strong>, para que nadie facturara ni por error. Un cambio de proceso de negocio resuelto con una herramienta del workflow. Lo mismo pasa con la automatización del build en el PR: depende de si usás Bitbucket Pipelines, CircleCI, Travis o Jenkins, y el equipo se adapta a la herramienta que le tocó.</p>
+<h2 id="automatizar-la-simulacion-de-build-en-el-pr">Automatizar la simulación de build en el PR</h2>
+<p>Un PR puede estar aprobado y aun así romper el build. Cada rama compila por su lado, pero el código que sale de mergearlas es otro, y ese código todavía no lo compiló nadie. Si te enterás después del merge, el error ya está en la rama destino y lo paga el resto del equipo. La pregunta es cómo saber, antes de apretar el botón, que el merge va a andar.</p>
+<p>La respuesta es una <strong>simulación de build</strong> disparada por el PR: el sistema de CI toma la rama del PR, la mergea contra la base y corre el build sobre ese resultado, no sobre tu rama sola. Así el PR llega al botón de merge con la evidencia de que el código combinado compila y pasa lo que tenga que pasar. La condición es obvia pero vale decirla: la simulación corre previa al merge. Si corre después, no es una simulación, es el diagnóstico del incendio.</p>
+<p>Cómo se configura depende del sistema. Hoy es <strong>GitHub Actions</strong> y mañana <strong>Bitbucket Pipelines</strong>, y cada uno tiene su forma de declarar el pipeline: un archivo en el repo, una interfaz, distintos nombres para los mismos pasos. Por eso lo que importa no es la herramienta sino el concepto: enganchar el evento del PR con un job que reproduzca el merge y corra el build. Si entendés eso, lo trasladás a cualquier plataforma que te toque, aunque no hayas visto nunca su sintaxis.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Un pipeline que solo corre los tests de la rama del PR no simula nada: valida lo que ya sabías. Lo que agrega información es el resultado de mergear de verdad contra la base.</p>
+</blockquote>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Explicar por qué trabajar contra master sin ambientes intermedios genera conflictos y cambios peligrosos en producción.</li>
+<li>Describir el flujo local → dev → testing/QA → producción y qué se prueba en cada etapa.</li>
+<li>Diferenciar ramas de ambientes, deployments y por qué dev/QA suelen estar en VPN y producción expuesta.</li>
+<li>Reconocer qué valida un build en un PR: dependencias, variables de entorno, tipado estático y tests.</li>
+<li>Explicar qué aportan el linter, SonarQube, la cobertura y la complejidad ciclomática.</li>
+<li>Distinguir merge commit, squash y rebase, y el riesgo de modificar la historia de Git.</li>
+<li>Explicar una feature flag y cómo permite mandar código a producción sin activar la funcionalidad.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué problemas trae pushear directo a master?</li>
+<li>¿Qué beneficios tiene separar dev, testing/QA y producción?</li>
+<li>¿Quién debería probar en testing/QA según la clase y por qué?</li>
+<li>¿Qué relación hay entre ramas y ambientes, y qué se suele proteger con VPN?</li>
+<li>¿Qué chequea un build en un pull request?</li>
+<li>¿Qué diferencia hay entre una dependencia como Pandas y una env var como cantidad máxima de transacciones por minuto?</li>
+<li>¿Qué es la complejidad ciclomática y cómo se relaciona con los if anidados?</li>
+<li>¿Qué diferencia hay entre pruebas de caja negra y pruebas de caja blanca?</li>
+<li>¿Qué hace una feature flag y por qué permite subir código incompleto a producción?</li>
+<li>¿Qué diferencia hay entre merge commit, squash y rebase?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="23-23-refactoring.html"><small>← clase 23</small>Refactoring con metodología y foco en el negocio</a>
+      
+      
+        <a href="25-25-valor-o-referencia-js-y-python.html"><small>clase 25 →</small>Por valor de referencia: inmutabilidad, mutabilidad y referencias</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

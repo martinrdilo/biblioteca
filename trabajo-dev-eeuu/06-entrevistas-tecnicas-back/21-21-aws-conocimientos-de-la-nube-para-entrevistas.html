@@ -1,0 +1,583 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hasta dónde saber de cloud y cómo defender AWS en una entrevista · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>06 · Entrevistas técnicas: back</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 21 de 24</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>06 · Entrevistas técnicas: back</b>
+      clase 21 de 24
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#hasta-donde-tengo-que-saber-de-cloud-los-servicios-mas-habituales-de-aws" data-toc-target="hasta-donde-tengo-que-saber-de-cloud-los-servicios-mas-habituales-de-aws">
+          ¿Hasta dónde tengo que saber de cloud? Los servicios más habituales de AWS
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#los-once-servicios-que-tenes-que-poder-ubicar" data-toc-target="los-once-servicios-que-tenes-que-poder-ubicar">
+          Los once servicios que tenés que poder ubicar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#del-diagrama-generico-a-aws" data-toc-target="del-diagrama-generico-a-aws">
+          Del diagrama genérico a AWS
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#mapear-la-arquitectura-a-aws-y-los-equivalentes-en-gcp-y-azure" data-toc-target="mapear-la-arquitectura-a-aws-y-los-equivalentes-en-gcp-y-azure">
+          Mapear la arquitectura a AWS y los equivalentes en GCP y Azure
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#recorrer-la-arquitectura-componente-por-componente" data-toc-target="recorrer-la-arquitectura-componente-por-componente">
+          Recorrer la arquitectura componente por componente
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-es-un-cdn-y-por-que-conviene-cloudfront" data-toc-target="que-es-un-cdn-y-por-que-conviene-cloudfront">
+          Qué es un CDN y por qué conviene CloudFront
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#equivalentes-en-gcp-y-azure" data-toc-target="equivalentes-en-gcp-y-azure">
+          Equivalentes en GCP y Azure
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#por-que-no-les-doy-listas-de-preguntas-inmersion-total-y-que-no-estudiar" data-toc-target="por-que-no-les-doy-listas-de-preguntas-inmersion-total-y-que-no-estudiar">
+          Por qué no les doy listas de preguntas: inmersión total y qué no estudiar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#inmersion-total" data-toc-target="inmersion-total">
+          Inmersión total
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-no-estudiar" data-toc-target="que-no-estudiar">
+          Qué no estudiar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#nginx-cdn-y-redes" data-toc-target="nginx-cdn-y-redes">
+          Nginx, CDN y redes
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#que-preguntan-de-aws-y-como-usar-lambda-dynamodb-y-las-colas" data-toc-target="que-preguntan-de-aws-y-como-usar-lambda-dynamodb-y-las-colas">
+          Qué preguntan de AWS y cómo usar Lambda, DynamoDB y las colas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-investigar-de-cada-servicio" data-toc-target="que-investigar-de-cada-servicio">
+          Qué investigar de cada servicio
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#lambda-cuando-conviene-y-cual-es-su-costo" data-toc-target="lambda-cuando-conviene-y-cual-es-su-costo">
+          Lambda: cuándo conviene y cuál es su costo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#dynamodb-y-los-picos-de-demanda" data-toc-target="dynamodb-y-los-picos-de-demanda">
+          DynamoDB y los picos de demanda
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#colas-y-el-resto-de-la-arquitectura" data-toc-target="colas-y-el-resto-de-la-arquitectura">
+          Colas y el resto de la arquitectura
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#como-alojar-el-frontend-monitores-y-acoplamiento-al-cloud" data-toc-target="como-alojar-el-frontend-monitores-y-acoplamiento-al-cloud">
+          Cómo alojar el frontend, monitores y acoplamiento al cloud
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#server-side-rendering-vercel-gana-por-contexto" data-toc-target="server-side-rendering-vercel-gana-por-contexto">
+          Server-side rendering: Vercel gana por contexto
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#frontend-estatico-muchas-formas-de-servir-lo-mismo" data-toc-target="frontend-estatico-muchas-formas-de-servir-lo-mismo">
+          Frontend estático: muchas formas de servir lo mismo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#monitores-y-alertas-de-presupuesto" data-toc-target="monitores-y-alertas-de-presupuesto">
+          Monitores y alertas de presupuesto
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-costo-de-acoplarse-al-proveedor" data-toc-target="el-costo-de-acoplarse-al-proveedor">
+          El costo de acoplarse al proveedor
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#eks-ec2-y-iaas-paas-y-saas" data-toc-target="eks-ec2-y-iaas-paas-y-saas">
+          EKS, EC2 y IaaS, PaaS y SaaS
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#eks-y-ec2" data-toc-target="eks-y-ec2">
+          EKS y EC2
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#iaas-paas-y-saas" data-toc-target="iaas-paas-y-saas">
+          IaaS, PaaS y SaaS
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#abstracciones-heroku-eks-vs-ec2-y-dynamodb" data-toc-target="abstracciones-heroku-eks-vs-ec2-y-dynamodb">
+          Abstracciones, Heroku, EKS vs EC2 y DynamoDB
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#saas-la-pagina-web-sin-tocar-infraestructura" data-toc-target="saas-la-pagina-web-sin-tocar-infraestructura">
+          SaaS: la página web sin tocar infraestructura
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#iaas-paas-y-saas-que-conviene-segun-la-escala" data-toc-target="iaas-paas-y-saas-que-conviene-segun-la-escala">
+          IaaS, PaaS y SaaS: qué conviene según la escala
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#heroku-arrancar-rapido-y-la-factura-que-llega-despues" data-toc-target="heroku-arrancar-rapido-y-la-factura-que-llega-despues">
+          Heroku: arrancar rápido y la factura que llega después
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#eks-vs-ec2-cluster-de-kubernetes-contra-servidor-unico" data-toc-target="eks-vs-ec2-cluster-de-kubernetes-contra-servidor-unico">
+          EKS vs EC2: clúster de Kubernetes contra servidor único
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#dynamodb-autoescalado-y-el-mito-de-que-es-lento" data-toc-target="dynamodb-autoescalado-y-el-mito-de-que-es-lento">
+          DynamoDB: autoescalado y el mito de que es lento
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#amplify-escalabilidad-y-consultas-finales" data-toc-target="amplify-escalabilidad-y-consultas-finales">
+          Amplify, escalabilidad y consultas finales
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#hostear-el-next-amplify-o-heroku" data-toc-target="hostear-el-next-amplify-o-heroku">
+          Hostear el Next: Amplify o Heroku
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#escalabilidad-que-mirar-cuando-la-app-anda-lenta" data-toc-target="escalabilidad-que-mirar-cuando-la-app-anda-lenta">
+          Escalabilidad: qué mirar cuando la app anda lenta
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 06 · Entrevistas técnicas: back · 34 min de lectura</p>
+      <h1>Hasta dónde saber de cloud y cómo defender AWS en una entrevista</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a aprender hasta dónde necesitás saber de cloud como developer y por qué no hace falta ser experto en AWS. Vas a poder recorrer una arquitectura componente por componente y asignar servicios de AWS según el problema. También vas a entender cuándo conviene Lambda, DynamoDB, RDS, SQS, SNS, S3 o CloudFront, y qué temas son nice to have. Finalmente, vas a distinguir IaaS, PaaS y SaaS para elegir según trabajo, costo y control.</p>
+<hr />
+<h2 id="hasta-donde-tengo-que-saber-de-cloud-los-servicios-mas-habituales-de-aws">¿Hasta dónde tengo que saber de cloud? Los servicios más habituales de AWS</h2>
+<p>Una de las preguntas más frecuentes es hasta dónde hay que saber de cloud. Es común escuchar a alguien con ocho años programando en Node.js y TypeScript decir que nunca trabajó con AWS, que siempre estuvo <em>on-premise</em> o en GCP. La respuesta corta es que no necesitás haber trabajado con AWS para rendir una entrevista. Lo que sí necesitás es entender para qué sirve cada servicio y cómo se conecta dentro de una arquitectura. No te piden que seas experto configurando una VPC a mano; te piden que puedas mirar un diagrama y decir qué pieza resuelve cada problema.</p>
+<p>Basta con buscar “Backend” en LinkedIn para ver que AWS aparece casi de inmediato, muchas veces ya en la segunda búsqueda. No es casualidad: AWS es lo que más vas a encontrar en las descripciones de puestos. No se trata de que Azure o GCP estén mal; se trata de que AWS es el denominador común y por eso conviene usarlo como referencia. Si venís de Azure o de GCP, no partís de cero: los conceptos son parecidos y después vas a poder mapear equivalentes.</p>
+<h3 id="los-once-servicios-que-tenes-que-poder-ubicar">Los once servicios que tenés que poder ubicar</h3>
+<p>Hay más o menos once servicios principales de AWS. No hace falta memorizar la consola entera, pero sí tener claro qué problema resuelve cada uno. Estos son los que más aparecen:</p>
+<table>
+<thead>
+<tr>
+<th>Servicio</th>
+<th>Para qué lo usás</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SES</strong></td>
+<td>Enviar mails transaccionales, como un aviso al usuario.</td>
+</tr>
+<tr>
+<td><strong>API Gateway</strong></td>
+<td>Exponer y enrutar APIs hacia los microservicios.</td>
+</tr>
+<tr>
+<td><strong>Lambda</strong></td>
+<td>Ejecutar funciones sin administrar servidores.</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>Guardar archivos y objetos, por ejemplo imágenes o documentos.</td>
+</tr>
+<tr>
+<td><strong>DynamoDB</strong></td>
+<td>Base de datos NoSQL, pensada para consultas rápidas por clave.</td>
+</tr>
+<tr>
+<td><strong>RDS</strong></td>
+<td>Base de datos relacional administrada.</td>
+</tr>
+<tr>
+<td><strong>CloudWatch</strong></td>
+<td>Métricas, logs y monitoreo de lo que corre en AWS.</td>
+</tr>
+<tr>
+<td><strong>Cognito</strong></td>
+<td>Autenticación y manejo de usuarios.</td>
+</tr>
+<tr>
+<td><strong>SNS</strong></td>
+<td>Notificaciones y publicación a varios suscriptores.</td>
+</tr>
+<tr>
+<td><strong>SQS</strong></td>
+<td>Colas de mensajería entre componentes.</td>
+</tr>
+<tr>
+<td><strong>EKS</strong></td>
+<td>Kubernetes administrado, para correr contenedores.</td>
+</tr>
+</tbody>
+</table>
+<p>También existen CodeBuild, Kinesis y otros servicios, pero el núcleo de lo que te van a preguntar suele estar en esa lista. La pregunta típica no es “¿cómo se configura CloudWatch?” sino “¿qué hace CloudWatch?” o “¿qué usarías para guardar las fotos de los documentos?”.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Saber los nombres no alcanza. Si en un diagrama no podés justificar por qué usarías DynamoDB y no RDS, o por qué usarías SQS y no SNS, el “sí” que dijiste en la entrevista se cae.</p>
+</blockquote>
+<h3 id="del-diagrama-generico-a-aws">Del diagrama genérico a AWS</h3>
+<p>En una entrevista técnica suele aparecer un ejercicio de arquitectura. Supongamos que tenés un frontend que se conecta a un <strong>API Gateway</strong> —el concepto genérico y el servicio de AWS se llaman igual— y detrás tenés tres microservicios: M1, M2 y M3. M1 necesita una base de datos ultra rápida y no relacional por su naturaleza; otro microservicio necesita una base SQL. Cuando se registra un usuario, un microservicio avisa por una cola de mensajería a otros. Además, M1 manda un mail en determinada situación, hay que centralizar la autenticación, hay que guardar imágenes de documentos para un KYC (<em>Know Your Customer</em>) y hay una funcionalidad específica de inteligencia artificial.</p>
+<p>Hasta ahí hablaste solo de componentes genéricos: eso podría implementarse en cualquier nube con cualquier tecnología. Lo que queda muy bien en la entrevista es recorrer componente por componente y decir qué usarías en AWS. Para el frontend y las APIs, API Gateway. Para autenticación, Cognito. Para la base NoSQL de M1, DynamoDB; para la SQL, RDS. Para la cola de mensajería, SQS si es punto a punto o SNS si es una notificación a varios; en el mundo <em>open source</em> podría ser Kafka o RabbitMQ, pero en AWS tenés esos servicios administrados. Para los mails, SES. Para las imágenes del KYC, S3. Para logs y métricas, CloudWatch. Si los microservicios corren en contenedores orquestados, EKS.</p>
+<p>Para la funcionalidad de inteligencia artificial, primero te fijás si hay algún modelo ya entrenado de AWS que resuelva esa cosita específica. Si no lo hay, una Lambda Function con Python puede ser suficiente, aunque el resto de la decisión esté en TypeScript. La clave es que no estás diciendo “sé usar cada servicio en profundidad”; estás mostrando que sabés qué servicio entra en cada lugar de la arquitectura. Ese es el nivel esperado: conocer para qué sirve cada pieza y cómo se conecta, no ser experto en todas.</p>
+<h2 id="mapear-la-arquitectura-a-aws-y-los-equivalentes-en-gcp-y-azure">Mapear la arquitectura a AWS y los equivalentes en GCP y Azure</h2>
+<p>Tenés un diagrama de arquitectura con cajas: microservicios, una cola, una base NoSQL, una base relacional, almacenamiento de archivos. La pregunta es cómo cada una de esas cajas se convierte en un servicio de AWS. El ejercicio consiste en recorrer la arquitectura componente por componente y asignarle un servicio a cada uno. Cuando terminás, todas las cajas tienen nombre y apellido. Ese es, ni más ni menos, el conocimiento que te piden cuando en una entrevista preguntan si sabés AWS.</p>
+<h3 id="recorrer-la-arquitectura-componente-por-componente">Recorrer la arquitectura componente por componente</h3>
+<p>Arrancá por las funciones chicas. Si necesitás una pequeña función en Python con inteligencia artificial y nada más, no armes un microservicio entero: eso va en una <strong>Lambda</strong>. En cambio, si tenés microservicios de verdad, cada uno puede vivir en una instancia de <strong>EC2</strong>, una instancia por microservicio. Para las notificaciones —el mail que mandás, una push al celular, cualquier tipo de aviso— usás <strong>SNS</strong>. Y para la cola de mensajería asincrónica que necesita tu arquitectura, <strong>SQS</strong> te la provee directamente AWS. La diferencia importa: SNS empuja notificaciones hacia afuera, SQS encola mensajes para que otro componente los procese a su ritmo.</p>
+<p>En la parte de persistencia, la decisión pasa por el tipo de dato. Si es NoSQL, <strong>DynamoDB</strong> es la opción que escala muy bien. Si es relacional, <strong>RDS</strong> es la base de datos SQL de AWS. Para guardar imágenes, PDFs y demás archivos, <strong>S3</strong> con sus famosos <em>buckets</em>. Y si querés que el acceso a cierta información sea más rápido, sumás <strong>CloudFront</strong> como CDN.</p>
+<p>Fijate lo que pasó: armaste la arquitectura primero sin ponerle ningún servicio y después cada componente quedó asociado a uno. Muchas veces, cuando te preguntan si sabés AWS, es simplemente esto: si sabés para qué sirve cada servicio y dónde usarlo. Es un conocimiento superficial el que necesitás. Nadie pretende que seas experto en AWS, porque para eso contratan un DevOps. Pero como <em>developer</em> —y sobre todo si sos <em>full stack</em> o <em>backend</em>—, cuando te preguntan si sabés AWS, generalmente apuntan a ver si entendés para qué sirve cada cosa. En la práctica, eso se traduce en preguntas teórico-técnicas y, a lo sumo, un diagrama de arquitectura donde menciones con qué servicios de la nube desplegarías la solución.</p>
+<p>El caso del <em>cron job</em> cierra el cuadro. Suponé que tenés una tarea que se ejecuta cada X tiempo: todos los martes a las 4 de la tarde, por ejemplo, mandar una notificación. Eso lo resolvés con <strong>CloudWatch</strong>, que dispara una Lambda que hace el trabajo. Así, con una sola arquitectura, explicás para qué sirve cada servicio de AWS.</p>
+<p>Falta un componente que no es de negocio pero atraviesa todo: <strong>IAM</strong>, el sistema de permisos y roles. Si sos el encargado de AWS —un DevOps—, a los <em>developers</em> les das permisos para llegar hasta cierto punto y no más. Después hay cosas más avanzadas, como las VPC, que exceden este nivel.</p>
+<h3 id="que-es-un-cdn-y-por-que-conviene-cloudfront">Qué es un CDN y por qué conviene CloudFront</h3>
+<p>Un <strong>CDN</strong> (Content Delivery Network) es tener cierta información replicada en servidores de todo el mundo para que se acceda más rápido desde cualquier lugar. Si querés bajar un archivo de un giga y estás en Japón, va a andar muy lento si el servidor está en Brasil y tiene que ir a buscarlo hasta allá. Con un CDN tenés una copia cerca de cada lugar. Además, te protege contra ataques de DoS y es más barato consumir CloudFront que consumir directamente el <em>bucket</em> de S3.</p>
+<h3 id="equivalentes-en-gcp-y-azure">Equivalentes en GCP y Azure</h3>
+<p>La buena noticia es que los otros <em>cloud providers</em> tienen equivalentes para casi todo, y son bastante <em>commodity</em>. No hay conceptos tremendamente diferentes entre Amazon, Google y Microsoft, porque se van copiando entre sí y sacan cosas inspiradas en la competencia. Esta tabla te sirve para mapear la explicación anterior si te toca una entrevista con otra nube:</p>
+<table>
+<thead>
+<tr>
+<th>Servicio AWS</th>
+<th>Equivalente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EC2</td>
+<td>Virtual Machines</td>
+</tr>
+<tr>
+<td>Lambda</td>
+<td>Azure Functions / Google Cloud Functions</td>
+</tr>
+<tr>
+<td>ECS</td>
+<td>Azure Container Service / Container Engine</td>
+</tr>
+<tr>
+<td>CloudFront</td>
+<td>Azure CDN / Cloud CDN</td>
+</tr>
+<tr>
+<td>RDS</td>
+<td>Azure SQL Database / Cloud SQL</td>
+</tr>
+<tr>
+<td>DynamoDB</td>
+<td>DocumentDB / Cloud Datastore</td>
+</tr>
+</tbody>
+</table>
+<p>Fijate que EKS no aparece en esa lista, pero es el Kubernetes automanejado por Amazon: una forma más fácil de desplegar un clúster de Kubernetes. Más allá de eso, no hay mucha más vuelta que darle.</p>
+<p>El caso típico de cambio de nube es el de los programadores .NET. Si programás en .NET, lo más probable es que uses Azure. Entonces tomás toda la explicación de los servicios de AWS y la mapeás a Azure, y listo: EC2 pasa a ser Virtual Machines, Lambda pasa a Azure Functions, y así con cada uno. Lo mismo si el equipo ya viene con GCP. El razonamiento es idéntico; cambian los nombres. Por eso conviene tener el mapa a mano y practicar el pasaje de una nube a otra.</p>
+<h2 id="por-que-no-les-doy-listas-de-preguntas-inmersion-total-y-que-no-estudiar">Por qué no les doy listas de preguntas: inmersión total y qué no estudiar</h2>
+<p>Si con dos o tres días podría armar una lista de preguntas para cada lenguaje, framework y stack, ¿por qué no lo hago? Porque en ese caso el proceso de investigar, resumir y escribir lo hice yo, y vos solo lo leés. Lo que únicamente se lee, en general se olvida o no se termina de entender. El conocimiento funciona como interconexiones neuronales: cuantas más rutas uses para llegar al mismo contenido, menos probable es que se te borre y más profundo es lo que entendés. Por la misma razón tampoco vas a encontrar un cuadrito con la explicación de cada servicio: es muy probable que no lo recuerdes.</p>
+<p>En el resumen quedan afuera cosas que yo igual me acuerdo porque las investigué y las resumí, y esas cosas extra aparecen cuando alguien pregunta algo por fuera del resumen. Si lo único que leíste fue el resumen, cualquier pregunta que se salga de ahí ya no la sabés contestar. Por eso el objetivo no es leer una lista: es hacer el camino.</p>
+<p>Y cada camino extra fija el conocimiento en otro lugar. Decir el tema en voz alta, grabar un video de YouTube enseñándolo, ir a una entrevista y responderlo con ida y vuelta, discutirlo en una curso: todo suma. Cuantos más lugares por donde entre, mejor queda y mucho mejor lo entendés.</p>
+<h3 id="inmersion-total">Inmersión total</h3>
+<p>Cuando alguien me pregunta qué recomiendo para aprender inglés, la respuesta es <strong>inmersión total</strong>: que entre inglés por todos lados. Jugar jueguitos en inglés, tener el sistema operativo en inglés, mirar series y películas en inglés con subtítulos en inglés y después sin subtítulos, ir a un bar de gente extranjera a hablar en inglés, viajar a países donde se habla inglés y, si se puede, vivir un tiempo ahí. Sumá escribir un diario en inglés, leer artículos, ir a clases y a un curso conversacional. Si hacés todo eso, en seis meses tu nivel aumenta increíblemente, porque por tu cabeza está hablando inglés por todas partes.</p>
+<p>La misma inmersión ocurre sin que la decidas cuando te mudás a un país donde hablan inglés. De golpe lo raro empieza a ser hablar en español: los carteles de la calle, los anuncios, la publicidad y lo que aparece en redes están en inglés; estudiás y trabajás en inglés, y tus compañeros no saben español. En seis meses tenés un nivel conversacional tranquilamente. La inmersión total sirve para cualquier tipo de conocimiento, y para la nube también.</p>
+<h3 id="que-no-estudiar">Qué no estudiar</h3>
+<p>Del otro lado está lo que no conviene estudiar a fondo porque es <em>overkill</em>. <strong>Kubernetes</strong> entra ahí: aprendé qué es un <strong>pod</strong> y los conceptos importantes, pero no vayas a fondo y ni loco levantes un clúster desde cero. ¿Qué puede pasar? Que en una entrevista de 100 te pregunten Kubernetes; puede ser. Ahora, ¿optimizás para esa entrevista o para las otras 99 donde te preguntan otra cosa? Optimizá para la mayoría. Y si tenés la mala suerte de caer en una donde buscaban un experto en Kubernetes como developer —algo muy raro, porque para experto buscan un DevOps—, mala suerte: seguí con las otras 99.</p>
+<p>Hay una diferencia clave entre usar Kubernetes y configurarlo. En un trabajo lo usé como usuario: modifiqué Secrets, hice <em>deployments</em>, reseté servicios, cambié <em>config maps</em>, cambié la escala de los pods. Hice cambiecitos, pero nunca configuré Kubernetes. Como developer se espera que lo conozcas como usuario; saberlo como DevOps es otra cosa. Una lambda function sí tenés que saber hacerla; armar tu propio clúster no es tan necesario.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No confundas conocer una herramienta como usuario con dominarla como especialista. Para la mayoría de los puestos de developer alcanza con el primer nivel.</p>
+</blockquote>
+<p><strong>Terraform</strong> es arquitectura como código y está buenísimo, pero es un mundo enorme: conocé la teoría y no mucho más. <strong>CDK</strong> es como un Terraform con programación, bastante más amigable y fácil; nunca va a ser un <em>must</em>, pero es un lindo <em>nice to have</em> que suma. El <strong>serverless framework</strong> te permite hacer lambda functions independientes del cloud provider: hoy las tenés en AWS y mañana las pasás a Azure sin drama. Aporta, sí, pero solo sirve para serverless y no es fundamental; no se pide tan seguido. En general, CDK, serverless y Kubernetes son <em>nice to have</em>: si no los tenés, no quedás afuera por eso como backend developer.</p>
+<h3 id="nginx-cdn-y-redes">Nginx, CDN y redes</h3>
+<p>¿Y qué otras cosas conviene conocer, aunque sea por arriba? De <strong>Nginx</strong> conviene saber, aunque sea, qué es: un servidor para alojar que puede servir backend y frontend, aunque se suele usar para frontend. Es <em>open source</em> y es más o menos como se desplegaban antiguamente los servidores de JavaScript. Igual, si tenés Vercel, Netlify o algo por el estilo, el frontend ya está alojado ahí.</p>
+<p>Un <strong>CDN</strong> como <strong>CloudFront</strong> resuelve otro problema. Supongamos que ciertas imágenes del frontend están guardadas en S3 por algún motivo. Si cada vez que hay que cargar una imagen el pedido va al backend, del backend al bucket de S3, se trae la foto y la manda, todo eso es súper ineficiente, lento, no se replica en todos lados del mundo y además es caro. Para esas cuestiones CloudFront es mucho más barato y mucho más rápido.</p>
+<p>Quedan cosas de redes como <strong>VPC</strong> o <strong>DNS</strong>, que tienen que ver con el enrutado, los dominios y las redes virtuales internas. Eso ya es bastante más avanzado y no es lo que conviene priorizar.</p>
+<h2 id="que-preguntan-de-aws-y-como-usar-lambda-dynamodb-y-las-colas">Qué preguntan de AWS y cómo usar Lambda, DynamoDB y las colas</h2>
+<p>En DevOps, y en general en todo lo que toca nube, se espera que sepas moverte con AWS. Si te preguntan si sabés AWS, la recomendación es decir que sí. Después las preguntas suelen tomar dos formas: preguntas teórico-técnicas sobre servicios concretos o un diagrama de arquitectura donde te piden que digas qué servicio usarías para cada componente. Muchas veces es todavía más simple: “¿Sabés AWS?” “Sí.” “Listo.” Y no hay mucho más. En mis últimos tres trabajos pasó eso: todo estaba deployado en AWS, me preguntaron si sabía AWS, me hicieron algunas preguntas de ese estilo y después nunca usé AWS en el día a día. Esa es la expectativa real en muchas entrevistas.</p>
+<h3 id="que-investigar-de-cada-servicio">Qué investigar de cada servicio</h3>
+<p>Conviene hacer una investigación mínima de cada servicio que podés llegar a nombrar. DynamoDB es un <strong>Key Value Store</strong>, así que tenés que poder explicar eso y no confundirlo con una base SQL. Cognito se usa para autenticación. De SNS conviene saber qué tipo de notificaciones se pueden mandar. SQS tiene algo particular: la <strong>cola de mensajes muertos</strong>, la DLQ, que no está en todas las implementaciones de colas de mensajería. También está bueno saber que existe Kubernetes automanejado. Son temas que aparecen como preguntas teóricas y que, si los tenés claros, te alcanzan para responder sin improvisar.</p>
+<h3 id="lambda-cuando-conviene-y-cual-es-su-costo">Lambda: cuándo conviene y cuál es su costo</h3>
+<p>Lambda se cobra por procesamiento, no por tener un servidor encendido todo el día. Eso tiene dos caras: si la usás mucho, el costo puede volverla más cara que otras opciones; si la usás poco, en cambio, no tiene sentido mantener una infraestructura activa para algo que se ejecuta cada tanto. Lo importante es tener claro cuándo usar cada cosa, porque Lambda también tiene desventajas.</p>
+<p>La principal es el <strong>cold start</strong>, el arranque en frío. Si en la última media hora alguien usó esa función, sigue viva y responde rápido. Pero si pasó bastante tiempo sin pedidos, el servidor da de baja la función para no seguir consumiendo recursos y el primer pedido tarda más, porque tiene que volver a cargarla. Ese detalle aparece seguido en preguntas técnicas.</p>
+<p>Un caso típico para Lambda es una función escrita en un lenguaje distinto al del resto del backend. Suponé que todos tus microservicios están en TypeScript porque definiste que eso era lo mejor, pero tenés una necesidad puntual que solo se resuelve con Python, por ejemplo extraer datos de la imagen de un documento. Aunque AWS tenga un modelo entrenado para eso, imaginate que no lo tenés y necesitás una función chica de Python. Esa función es una excelente candidata para ir en una Lambda: te ahorrás crear un microservicio, montar el framework de backend de Python y toda la estructura alrededor. Además, Lambda escala automáticamente, puede manejar cualquier tipo de escalabilidad de pedidos y evitás que se te colapse un servidor con otra arquitectura. Si la función se usa poco, pagás solo por esas ejecuciones.</p>
+<h3 id="dynamodb-y-los-picos-de-demanda">DynamoDB y los picos de demanda</h3>
+<p>DynamoDB también es muy bueno para el autoescalado. Una base SQL, cuando recibe muchos pedidos al mismo tiempo, suele colapsar: se traba, se rompe o empieza a andar muy lenta. DynamoDB, si recibe muchos pedidos, autoescala y puede resolverlos.</p>
+<p>Pensá en un e-commerce en Navidad. Vas a tener un pico de compras, demandas y transacciones que no tenés el resto del año. Quizás el procesamiento de cada compra te convenga almacenarlo en DynamoDB y manejarlo con una Lambda, para que al menos las cosas básicas se puedan atender durante el pico. Mucha gente, cuando dimensiona la nube, toma el promedio de consumo. El problema es que con el promedio te perdés justamente todo el pico: cuando no podés atender todos los pedidos, la página no funciona como debería y perdés ventas. Además, el resto del tiempo pagás procesamiento que no usás, porque tenés una infraestructura por encima de lo que necesitás. Peor todavía es agarrar el máximo y tener siempre procesando el máximo: por un pico de Navidad, consumís muchísimo más todo el año. Con DynamoDB y Lambda pagás por el procesamiento y te adaptás fácilmente a los picos: escalás cuando hace falta y después bajás.</p>
+<h3 id="colas-y-el-resto-de-la-arquitectura">Colas y el resto de la arquitectura</h3>
+<p>SQS tiene la DLQ, esa cola de mensajes muertos que conviene nombrar si te preguntan por colas. Cuando te toca decidir cuándo usarías una cola, eso no cambia por estar en AWS: es una decisión de arquitectura que aplica a cualquier servicio. El resto de las cosas habituales es más directo. RDS es una base de datos SQL y no tiene ninguna magia. Con eso cubrís lo que suelen preguntar de los servicios más comunes.</p>
+<h2 id="como-alojar-el-frontend-monitores-y-acoplamiento-al-cloud">Cómo alojar el frontend, monitores y acoplamiento al cloud</h2>
+<p>La arquitectura quedó dibujada de punta a punta salvo por una casilla: dónde vive el frontend. La respuesta no es única, y depende de una pregunta previa: ¿el frontend se renderiza del lado del servidor o son archivos estáticos que el navegador se encarga de ejecutar? Según cuál sea el caso, el abanico de servicios cambia bastante.</p>
+<h3 id="server-side-rendering-vercel-gana-por-contexto">Server-side rendering: Vercel gana por contexto</h3>
+<p>Si el frontend hace <strong>server-side rendering</strong>, lo más habitual por amplia diferencia es Next.js, y con Next.js aparece un contexto donde usar <strong>Vercel</strong> es casi inevitable: son los creadores del framework y te dejan todo resuelto. Es el mismo razonamiento que .NET con Azure. Podés usar otro motor de base de datos que no sea SQL Server, podés alojar en otro cloud que no sea Azure y podés usar otro ORM que no sea Entity Framework, sí, pero si usás toda la suite te facilita la vida muchísimo. En teoría podés desplegar Next.js en otro lado; en la práctica no te conviene. Con Vercel directamente pulleás el repositorio y el <em>deployment</em> ya está hecho: te abstraés de toda la complejidad.</p>
+<h3 id="frontend-estatico-muchas-formas-de-servir-lo-mismo">Frontend estático: muchas formas de servir lo mismo</h3>
+<p>Para servir una página estática hay varias alternativas, y conviene conocerlas todas porque en una entrevista la respuesta &quot;depende&quot; con dos o tres opciones detrás vale más que un solo nombre. Las más directas son los servicios que te lo deployan facilísimo: <strong>Netlify</strong>, <strong>Amplify</strong>, <strong>Vercel</strong> y similares. Después tenés el camino más clásico: guardar el sitio en un bucket de <strong>S3</strong> y distribuirlo con <strong>CloudFront</strong>.</p>
+<p>También podés servir un JS desde un servidor común y corriente, subiéndolo con FileZilla, que es como se hacía <em>old school</em>: apuntás a la URL y el servidor te devuelve el HTML y el JS que renderiza todo. <strong>Nginx</strong> es otra opción muy vista: se instala sobre <strong>EC2</strong> y sirve la web como servidor web. Y <strong>Elastic Beanstalk</strong> también resuelve el despliegue, con Nginx por detrás. En resumen: hay muchas formas de servir el front. En mi experiencia, en los últimos trabajos siempre se hacía con Nginx; si hay server-side rendering, en cambio, casi seguro es Vercel.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El nombre es EC2, no &quot;S2&quot;. No es una S, es EC2, y confundirlos en una entrevista o en una búsqueda te manda a cualquier lado.</p>
+</blockquote>
+<h3 id="monitores-y-alertas-de-presupuesto">Monitores y alertas de presupuesto</h3>
+<p>Los cloud providers tienen <strong>monitores</strong> que chequean el uso y disparan alertas. Sirven para dos cosas. La primera es operativa: detectar que un servicio está caído o que está recibiendo demasiados requests, que puede ser un ataque de DOS o simplemente mucho tráfico real. La segunda es económica, y en AWS es casi obligatoria: ponés la tarjeta y AWS te cobra, así que una alerta de presupuesto es lo mínimo que podés configurar. Ponés 5 dólares de límite para EC2 y cuando llegás a ese monto te llega un mail, un SMS o una notificación push al celular. Claro que el servicio sigue corriendo y te sigue cobrando: la alerta te avisa, no te frena. Además, casi todos los providers traen protección contra ataques <strong>DDoS</strong> y la seguridad ya cubierta, lo cual está muy bien.</p>
+<h3 id="el-costo-de-acoplarse-al-proveedor">El costo de acoplarse al proveedor</h3>
+<p>AWS te permite usar Postgres, SQL Server, MySQL, MariaDB o Redis si querés; nadie te lo impide. Pero te pone un marco de situación donde lo que más te conviene es su servicio propio: es lo más barato, lo más rápido, lo más optimizado. Ahí está el problema. Si armás toda la infraestructura con <strong>DynamoDB</strong>, <strong>Cognito</strong>, <strong>Lambda</strong> y las cosas específicas de Amazon, después llevar el proyecto a Azure es casi rehacerlo, porque quedó acoplado al <em>cloud provider</em>.</p>
+<p>Y es a propósito: AWS sabe que es el ganador indiscutible en cloud y que, si te ofrece un contexto donde la mejor opción son ellos, vas a terminar usando sus servicios únicos, esos que no tienen equivalente directo en otro lado. En los servicios que ofrece hay una suerte de obligación pseudo implícita a usar lo propio. Tenerlo presente a la hora de elegir no es un detalle posterior: es parte del diseño de la arquitectura, y es exactamente el tipo de trade-off que te van a pedir que justifiques.</p>
+<h2 id="eks-ec2-y-iaas-paas-y-saas">EKS, EC2 y IaaS, PaaS y SaaS</h2>
+<p>Con cualquier cloud podés hacer cualquier cosa, y esa es la primera idea que conviene desarmar. ¿Querés Postgres en Amazon y te dicen que Amazon tiene RDS? Sí, también tiene Postgres, solo que lo habitual es no usarlo, pero si querés, podés. Lo mismo con NGINX y con todo lo demás. Lo que hace cada proveedor es ponerte un marco de situación donde lo que te conviene es usar su producto propio, de modo que quedes acoplado y después no te puedas ir. Generalmente con todos podés hacer todo, pero te van a empujar hacia lo nativo del cloud.</p>
+<p>La segunda cosa para tener en cuenta: es raro que alguien pase de un <em>cloud provider</em> a otro, y AWS es uno de los más caros. El acoplamiento no es gratis en ninguna dirección: pagás por comodidad y, si te vas, pagás por salir.</p>
+<p>En mi último trabajo se trabajaba con buenas prácticas extremas: todo el <em>codebase</em> estaba completamente desacoplado de cualquier cloud, literalmente con Clean Architecture. Todo con Docker, Kubernetes, Node.js y Nest, y nada específico de AWS: Mongo, Postgres, Kafka. Si cambiábamos el proveedor de cualquier cosa, era fácil de cambiar; incluso pasar de AWS a Azure no requería tantos cambios. El costo de esa elección es real: eso hace que las cosas sean mucho más caras cuando usás AWS.</p>
+<p>Fue una decisión completamente consciente. Si querés avanzar lo más barato y rápido posible, lo hacés todo acoplado a AWS; si lo querés hacer de la mejor forma —en mi opinión—, lo hacés de la otra manera, pero te va a llevar más tiempo, probablemente tengas más problemas y probablemente te salga más caro. Y quizás nunca cambies de AWS, con lo cual fue un esfuerzo en vano. No hay respuesta única: hay trade-offs, y conviene elegirlos a sabiendas.</p>
+<h3 id="eks-y-ec2">EKS y EC2</h3>
+<p>Arranquemos desarmando una confusión habitual: <strong>EC2</strong> y <strong>EKS</strong> no hacen el mismo trabajo. EC2 te da una computadora virtual, un servidorcito al que le asignás la memoria, el CPU y el disco que quieras que tenga. Es como si tuvieras tu compu corriendo una instancia de Node, de Java, de .NET o de Python. A partir de ahí, todo lo demás lo resolvés vos.</p>
+<p><strong>EKS</strong>, en cambio, es un clúster de Kubernetes automanejado: un Kubernetes facilito. La diferencia es de nivel de abstracción, no de potencia. EC2 es el fierro; EKS es una pieza de orquestación que ya está configurada, montada y deployada, y de la que te apalancás para hacer tu trabajo. Por eso con EC2 tenés que elegir el lenguaje, configurar todo el framework de backend y conectarlo con la base de datos, mientras que con EKS arrancás un escalón más arriba en la cadena.</p>
+<h3 id="iaas-paas-y-saas">IaaS, PaaS y SaaS</h3>
+<p>En la nube hay tres niveles, y entenderlos resuelve buena parte de las decisiones de arquitectura. <strong>IaaS</strong> (<em>Infrastructure as a Service</em>) es pedir el fierro: dame la computadorita, dame la memoria, dame el CPU, dame el disco, que yo me encargo de todo el resto. EC2 es exactamente eso. Ahí configurás la red, configurás las computadoras, elegís el lenguaje de programación, armás el framework de backend y conectás la base de datos, que además tenés que resolver por separado. Es todo bien a mano, bien artesanal. Mucho más trabajo, a veces menor costo, y más configurable (<em>customizable</em>).</p>
+<p><strong>PaaS</strong> (<em>Platform as a Service</em>) es pedir una plataforma que te solucione cosas. Ya no pedís solo lo que comúnmente llamamos fierro, redes o computadoras —cosas bien físicas—, sino algo que se apalanca en todo ese trabajo anterior. EKS es PaaS: tenés un Kubernetes ya configurado y deployado. La regla general: mientras más básico es lo que pedís, más barato sale y más trabajo te lleva.</p>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Qué pedís</th>
+<th>Trabajo</th>
+<th>Costo de cloud</th>
+<th>Control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IaaS</td>
+<td>el fierro (CPU, memoria, disco, red)</td>
+<td>alto</td>
+<td>bajo</td>
+<td>total</td>
+</tr>
+<tr>
+<td>PaaS</td>
+<td>una plataforma ya montada</td>
+<td>medio</td>
+<td>mayor</td>
+<td>sobre tu código, no sobre la infra</td>
+</tr>
+<tr>
+<td>SaaS</td>
+<td>el software terminado</td>
+<td>mínimo</td>
+<td>—</td>
+<td>casi nulo</td>
+</tr>
+</tbody>
+</table>
+<p>El ejemplo más claro de PaaS es <strong>Heroku</strong>: le decís &quot;quiero un backend con Python&quot;, hacés un archivito que se llama <strong>Procfile</strong> y ya está todo deployado. Es súper fácil, lleva muy poco trabajo. He hecho <em>deployments</em> en Heroku que me llevaron media hora, con Python o con Node.js. Con AWS eso ni loco lleva media hora: con un EC2 hay que armar los permisos y roles de IAM, configurar el framework, resolver todo el tema de la red y conectarlo. Mil cosas.</p>
+<p>La competencia de Heroku dentro de AWS es <strong>Amplify</strong>; también está <strong>Beanstalk</strong>, y la diferencia fina entre los dos ya es muy específica de Amazon y no se pregunta tanto. Con lo que hay que quedarse es que las dos son herramientas para que deployar se parezca cada vez más a &quot;mandé un <em>commit</em>, uní la rama a la principal, hice el <em>merge</em> y listo&quot;. No sabés qué memoria, qué CPU ni qué disco hay detrás: pusiste el código y ya está todo deployado. Eso es PaaS: abstrajiste el hardware <em>per se</em>. Y después está <strong>SaaS</strong> (<em>Software as a Service</em>), un escalón más arriba: ya no administrás nada, consumís el software terminado.</p>
+<blockquote>
+<p><strong>Ojo.</strong> La cuenta que importa no es la de la factura de cloud. Hoy en día lo más caro en tecnología son los empleados: si algo te ahorra trabajo, te ahorra mucho más dinero del que te ahorra en infraestructura. Por eso la tendencia es a PaaS y no a IaaS, aunque la factura de IaaS se vea más baja.</p>
+</blockquote>
+<h2 id="abstracciones-heroku-eks-vs-ec2-y-dynamodb">Abstracciones, Heroku, EKS vs EC2 y DynamoDB</h2>
+<p>Cuando elegís cuánto abstraerte, la pregunta de fondo es cuánto control necesitás y cuánta escala vas a manejar. No es lo mismo salir del paso con una página que sostener un producto que crece todos los meses. Los ejemplos concretos ayudan a ver dónde cae cada opción.</p>
+<h3 id="saas-la-pagina-web-sin-tocar-infraestructura">SaaS: la página web sin tocar infraestructura</h3>
+<p>Si querés una página web o un e-commerce y no querés saber nada de servidores, lenguajes ni deployment, usás <strong>SaaS</strong>. WordPress, Wix, Shopify y Tienda Nube son los casos típicos. Te metés en la página, hacés unos clics y con una interfaz gráfica creás tu sitio sin escribir código. En e-commerce, Shopify o Tienda Nube te dan todo el servicio: no programás el carrito, ni los pagos, ni el catálogo. No tenés idea en qué lenguaje está hecho, con qué deployment, en qué servidor ni en qué hardware corre. Esa es la definición práctica de SaaS: el proveedor se encarga de todo y vos consumís el producto terminado.</p>
+<h3 id="iaas-paas-y-saas-que-conviene-segun-la-escala">IaaS, PaaS y SaaS: qué conviene según la escala</h3>
+<p>La tendencia general depende del tamaño. En escala chica, si querés hacer un e-commerce para salir del paso, conviene SaaS. Si querés hacer un producto chiquito o mediano, conviene <strong>PaaS</strong>. En escala gigante, conviene <strong>IaaS</strong>. La excepción son las empresas enormes: un amigo trabajaba en Delivery Hero, la casa matriz dueña de Pedidos Ya, donde cada optimización de hardware son miles de millones de dólares que ahorran. Ahí les sale más barato comprar ingenieros caros y ahorrar en hardware, porque en escalabilidad gigantesca eso es lo que más conviene. En escalabilidad tranquila, chica o mediana, en cambio, pagar ese equipo de ingeniería no se justifica.</p>
+<h3 id="heroku-arrancar-rapido-y-la-factura-que-llega-despues">Heroku: arrancar rápido y la factura que llega después</h3>
+<p><strong>Heroku</strong> es el ejemplo clásico de PaaS. Muchas empresas arrancan ahí porque no contratan a nadie de DevOps y se ahorran ese sueldo todos los meses. Un amigo trabajaba en Big Box, que estaba hecho con Heroku. Durante mucho tiempo estuvieron bárbaros: no tenían DevOps y la aplicación funcionaba. Hasta que la empezó a usar muchísima gente y tener Heroku se volvió carísimo. De hecho, Heroku por detrás usa AWS; estaban analizando pasarse a AWS y usar algo más de formato IaaS. Ese pasaje te requiere muchos más conocimientos y más trabajo, pero te da más configurabilidad. Es la regla de siempre: cuanto más fácil y menos trabajo te lleva, menos configurable es. El ejemplo típico es WordPress: alguien pide &quot;¿no se podrá poner un botoncito que al hacer clic muestre un cartel, avise y mande un mail?&quot;, y la respuesta es no. Si querés algo tan personalizado, tenés que hacer tu propia página o tu propio e-commerce, y seguramente ir a IaaS. Y si necesitás algo altamente desacoplado de cualquier cloud provider, ya es un requerimiento demasiado específico: vas a tener que usar EC2 con tu propio framework y lenguaje, y configurar cada cosa desde cero.</p>
+<h3 id="eks-vs-ec2-cluster-de-kubernetes-contra-servidor-unico">EKS vs EC2: clúster de Kubernetes contra servidor único</h3>
+<p><strong>EKS</strong> y <strong>EC2</strong> son dos formas de deployment. Con EKS tenés literalmente un clúster de <strong>Kubernetes</strong>. Hay un programa que se suele usar, <strong>Lens</strong>, que te permite meterte en el clúster y ver todas las instancias, los servicios levantados, cuántos <strong>pods</strong> tiene cada uno, si están andando bien, si hay que reiniciarlos y cómo viene la demanda. En EKS manejás múltiples servicios dockerizados: podés tener toda la infraestructura, incluso el backend y el frontend completos. EC2, en cambio, es un servidorcito único. En EC2 podés tener un servicio, por ejemplo un backend de Java o un Elastic, pero uno solo. Podés tener muchos EC2 o podés tener todo en EKS; son distintas formas de abordarlo y en todo hay pros y contras. Un dato: en mi empresa pasaron todo de EKS a EC2 porque EKS estaba siendo muy lento. También es de lo más caro. Puede haber estado mal configurado, pero el cambio se hizo.</p>
+<h3 id="dynamodb-autoescalado-y-el-mito-de-que-es-lento">DynamoDB: autoescalado y el mito de que es lento</h3>
+<p>Amazon ofrece un servicio de curso: tenés una reunión semanal grupal con una persona empleada de AWS que te enseña cómo hacer. Le contás tu infraestructura y los problemas que tenés, y el tipo te da la recomendación ideal para optimizar el servicio. En una de esas reuniones nos dijeron: &quot;Si tu base de datos está colapsada, utilizá <strong>DynamoDB</strong>, que autoescala y anda bárbaro&quot;. El <strong>autoescalado</strong> significa que la base ajusta su capacidad según la demanda. Después vi las dos caras. En mi primer trabajo para el exterior se pasaron de DynamoDB a Mongo porque decían que Dynamo era súper lento. Pero un amigo que trabaja en Delivery Hero usa miles de millones de millones de registros y hace absolutamente todo con DynamoDB; le anda bárbaro y súper rápido. En la empresa donde yo trabajaba, el producto ni siquiera estaba lanzado al mercado y ya andaba lento. Para mí estaba mal configurado: si Pedidos Ya le anda rapidísimo con DynamoDB, no me creo que una base que casi no se usa ande lenta.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si DynamoDB te anda lento, lo más probable es que esté mal configurado. Revisá la configuración antes de culpar a la base.</p>
+</blockquote>
+<h2 id="amplify-escalabilidad-y-consultas-finales">Amplify, escalabilidad y consultas finales</h2>
+<h3 id="hostear-el-next-amplify-o-heroku">Hostear el Next: Amplify o Heroku</h3>
+<p>Tenés el Next armado, con su front y sus llamadas al back, y llega la pregunta de siempre: ¿dónde lo deployás? Dentro de AWS, la opción managed para hostear el frontend es <strong>Amplify</strong>: le conectás el repo y la plataforma se encarga del build y del deploy sin que tengas que armar la infraestructura a mano. Si querés que todo viva en la misma nube, es la respuesta de manual.</p>
+<p>Para un MVP, igual, no hace falta ir tan lejos. La movida es tirarle el repo a un <strong>PaaS</strong> y que la plataforma sepa qué hacer con él: detecta que es un Next, corre el build y lo publica. Eso es exactamente lo que hace <strong>Heroku</strong>, y por eso es el favorito para prototipos. La razón no es la performance, es el costo: un MVP lo usa una sola persona —el entrevistador que va a probar tu solución— y con ese nivel de uso Heroku sale baratísimo. De ahí que se lo use para todos los MVP, incluidos los deploys del <strong>Stay Home Challenge</strong>, donde lo único que importa es que la solución esté online y se pueda ver.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Heroku te sirve para el MVP y para la demo, no para diseñar producción. Si el objetivo es que aguante tráfico real, la conversación es otra; no mezcles &quot;que se vea en la entrevista&quot; con &quot;que escale&quot;.</p>
+</blockquote>
+<h3 id="escalabilidad-que-mirar-cuando-la-app-anda-lenta">Escalabilidad: qué mirar cuando la app anda lenta</h3>
+<p>Cuando en una entrevista te preguntan por <strong>escalabilidad</strong>, o cuando una app tuya arranca a andar lenta, la pregunta de fondo es una sola: dónde está el cuello de botella. No hay una respuesta única, porque la lentitud puede venir de tres lugares distintos, y la forma de encararlo es recorrer las tres capas y descartar.</p>
+<p>Empezá por donde tenés más cancha si venís de SQL: la base de datos. El primer reflejo es mirar si están llegando las transacciones y qué tan bien responden. Vas a los logs de la base y buscás dos cosas: si hay algún cuello de botella y si hay algún índice mal hecho. Esto último es clave porque el entrevistador lo va a picar: le decís &quot;revisaría la indexación&quot; y te responde &quot;¿algún índice?&quot;. Si ahí no sabés qué contestar, se te cae la respuesta. La misma lógica de recorrer y descartar se aplica a las otras dos capas:</p>
+<ul>
+<li><strong>Frontend.</strong> Del front pueden fallar varias cosas, y tiene su propia escalabilidad, distinta a la del back.</li>
+<li><strong>Backend.</strong> Lo típico es escalar CPU, memoria o red. Si el problema es de cómputo o de tráfico, va por acá.</li>
+<li><strong>Base de datos.</strong> Ya es tema de base: qué se puede escalar y cómo diagnosticarlo.</li>
+</ul>
+<p>El conjunto es siempre el mismo: entender qué falla en cada parte y escalar lo que corresponda. Las escalabilidades más técnicas están del lado del back; la <strong>escalabilidad de código</strong>, en cambio, va por otro lado: trabajar en equipo sobre un repo, no la performance de la app.</p>
+<p>Un caso que sirve de cierre: alguien vuelve de una entrevista técnica donde le fue bien, pero en otra le fue mal. No fue falta de conocimiento. Estaba de vacaciones, no se preparó y el reclutador no le avisó que iba a haber un ejercicio práctico. Llegó con la cabeza en los conceptos y se topó con un ejercicio que no pudo resolver; lo único que atinó a decir fue que venía con conocimientos, no con eso. La lección es doble: preguntá siempre qué incluye la instancia —si hay ejercicio, si es en vivo, con qué herramienta— y no des por sentado que alcanza con saber teoría. El reclutador no siempre te avisa, y ahí se pierde la oportunidad.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>No hace falta haber usado AWS: alcanza con saber para qué sirve cada servicio y dónde ubicarlo en una arquitectura.</li>
+<li>Los servicios habituales que conviene poder explicar son API Gateway, Lambda, S3, DynamoDB, RDS, CloudWatch, Cognito, SNS, SQS y EKS; CloudFront aparece como CDN e IAM para permisos.</li>
+<li>En una entrevista o diagrama, recorré componente por componente y asigná el servicio AWS que resolvería cada problema.</li>
+<li>Lambda conviene para funciones acotadas, pago por uso y autoescalado; tené en cuenta el cold start y no usarla para todo.</li>
+<li>DynamoDB autoescala para picos; RDS es la base SQL; SQS es cola asincrónica y SNS sirve para notificaciones.</li>
+<li>Kubernetes, Terraform y serverless framework son nice to have: aprendé la teoría y priorizá los servicios base.</li>
+<li>Distinguí IaaS, PaaS y SaaS: más control implica más trabajo; más abstracción implica menos control y menos personalización.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Cuáles son los servicios de AWS que el docente menciona como los más habituales?</li>
+<li>¿Qué nivel de conocimiento de AWS se espera de un developer en una entrevista?</li>
+<li>¿Qué servicio usarías para autenticación, para enviar notificaciones y para una cola asincrónica?</li>
+<li>¿Qué diferencia hay entre DynamoDB y RDS según la clase?</li>
+<li>¿Para qué sirve CloudFront y por qué puede convenir más que acceder directo a S3?</li>
+<li>¿Qué es el cold start o cooldown de una Lambda?</li>
+<li>¿En qué casos conviene usar una Lambda?</li>
+<li>¿Qué diferencia hay entre EC2 y EKS?</li>
+<li>¿Qué son IaaS, PaaS y SaaS? Mencioná un ejemplo de cada uno según la clase.</li>
+<li>¿Por qué el docente recomienda investigar y resumir cada servicio en vez de entregar una lista de preguntas?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="20-20-cqrs-arquitectura-etl.html"><small>← clase 20</small>CQRS, ETL y buenas prácticas: arquitecturas orientadas a datos</a>
+      
+      
+        <a href="22-22-patron-circuit-breaker.html"><small>clase 22 →</small>Circuit breaker: estados, demo y código en Nest</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

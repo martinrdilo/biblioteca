@@ -1,0 +1,536 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>De vibe coding a Spec-Driven Development con OpenCode, skills y subagentes · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>14 · Módulo AI</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 07 de 09</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>14 · Módulo AI</b>
+      clase 07 de 09
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#vibe-coding-con-opencode-create-a-dev-portfolio-plain-html-css-and-js" data-toc-target="vibe-coding-con-opencode-create-a-dev-portfolio-plain-html-css-and-js">
+          Vibe coding con OpenCode: create a dev portfolio plain HTML CSS and JS
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-harness" data-toc-target="el-harness">
+          El harness
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#esto-no-es-escalable-instalar-ui-ux-pro-max-y-crear-el-design-system" data-toc-target="esto-no-es-escalable-instalar-ui-ux-pro-max-y-crear-el-design-system">
+          Esto no es escalable: instalar UI UX Pro Max y crear el design system
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#instalar-ui-ux-pro-max-desde-skills-sh" data-toc-target="instalar-ui-ux-pro-max-desde-skills-sh">
+          Instalar UI UX Pro Max desde skills.sh
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#probar-el-skill-y-generar-el-design-md" data-toc-target="probar-el-skill-y-generar-el-design-md">
+          Probar el skill y generar el design.md
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#en-espanol-o-en-ingles" data-toc-target="en-espanol-o-en-ingles">
+          En español o en inglés
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#modo-plan-preguntas-stack-y-decisiones-del-proyecto" data-toc-target="modo-plan-preguntas-stack-y-decisiones-del-proyecto">
+          Modo plan: preguntas, stack y decisiones del proyecto
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#arrancar-el-plan-sobre-el-design-system-ya-resuelto" data-toc-target="arrancar-el-plan-sobre-el-design-system-ya-resuelto">
+          Arrancar el plan sobre el design system ya resuelto
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#las-preguntas-y-las-decisiones" data-toc-target="las-preguntas-y-las-decisiones">
+          Las preguntas y las decisiones
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cuando-usar-opencode-y-que-modelo-elegir" data-toc-target="cuando-usar-opencode-y-que-modelo-elegir">
+          Cuándo usar OpenCode y qué modelo elegir
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#spec-driven-development-prd-plan-md-y-ralph-loop" data-toc-target="spec-driven-development-prd-plan-md-y-ralph-loop">
+          Spec-Driven Development: PRD, plan.md y Ralph Loop
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#arneses-y-terminal-bench" data-toc-target="arneses-y-terminal-bench">
+          Arneses y Terminal Bench
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#del-prd-al-plan-md" data-toc-target="del-prd-al-plan-md">
+          Del PRD al plan.md
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#ralph-loop-contexto-nuevo-en-cada-fase" data-toc-target="ralph-loop-contexto-nuevo-en-cada-fase">
+          Ralph Loop: contexto nuevo en cada fase
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#gentle-ai-subagentes-orquestador-y-frameworks-de-sdd" data-toc-target="gentle-ai-subagentes-orquestador-y-frameworks-de-sdd">
+          Gentle AI: subagentes, orquestador y frameworks de SDD
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-es-y-como-se-instala" data-toc-target="que-es-y-como-se-instala">
+          Qué es y cómo se instala
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-orquestador-y-los-subagentes" data-toc-target="el-orquestador-y-los-subagentes">
+          El orquestador y los subagentes
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#las-alternativas-speckit-openspec-superpowers-y-gsd" data-toc-target="las-alternativas-speckit-openspec-superpowers-y-gsd">
+          Las alternativas: SpecKit, OpenSpec, Superpowers y GSD
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#sdd-init-cuando-el-proyecto-ya-existe" data-toc-target="sdd-init-cuando-el-proyecto-ya-existe">
+          SDD Init: cuando el proyecto ya existe
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#modelos-minimax-qwen-glm-y-openrouter" data-toc-target="modelos-minimax-qwen-glm-y-openrouter">
+          Modelos: Minimax, Qwen, GLM y OpenRouter
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#verificar-el-resultado" data-toc-target="verificar-el-resultado">
+          Verificar el resultado
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#lo-que-no-es-sdd" data-toc-target="lo-que-no-es-sdd">
+          Lo que no es SDD
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#un-detalle-de-instalacion-que-conviene-saber" data-toc-target="un-detalle-de-instalacion-que-conviene-saber">
+          Un detalle de instalación que conviene saber
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#verificacion-modelos-chinos-y-el-portfolio-final" data-toc-target="verificacion-modelos-chinos-y-el-portfolio-final">
+          Verificación, modelos chinos y el portfolio final
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-orden-del-flujo-y-el-design-system" data-toc-target="el-orden-del-flujo-y-el-design-system">
+          El orden del flujo y el design system
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#playwright-y-los-problemas-de-astro" data-toc-target="playwright-y-los-problemas-de-astro">
+          Playwright y los problemas de Astro
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-modelo-para-que-tarea" data-toc-target="que-modelo-para-que-tarea">
+          Qué modelo para qué tarea
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#ide-o-cli" data-toc-target="ide-o-cli">
+          IDE o CLI
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-resultado" data-toc-target="el-resultado">
+          El resultado
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 14 · Módulo AI · 31 min de lectura</p>
+      <h1>De vibe coding a Spec-Driven Development con OpenCode, skills y subagentes</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Entender la diferencia entre vibe coding y Spec-Driven Development.
+Cómo usar OpenCode como harness, instalar skills y crear un design system.
+Cómo pasar por modo plan, PRD, plan.md y ejecución por fases con contexto limpio.
+Qué aportan Gentle AI, los subagentes y los frameworks de SDD.
+Cómo verificar el resultado, elegir modelos y comparar el portfolio final con el primero.</p>
+<hr />
+<h2 id="vibe-coding-con-opencode-create-a-dev-portfolio-plain-html-css-and-js">Vibe coding con OpenCode: create a dev portfolio plain HTML CSS and JS</h2>
+<p>La pregunta que abre esta práctica es hasta qué punto un agente puede construir una aplicación sin que le expliques nada. La respuesta corta es que puede, y bastante bien; la respuesta larga es lo que vas descubriendo a medida que el proyecto crece. Empezamos por el nivel más bajo de la escalera de las tres formas de construir software en esta nueva era: el <strong>vibe coding</strong>, pedirle lo que querés y ver qué sale.</p>
+<p>El agente es <strong>OpenCode</strong>, un agente de inteligencia artificial para escribir código, de la misma familia que Claude Code o Cursor. Lo buscás en Google, entrás a la página, copiás el comando de instalación que corresponde a tu sistema operativo y lo pegás en la consola. Si ya lo tenías instalado de antes, actualizalo: las versiones viejas se quedan atrás rápido. OpenCode tiene tokens gratuitos, así que podés hacer toda la práctica sin gastar un peso, y si se te acaban siempre podés enchufar otro proveedor. Adentro expone apenas cuatro herramientas: leer, escribir, editar y usar el bash. Acordate de ese número, porque es la clave de todo lo que viene después.</p>
+<p>La práctica es simple: creás un directorio vacío —por ejemplo <code>open-portfolio</code>—, entrás y ejecutás OpenCode ahí dentro. Con <code>/models</code> ves los modelos disponibles; para arrancar elegís uno gratuito, como Qwen 3.6 free o MiniMax M2.5 free. Después escribís un único prompt:</p>
+<p><code>create a dev portfolio plain HTML CSS and JS</code></p>
+<p>Y esperás. Eso es todo. No le diste secciones, ni paleta de colores, ni estructura de archivos, ni stack: le pediste un portfolio y nada más. Mientras corre, mirá lo que pasa. La IA decide por sí sola cuáles van a ser las secciones, en qué orden van y cómo se llama cada archivo. Empieza a tirar líneas de código sin que vos sepas bien cuáles eran las especificaciones y sin que nada de eso quede guardado para la posteridad. Así es como hoy mucha gente que no viene de ingeniería de software arranca un e-commerce o una app: <code>create bla bla bla</code> y a ver qué sale. El resultado suele ser correcto, funciona, y aun así te deja una sensación incómoda. Está OK, sí, pero está vibe-codeado. Volvemos sobre eso en un rato.</p>
+<h3 id="el-harness">El harness</h3>
+<p>¿Dónde se ubica OpenCode respecto de Cursor o de Lovable? Más arriba en potencia y más abajo en comodidad. La diferencia no pasa por el modelo ni por la interfaz, sino por el <strong>harness</strong>: la capa que decide cómo el agente usa las herramientas que tiene. Dos agentes con el mismo modelo pueden rendir muy distinto según cómo esté armado su harness, porque el harness es lo que habilita o bloquea cosas como spawnear subagentes, cargar <strong>skills</strong> o correr entero dentro de un pipeline.</p>
+<p>Los de Anthropic recomiendan mantener las herramientas al mínimo —leer, escribir, editar y bash— y los harnesses de hoy siguen esa regla. Cuando un harness empieza a acumular demasiadas herramientas se vuelve confuso, le erra seguido y alucina. Por eso no importa tanto la cantidad de features sino la disciplina con la que están expuestas: pocas herramientas, bien definidas, y el resto resuelto por el modelo.</p>
+<p>Ahí está la ventaja concreta de OpenCode: al ser una línea de comandos lo podés meter en un pipeline de CI tranquilamente. Cursor tiene su CLI también, pero está mucho menos desarrollado; Lovable directamente no se plantea. Y en orquestación, Claude Code tiene subagentes desde hace casi un año, mientras que el harness de Codex, el de GPT, los incorporó recién hace poco. Esa es la clase de diferencia que separa a un agente que sirve para jugar de uno que sirve para trabajar en serio.</p>
+<p>Cuando OpenCode termina, abrís la carpeta y mirás el resultado. El portfolio está, funciona, tiene secciones razonables y se ve decente. Y sin embargo no es escalable: no hay especificaciones, no hay decisiones registradas y no hay forma de que otro —o vos dentro de dos semanas— entienda por qué las cosas están como están. Ese es el techo del vibe coding, y el punto de partida de todo lo que viene.</p>
+<h2 id="esto-no-es-escalable-instalar-ui-ux-pro-max-y-crear-el-design-system">Esto no es escalable: instalar UI UX Pro Max y crear el design system</h2>
+<p>El portfolio de la sección anterior funciona: en cuatro o cinco minutos tenés una página con hero, proyecto y contacto. El problema es que el agente no tiene ni idea de qué especificaciones querés. No sabe si vas a sumar skills, si vas a sumar proyectos, si vas a sumar teams con los que trabajás. Y ese desconocimiento se ve en el resultado: la UI es medio pelo, súper genérica, los colores son los que aparecen por defecto. Está bien como prueba, pero no está bueno del todo.</p>
+<p>Peor todavía, no escala. Si a ese proyecto le querés agregar un blog, el agente empieza a no entender qué es lo que ya se hizo. A medida que el código crece, esto explota: no puede distinguir las distintas partes de la aplicación como las distinguiría una persona que trabajó en el proyecto durante semanas. Y hay un límite duro, que es la memoria <strong>cross-session</strong>. Si le das <code>/new</code> para abrir una sesión limpia, no va a entender nada de lo que construyeron juntos; va a tener que leer todo el código de nuevo desde cero. Eso no es escalable.</p>
+<p>La conclusión es que el vibe coding sirve para tirar un prototipo rápido, pero no para construir algo que crezca. Así que el paso siguiente es abrir una sesión nueva y empezar a agregar de a poquito, con <strong>spec-driven development</strong>: primero las especificaciones, después el código. Y el mejor primer ladrillo que podés poner es un <strong>design system</strong>, para que la IA deje de inventar colores y estilos en cada iteración.</p>
+<h3 id="instalar-ui-ux-pro-max-desde-skills-sh">Instalar UI UX Pro Max desde skills.sh</h3>
+<p>Entrás a <strong>skills.sh</strong>, una página de Vercel que reúne un montón de skills, y buscás UX o UI, como prefieras. Ahí aparece <strong>UI UX Pro Max</strong>. Si no tenés fresco qué es un skill, pensalo como una habilidad extra que le entregás a la inteligencia artificial: en este caso, la habilidad de diseñar interfaces con criterio. El skill viene con guidelines de UX, de UI, y con distintos tipos de diseño ya definidos. Es una inyección de conocimiento bastante grande, y sirve para darle un poder nuevo a la IA.</p>
+<p>Antes de instalarlo conviene limpiar el proyecto: borrás las carpetas con <code>rm -rf</code> o simplemente las seleccionás desde el explorador y las eliminás, da lo mismo. Después copiás el comando de instalación que ofrece la página y lo pegás en la terminal. El instalador te va a pedir que elijas para qué ambiente lo querés usando las flechas y la barra espaciadora: ahí aparecen los que hoy se llaman <strong>ADE</strong>, <em>Agent Development Environment</em>, que es lo que antes era el IDE.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si no seleccionás ninguno, el skill se instala de forma <strong>universal</strong>, y universal es justamente como lo toma OpenCode. Al instalar universal, el skill queda en el proyecto y también lo pueden levantar herramientas como AMP, Antigravity o Codex.</p>
+</blockquote>
+<h3 id="probar-el-skill-y-generar-el-design-md">Probar el skill y generar el design.md</h3>
+<p>La instalación crea una carpeta de agents con el skill adentro. Si lo abrís y lo leés, vas a ver las guidelines de UX y UI y los distintos estilos de diseño disponibles. Vale la pena hojearlo aunque sea por arriba para entender qué le estás dando al modelo.</p>
+<p>Hay un detalle práctico: OpenCode no ve el skill recién instalado hasta que reiniciás. Si le pedís que lo use y te contesta que no lo encuentra, salís y entrás de nuevo, y listo. Recién ahí lo tiene disponible.</p>
+<p>El prompt es directo: pedile que use el skill <strong>UI UX Pro Max</strong> para crear un <code>design.md</code> para tu portfolio. Después sumás las decisiones de diseño en lenguaje natural: estilo <strong>glassmorphism</strong>, elegante, moderno, light, con tonos crema. No importa demasiado si escribís &quot;UI UX&quot; o &quot;UX UI&quot;; mientras entienda que tiene que producir un diseño, no pasa nada. Lo que sí conviene es ser explícito con el estilo y la paleta, porque eso es exactamente lo que después se va a leer como fuente de verdad. Una vez que el skill está activo, el agente se pone a buscar tu versión de Python y a escribir el design system. Ahí ya estás haciendo spec-driven development, aunque sea en el primer tramo.</p>
+<h3 id="en-espanol-o-en-ingles">En español o en inglés</h3>
+<p>Podés escribirle en español sin problema: los modelos no alucinan por el idioma y la diferencia es casi nula. Pero si te importa optimizar tokens, conviene usar inglés. La razón es doble. Por un lado, los modelos están entrenados con muchísimos más datos en inglés. Por el otro, la forma en que se arman los tokens favorece ese idioma: un token puede ser parte de una palabra o un símbolo, y en inglés esa segmentación es más económica, mientras que en chino, por ejemplo, es bastante más difícil. Escribir el prompt en inglés es un ahorro chico, pero gratis.</p>
+<h2 id="modo-plan-preguntas-stack-y-decisiones-del-proyecto">Modo plan: preguntas, stack y decisiones del proyecto</h2>
+<p>Vibecodear de una pasada funciona hasta que el resultado no es el que querías y hay que empezar de nuevo. El <strong>modo plan</strong> invierte el orden: antes de escribir una línea de código, la herramienta te hace preguntas y deja las decisiones por escrito. Eso es el comienzo del <strong>Spec-Driven Development</strong>, la práctica de especificar qué se construye antes de construirlo. Con las especificaciones cerradas, el cómo —el archivo, el componente, la sintaxis— lo resuelve la IA. Vos tomás las decisiones; el modelo se encarga de la ejecución.</p>
+<h3 id="arrancar-el-plan-sobre-el-design-system-ya-resuelto">Arrancar el plan sobre el design system ya resuelto</h3>
+<p>El diseño ya está: el <em>design.md</em> de 465 líneas con la paleta glassmorphism, los bordes, los breakpoints y las cartas. El plan no reemplaza ese trabajo, se apoya en él. El prompt que dispara el proceso no pide código, pide preguntas y un documento:</p>
+<blockquote>
+<p>“Quiero con esto, con este design, hacer un web portfolio. Hacerme todas las preguntas necesarias para que tengamos bien definido qué es lo que se va a construir: arquitectura, tecnologías, secciones, etc. Una vez que esté todo definido, vamos a crear un PRD, un Product Requirement Document”.</p>
+</blockquote>
+<p>El <strong>PRD</strong> es la pieza que después se convierte en el <code>plan.md</code> y en las tareas concretas. Fijate que el prompt no dice <em>cómo</em> hacer nada: dice qué querés tener definido antes de empezar. Esa distinción es la que separa el modo plan del vibecoding puro. Y conviene usarlo cuando la tarea es medianamente tranquila pero no trivial: si vas a cambiar una línea, el plan es burocracia; si vas a construir un portfolio entero, es la diferencia entre un proyecto y un Frankenstein.</p>
+<h3 id="las-preguntas-y-las-decisiones">Las preguntas y las decisiones</h3>
+<p>El modo plan arranca con un cuestionario. Cada pregunta es una decisión que, si no la tomás vos, la toma el modelo por default. Estas son las que aparecieron y lo que se eligió en cada caso:</p>
+<table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Decisión</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stack tecnológico</td>
+<td><strong>Astro</strong></td>
+<td>HTML estático y hidratación solo donde hace falta</td>
+</tr>
+<tr>
+<td>Deploy</td>
+<td><strong>Vercel</strong></td>
+<td>Subdominio incluido, dominio propio después</td>
+</tr>
+<tr>
+<td>Secciones de contenido</td>
+<td>hero, about me, projects, skills, experience</td>
+<td>El portfolio completo, sin recortes</td>
+</tr>
+<tr>
+<td>Datos de proyectos</td>
+<td>Archivos <strong>JSON</strong> locales</td>
+<td>Simple y rápido de mantener, editable a mano</td>
+</tr>
+<tr>
+<td>Formulario de contacto</td>
+<td>Solo links, email y redes</td>
+<td>Evita backend y funciones serverless</td>
+</tr>
+<tr>
+<td>Animaciones</td>
+<td><strong>Framer Motion</strong></td>
+<td>Más pesado que GSAP, pero más fácil de leer</td>
+</tr>
+<tr>
+<td>Idioma</td>
+<td>Solo inglés</td>
+<td>Un único set de textos</td>
+</tr>
+<tr>
+<td>Tema</td>
+<td>Solo <strong>Light Mode</strong></td>
+<td>Sin variante oscura que mantener</td>
+</tr>
+<tr>
+<td>Dominio</td>
+<td>Subdominio de Vercel</td>
+<td>Se configura el propio más adelante</td>
+</tr>
+<tr>
+<td>SEO</td>
+<td>Sin trabajo específico</td>
+<td>No es un objetivo del proyecto</td>
+</tr>
+</tbody>
+</table>
+<p>Cada una de esas respuestas tiene una consecuencia técnica. Astro genera páginas estáticas y solo hidrata los componentes que lo necesitan, así que el portfolio carga liviano sin renunciar a interactividad. La gestión de datos es el ejemplo más claro del trade-off: un archivo JSON escrito a mano es simple y rápido, y funciona bien para un blog o un portfolio; la alternativa, la API de GitHub, tiene sentido cuando querés que la lista de proyectos se actualice sola desde tus repositorios. Para este alcance, JSON alcanza.</p>
+<p>Lo mismo pasa con el formulario. Un backend con Resend y LimenJS te permite que la gente te escriba directamente a tu email, pero suma una función serverless, variables de entorno y un servicio externo que puede fallar. Con links, email y redes el contacto funciona igual, sin infraestructura.</p>
+<p>En animaciones, GSAP es liviano y rapidísimo; Framer Motion pesa un poco más pero se lee mejor. La decisión es casi cosmética, y en un proyecto de este tamaño importa poco y nada: se elige Framer Motion por legibilidad.</p>
+<p>El cuestionario no termina ahí. Antes de crear el PRD aparecen preguntas más finas: si vas a usar <strong>React Islands</strong>, si querés placeholders genéricos para los datos personales, si incluís una foto en la sección de la bio (sí, con placeholder) y si el navbar va a ser one page con scroll. Son las decisiones de contenido que terminan de cerrar el alcance.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Las respuestas por default no son neutras. Si no definís SEO, el resultado va a tener lo mínimo; si arrancás con el subdominio de Vercel y después mudás al dominio propio, vas a tener que tocar las URLs canónicas y los enlaces. Definir eso en el plan cuesta una línea; corregirlo después cuesta una tarde.</p>
+</blockquote>
+<h3 id="cuando-usar-opencode-y-que-modelo-elegir">Cuándo usar OpenCode y qué modelo elegir</h3>
+<p>OpenCode conviene en dos situaciones. La primera: cuando no querés pagar, porque tiene algunos modelos <em>free</em>. La segunda, más importante: cuando querés un arnés que te permita usar distintos LLMs, sea la suscripción de Codex, la de Claude o la que tengas. Si tu necesidad es esa libertad de proveedor, OpenCode es la opción directa.</p>
+<p>También tiene sus propios planes. <strong>OpenCode Zen</strong> son 20 dólares y te deja usar modelos chinos por bastante tiempo; <strong>OpenCode Go</strong> son unos 10 dólares. Los modelos chinos vienen curados y servidos desde servidores estadounidenses, lo que hace que el rendimiento sea usable en el día a día.</p>
+<p>Sobre qué proveedor es mejor, la respuesta depende de la tarea. Gemini rinde muy bien en exploración y en recabar información; Claude Opus es muy bueno para armar planes; Sonnet es muy bueno para la implementación; Codex es muy bueno para el backend. No hay un ganador único: elegís el modelo según lo que tengas enfrente.</p>
+<p>Con el stack, las secciones y el contenido definidos, el modo plan ya hizo su trabajo. Lo que sigue es convertir esas respuestas en el PRD y el plan de implementación.</p>
+<h2 id="spec-driven-development-prd-plan-md-y-ralph-loop">Spec-Driven Development: PRD, plan.md y Ralph Loop</h2>
+<p>La pregunta que abre esta sección es la que importa cuando ya sabés que el vibe coding no alcanza: ¿qué cambia si en vez de tirarle un pedido suelto al agente le entregás las especificaciones cerradas antes de escribir una sola línea de código? Ese cambio es el que separa <strong>Vibe Coding</strong> de <strong>Spec-Driven Development</strong> (SDD). La diferencia es práctica: una vez que tenés los specs bien definidos, prácticamente cualquier modelo de frontera es capaz de hacer la implementación de manera correcta. El trabajo difícil se muda del código a las decisiones.</p>
+<p>Conviene despejar una confusión habitual: SDD no es lo mismo que <strong>Test-Driven Development</strong>. En TDD lo primero son los tests; en SDD lo primero son los specs. La secuencia es otra y el artefacto que se produce es otro, aunque las dos disciplinas compartan la idea de que el agente no debería improvisar.</p>
+<h3 id="arneses-y-terminal-bench">Arneses y Terminal Bench</h3>
+<p>Antes de definir nada hay que elegir la herramienta, y para eso existe el concepto de <strong>arnés</strong>: el conjunto de skills, hooks y reglas que se configura para los IDE. El arnés es el producto que usás —OpenCode es un arnés, Cursor es otro—, y en el fondo es la aplicación en sí la que te impone ese conjunto de reglas. Para elegir bien, Google mantiene <strong>Terminal Bench</strong>, un leaderboard de arneses para tareas de terminal y programación. Ahí ForgeCode aparece número uno, con alrededor de un 80% de accuracy; después están Codex y otras CLIs. El criterio es simple: mirás el ranking, revisás cuáles son los mejores y, si alguno es de código abierto, lo probás. OpenCode no está claramente ubicado en ese ranking, así que vale la pena indagar antes de comprometerte.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El arnés no define la calidad del resultado por sí solo. Si los specs están flojos, el mejor arnés del leaderboard igual te va a devolver algo que no querés.</p>
+</blockquote>
+<h3 id="del-prd-al-plan-md">Del PRD al plan.md</h3>
+<p>Con el arnés elegido, el pipeline de specs tiene tres piezas. Primero el <strong>design system</strong>, que ya quedó resuelto con UI UX Pro Max instalado — el skill vive dentro de la carpeta de agentes del repositorio, o a nivel usuario si querés que aplique a todos los proyectos. Segundo el <strong>PRD</strong>: el documento que describe el producto en términos de requerimientos y no de código. Tercero el <strong>plan de implementación</strong>, que traduce ese PRD en tareas ordenadas.</p>
+<p>El PRD de este portfolio describe un sitio elegante con Astro, <strong>Glassmorphism</strong>, tonos verdes y crema, single page, con smooth scroll entre secciones, tres o cuatro proyectos, un footer con partículas y un reloj decorativo, y la arquitectura y estructura de páginas completas. Lo importante no es el contenido puntual de ese documento sino el gesto: a partir de este momento dejás de leer código y pasás a leer especificaciones.</p>
+<p>Sobre el PRD se dispara el prompt que produce el plan: «Basado en el PRD, crea un plan de implementación dividiendo las tareas». Si querés el archivo, agregás «ponlas en un <code>plan.md</code>». El resultado es una lista de tareas divididas y numeradas —crear tal cosa, añadir React, añadir tal otra— que se ejecutan en orden. El agente puede hacerte preguntas distintas según el modelo que uses, y eso está bien: lo que importa es que te devuelva la decisión. Vos sos el arquitecto; el bichito es el ingeniero.</p>
+<p>Si necesitás una referencia visual, hay dos caminos. El más directo es copiar las imágenes de Figma y pegarlas en la conversación. El más elaborado es armar la interfaz con <strong>Google Stitch</strong>, producir un <code>design.md</code> y pasarle todo eso al agente; también se puede conectar un MCP de Figma si querés que lea el archivo directamente. Pencil Dev es una alternativa que todavía no está probada en este flujo.</p>
+<p>Sobre los editores: Antigravity es uno más de los forks de VS Code. Hoy el coding agéntico se mueve en otra dirección —cada vez se lee menos código y cada vez importa más una pantalla de chat grande, donde entran los requerimientos, los markdowns y las especificaciones—, así que un editor que prioriza el panel de código no está necesariamente donde está pasando lo importante.</p>
+<p>Los artefactos se versionan con el proyecto: el PRD, el <code>design.md</code> y el <code>plan.md</code> se guardan en el repositorio, típicamente en una carpeta <code>doc</code> o similar. No son borradores descartables; son parte del código fuente del proyecto.</p>
+<h3 id="ralph-loop-contexto-nuevo-en-cada-fase">Ralph Loop: contexto nuevo en cada fase</h3>
+<p>Acá aparece el problema que resuelve la última pieza. La sesión donde discutiste el PRD y generaste el plan está cargada de historia: todo lo que hablaste con el modelo, las correcciones, las vueltas. Esa carga es un lastre cuando llega el momento de implementar, porque el agente arrastra decisiones viejas en vez de ceñirse al spec. Lo que necesitás es que esa sesión se descargue.</p>
+<p><strong>Ralph Loop</strong> es la técnica que resuelve eso: usar agentes, pero arrancar cada paso con contexto nuevo. En lugar de seguir en la misma conversación, abrís una sesión limpia y le pasás solo los artefactos y la fase a ejecutar. El prompt es literal: «Leé el <code>prd.md</code>, utilizá el <code>design.md</code> e implementá la primera fase del <code>plan.md</code>». Terminada esa fase, cerrás, abrís otra sesión vacía y repetís con la fase siguiente.</p>
+<p>La consecuencia es que cada tarea se ejecuta contra los specs como única fuente de verdad. Si el agente se desvía, el problema está en el spec —y se corrige ahí, no en la conversación—. Por eso el orden importa: sin design system, PRD y <code>plan.md</code> cerrados, Ralph Loop no es más que reiniciar el agente una y otra vez y esperar que salga distinto.</p>
+<h2 id="gentle-ai-subagentes-orquestador-y-frameworks-de-sdd">Gentle AI: subagentes, orquestador y frameworks de SDD</h2>
+<p>Tenés el <code>design.md</code>, el <code>prd.md</code> y el <code>plan.md</code>. La pregunta que aparece en ese momento es quién ejecuta ese plan. Podés hacerlo a mano: abrís una sesión, le pedís &quot;implementá la fase 1&quot;, cuando termina hacés <code>clear</code>, le pedís la fase 2, <code>clear</code>, la fase 3, y así hasta el final. Funciona, y es la forma más directa de mantener el contexto limpio. El problema es que el <code>clear</code> lo tenés que hacer vos, fase por fase, y si te olvidás una vez arrastrás cuarenta turnos de código irrelevante. <strong>Gentle AI</strong> resuelve exactamente eso: es un framework que se para arriba de OpenCode y automatiza la ejecución del plan lanzando cada fase en un subagente con contexto nuevo.</p>
+<h3 id="que-es-y-como-se-instala">Qué es y cómo se instala</h3>
+<p>Gentle AI es un ecosistema de <em>skills</em> y MCPs que le agrega a OpenCode un marco de trabajo completo para Spec-Driven Development. No reemplaza a OpenCode: lo envuelve. Lo buscás en GitHub, lo instalás y el instalador te lleva por una serie de decisiones. Las que importan son tres: el <strong>ecosistema</strong> (elegís <code>neutral ecosystem only</code>, o sea, que no se ate a un proveedor de modelos), el <strong>perfil</strong> (<code>balanced</code>) y el <strong>orquestador</strong> (<code>single orchestrator</code>). Instalalo apuntando a OpenCode, que también existe la variante para Claude Code.</p>
+<p>Si sos de Windows y no querés pelear con el instalador, el atajo es el mismo que usás para todo lo demás: pedirle a OpenCode que lo instale. &quot;Instalá esto en Windows&quot; y que el agente resuelva Scoop, PATH y lo que falte. Es la misma lógica de delegar que venís aplicando en todo el flujo.</p>
+<p>Una vez instalado, verificás que los skills hayan quedado donde corresponde abriendo OpenCode y mirando la barra de skills: ahí aparecen <code>sdd-explore</code>, <code>sdd-spec</code>, <code>sdd-design</code>, <code>sdd-plan</code>, <code>sdd-implement</code>, <code>sdd-verify</code>, <code>sdd-onboard</code> y varios más. Esa es la comprobación concreta de que el framework se cargó. Si el skill no figura en la lista, no está instalado, por más que el instalador haya dicho que terminó bien.</p>
+<h3 id="el-orquestador-y-los-subagentes">El orquestador y los subagentes</h3>
+<p>Con Gentle AI arriba, el prompt ya no es &quot;implementá la fase 1&quot;. El prompt es: &quot;Quiero que uses el <code>design.md</code>, leas el <code>prd.md</code> e implementes usando SDD el <code>plan.md</code>&quot;. Y listo. El framework decide cómo repartir ese trabajo, y ese &quot;cómo&quot; es la parte que vale la pena entender.</p>
+<p>Lo que se lanza es el subagente <strong>sdd-implementer</strong>, que agarra el plan completo y lo ejecuta fase por fase, confirmando entre fases. Vos lo único que hacés es aprobar: confirmar fase 1, confirmar fase 2, confirmar fase 3. El <strong>orquestador</strong> —el agente con el que estás hablando, el que tenés en pantalla— no escribe código: su único trabajo es ir pasando los prompts a los subagentes y recibir los resultados. Toda la implementación real ocurre un nivel abajo.</p>
+<p>La consecuencia práctica es la que buscábamos: cada subagente que se lanza arranca con contexto fresco. No arrastra la conversación anterior, no tiene que recordar qué se dijo sobre el color de un botón hace dos horas. Por eso ya no hace falta que hagas <code>clear</code> a mano. En OpenCode lo verificás con <code>Ctrl+X</code>, que te muestra los subagentes en ejecución y cómo van creando archivos en paralelo. Si te fijás en el detalle, el mismo mecanismo es <strong>Ralph</strong>: cuando un framework te habla de Ralph Loop, te está hablando de subagentes con contexto limpio ejecutando iteraciones del plan.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Que el contexto esté limpio no significa que puedas olvidarte del plan. El subagente implementa lo que dice el <code>plan.md</code>; si el plan está mal, el subagente va a implementar mal, más rápido y con mejor prensa. El framework acelera la ejecución, no corrige el diseño.</p>
+</blockquote>
+<h3 id="las-alternativas-speckit-openspec-superpowers-y-gsd">Las alternativas: SpecKit, OpenSpec, Superpowers y GSD</h3>
+<p>Gentle AI no es el único. Hay varios frameworks que hacen lo mismo con distintos grados de opinión, y conviene que pruebes más de uno para entender qué te resulta cómodo. <strong>SpecKit</strong> es el más conocido del lote. <strong>OpenSpec</strong> se presenta como un framework liviano de spec-driven development y es el que más se recomienda cuando querés algo menos intrusivo. <strong>Claude Superpowers</strong> es otra opción del mismo género. Y <strong>GSD</strong>, que viene de <em>get shit done</em>, es probablemente el más potente de todos: más agresivo, más estructurado, más opinado sobre cómo se hace cada paso.</p>
+<p>Ninguno de estos es una herramienta que &quot;hace el trabajo por vos&quot;. Son marcos de trabajo: te imponen un orden —explorar, especificar, diseñar, planear, implementar, verificar— y te dan los skills para ejecutar cada etapa. Elegir entre ellos es elegir cuánta ceremonia querés y cuánto querés que el framework decida por vos.</p>
+<h3 id="sdd-init-cuando-el-proyecto-ya-existe">SDD Init: cuando el proyecto ya existe</h3>
+<p>Todo lo anterior asume que arrancás desde cero, que es el caso del portfolio. Pero Gentle AI trae un skill específico para lo contrario: <strong>sdd-init</strong>, que inicializa Spec-Driven Development en cualquier proyecto que ya tenga código. La diferencia importa. En un proyecto nuevo escribís el PRD sobre una hoja en blanco. En un proyecto existente el framework tiene que leer lo que hay, reconstruir el estado actual y recién ahí proponerte especificaciones. Si estás aplicando esto en un trabajo con código heredado, <code>sdd-init</code> es el punto de entrada, no <code>sdd-plan</code>.</p>
+<h3 id="modelos-minimax-qwen-glm-y-openrouter">Modelos: Minimax, Qwen, GLM y OpenRouter</h3>
+<p>El framework es agnóstico del modelo, y esa es una buena noticia porque el costo importa. Con <strong>Minimax M2.7</strong> la implementación completa del portfolio iba consumiendo unos seis centavos. La relación precio/calidad es difícil de discutir: rinde un poco mejor que Sonnet a una fracción del precio, aunque tarda —se siente como cocinar algo que está en el horno mientras vos esperás con las ganas de que salga.</p>
+<p>Si querés ir por lo gratis, <strong>Qwen 3.6 Plus free</strong> y <strong>Minimax M2.5 free</strong> funcionan bien. Y si querés tener todo junto en un solo lugar, <strong>OpenRouter</strong> es un proveedor que te da acceso a un montón de modelos curados bajo una sola cuenta; ahí podés tener también <strong>GLM 5.1</strong>, que es otro de los que rinde bien. En el caso de OpenCode existe además una suscripción de 5 dólares el primer mes con el triple de uso que Claude Code, útil si te quedás sin requests a mitad de una implementación.</p>
+<p>¿Y los modelos locales? Sí, se puede. <strong>Ollama</strong> corre modelos open source u open weight, y si tenés la suscripción de Llama de 20 dólares también podés integrarla con OpenCode. No es el camino que conviene para este flujo —la calidad del plan depende de la calidad del modelo que lo ejecuta—, pero la puerta está abierta.</p>
+<h3 id="verificar-el-resultado">Verificar el resultado</h3>
+<p>El plan se ejecutó, pero la pregunta sigue siendo la misma: ¿el código cumple con lo que pedía el PRD y con las buenas prácticas? Gentle AI trae <strong>sdd-verify</strong> dentro del ecosistema, y su trabajo es exactamente ese: chequear que la implementación matchee con la especificación. Si querés verificar el resultado visual —si el diseño es estéticamente aceptable, si hay algo que te gustaría cambiar—, podés usar <strong>Playwright</strong> contra el proyecto ya levantado y sacarte la duda con evidencia en lugar de con impresiones.</p>
+<p>Para bugs y seguridad la verificación es explícita y hay que pedirla: preguntarle al agente si el código nuevo tiene algún hueco de seguridad, que revise los <em>edge cases</em>, que pase herramientas distintas sobre el mismo código. Claude tiene además un modelo específico para vulnerabilidades, <strong>Claude Security</strong>. Ninguna de estas capas te exime de saber qué estás creando: si no entendés el código, no podés evaluar si la verificación fue buena.</p>
+<h3 id="lo-que-no-es-sdd">Lo que no es SDD</h3>
+<p>Una confusión frecuente: <strong>LangGraph</strong> y <strong>LangChain</strong> no son frameworks de SDD. Son frameworks de Python para construir agentes. SDD, en cambio, es una forma de trabajar con un agente —una metodología, un orden de artefactos—, y vos usás OpenCode como el agente que la ejecuta. Podés decirle a OpenCode &quot;usá LangGraph para tal cosa&quot; y tiene todo el sentido, pero eso es una librería dentro de tu stack, no un marco para especificar y ejecutar un proyecto. Si en una entrevista te preguntan por orquestación con LangGraph, la respuesta correcta es que estás hablando de otra capa del problema.</p>
+<h3 id="un-detalle-de-instalacion-que-conviene-saber">Un detalle de instalación que conviene saber</h3>
+<p>Gentle AI se instala a nivel usuario, no a nivel proyecto. Eso significa que una vez que tenés el <code>design.md</code>, el <code>prd.md</code> y el <code>plan.md</code>, la ejecución puede ocurrir en cualquier lado: podés pasarte a Claude Code y seguir, porque los artefactos ya están escritos y el framework es agnóstico del agente. Esa es la razón de fondo por la que el SDD funciona: el valor está en los documentos, no en la herramienta que los ejecuta. Y si tu empresa no puede usar frameworks abiertos por confidencialidad y está reescribiendo su propia versión interna, también funciona —lo importante es respetar el orden de las etapas.</p>
+<h2 id="verificacion-modelos-chinos-y-el-portfolio-final">Verificación, modelos chinos y el portfolio final</h2>
+<p>Cuando el agente termina de ejecutar las cuatro fases, lo que devuelve parece una aplicación y no lo es. En general lo que hay es la primera parte bien resuelta y el resto vacío: las secciones siguientes existen como archivos, pero no tienen contenido ni forma. Verificar es entonces el primer trabajo después de implementar, y consiste en levantar la app, confirmar que todo corre y empezar a recorrerla parte por parte para ver qué falta y qué está roto. La tentación de pedirle todo junto y de una sola vez es fuerte, pero es el camino largo: si se encara de golpe, la sesión se estira demasiado y los errores se mezclan. Conviene una fase, una verificación, la siguiente fase.</p>
+<p>Vale la pena mirar lo que hay antes de seguir, porque la comparación dice mucho. Contra la versión anterior de la misma landing, esta tiene un estilo muchísimo mejor, y eso no salió de la nada: salió de haber ejecutado el diseño antes que el código.</p>
+<h3 id="el-orden-del-flujo-y-el-design-system">El orden del flujo y el design system</h3>
+<p>El flujo tiene un orden fijo y no conviene alterarlo: primero el <strong>design</strong>, después el PRD, y al final el <code>plan.md</code>. Cada archivo se construye leyendo el anterior —el PRD lee el design, el plan lee el PRD, la implementación lee todo— y cada paso arranca en una <strong>sesión nueva</strong>, para que el contexto entre limpio y el único insumo sea el documento de la fase previa. El <code>design.md</code> cumple una función doble: por un lado define el aspecto completo de la aplicación antes de que exista una sola pantalla; por el otro, una vez que la app ya está en marcha, podés pedirle al agente que extraiga el <strong>design system</strong> y lo mantenga presente cada vez que encara una pantalla nueva, en lugar de improvisar estilos pantalla por pantalla. Ese es el motivo por el que el portfolio final se ve coherente y no como cinco páginas hechas por cinco personas distintas.</p>
+<h3 id="playwright-y-los-problemas-de-astro">Playwright y los problemas de Astro</h3>
+<p>La verificación visual no se hace leyendo el código: se hace con el <strong>MCP de Playwright</strong>, que levanta el mismo Chrome y va recorriendo la aplicación para que el agente vea lo que ve un usuario. Ahí la diferencia con la versión anterior se vuelve obvia. No está del todo claro si Antigravity monta Playwright por su cuenta para evaluar la UI; conviene configurarlo explícitamente en lugar de confiar en que lo haga solo.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si el proyecto usa Astro y le sumás animaciones, vas a tener problemas. No es un defecto del agente ni de lo que generó: es cómo funciona Astro, con tanto server-side rendering, cuando se le agregan animaciones encima. El problema se resuelve iterando, pidiéndole que ajuste una y otra vez, no reescribiendo todo desde cero.</p>
+</blockquote>
+<p>Algo parecido pasa cuando el proyecto ya existe. Pasarle contexto al agente sirve, pero solo si ese proyecto tiene buenas prácticas: si el código de base es un desastre, el contexto que le das también lo es y el resultado arrastra los mismos vicios. La salida es la misma: verificar en cada vuelta qué está bien, qué está mal y qué se puede cambiar, fase por fase.</p>
+<h3 id="que-modelo-para-que-tarea">Qué modelo para qué tarea</h3>
+<p>La elección de modelo cambia según la parte del stack, y no hace falta casarse con uno solo.</p>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Modelo recomendado</th>
+<th>Alternativa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backend</td>
+<td>Codex / GPT 5.4</td>
+<td>Claude</td>
+</tr>
+<tr>
+<td>Frontend</td>
+<td>Gemini</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Día a día, SDD</td>
+<td>Claude</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Presupuesto ajustado</td>
+<td>Minimax M2.7</td>
+<td>GLM 5.1</td>
+</tr>
+</tbody>
+</table>
+<p>Para <strong>backend</strong>, el mejor es Codex —GPT 5.4—; si no lo tenés a mano, Claude cumple. Para <strong>frontend</strong>, Gemini sirve bastante bien. En el uso diario, en cambio, Claude es la opción por defecto, y herramientas como GSD son lo habitual para el trabajo de todos los días. Los <strong>modelos chinos</strong> dejaron de ser una alternativa de compromiso: Minimax M2.7 es muy bueno y GLM 5.1 también está a la altura. En cuanto al costo, la conversación es corta: con Sonnet, Opus y Codex disponibles vía OpenRouter, terminar la fase 3 de una aplicación entera y encarar la fase 4 puede salir diez centavos. Una landing completa por menos que un café.</p>
+<h3 id="ide-o-cli">IDE o CLI</h3>
+<p>La pregunta por el IDE aparece siempre y la respuesta es que el IDE, en <strong>vibe coding</strong>, es más que nada para mirar. Si el objetivo es hacer <strong>Spec-Driven Development</strong> en serio, conviene ir directo a Claude Code o a OpenCode, y Forge Code es otra opción válida: hoy es el mejor en Terminal Bench, aunque en uso real todavía no está probado. Antigravity también sirve para todo el flujo: podés usar los mismos skills, el ecosistema de Gentleman, y tenés Gemini y Claude disponibles en el mismo lugar.</p>
+<p>El orden de los pasos, resumido, es siempre el mismo: crear el design, leer el <code>design.md</code> para crear el PRD, leer el PRD para crear el plan, e implementar a partir de todo lo anterior, abriendo sesiones nuevas en cada etapa.</p>
+<p>En cuanto a la terminal, es una cuestión de gusto y de sistema operativo. En Windows, PowerShell con OhMyPosh da esa terminal con efecto glassmórfico que se ve bien y no molesta. En Mac, Warp es la opción cómoda para el día a día, y Ghostty resulta práctico cuando querés levantar varios agentes a la vez en la misma ventana.</p>
+<h3 id="el-resultado">El resultado</h3>
+<p>Con todo eso hecho, la diferencia con el punto de partida es notoria: colores consistentes, animaciones al hacer scroll, secciones que respiran. Eso es un portfolio. El que se generó en la sesión no está deployado —habría que publicarlo primero—, pero el portfolio personal hecho con Claude Code, que sí está online, muestra hasta dónde se puede llegar con el mismo enfoque: la misma mecánica de design system, skills y verificación, aplicada con un poco de imaginación y un poco de tiempo.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>OpenCode es un agente de código por consola y un harness: lee, escribe, edita y usa bash.</li>
+<li>El prompt inicial fue crear un dev portfolio en HTML, CSS y JS.</li>
+<li>El harness condiciona lo que el agente puede hacer: herramientas, skills, subagentes.</li>
+<li>El primer resultado fue genérico y sin especificaciones propias.</li>
+<li>El vibe coding sirve para prototipar rápido, no para escalar.</li>
+<li>La calidad del resultado depende del harness y del contexto, no solo del modelo.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué herramientas básicas se dice que tiene OpenCode?</li>
+<li>¿Qué es el harness y por qué importa que tenga pocas herramientas?</li>
+<li>¿Por qué el primer portfolio hecho con vibe coding no es escalable?</li>
+<li>¿Qué es UI UX Pro Max y desde qué página se instala?</li>
+<li>¿Qué contiene el design.md que se generó con el skill?</li>
+<li>¿Qué preguntas hizo el modo plan para definir el portfolio?</li>
+<li>¿Cuál es la diferencia entre Spec-Driven Development y Test-Driven Development según la clase?</li>
+<li>¿Qué es el Ralph Loop y cómo se aplica en la implementación?</li>
+<li>¿Qué hace Gentle AI y cómo se ve que OpenCode lo está usando?</li>
+<li>¿Cómo se verifica el código generado y qué rol cumple Playwright?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="06-6-taller-ai-agentes-vibe-code-parte-1.html"><small>← clase 06</small>The agentic coding harness: el arnés de la codificación agéntica</a>
+      
+      
+        <a href="08-8-taller-ai-mega-agente-parte-1.html"><small>clase 08 →</small>Claude Projects: máximo contexto, conectores y un asistente para todo</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

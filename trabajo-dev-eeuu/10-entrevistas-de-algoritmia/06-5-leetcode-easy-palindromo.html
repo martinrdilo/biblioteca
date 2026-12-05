@@ -1,0 +1,270 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Palíndromos: solución con string, optimización y costo de las alternativas · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>10 · Entrevistas de algoritmia</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 06 de 13</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>10 · Entrevistas de algoritmia</b>
+      clase 06 de 13
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#palindromos-y-tratar-el-numero-como-string" data-toc-target="palindromos-y-tratar-el-numero-como-string">
+          Palíndromos y tratar el número como string
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#tratar-el-numero-como-un-string" data-toc-target="tratar-el-numero-como-un-string">
+          Tratar el número como un string
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-solucion-basica" data-toc-target="la-solucion-basica">
+          La solución básica
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#optimizacion-con-negativos-y-cuidado-con-reverse-substring" data-toc-target="optimizacion-con-negativos-y-cuidado-con-reverse-substring">
+          Optimización con negativos y cuidado con reverse/substring
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cortar-antes-de-entrar-al-loop" data-toc-target="cortar-antes-de-entrar-al-loop">
+          Cortar antes de entrar al loop
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-costo-escondido-de-reverse-y-substring" data-toc-target="el-costo-escondido-de-reverse-y-substring">
+          El costo escondido de reverse y substring
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#sin-strings-propiedades-matematicas" data-toc-target="sin-strings-propiedades-matematicas">
+          Sin strings: propiedades matemáticas
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 10 · Entrevistas de algoritmia · 9 min de lectura</p>
+      <h1>Palíndromos: solución con string, optimización y costo de las alternativas</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a entender qué es un palíndromo y cómo detectarlo tratando el número como string.
+Vas a implementar la comparación de extremos con índices espejados y math floor.
+Vas a incorporar la optimización de descartar negativos antes de entrar al loop.
+Vas a poder evaluar por qué reverse, substring o borrados encadenados pueden empeorar la complejidad.
+Vas a ver que existen propiedades matemáticas y alternativas con mod, aunque la solución con string ya es válida.</p>
+<hr />
+<h2 id="palindromos-y-tratar-el-numero-como-string">Palíndromos y tratar el número como string</h2>
+<p>El problema es este: dado un número entero, decidir si es <strong>palíndromo</strong>. Un palíndromo —lo que en castellano llamamos capicúa— es un número que se lee igual de izquierda a derecha que de derecha a izquierda, como si le pusieras un espejo en el medio. El <code>121</code> lo es: invertís el orden, ponés el primer <code>1</code> al final y el último <code>1</code> al principio, el <code>2</code> del medio queda fijo porque es el eje del espejo, y te vuelve a quedar <code>121</code>. El <code>-121</code> no lo es, porque al invertirlo el signo queda del otro lado y ya no coincide. El <code>10</code> tampoco: invertido te queda <code>01</code>, que no es lo mismo.</p>
+<p>La tentación es pensar que un ejercicio así de simple no da lugar a nada interesante. Sin embargo, sobre esta misma consigna hay varias optimizaciones posibles, y para encontrarlas conviene primero resolverlo de la forma más directa y entender bien qué está pasando en cada paso del algoritmo original.</p>
+<h3 id="tratar-el-numero-como-un-string">Tratar el número como un string</h3>
+<p>Lo que más sirve acá es dejar de pensar en el número como número y tratarlo como un <strong>string</strong>. La razón es concreta: en casi todos los lenguajes de programación, un string es en realidad un array de caracteres, así que podés preguntarle qué hay en el índice cero, qué hay en el índice uno, qué hay en el último. Con un número no podés hacer eso: no existe la noción de &quot;el dígito en la posición 2&quot; de un <code>int</code>.</p>
+<p>Y el análisis que pide este ejercicio no es numérico. No estás sumando, ni restando, ni operando con el valor: estás comparando una cadena de caracteres, mirando qué pasa a la izquierda y qué pasa a la derecha. Para ese tipo de tarea, la propiedad de poder recorrerlo como array es exactamente lo que necesitás, y por eso conviene convertir el número a string antes de empezar a comparar.</p>
+<h3 id="la-solucion-basica">La solución básica</h3>
+<p>Con el string en mano, la comparación arranca en el índice cero y avanza hacia adentro. El recorrido no necesita llegar hasta el final: alcanza con ir hasta la mitad, porque cada posición que revisás a la izquierda ya está validando su espejo a la derecha. Esa mitad se calcula con una división entera, tomando el piso del resultado. Si dividís normalmente, un <code>3</code> entre <code>2</code> te da <code>1,5</code>, y <code>1,5</code> no te sirve para indexar. Le sacás el <code>0,5</code> y te queda <code>1</code>: ya sabés que a cada lado del número del medio vas a tener un solo carácter. Con una cadena de cinco elementos, <code>5 / 2</code> da <code>2,5</code>, o sea que tenés dos a la izquierda del del medio, dos a la derecha, y el del centro como eje.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Que la cantidad de caracteres sea impar no es un requisito. Pareciera que solo los impares se pueden partir con un eje claro, pero el <code>00</code> es palíndromo y tiene una cantidad par de caracteres: lo partís a la mitad, te da <code>1</code>, y tenés un carácter a la izquierda y uno a la derecha. Los pares también funcionan; simplemente no hay un carácter central que haga de espejo.</p>
+</blockquote>
+<p>Dentro del loop, cada iteración compara el carácter de la posición <code>i</code> con el de la posición <code>length - 1 - i</code>. El <code>-1</code> está porque el índice máximo de un string de longitud <code>n</code> es <code>n - 1</code>: si la cadena tiene tres caracteres, los índices son <code>0</code>, <code>1</code> y <code>2</code>, aunque haya tres elementos. El <code>- i</code> es el desplazamiento hacia adentro: en la primera vuelta <code>i</code> vale <code>0</code> y comparás los extremos; en la segunda vale <code>1</code> y comparás los que están un lugar más adentro.</p>
+<p>Con el <code>121</code>: la longitud es tres, la iteración máxima es uno, así que comparás el índice <code>0</code> con el <code>3 - 1 - 0 = 2</code>. El <code>0</code> da <code>1</code>, el <code>2</code> da <code>1</code>, son iguales, y el loop termina. Con el <code>1465893</code>, que tiene siete caracteres, comparás el índice <code>0</code> con el <code>7 - 1 - 0 = 6</code>: el <code>1</code> contra el <code>3</code>. Son distintos, entonces devolvés <code>false</code> y listo, no es palíndromo. Si en cambio tomás un número que sí lo es, la primera comparación pasa, después <code>i</code> vale <code>1</code> y comparás el índice <code>1</code> con el <code>7 - 1 - 1 = 5</code>, luego el <code>2</code> con el <code>4</code>, y cuando <code>i</code> llega a <code>3</code> —porque <code>7 / 2</code> da <code>3,5</code> y con piso te queda <code>3</code>— ya no entra al loop y devolvés <code>true</code>.</p>
+<p>Ese <code>true</code> final va <strong>afuera</strong> del <code>if</code>, no adentro. El <code>if</code> solo decide si dos caracteres espejados son distintos, y en ese caso corta con <code>false</code>. Si nunca se encontró una diferencia, es porque la cadena entera pasó todas las comparaciones, y eso recién se puede afirmar cuando terminó el recorrido.</p>
+<h2 id="optimizacion-con-negativos-y-cuidado-con-reverse-substring">Optimización con negativos y cuidado con reverse/substring</h2>
+<p>La solución que compara el número espejado y retorna <code>false</code> apenas encuentra dos caracteres distintos funciona, pero deja abierta la pregunta que importa en una entrevista: ¿se puede hacer mejor? La primera optimización es tan simple que parece trampa: si el número es negativo, ya sabés que no es palíndromo.</p>
+<h3 id="cortar-antes-de-entrar-al-loop">Cortar antes de entrar al loop</h3>
+<p>Un negativo nunca es palíndromo: si tomás <code>-1</code> y lo das vuelta, te queda <code>1-</code>; si tomás <code>-11</code>, te queda <code>11-</code>. El signo queda siempre del otro lado, y la comparación espejada falla desde el principio. Alcanza con una condición al entrar: si <code>x</code> es menor a 0, retornás <code>false</code> y te ahorrás todo el resto.</p>
+<p>Ese es el <strong>early return</strong>: una guarda que descarta el caso imposible antes de gastar trabajo. Lo que ganás no es un microsegundo, es no entrar al <strong>loop</strong>. Pensalo con un número de 100 cifras: si es negativo, no tiene ningún sentido recorrer sus 100 dígitos de punta a punta comparando todo con todo cuando ya sabés de antemano que la respuesta es <code>false</code>. Esa es la clase de optimización que conviene tener en la cabeza, porque sobre una solución que ya estaba te agrega un control mínimo y te borra un bloque entero de cómputo.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No toda intuición de optimización se sostiene. Suponer, por ejemplo, que si el número es par no puede ser palíndromo no resiste la prueba: hay pares que sí lo son. Antes de meter una guarda, verificala con casos concretos.</p>
+</blockquote>
+<h3 id="el-costo-escondido-de-reverse-y-substring">El costo escondido de reverse y substring</h3>
+<p>Otra alternativa que aparece seguido es separar el número en letras y compararlo ida y vuelta con un <code>for</code>, o directamente usar dos <strong>substring</strong> y un <strong>reverse</strong>. Suena elegante y es una trampa. Ya con dos substring incrementás bastante la complejidad algorítmica, y el reverse no es gratis: reacomoda todo un array, lo cual es mínimamente lineal.</p>
+<p>La misma lógica aplica a los ejercicios tipo &quot;si sacara estos caracteres, ¿cuántos caracteres tendría este string?&quot;. Si lo resolvés con <code>delete</code> o <code>remove</code> —como se llame en tu lenguaje— para ver qué string queda, cada borrado de un carácter implica reordenar los caracteres del array, y la complejidad se dispara. Muchas veces eso se resuelve matemáticamente y te ahorra todo el recorrido.</p>
+<p>Pasa lo mismo con las cadenas de <strong>filter</strong>, <strong>map</strong>, eliminar y <strong>reduce</strong>: obtenés el mismo resultado, sí, pero cada una de esas operaciones recorre la lista completa como mínimo una vez, y encadenarlas termina siendo más ineficiente que un solo loop que compara en el lugar.</p>
+<h3 id="sin-strings-propiedades-matematicas">Sin strings: propiedades matemáticas</h3>
+<p>Queda la pregunta de si se puede resolver sin usar un string. Es un next step, no un requisito: la solución con string está bien y no hay que descartarla. Pero hacerlo sin string exige conocer qué propiedades matemáticas tiene un número que sea palíndromo, y con esas propiedades evitar toda la manipulación de arrays.</p>
+<p>La analogía es la conmutatividad: si sabés que 2 + 3 es lo mismo que 3 + 2, concluís sin probar; si no la sabés, terminás probando todo con todo y eso es más ineficiente. Con los palíndromos pasa igual. Lo que no tenés que hacer es sentarte a deducir la propiedad en la entrevista: estos ejercicios se repiten mucho, y si buscás la solución más sofisticada es muy probable que te la tomen y ya la tengas vista.</p>
+<p>Esto también se podría haber resuelto con el <strong>mod</strong>. Hay múltiples formas de atacar el mismo problema: esta es una propuesta, y lo que importa es elegir la que entiendas y puedas justificar.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Explicar que un palíndromo es un número que se lee igual al invertirlo y que los negativos no lo son.</li>
+<li>Convertir el número a string para poder acceder a sus caracteres por índice.</li>
+<li>Recorrer hasta floor(len/2) comparando str[i] con str[len-1-i].</li>
+<li>Retornar false al primer par distinto y true si el loop termina sin diferencias.</li>
+<li>Agregar un early return para x&lt;0 y evitar el loop completo.</li>
+<li>Justificar por qué reverse, dos substring, delete o encadenar filter/map/reduce pueden subir la complejidad.</li>
+<li>Reconocer que una propiedad matemática o el mod podrían dar otra solución, pero no es obligatorio descubrirla.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué es un palíndromo o capicúa según la clase?</li>
+<li>¿Por qué 121 sí es palíndromo y -121 no lo es?</li>
+<li>¿Qué pasa al invertir 10 y por qué no es palíndromo?</li>
+<li>¿Por qué se trata el número como string en la solución básica?</li>
+<li>¿Hasta qué valor recorre el loop y por qué se usa math floor?</li>
+<li>¿Qué índices se comparan en cada iteración de la solución básica?</li>
+<li>¿Cuándo se retorna false dentro del loop?</li>
+<li>¿Qué significa que el loop termine sin haber retornado false?</li>
+<li>¿Qué optimización se propone para números negativos y qué se ahorra con ella?</li>
+<li>¿Por qué no se recomienda resolver con dos substring y reverse o con delete/filter/map/reduce?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="05-4-leetcode-easy-two-sum.html"><small>← clase 05</small>Sumar dos números y leer bien el enunciado</a>
+      
+      
+        <a href="07-6-leetcode-ease-numeros-romanos.html"><small>clase 07 →</small>Roman to integer: de números romanos a entero</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

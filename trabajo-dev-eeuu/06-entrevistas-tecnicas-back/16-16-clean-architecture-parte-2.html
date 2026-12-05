@@ -1,0 +1,301 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clean Architecture: repository, client y wrapper para desacoplar la arquitectura · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>06 · Entrevistas técnicas: back</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 16 de 24</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>06 · Entrevistas técnicas: back</b>
+      clase 16 de 24
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#cambiar-de-oracle-a-mysql-mapear-la-informacion-y-la-capa-del-client" data-toc-target="cambiar-de-oracle-a-mysql-mapear-la-informacion-y-la-capa-del-client">
+          Cambiar de Oracle a MySQL, mapear la información y la capa del client
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#mapear-es-traducir-no-solo-renombrar" data-toc-target="mapear-es-traducir-no-solo-renombrar">
+          Mapear es traducir, no solo renombrar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-capa-del-client" data-toc-target="la-capa-del-client">
+          La capa del client
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-contrato-manda" data-toc-target="el-contrato-manda">
+          El contrato manda
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#wrapper-y-capas-comunicacion-de-afuera-hacia-adentro" data-toc-target="wrapper-y-capas-comunicacion-de-afuera-hacia-adentro">
+          Wrapper y capas: comunicación de afuera hacia adentro
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#wrapper" data-toc-target="wrapper">
+          Wrapper
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#arquitectura-limpia-y-capas" data-toc-target="arquitectura-limpia-y-capas">
+          Arquitectura limpia y capas
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#clean-architecture-dominio-y-solid-en-la-arquitectura" data-toc-target="clean-architecture-dominio-y-solid-en-la-arquitectura">
+          Clean Architecture, dominio y SOLID en la arquitectura
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#dominio-el-vocabulario-propio" data-toc-target="dominio-el-vocabulario-propio">
+          Dominio: el vocabulario propio
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-comunicacion-con-el-exterior" data-toc-target="la-comunicacion-con-el-exterior">
+          La comunicación con el exterior
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#por-que-separar-en-capas" data-toc-target="por-que-separar-en-capas">
+          Por qué separar en capas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#esto-es-solid-aplicado-a-la-arquitectura" data-toc-target="esto-es-solid-aplicado-a-la-arquitectura">
+          Esto es SOLID aplicado a la arquitectura
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 06 · Entrevistas técnicas: back · 12 min de lectura</p>
+      <h1>Clean Architecture: repository, client y wrapper para desacoplar la arquitectura</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a entender por qué el repository debe aislar el mapeo entre la fuente externa y tu dominio, y por qué cambiar Oracle por MySQL o una API por una base de datos no debería romper la lógica de negocio.
+También vas a ver cómo la capa client consume fuentes externas y cómo el wrapper abstrae la librería u ORM que usás por debajo.
+Finalmente, vas a ubicar cada capa en una arquitectura limpia: controller, service, repository, client, wrapper y core, y por qué se importa de afuera hacia adentro.</p>
+<hr />
+<h2 id="cambiar-de-oracle-a-mysql-mapear-la-informacion-y-la-capa-del-client">Cambiar de Oracle a MySQL, mapear la información y la capa del client</h2>
+<p>Si mañana la fuente de datos deja de ser Oracle y pasa a ser MySQL, la arquitectura no debería enterarse. La forma de traer la información sigue siendo la misma, la lógica de negocio no cambia y la comunicación entre capas se mantiene. Lo único que cambia es la configuración: el ORM que apuntaba a Oracle pasa a apuntar a MySQL —o a Postgres, si ese fuera el caso—. Las funciones del <strong>repository</strong> quedan exactamente iguales.</p>
+<p>El problema aparece cuando el cambio es más profundo: pasás de una base de datos a una API de un <em>provider</em>, o al revés. Si antes la información venía de una API y la consumías con una library de request como axios, y ahora viene de una base de datos, el repository que usaba axios tiene que pasar a usar un ORM. Ahí el repository cambia, aunque la lógica de negocio no haya cambiado. Por eso conviene separar lo que es consumir la fuente externa de lo que es mapear la información.</p>
+<h3 id="mapear-es-traducir-no-solo-renombrar">Mapear es traducir, no solo renombrar</h3>
+<p>Mapear significa convertir la información del mundo externo al modelo de tu aplicación, y también hacer el camino inverso. Suponé que traés datos de la API de un <em>provider</em>. Esa API al ID le dice <code>account ID</code>, al monto le dice <code>change</code> y a la fecha le dice <code>due date</code>. En tu arquitectura, a eso mismo le decís <code>provider ID</code>, <code>amount</code> y <code>date</code>. El repository tiene que transformar lo que viene de afuera en lo que entiende tu dominio.</p>
+<p>Pero el mapeo puede ser más que renombrar atributos. Quizás el <em>provider</em> te da tres IDs y tu sistema maneja uno solo, así que tenés que combinarlos para armar tu propio ID. Y cuando querés crear una cuenta nueva, no podés mandarle <code>provider ID</code>: tenés que mandarle <code>account ID</code>. Entonces el repository no solo traduce de afuera hacia adentro, también traduce de adentro hacia afuera. Esa lógica de mapeo vive en el repository, no en el service ni en el controller.</p>
+<h3 id="la-capa-del-client">La capa del client</h3>
+<p>Para que la arquitectura quede más desacoplada todavía, aparece el <strong>client</strong>. El client es una capa cuya única función es consumir fuentes de información externas. Puede usar un ORM, una library HTTP como axios, o comunicarse con Kafka o WebSockets. Es la capa que efectivamente dice: “de verdad me voy a traer la información”.</p>
+<p>El repository no le importa cómo el client consiguió los datos. Le pide información al client, el client la consigue de donde sea, y el repository la mapea y la convierte al modelo de la aplicación. El repository se encarga de guardar y traer información con sus mapeos; el <strong>service</strong> aplica las reglas de negocio.</p>
+<p>Por ejemplo, si tenés que controlar si un usuario es mayor de edad, el service le pide al repository la edad de ese usuario. El repository se la pide al client, y el client se la pide a la base de datos, a una API externa o a lo que corresponda. Cuando vuelve la información, el repository la mapea y devuelve la edad. Con ese dato, el service decide si el usuario puede seguir o si falla; si falla, el <strong>controller</strong> le comunica el error al usuario.</p>
+<h3 id="el-contrato-manda">El contrato manda</h3>
+<p>Con esta separación, si cambiás de una base SQL a Mongo o empezás a traer la información de una API externa, el controller, el service y el repository pueden quedar iguales: el cambio se concentra en el client. Si además cambia el <em>provider</em>, probablemente tengas que cambiar el repository y el client, porque cambia la forma de mapear. Pero el service, que contiene la lógica de negocio, no debería cambiar mientras se respete el contrato del repository.</p>
+<p>Esa es la razón por la que el service no debe saber si atrás hay axios, un ORM o Kafka. Si el service empieza a conocer esos detalles, cualquier cambio de fuente externa se propaga hacia la lógica de negocio. El repository absorbe el mapeo, el client absorbe el consumo, y el service se queda con lo único que le importa: las reglas del negocio.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No pongas el mapeo en el service ni le pases objetos crudos del <em>provider</em> al controller. Si la lógica de negocio empieza a depender de cómo se llaman los campos afuera o de qué library usás para traerlos, perdiste el desacople: cambiar Oracle por MySQL, o una API por una base de datos, te va a obligar a tocar capas que no deberían cambiar.</p>
+</blockquote>
+<h2 id="wrapper-y-capas-comunicacion-de-afuera-hacia-adentro">Wrapper y capas: comunicación de afuera hacia adentro</h2>
+<p>La meta de fondo es que cada cambio se refleje en un cambio pequeño dentro de la arquitectura, no en un refactor gigantesco repartido por decenas de archivos. Si mañana cambia una lógica de negocio, no debería moverse el mapeo de la información al repository ni el client que la trae: cambia solo el service. Y si el contrato se sigue respetando, el controller de arriba queda exactamente igual. Esa es la potencia de una arquitectura altamente desacoplada y resistente a los cambios. Ahora se puede empujar un paso más y aislar también las librerías de terceros.</p>
+<h3 id="wrapper">Wrapper</h3>
+<p>Un <strong>wrapper</strong> —de <em>wrap</em>, envolver— agarra algo que ya existe y lo envuelve con lógica propia, en la línea del patrón <em>decorator</em>. Sirve, por ejemplo, para envolver la librería de un ORM: en lugar de usar el ORM directamente, el client consume un wrapper, y el wrapper abstrae al ORM.</p>
+<p>¿Por qué querrías eso? Suponé que usás un ORM específico —Entity Framework en .NET, o Dapper, Hibernate en Java, SQLAlchemy en Python, TypeORM o Sequelize en JavaScript— y mañana lo cambiás por otro. Si el client habla directo con el ORM, tenés que tocar el client también. Y eso no tiene mucho sentido: lo que cambió fue el ORM, el client en sí no debería haberse modificado. Con un wrapper, en cambio, cambiás el wrapper y listo; el client queda igual y por dentro apuntás al ORM nuevo.</p>
+<p>Lo mismo pasa con una librería de HTTP request, como axios en JavaScript. Si tenés un wrapper —llamalo HTTP wrapper o como quieras— que por dentro usa axios, y mañana cambiás de librería, solo cambiás el wrapper. El client, el repository, el service y el controller quedan exactamente igual. Estás replicando un poco la lógica de la librería, pero abstrayéndote de ella. Es como un quinto nivel que da más abstracción y más desacoplamiento: en este punto el client es totalmente agnóstico de qué librería está usando. Esa capa consume la información, pero se encarga de abstraernos de la librería con la que se comunica. Hasta acá la arquitectura está limpia, con clara separación de responsabilidades.</p>
+<h3 id="arquitectura-limpia-y-capas">Arquitectura limpia y capas</h3>
+<p>Con la separación de responsabilidades aparece otra regla: no todas las capas pueden consumir a todas. Imaginátelo como una cebolla. En el centro están las piezas que no importan nada de las capas de afuera —&quot;importar&quot; en el sentido de importar código. Un client que tenga que importar un service está mal. Idealmente, el controller consume únicamente el service; el service nunca importa código de un controller, porque consume repository; y el repository nunca importa código de un service ni de un controller.</p>
+<p>El repository consume lo que se conoce como <strong>core</strong>. Se lo llama así porque es lo que está en el centro de la arquitectura: el único pedazo de código que no necesita importar capas superiores —repository, service o controller— para hacer lo que quiera hacer. Ahí adentro va toda la comunicación con una base, con Kafka, con Sockets, con HTTP, con otro microservicio o con otro provider que tenga una API. Y el core nunca debería importar lo que está en el repository.</p>
+<p>Es la misma arquitectura de los cuadraditos y flechitas, solo que dibujada como círculos. La capa controller comunica al usuario con el dominio: el usuario manda un request y recibe una response. Todo lo que está dentro de los círculos es el dominio, y la forma en que la arquitectura se comunica con el exterior es a través del core.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Siempre se importa de afuera hacia adentro y nunca de adentro hacia afuera. La capa superior importa a la inferior: el controller importa al service para usarlo, el service importa al repository para usarlo. Nunca al revés.</p>
+</blockquote>
+<h2 id="clean-architecture-dominio-y-solid-en-la-arquitectura">Clean Architecture, dominio y SOLID en la arquitectura</h2>
+<p>El problema aparece cuando cada capa importa lo que necesita sin orden: un <em>service</em> que se trae directamente el <em>core</em>, un <em>client</em> o un <em>wrapper</em>, y de golpe el código queda acoplado de formas que después cuestan caro. La regla de <strong>Clean Architecture</strong> es simple: cada capa consume a su capa inferior y no saltea niveles. Si el <em>service</em> importa algo de <em>controller</em> o de <em>core</em>, si bien no siempre explota, está mal: se rompe la dirección de dependencias y se pierde la ventaja de tener capas. Ese orden es lo que se conoce como <em>Onion</em>, y es la misma idea que plantea Robert C. Martin, Uncle Bob, uno de los referentes más grandes de la programación, cuando formula Clean Architecture. La figura suele costar porque no habla de ningún lenguaje en particular; justamente, esto no tiene nada que ver con el lenguaje: es 100% arquitectura.</p>
+<h3 id="dominio-el-vocabulario-propio">Dominio: el vocabulario propio</h3>
+<p>El <strong>dominio</strong> es el corazón de la API: todo lo que queda dentro de la línea de capas, desde el <em>core</em> hasta el <em>controller</em>. Ahí definís cómo nombrás las cosas vos. Un <em>provider</em> externo puede hablar de <em>account</em>, pero en tu dominio eso es <em>user</em>. La capa de <em>core</em> trabaja con el nombre del proveedor (<em>account</em>), y el <em>repository</em> se encarga de convertirlo a tu dominio. Desde el <em>repository</em> hacia el <em>controller</em>, nunca más hablás de <em>accounts</em>: hablás de <em>users</em>. Esa distinción entre lo que es de tu dominio y lo que es comunicación con el exterior es central en Clean Architecture, y la comunicación externa se resuelve dentro de <em>core</em>.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Importar código de <em>core</em> directamente en el <em>service</em>, o meter un <em>client</em> o un <em>wrapper</em> en el <em>service</em>, es el error típico. No es que “funcione igual”: estás salteando capas y acoplando lo que debería estar aislado.</p>
+</blockquote>
+<h3 id="la-comunicacion-con-el-exterior">La comunicación con el exterior</h3>
+<p>Clean Architecture también hace hincapié en quién habla con afuera. La comunicación con el exterior sale desde el <em>controller</em>; el <em>service</em> nunca debería comunicarse con el exterior, y el <em>repository</em> tampoco. Si el <em>service</em> empieza a llamar APIs externas, perdés la frontera: el día que cambia el proveedor, tenés que tocar lógica de negocio. Mantener esa comunicación en el borde —<em>controller</em> y <em>core</em>— es lo que permite que el centro de tu API no dependa de servicios de terceros.</p>
+<h3 id="por-que-separar-en-capas">Por qué separar en capas</h3>
+<p>La razón es concreta: querés una arquitectura <strong>mantenible</strong> y <strong>resistente a los cambios</strong>. Si necesitaras algo que responda ultra rápido, quizás sacrificarías mantenibilidad y resistencia para meter todo en una sola capa y ganar velocidad; en desarrollo web, en general, se prioriza la mantenibilidad. Por eso tiene sentido hacer cinco archivos en vez de uno: cada uno paga su costo con atributos de calidad. El alcance de esto es a nivel repositorio —el repositorio de Git, no el <em>repository</em> de la capa—, microservicio o API. Si es un microservicio, lo que queda por fuera de la API escapa a Clean Architecture, que comprende el interior de una API, no su composición externa.</p>
+<h3 id="esto-es-solid-aplicado-a-la-arquitectura">Esto es SOLID aplicado a la arquitectura</h3>
+<p>Si lo mirás con atención, Clean Architecture es <strong>SOLID</strong> llevado a la arquitectura. Inyectás dinámicamente en el constructor todas las dependencias; te basás en segregación de interfaces, es decir, en contratos. Si el contrato se respeta, no importa si por dentro las cosas cambiaron. <em>Liskov substitution</em> tiene más que ver con herencia y no aplica demasiado acá; <em>OpenClose</em> se ve cuando inyectás una dependencia distinta de la original para <em>testing</em>. Y por sobre todo está <em>single responsibility principle</em>: cada capa tiene una única responsabilidad, no varias. Esa separación también hace mucho más fácil <em>debuggear</em>: si falla el <em>client</em>, no revisás el <em>repository</em>, el <em>service</em> ni el <em>controller</em>; si el <em>controller</em> te dice que un <em>payload</em> es incorrecto aunque sea correcto, ya sabés dónde mirar. Aplicás SOLID no solo a funciones, sino a toda la arquitectura de la API.</p>
+<p>Por eso, si resolvés un <em>challenge</em> con esta estructura, te destacás por sobre el resto. Y en equipos que vienen aplicando Clean Architecture desde 2023 o 2024, quien ya conoce el concepto se integra rápido; a quien no, le cuesta entender por qué el código está estructurado así. Entender la responsabilidad de cada capa, cuál es tu dominio y cómo se comunica el exterior es la base antes de pasar al código.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Explicar por qué cambiar Oracle por MySQL puede ser transparente si el repository mantiene el mismo contrato.</li>
+<li>Distinguir entre cambiar una base de datos y cambiar de una API a una base de datos, y qué capa se ve afectada.</li>
+<li>Describir el mapeo del provider al dominio: account ID a provider ID, change a amount, due date a date.</li>
+<li>Explicar qué hace la capa client: consumir fuentes externas como ORM, HTTP, Kafka o WebSockets.</li>
+<li>Justificar el uso de un wrapper para abstraer el ORM o la librería HTTP y evitar cambiar el client.</li>
+<li>Ubicar core, repository, service y controller, y la regla de importar de afuera hacia adentro sin saltear capas.</li>
+<li>Relacionar Clean Architecture con SOLID, en especial single responsibility, interfaces/contratos e inyección de dependencias.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué cambia en la arquitectura si se reemplaza Oracle por MySQL y por qué?</li>
+<li>¿Qué problema aparece si una fuente de información pasa de ser una API a una base de datos?</li>
+<li>¿Qué tarea cumple el repository cuando la API del provider usa nombres como account ID, change y due date?</li>
+<li>¿Qué función exclusiva tiene la capa client en la arquitectura?</li>
+<li>¿Cómo se comunica el service con la base de datos en el ejemplo de controlar si un usuario es mayor de edad?</li>
+<li>¿Qué beneficio aporta un wrapper del ORM o de la librería HTTP?</li>
+<li>¿Qué regla de importación existe entre controller, service, repository y core?</li>
+<li>¿Qué distinción hace Clean Architecture entre dominio y comunicación con el exterior?</li>
+<li>¿Qué principios de SOLID se ven aplicados en la separación por capas?</li>
+<li>¿Por qué la separación en capas facilita debuggear?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="15-15-clean-architecture-parte-1.html"><small>← clase 15</small>Clean Architecture: atributos de calidad, responsabilidades y capas</a>
+      
+      
+        <a href="17-17-teorema-cap.html"><small>clase 17 →</small>Teorema CAP, escalabilidad y elección de soluciones de persistencia</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

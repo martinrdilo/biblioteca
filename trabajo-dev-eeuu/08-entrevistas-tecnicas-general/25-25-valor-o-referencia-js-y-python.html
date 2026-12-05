@@ -1,0 +1,250 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Por valor de referencia: inmutabilidad, mutabilidad y referencias · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>08 · Entrevistas técnicas: general</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 25 de 25</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>08 · Entrevistas técnicas: general</b>
+      clase 25 de 25
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#por-valor-de-referencia-los-numeros-son-inmutables" data-toc-target="por-valor-de-referencia-los-numeros-son-inmutables">
+          Por valor de referencia: los números son inmutables
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#objetos-mutables-arrays-y-hash-maps-apuntan-al-mismo-objeto" data-toc-target="objetos-mutables-arrays-y-hash-maps-apuntan-al-mismo-objeto">
+          Objetos mutables: arrays y hash maps apuntan al mismo objeto
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-id-de-los-objetos-en-python" data-toc-target="el-id-de-los-objetos-en-python">
+          El ID de los objetos en Python
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cambiar-la-referencia-no-es-mutar-el-objeto" data-toc-target="cambiar-la-referencia-no-es-mutar-el-objeto">
+          Cambiar la referencia no es mutar el objeto
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 08 · Entrevistas técnicas: general · 7 min de lectura</p>
+      <h1>Por valor de referencia: inmutabilidad, mutabilidad y referencias</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a entender por qué en Python y JavaScript se habla de 'por valor de referencia': la variable guarda una referencia a un objeto, no el valor en sí.
+Vas a diferenciar objetos inmutables, como números y strings, de objetos mutables, como arrays y hash maps.
+Vas a comprobar con id() cuándo dos variables apuntan al mismo objeto y cuándo una reasignación crea otra referencia.
+Vas a distinguir entre cambiar la referencia con '=' y mutar el objeto con métodos como push o append.
+Vas a poder explicar por qué no alcanza con decir que los primitivos son por valor y los objetos por referencia.</p>
+<hr />
+<h2 id="por-valor-de-referencia-los-numeros-son-inmutables">Por valor de referencia: los números son inmutables</h2>
+<p>Cuando escribís <code>b = a</code> después de <code>a = 5</code>, y un rato más tarde hacés <code>a = 6</code>, la intuición ofrece dos respuestas posibles y las dos están mal. Si la asignación fuera <strong>por valor</strong> —o por copia, es lo mismo—, <code>b</code> se quedaría con el 5 y <code>a</code> pasaría a valer 6. Si fuera por referencia pura, las dos variables apuntarían al mismo lugar y al modificar <code>a</code> también cambiaría <code>b</code>, así que ambas imprimirían 6. Hacé la prueba en cualquier lenguaje con números: <code>a</code> vale 6 y <code>b</code> vale 5, que es el resultado del primer caso. Pero el motivo por el que <code>b</code> conserva el 5 no es que se haya copiado el valor.</p>
+<p>Lo que ocurre es <strong>por valor de referencia</strong>: la variable no guarda el número, guarda una copia de la referencia a un objeto. Y los números son objetos inmutables: no se pueden modificar por dentro. Entonces <code>a = 5</code> hace que <code>a</code> apunte a un objeto inmutable que contiene el 5. <code>b = a</code> copia esa referencia, y <code>b</code> termina apuntando al mismo objeto. Cuando después hacés <code>a = 6</code>, no estás cambiando el 5: estás haciendo que <code>a</code> apunte a otro objeto, el 6, y <code>b</code> se queda donde estaba. La reasignación mueve la flecha, no toca el objeto.</p>
+<p>Dato de color: en Python los primeros 256 números, del 0 al 255, están precargados en memoria porque son los más probables de usar. Imprimir del 0 al 255 es más rápido que imprimir del 256 en adelante, porque esos hay que crearlos.</p>
+<p>Para verlo concreto, asignemos IDs a los objetos: el 5 tiene el 222 y el 6 tiene el 223. <code>a</code> arranca apuntando a 222. Con <code>b = a</code>, <code>b</code> también apunta a 222. Con <code>a = 6</code>, <code>a</code> se mueve al 223 y <code>b</code> sigue en 222. Eso es lo que hay que retener: es por valor, es una copia, pero la copia es de la referencia, no del valor.</p>
+<p>Lo mismo pasa con los strings, y se ve en los métodos que parecen transformar un número. Si tenés 6.5 y le aplicás el método que te devuelve el entero —el nombre depende del lenguaje—, no te modifica el 6.5: te devuelve un objeto nuevo con el valor 6. Si no lo guardás en ninguna variable, no pasa nada, el 6.5 sigue siendo 6.5. En cambio un array se modifica con <code>.push</code>: ahí el método sí cambia el estado del objeto, y por eso el comportamiento parece distinto.</p>
+<blockquote>
+<p><strong>Ojo.</strong> &quot;Por valor de referencia&quot; no quiere decir que se copie el valor. Se copia la referencia, y por eso dos variables pueden mirar el mismo objeto. Con los inmutables nunca vas a notar el problema, porque ninguna operación modifica el objeto; la diferencia estalla cuando el objeto sí se puede modificar.</p>
+</blockquote>
+<h2 id="objetos-mutables-arrays-y-hash-maps-apuntan-al-mismo-objeto">Objetos mutables: arrays y hash maps apuntan al mismo objeto</h2>
+<p>¿Qué pasa si dos variables parecen guardar el mismo array y una lo modifica? La respuesta corta es que no hay dos arrays: hay un solo objeto con dos referencias apuntándolo. En Python, <code>a = []</code> y <code>b = a</code> no copian el array vacío; hacen que <code>a</code> y <code>b</code> guarden la misma referencia de memoria. Si después hacés <code>a.append(&quot;Jose&quot;)</code>, tanto <code>print(a)</code> como <code>print(b)</code> muestran <code>['Jose']</code>. El cambio se ve desde las dos variables porque ambas miran el mismo objeto mutable, no porque se hayan copiado el contenido.</p>
+<p>Lo mismo ocurre con un <strong>hash map</strong>. Si tenés <code>a</code> apuntando a un mapa y hacés <code>b = a</code>, cualquier mutación interna que hagas con <code>a.put(...)</code> o el método equivalente se refleja en <code>b</code>. No importa que la asignación haya cambiado el nombre de la variable o que las dos referencias estén en lugares distintos del código: mientras apunten al mismo objeto, la mutación es compartida. Esa es la clave de los objetos mutables: el estado vive en el objeto, y las variables solo guardan la referencia.</p>
+<h3 id="el-id-de-los-objetos-en-python">El ID de los objetos en Python</h3>
+<p>Python tiene una herramienta muy explícita para ver esto: la función <code>id()</code>. Si imprimís <code>id(a)</code> e <code>id(b)</code> cuando <code>b = a</code>, vas a obtener el mismo número. Ese número identifica la referencia de memoria del objeto. No estás viendo dos arrays equivalentes: estás viendo el mismo array a través de dos variables. La igualdad de ID no es un detalle cosmético; confirma que no hubo copia.</p>
+<p>Ahora bien, si después hacés <code>b = []</code>, estás creando un objeto nuevo y asignándoselo a <code>b</code>. En ese momento <code>b</code> deja de apuntar al array original. Si volvés a imprimir <code>id(a)</code> e <code>id(b)</code>, los números van a ser distintos. Y si imprimís los arrays, <code>a</code> va a seguir lleno y <code>b</code> va a estar vacío. No cambió el contenido del primer array: cambió la referencia de <code>b</code> hacia otro objeto.</p>
+<h3 id="cambiar-la-referencia-no-es-mutar-el-objeto">Cambiar la referencia no es mutar el objeto</h3>
+<p>La pregunta que tenés que hacerte siempre es: ¿cambié la referencia o cambié el valor interno? El operador <code>=</code>, tanto en JavaScript como en Python, lo único que hace es cambiar la referencia del objeto al que apunta una variable. En cambio, cuando usás <code>.append</code>, <code>.push</code> o un método equivalente de un hash map, estás mutando el mismo objeto que ya tenías. Por eso una asignación puede hacer que dos variables se separen, mientras que una mutación interna se ve desde todas las referencias que sigan apuntando a ese objeto.</p>
+<p>El caso de <code>.push</code> en JavaScript es útil para verlo. Ese método devuelve un número, pero ese número es simplemente la nueva longitud del array; en la práctica es irrelevante. Lo importante es que <code>.push</code> modifica internamente el array. Aunque no guardes el valor que devuelve, el cambio queda en el objeto, porque es mutable. Esa es la diferencia con un método de un valor inmutable, que no puede modificar el objeto original y solo puede devolver uno nuevo.</p>
+<p>Con los números pasa lo contrario. Si tenés <code>a = 5</code> y hacés <code>b = a</code>, ambas variables apuntan al mismo número inmutable. Pero si después hacés <code>a = 6</code>, <code>a</code> pasa a apuntar a otro objeto y <code>b</code> se queda con la referencia anterior al <code>5</code>. Por eso los ID pueden coincidir al principio y diferir después. Del mismo modo, <code>a.toString()</code> en JavaScript no modifica el número <code>5</code>: devuelve un string nuevo. El tipo de retorno lo dice: te da un número y te devuelve un string, no te cambia el string interno.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Es una confusión habitual creer que los valores primitivos son por valor y los objetos son por referencia. En realidad, no es ni una cosa ni la otra: es <strong>por valor de referencia</strong>. Lo que se copia al asignar es la referencia, pero si el objeto es mutable, las mutaciones internas se comparten entre todas las variables que apuntan a él.</p>
+</blockquote>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>En Python y JavaScript, asignar con '=' copia la referencia al objeto, no el objeto ni el valor.</li>
+<li>Los números y strings son inmutables: al reasignar, la variable pasa a apuntar a otro objeto.</li>
+<li>Los arrays y hash maps son mutables: si dos variables apuntan al mismo objeto, mutarlo se ve en ambas.</li>
+<li>id() en Python sirve para ver si dos variables apuntan al mismo objeto.</li>
+<li>El operador '=' cambia la referencia; push, append y similares mutan el objeto.</li>
+<li>Los métodos sobre inmutables, como toString sobre un número, devuelven un nuevo objeto y no modifican el original.</li>
+<li>Ante un cambio, preguntate si cambiaste la referencia o si mutaste el valor interno del objeto.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué significa que en Python y JavaScript sea 'por valor de referencia'?</li>
+<li>En <code>a=5; b=a; a=6</code>, ¿qué valores quedan en <code>a</code> y en <code>b</code>?</li>
+<li>¿Por qué <code>b</code> no cambia cuando se reasigna <code>a</code> a 6?</li>
+<li>¿Qué muestran <code>id(5)</code>, <code>id(a)</code> e <code>id(b)</code> antes de reasignar <code>a</code>?</li>
+<li>¿Qué le pasa al ID de <code>a</code> cuando se hace <code>a=6</code>?</li>
+<li>¿Por qué en Python los primeros 256 números están precargados en memoria?</li>
+<li>En <code>a=[]; b=a; a.append('Jose')</code>, ¿qué se ve al imprimir <code>a</code> y <code>b</code>?</li>
+<li>¿Qué cambia si después de eso se hace <code>b=[]</code>?</li>
+<li>¿Qué diferencia hay entre usar <code>=</code> y usar <code>.push</code> o <code>.append</code>?</li>
+<li>¿Por qué un método como <code>toString</code> sobre un número no modifica el número original?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="24-24-git-flow-y-work-flow.html"><small>← clase 24</small>GitFlow y un workflow prolijo: de mandar todo a master a tener dev, testing y producción</a>
+      
+      
+        <a href="../09-entrevistas-teorico-tecnicas/01-1-armar-lista-de-preguntas-parte-1.html"><small>clase 01 →</small>Entrevista teórico-técnica</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

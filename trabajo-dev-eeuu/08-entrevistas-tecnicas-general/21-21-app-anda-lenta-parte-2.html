@@ -1,0 +1,375 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Por qué una aplicación anda lenta: bases de datos, infraestructura y trade-offs · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>08 · Entrevistas técnicas: general</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 21 de 25</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>08 · Entrevistas técnicas: general</b>
+      clase 21 de 25
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#mal-uso-de-bases-de-datos-bloqueos-y-queries-complejas" data-toc-target="mal-uso-de-bases-de-datos-bloqueos-y-queries-complejas">
+          Mal uso de bases de datos, bloqueos y queries complejas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-martillo-como-unica-herramienta" data-toc-target="el-martillo-como-unica-herramienta">
+          El martillo como única herramienta
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#bloqueos-y-contenciones" data-toc-target="bloqueos-y-contenciones">
+          Bloqueos y contenciones
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#queries-complejas-y-where-amplios" data-toc-target="queries-complejas-y-where-amplios">
+          Queries complejas y WHERE amplios
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-execution-plan" data-toc-target="el-execution-plan">
+          El execution plan
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#indices-y-estadisticas" data-toc-target="indices-y-estadisticas">
+          Índices y estadísticas
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#vistas-materializadas-cubos-bulk-y-sharding" data-toc-target="vistas-materializadas-cubos-bulk-y-sharding">
+          Vistas materializadas, cubos, bulk y sharding
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#sql-o-nosql" data-toc-target="sql-o-nosql">
+          SQL o NoSQL
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#metodos-bulk" data-toc-target="metodos-bulk">
+          Métodos bulk
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#sharding" data-toc-target="sharding">
+          Sharding
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#preguntas-del-chat-y-problemas-de-devops-cdn-y-cold-start" data-toc-target="preguntas-del-chat-y-problemas-de-devops-cdn-y-cold-start">
+          Preguntas del chat y problemas de DevOps, CDN y cold start
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#problemas-de-devops" data-toc-target="problemas-de-devops">
+          Problemas de DevOps
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cdn" data-toc-target="cdn">
+          CDN
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cold-start" data-toc-target="cold-start">
+          Cold start
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#como-responder-segun-el-puesto-normalizacion-dns-y-solid" data-toc-target="como-responder-segun-el-puesto-normalizacion-dns-y-solid">
+          Cómo responder según el puesto, normalización, DNS y SOLID
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#recorta-la-respuesta-segun-el-rol" data-toc-target="recorta-la-respuesta-segun-el-rol">
+          Recortá la respuesta según el rol
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#normalizacion-mas-formas-normales-mas-lenta" data-toc-target="normalizacion-mas-formas-normales-mas-lenta">
+          Normalización: más formas normales, más lenta
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-pasa-desde-que-apretas-enter-hasta-que-ves-la-pagina" data-toc-target="que-pasa-desde-que-apretas-enter-hasta-que-ves-la-pagina">
+          Qué pasa desde que apretás Enter hasta que ves la página
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#solid-y-clean-architecture-no-te-dan-performance" data-toc-target="solid-y-clean-architecture-no-te-dan-performance">
+          SOLID y Clean Architecture no te dan performance
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#nada-es-gratis-trade-offs-y-optimizar-tiempos-de-desarrollo" data-toc-target="nada-es-gratis-trade-offs-y-optimizar-tiempos-de-desarrollo">
+          Nada es gratis: trade-offs y optimizar tiempos de desarrollo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#optimizar-tiempos-de-desarrollo" data-toc-target="optimizar-tiempos-de-desarrollo">
+          Optimizar tiempos de desarrollo
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 08 · Entrevistas técnicas: general · 21 min de lectura</p>
+      <h1>Por qué una aplicación anda lenta: bases de datos, infraestructura y trade-offs</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a aprender a reconocer por qué una aplicación anda lenta recorriendo back, front, base de datos e infraestructura.
+Te llevás criterios para detectar malos usos de SQL/ORM, queries lentas, índices mal puestos, bloqueos y tablas gigantes.
+Vas a entender cuándo conviene SQL o NoSQL, métodos bulk, sharding, vistas materializadas, CDN y qué es un cold start.
+También te queda un marco para responder en una entrevista según el puesto y para explicar que toda optimización tiene un trade-off.</p>
+<hr />
+<h2 id="mal-uso-de-bases-de-datos-bloqueos-y-queries-complejas">Mal uso de bases de datos, bloqueos y queries complejas</h2>
+<h3 id="el-martillo-como-unica-herramienta">El martillo como única herramienta</h3>
+<p>Es un anti-patrón que se repite: programadores que siempre hicieron código de aplicación, que nunca trabajaron de cerca con una base de datos, y que no quieren aprender SQL ni entender cómo funciona el motor. Resuelven el acceso a datos con la única herramienta que dominan, y la frase que lo resume es la del martillo: para quien solo sabe usar un martillo, todo en el mundo es un clavo. Si lo único que manejás es código, vas a filtrar en código aunque el filtro tenga que vivir en la base.</p>
+<p>El caso más común es traerse la tabla entera para quedarse con un registro. Supongamos que un microservicio busca un usuario y en la base hay veinte mil. En lugar de pedir uno, pide todos, se los trae por la red y después hace un <code>filter</code> en el backend para descartar los diecinueve mil novecientos noventa y nueve restantes. Es un mal uso del ORM o de SQL, y es malo por tres motivos: mover veinte mil filas por la red es lento, escala pésimo —si mañana en lugar de veinte mil hay dos millones, se rompe— y metés veinte mil objetos en memoria para quedarte con uno. La solución es aprender a escribir un <code>WHERE</code> como corresponde: que filtre el motor en origen y devuelva solo el usuario.</p>
+<h3 id="bloqueos-y-contenciones">Bloqueos y contenciones</h3>
+<p>Otro problema son los <strong>bloqueos y contenciones</strong> cuando muchas transacciones tocan el mismo recurso. Imaginá cinco procesos queriendo modificar el mismo dato al mismo tiempo. El motor no los deja pisarse: los pone en fila y los hace turnar para que cada uno modifique de forma consistente. Esa serialización es lo que garantiza la integridad, pero también es lo que vuelve lenta la operación: procesos que podrían haber corrido en paralelo ahora esperan uno detrás del otro. Cuando los tiempos altos no se explican por la query en sí, conviene revisar si hay contención y si se puede sacar un lock innecesario o achicar la ventana de bloqueo.</p>
+<h3 id="queries-complejas-y-where-amplios">Queries complejas y WHERE amplios</h3>
+<p>Las <strong>queries complejas</strong> son otro foco de lentitud. Muchas veces unimos información que no se va a usar: cinco <code>JOIN</code> cuando alcanzaba con dos, tablas en el <code>FROM</code> que no aportan al resultado. Cada join de más es trabajo que el motor hace para nada. Lo mismo con los <code>WHERE</code> vagos: en lugar de discriminar, terminan recorriendo casi todo.</p>
+<p>La forma más rápida de detectar un <code>WHERE</code> amplio es ver si usa <code>LIKE</code>. <code>LIKE</code> en SQL es básicamente matchear un patrón tipo expresión regular: &quot;todo lo que se parezca a esto&quot;. Suponé que los números de documento se guardan con una estructura de dos dígitos, seis dígitos y dos dígitos. Con un <code>LIKE</code> le decís al motor &quot;cualquier cosa que tenga esta forma&quot;, pero para resolverlo tiene que evaluar el patrón contra muchísimas filas. Un <code>WHERE</code> o un <code>JOIN</code> armado así es súper ineficiente y la query tarda mucho.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Un <code>LIKE</code> no es el único culpable, pero es el más visible: cuando aparece en el <code>WHERE</code> de una query lenta, es el primer candidato a revisar.</p>
+</blockquote>
+<h3 id="el-execution-plan">El execution plan</h3>
+<p>Para saber qué parte de una query tarda, hay que leer el <strong>execution plan</strong>. La analogía más directa es la pestaña Network del inspector de Chrome: te desglosa cuánto tardó cada request. El execution plan hace lo mismo paso por paso. Si hay un <code>LIKE</code> o un join pesado, ahí lo vas a ver. Con el execution plan dejás de adivinar: mirás qué operación concentra el tiempo y atacás esa. Muchas veces el cambio es quirúrgico —reescribir una condición, agregar un filtro, sacar un join— y la query empieza a correr rápida sin haber tocado nada más.</p>
+<h3 id="indices-y-estadisticas">Índices y estadísticas</h3>
+<p>Hay dos piezas que explican buena parte de las queries lentas: los <strong>índices</strong> y las <strong>estadísticas</strong>. Un índice es el índice de un libro: si querés encontrar un tema, no leés el libro entero, vas al índice, ves la página y saltás directo. En una base pasa lo mismo: cuando filtrás o unís tablas muy seguido por una misma columna como el documento o la fecha de creación, esa columna es candidata a índice. Ocupa más espacio, pero las consultas son mucho más rápidas. Muchas veces una query anda mal solo porque le falta índice.</p>
+<p>Las estadísticas son la otra mitad. Aunque escribas la query como paso uno, dos, tres, el motor no la ejecuta en ese orden: usa estadísticas sobre la distribución de los datos para decidir por dónde conviene ir. Se desactualizan con inserts, updates y deletes. Cuando quedan obsoletas, el motor elige un camino que ya no es el más rápido y la base empieza a andar lenta sin que hayas cambiado nada. Por eso, cada cierto tiempo conviene reindexar y resetear las estadísticas: el reindexado mantiene el índice alineado con la información nueva, y el reseteo evita que estadísticas viejas te manden por un camino más lento cuando hay uno mejor disponible.</p>
+<h2 id="vistas-materializadas-cubos-bulk-y-sharding">Vistas materializadas, cubos, bulk y sharding</h2>
+<p>Cuando una consulta pesada se repite todo el tiempo, el problema no suele estar en la base de datos sino en el costo de recalcular siempre lo mismo. Si el dato que necesitás corresponde al último día o al último mes, muchas veces no hace falta ejecutar la query completa en cada request: alcanza con tener ese resultado precalculado y actualizarlo cada tanto. Eso es una <strong>vista materializada</strong>.</p>
+<p>La analogía más directa está en el frontend: es como usar <code>useMemo</code>. En vez de recalcular una operación costosa en cada render, la dejás calculada y la recalculás cuando corresponde. Una vista materializada hace lo mismo del lado de la base: guarda el resultado de una consulta y las lecturas van contra ese resultado, mucho más rápido que recalcular sobre las tablas originales. El costo es que el dato puede quedar un poco viejo hasta la próxima actualización; por eso funciona bien cuando una demora de minutos u horas es aceptable.</p>
+<p>Los <strong>cubos OLAP</strong> son otra solución parecida. También son datos precalculados, organizados para responder consultas analíticas mucho más rápido. La idea es la misma: sacrificás actualidad instantánea y espacio en disco para ganar velocidad de lectura. Después existe hardware específico, como Exadata, pensado para procesar bases de datos y hacerlo mucho más rápido. No es algo que vayas a usar todos los días, pero mencionarlo en una entrevista suma puntos porque muestra que conocés la existencia de alternativas de infraestructura.</p>
+<h3 id="sql-o-nosql">SQL o NoSQL</h3>
+<p>Otra pregunta que conviene hacerse es si realmente necesitás una base SQL. SQL tiene muchas ventajas, pero también muchos chequeos de consistencia sobre cada operación. Esos chequeos se resumen en <strong>ACID</strong>: atomicidad, consistencia, aislamiento y durabilidad. La durabilidad es la D, no la disponibilidad: significa que una vez que la transacción se confirma, el dato queda persistido aunque haya un problema posterior.</p>
+<p>Si la información que estás guardando no está muy relacionada entre sí y no necesitás esas garantías transaccionales, usar SQL puede ser pagar un costo innecesario. En esos casos una base NoSQL como Mongo o DynamoDB puede ser mejor opción. No se trata de que NoSQL sea siempre superior, sino de elegir según el problema: si no necesitás ACID ni relaciones complejas, no tiene mucho sentido cargar con todas esas validaciones.</p>
+<h3 id="metodos-bulk">Métodos bulk</h3>
+<p>El otro problema clásico aparece cuando hacés operaciones de a una. Si tenés que crear mil usuarios, hacer mil inserts separados es lentísimo: cada request viaja, se valida y se confirma por su cuenta. En cambio, podés mandar un solo request con los mil usuarios y usar un método <strong>bulk</strong> para insertarlos todos juntos. Todas las bases de datos tienen mecanismos bulk, y suelen ser muchísimo más eficientes.</p>
+<p>Lo mismo pasa con los updates: en vez de actualizar usuario por usuario, conviene agrupar la operación. Y con los deletes pasa exactamente igual: no borres de a un registro; usá un <code>WHERE</code> que elimine todos los que correspondan en una sola sentencia. La regla es simple: si vas a tocar muchos registros, buscá la forma de hacerlo en una operación conjunta.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Hacer un loop que ejecute mil inserts individuales es uno de los errores de performance más comunes. La base puede soportarlo, pero el tiempo total se multiplica por cada viaje y cada confirmación.</p>
+</blockquote>
+<h3 id="sharding">Sharding</h3>
+<p>Llega un punto en el que todo lo anterior está bien: no hay problemas de <code>WHERE</code>, no hay joins costosos, los índices están en orden, las estadísticas están actualizadas, elegiste bien la base y el hardware acompaña. Pero tenés una tabla con 50 millones de usuarios. Ahí cualquier operación va a ser lenta, siempre, porque el volumen mismo es el problema.</p>
+<p>Una primera opción es el <strong>clustering</strong>. Podés tener varias copias exactas de la base de datos detrás de un load balancer, comportándose como una sola. Eso reparte los pedidos y evita sobrecargar un único servidor, aunque requiere más espacio y más recursos. El límite es claro: cada solicitud sigue siendo lenta, porque sigue teniendo que resolver sobre una tabla enorme. El clustering mejora la concurrencia, pero no reduce el costo de una consulta pesada.</p>
+<p>Por eso, cuando la tabla es gigante, conviene partirla. Eso es el <strong>sharding</strong>: repartir una tabla en tablas más chicas según algún criterio. Un primer criterio posible es el <strong>date range</strong>. Supongamos que de los 50 millones de usuarios, 45 millones no entran hace más de dos años. Lo más probable es que esos usuarios tampoco vuelvan. Entonces no tiene sentido que los 5 millones activos paguen el costo de consultar una tabla donde hay 45 millones de inactivos. Separás usuarios activos e inactivos: cada consulta habitual revisa 5 millones en lugar de 50.</p>
+<p>Otro criterio es segmentar por edad. Si los 50 millones están activos, podés tener una tabla para usuarios de 18 a 24, otra para 25 a 30, otra para 31 a 45 y otra para 46 en adelante. Antes de consultar, mirás la edad y elegís la tabla correspondiente. Cada tabla queda con una fracción del total, así que la consulta recorre mucho menos. No importa tanto el criterio exacto como la idea: separar la información en tablas más chicas según cómo se consulta.</p>
+<p>Con las facturas pasa algo parecido. Si tenés que revisar un resumen bancario de hace más de dos años, lo más probable es que la página no te lo muestre al instante y tengas que pedirlo o ir en persona. No es capricho: es rarísimo que un usuario consulte un resumen de 2021. Por eso se dejan disponibles los últimos 24 meses y lo anterior se mueve a un histórico. La consulta frecuente lee poco; la consulta excepcional va al archivo.</p>
+<p>Ese histórico también sirve para otras cosas. Si necesitás hacer Big Data, predicciones o una auditoría contable, te conviene tener toda la información guardada en un <strong>data warehouse</strong>. Ahí no buscás la velocidad de la operación diaria, sino conservar la historia completa para analizarla después. La separación es la clave: una cosa es el dato caliente que se consulta todo el tiempo y otra muy distinta el archivo histórico que se usa de vez en cuando.</p>
+<h2 id="preguntas-del-chat-y-problemas-de-devops-cdn-y-cold-start">Preguntas del chat y problemas de DevOps, CDN y cold start</h2>
+<p>¿Tener muchos índices hace más lentos los inserts y los updates? Tal cual: eso también sucede porque hay que reindexar. Los índices ocupan mucho espacio y hacen que las escrituras sean más lentas.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Es típico caer en &quot;entonces uso índice en todas las columnas y listo, va a andar súper rápido&quot;, y no funciona así. Los índices no son gratis: hay que usarlos siempre a conciencia.</p>
+</blockquote>
+<p>El <strong>execution plan</strong> es la biblia para las queries en SQL, porque te va diciendo si la consulta hace un scan de la tabla o si usa índices. Otras preguntas que aparecieron: el LIKE de SQL es como el contains de JavaScript. Y sobre normalización, sí, también puede ser un problema de optimización: si hay información duplicada, esas cosas también generan lentitud.</p>
+<h3 id="problemas-de-devops">Problemas de DevOps</h3>
+<p>Con la base de datos cubierta, pasemos a los problemas de DevOps que hacen lenta una aplicación. El primero es la <strong>escalabilidad vertical</strong>: escalar recursos en la misma computadora. Si ya le diste 64 GB de RAM y AWS literalmente no te deja asignarle más memoria, o el sistema operativo dice &quot;listo, hasta acá llegaste&quot;, el siguiente paso es escalar horizontalmente: poner más instancias y un <strong>load balancer</strong>.</p>
+<p>El segundo es un mal load balancing. Podés tener un load balancer y varias instancias, pero si el criterio para distribuir la carga es malo y casi todos los pedidos van a una sola instancia, es lo mismo que no tenerlo. Si literalmente un solo nodo recibe el 100% o casi el 100% de todas las cosas, no sirve de nada.</p>
+<p>El tercero es una <strong>red lenta</strong>. Facebook ha tenido problemas literalmente de red, y eso hace que los microservicios se comuniquen mal. Es un problema de infraestructura: no es del backend, ni del frontend, ni de la base de datos.</p>
+<h3 id="cdn">CDN</h3>
+<p>Cuando transportamos información por red existe lo que se llama <strong>latencia</strong>. Si estás en América y querés ver una película de Netflix con servidores en Australia, literalmente va a ser súper lento. Hay muchos nodos que no ves —enlaces submarinos, fibra óptica— por los que tiene que pasar la información, y eso no es para nada barato ni rápido. Esa latencia es la que hace que todo vaya lento.</p>
+<p>Para evitar esto, en vez de tener una copia original a la que todos acceden, se usan <strong>CDNs</strong>: servidores chiquitos cerca de cada continente o país. Suele haber varios en Brasil, dos o tres en Estados Unidos, distribuidos por América. Siempre buscás el nodo más cercano. Una película en Argentina se pide al nodo de Brasil; en Florida, al de Florida; en Nueva York, al de Nueva York; en California, al de California; en Australia, al de Australia. Se usa para contenido pesado como video e imágenes, y también para el backend: si los pedidos de Europa tienen que viajar hasta el backend de Estados Unidos para tener una respuesta, es lento, y por eso existe el datacenter distribuido. Todo lo que sea cercanía espacial responde más rápido.</p>
+<h3 id="cold-start">Cold start</h3>
+<p>El último factor habitual es el <strong>cold start</strong>. Cuando tenés una <strong>Lambda Function</strong> —o una Function en Azure—, la función se mantiene viva unos 30 o 15 minutos, es configurable. Si en ese tiempo no hay otro pedido, pasa a modo de reposo y queda un daemon —un mini procesito de AWS— escuchando peticiones. Cuando llega un pedido, ese procesito dice &quot;uy, pidieron ejecutar esta lambda pero ya no está deployada porque está dormida&quot;, y hay que levantarla. Levantar el proceso y dejarlo disponible lleva unos segundos, y eso es el cold start. A veces tarda 15 o 20 segundos y hace que la aplicación se vea lenta. No es algo terrible: lo único que hace es que el primer pedido sea lento, porque el segundo ya es rápido.</p>
+<h2 id="como-responder-segun-el-puesto-normalizacion-dns-y-solid">Cómo responder según el puesto, normalización, DNS y SOLID</h2>
+<p>Cuando te toca la pregunta de por qué una aplicación es lenta, el problema no es solamente qué sabés, sino cuánto decís. Si te ponés a explicar los veinte problemas posibles con lujo de detalle, no entrás en una entrevista de una hora y encima aburrís al que te escucha. La respuesta más inteligente es leer primero hacia dónde está orientada la búsqueda.</p>
+<h3 id="recorta-la-respuesta-segun-el-rol">Recortá la respuesta según el rol</h3>
+<p>Si te están contratando como <strong>frontend</strong>, tiene poco sentido que te explayes sobre qué puede fallar en el back: te están evaluando front, y lo que quieren escuchar son las cosas que pueden andar mal del lado del navegador. Al revés pasa lo mismo con una posición <strong>backend</strong>: ahí el interés está en las queries, los índices, la base de datos, la infraestructura.</p>
+<p>La mecánica concreta es enumerar el catálogo completo y ofrecer foco. Decís algo así como &quot;estas son las cosas que pueden hacer lenta una aplicación: consultas mal armadas, índices, caché, red, render&quot;, y agregás que si quieren profundizar en alguna, lo hacés. El entrevistador casi siempre agarra una: &quot;contame un poco más de los índices, ¿qué son, para qué sirven?&quot;. Ahí sí desarrollás, porque te lo pidieron. Y si no agarra ninguna, pasás a la pregunta siguiente y ganaste tiempo. No hace falta explicar cada tema en la profundidad en que lo estudiaste: alcanza con nombrarlo y demostrar que sabés que está ahí.</p>
+<blockquote>
+<p><strong>Ojo.</strong> La enumeración no puede ser una lista de palabras sueltas. Si tirás &quot;sharding&quot; y cuando te preguntan no podés decir dos oraciones seguidas, es peor que no haberlo mencionado.</p>
+</blockquote>
+<h3 id="normalizacion-mas-formas-normales-mas-lenta">Normalización: más formas normales, más lenta</h3>
+<p>La pregunta típica acá es si la normalización afecta la performance. Sí, y en la dirección menos obvia: cuanto más normalizado está el modelo, más lenta va a ser la base. Entre más relaciones de tercera o cuarta forma normal tengas, peor, porque cada nivel adicional de normalización implica más tablas y más joins para reconstruir la información que en un modelo más plano estaba en un solo lugar.</p>
+<p>En la práctica, casi todo el mundo trabaja en tercera forma normal, que es el equilibrio razonable. De ahí para arriba el terreno se vuelve muy específico y es más una pregunta para un <strong>data engineer</strong> que para un desarrollador de aplicaciones. Y si te toca y no lo tenés fresco, decir &quot;eso lo puedo averiguar&quot; es mejor que inventar una respuesta: reconocer el límite también es parte de la evaluación.</p>
+<h3 id="que-pasa-desde-que-apretas-enter-hasta-que-ves-la-pagina">Qué pasa desde que apretás Enter hasta que ves la página</h3>
+<p>&quot;¿Qué pasa en tu PC desde que das Enter hasta que entra a un dominio?&quot; es una pregunta buenísima de entrevista, porque te obliga a hacer el recorrido entero sin poder saltearte ninguna capa. Arranca en las redes: el dominio pasa a un servidor de <strong>DNS</strong> que lo mapea a una IP —<code>facebook.com</code> a la 242 tal, tal, tal—; si ese servidor no tiene el registro, se lo pregunta a otro servidor de DNS, y a otro, hasta que lo encuentra. Recién ahí te devuelve la información y tu máquina se conecta con esa IP. Después viene todo lo del front: el pedido, la respuesta y el renderizado de la página.</p>
+<p>Lo valioso de la pregunta es que no se puede contestar con una sola capa. Si sos backender, podés estirarte sobre qué pasa del lado del servidor cuando llega ese request; si sos frontender, sobre qué pasa desde que llega la respuesta hasta que ves algo en pantalla. Pero conviene tener el recorrido completo en la cabeza, porque es exactamente el mapa de todo lo que puede hacer lenta una aplicación.</p>
+<h3 id="solid-y-clean-architecture-no-te-dan-performance">SOLID y Clean Architecture no te dan performance</h3>
+<p>Hay una intuición equivocada dando vueltas: que los principios <strong>SOLID</strong> mejoran la performance. No. Sería raro que alguien te diga que la aplicación está lenta porque no aplicaron SOLID. De hecho pasa lo contrario: SOLID empuja hacia más capas de abstracción y más capas de procesamiento, y eso suele costar unos milisegundos. Usar <strong>Clean Architecture</strong> es generalmente más lento que no usarlo, porque todo tiene que atravesar múltiples capas cuando sin ese esquema lo resolvés en una o dos.</p>
+<p>Pero el motivo de pagar ese costo no es la velocidad, es el cambio. Sin esas capas, cuando hay que modificar algo, terminás tirando la aplicación y volviéndola a hacer. Ahí está el trade-off: cambiás eficiencia en la ejecución por eficiencia en el mantenimiento, y en la mayoría de los productos eso se paga solo. Es el mismo razonamiento que hay detrás de normalizar una base o de cachear de más: nada es gratis.</p>
+<p>Si podés recorrer todo este mapa en una sola respuesta —back, front, base de datos, infraestructura, sistemas operativos, arquitectura de las computadoras, algoritmia, estructuras de datos—, demostrás que sabés de punta a punta qué hace lenta a una aplicación, cómo debuguearlo y cómo arreglarlo. Eso es lo que separa a alguien senior de alguien que sabe varias cosas sueltas. Cada uno de estos temas, igual, da para horas de estudio por separado: soluciones de datos más eficientes, complejidad algorítmica, escalabilidad vertical contra horizontal, escalabilidad de CPU, de memoria de base de datos, de frontend, estrategias de renderizado. Tomá esta respuesta como un índice de todo lo que hay detrás de cada ítem.</p>
+<h2 id="nada-es-gratis-trade-offs-y-optimizar-tiempos-de-desarrollo">Nada es gratis: trade-offs y optimizar tiempos de desarrollo</h2>
+<p>¿Existe una solución que sea más rápida, más barata y más fácil de mantener al mismo tiempo? No. En ingeniería, nada es gratis: si algo es rápido, pagás con más capacidad de procesamiento, más memoria, más disco o más complejidad. No hay una solución universal que gane en todas las dimensiones. Siempre hay un <strong>trade-off</strong>, siempre perdés algo.</p>
+<p>La recursividad suele ser más fácil de escribir, pero más difícil de ejecutar; lo iterativo, según el caso, puede ser más difícil de pensar pero más simple de ejecutar. Los índices ocupan espacio y hacen más lentos los <em>inserts</em> y los <em>updates</em>, aunque aceleran muchísimo las lecturas. NoSQL generalmente acelera las escrituras frente a SQL, que las tiene más lentas, pero a cambio perdés control y podés terminar con datos inconsistentes. El teorema CAP también lo muestra: tenés que resignar consistencia, disponibilidad o tolerancia a particiones; podés tener un sistema consistente pero no disponible, o disponible pero no consistente, y siempre hay un costo.</p>
+<p>Lo mismo pasa con los algoritmos. Bubble Sort es de los más ineficientes; Quick Sort es mucho más eficiente, pero a veces usa más memoria y es más difícil de programar. No hay una opción universalmente mejor: depende de qué estés dispuesto a perder.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si una decisión te parece que mejora todo a la vez, revisá qué estás midiendo: el costo suele estar escondido en el espacio, las escrituras, la complejidad o el tiempo del equipo.</p>
+</blockquote>
+<h3 id="optimizar-tiempos-de-desarrollo">Optimizar tiempos de desarrollo</h3>
+<p><strong>SOLID</strong> entra acá como una optimización de tiempos de desarrollo, no de ejecución. Muchas veces no importa tanto que una respuesta tarde 0,1 milisegundos o 0,2 milisegundos: la diferencia es mínima. En cambio, que cambiar una <em>feature</em> te lleve una tarde en lugar de una semana de todo el equipo porque está todo acoplado y hay que reprogramar buena parte del sistema cuesta muchísimo más que esa diferencia de procesamiento. Por eso agregás capas de abstracción: para desacoplar y que el cambio sea barato.</p>
+<p>Hoy se optimizan mucho más los tiempos de desarrollo que los tiempos de ejecución. Mercado Libre quizás sí optimiza ejecución porque maneja miles de millones de <em>requests</em>, pero es una escala excepcional. En general, se prioriza que el equipo pueda cambiar el sistema sin rehacerlo, y además se fija un conjunto de reglas para que todos programen de forma coherente.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Detectar el anti-patrón de traer todos los registros al backend para filtrar en memoria y reemplazarlo por un WHERE o una consulta bien usada del ORM.</li>
+<li>Leer un execution plan para ubicar la parte lenta de una query y revisar LIKE, joins amplios, bloqueos por transacciones, índices y estadísticas.</li>
+<li>Elegir entre SQL y NoSQL según relaciones y ACID, y usar operaciones bulk para inserts, updates y deletes masivos.</li>
+<li>Aplicar sharding o segmentación por actividad, edad o historial, y recurrir a vistas materializadas, cubos OLAP o data warehouse cuando corresponda.</li>
+<li>Diagnosticar lentitud de infraestructura por escalabilidad vertical agotada, mal load balancing, red lenta, falta de CDN o cold start.</li>
+<li>Responder una entrevista de performance recorriendo front, back, base de datos e infraestructura, y ajustar la respuesta al puesto.</li>
+<li>Explicar que nada es gratis: índices, NoSQL, CAP, ordenamientos y capas de abstracción siempre tienen costo, y que a veces se optimiza más el tiempo de desarrollo que el de ejecución.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué anti-patrón se describe cuando un microservicio trae 20.000 usuarios y después filtra en el backend?</li>
+<li>¿Por qué un WHERE con LIKE o con joins amplios puede hacer lenta una query?</li>
+<li>¿Para qué sirve el execution plan y a qué herramienta del inspector de Chrome lo compara el docente?</li>
+<li>¿Cuándo conviene crear un índice y qué desventajas tiene?</li>
+<li>¿Qué son las estadísticas y por qué a veces hay que reindexar o resetearlas?</li>
+<li>¿Qué es una vista materializada y con qué concepto del frontend la compara?</li>
+<li>¿Qué diferencia se plantea entre SQL y NoSQL según las relaciones y las propiedades ACID?</li>
+<li>¿Qué son los métodos bulk y para qué operaciones de inserts, updates o deletes se recomiendan?</li>
+<li>¿Qué alternativas de sharding o segmentación menciona para una tabla de 50 millones de usuarios?</li>
+<li>¿Qué problemas de DevOps, CDN o cold start pueden hacer que una aplicación se vea lenta?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="20-20-app-anda-lenta-parte-1.html"><small>← clase 20</small>¿Qué probarías si una aplicación anda lenta?</a>
+      
+      
+        <a href="22-22-que-patrones-de-diseno-usan-las-tecnologias-que-usas.html"><small>clase 22 →</small>Qué patrones de diseño usa la tecnología que usás todos los días</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

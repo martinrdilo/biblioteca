@@ -1,0 +1,250 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rendimiento de Eloquent y el problema N+1 · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>06 · Entrevistas técnicas: back</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 11 de 24</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>06 · Entrevistas técnicas: back</b>
+      clase 11 de 24
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#el-problema-n-1-y-la-carga-ansiosa" data-toc-target="el-problema-n-1-y-la-carga-ansiosa">
+          El problema N+1 y la carga ansiosa
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#parentesis-withcount-y-el-accesor-isactive" data-toc-target="parentesis-withcount-y-el-accesor-isactive">
+          Paréntesis, withCount y el accesor isActive
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#contar-sin-cargar-withcount" data-toc-target="contar-sin-cargar-withcount">
+          Contar sin cargar: `withCount`
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-accesor-isactive" data-toc-target="el-accesor-isactive">
+          El accesor `isActive`
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 06 · Entrevistas técnicas: back · 7 min de lectura</p>
+      <h1>Rendimiento de Eloquent y el problema N+1</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a entender por qué una vista con relaciones puede disparar decenas de consultas y cómo detectarlo con Laravel Debugbar.
+Aprenderás a corregir el problema N+1 usando carga ansiosa con <code>with</code> y a evitar los paréntesis cuando quieras usar la relación ya cargada en memoria.
+Verás cómo optimizar conteos con <code>withCount</code> y cómo aplicar carga ansiosa aunque la consulta esté dentro de un accesor.
+Esto importa porque reducir consultas mejora directamente la velocidad de tus proyectos Laravel cuando crecen.</p>
+<hr />
+<h2 id="el-problema-n-1-y-la-carga-ansiosa">El problema N+1 y la carga ansiosa</h2>
+<p>Cuando un sistema crece, el proyecto empieza a volverse lento y no siempre es evidente por qué. Eloquent suele estar entre las principales razones de esa lentitud, y el caso más frecuente tiene nombre propio: el <strong>problema N+1</strong>. Para verlo alcanza con un proyecto mínimo de dos tablas, <code>books</code> y <code>users</code>, cargadas con datos falsos y relacionadas entre sí. En el modelo <code>User</code> hay una relación uno a muchos —un usuario puede tener varios libros— y en <code>Book</code> está la relación inversa.</p>
+<p>Sobre ese esquema hay una ruta <code>books</code> que apunta al método <code>index</code> de <code>BookController</code>. Ese método recupera todos los libros con una sola consulta y se los pasa a la vista <code>books.index</code>. La vista arma una tabla: recorre los libros, imprime el título y, al costado, accede a la relación con el usuario para mostrar el nombre del autor.</p>
+<p>Para medir lo que ocurre necesitás una herramienta: <strong>Laravel Debugbar</strong>. Se instala ejecutando <code>composer require</code> con el paquete, y una vez instalado aparece una barra sobre la aplicación con el detalle de cada request. Si mirás el contador de consultas, dice 21. Y sin embargo en el controlador hay una sola consulta, la que trae el listado de libros. ¿De dónde salen las otras veinte?</p>
+<p>Lo que pasa es que la relación con el usuario no está cargada. Cuando el bucle llega al primer libro, imprime el título y después pide la relación <code>user</code>; como esa relación no vino con la consulta original, Eloquent dispara una consulta nueva contra la base de datos para averiguar qué usuario corresponde a ese libro. Vuelve al bucle, toma el segundo libro, imprime el título y se topa con lo mismo: de ese libro tampoco sabe quién es el autor, así que hace otra consulta. Y así una vez por cada libro de la lista.</p>
+<p>De ahí sale el nombre: si hay 20 libros, son 20 consultas para traer los usuarios asociados más 1 consulta que trajo el listado de libros, es decir, 20 + 1. Con 100 libros serían 101 consultas. El costo no crece con el tamaño de la respuesta sino con la cantidad de filas, y por eso el rendimiento se degrada tanto.</p>
+<p>La solución se llama <strong>carga ansiosa</strong> (eager loading): en lugar de esperar a que el bucle pida cada relación, se le indica a la consulta original que traiga también los usuarios asociados. Se hace con el método <code>with</code>, pasándole el nombre de la relación tal como la definiste en el modelo —en este caso, <code>user</code>.</p>
+<pre><code class="language-php">$books = Book::with('user')-&gt;get();
+</code></pre>
+<blockquote>
+<p><strong>Ojo.</strong> Si venías usando <code>Book::all()</code>, no podés encadenarle <code>with</code>: <code>all</code> no permite agregar más métodos y te va a tirar un error. Cambialo por <code>get()</code> y recién ahí encadená.</p>
+</blockquote>
+<p>Con eso, el resultado en pantalla es exactamente el mismo —título del libro y autor al costado— pero el contador de Debugbar baja a dos consultas: una que trae el listado de libros y otra que trae los usuarios, esta última únicamente con los IDs que aparecen en el listado de libros. Se pasó de 21 consultas a 2, y la diferencia se va a notar todavía más cuando la tabla crezca.</p>
+<p>Tené en cuenta que la carga ansiosa resuelve el caso de recorrer una relación para mostrar sus datos, pero no cualquier consulta que involucre esa relación. Cuando lo que necesitás no es leer los registros relacionados sino contar cuántos hay, cargar la relación con <code>with</code> no alcanza: la cantidad se sigue calculando con una consulta por cada fila. Ese es un problema distinto, y tiene su propia herramienta.</p>
+<h2 id="parentesis-withcount-y-el-accesor-isactive">Paréntesis, withCount y el accesor isActive</h2>
+<p>Con la relación ya cargada de forma ansiosa, la información de los libros queda almacenada en memoria y no hace falta volver a la base. Pero hay un detalle de sintaxis que decide si Laravel usa esa memoria o si dispara una consulta nueva: los paréntesis. Si escribís <code>$user-&gt;books()</code>, con paréntesis, le estás pidiendo a Eloquent que arme una query contra la tabla de libros filtrando por ese usuario; si escribís <code>$user-&gt;books</code>, sin paréntesis, le estás pidiendo la colección que ya tenés cargada. La diferencia no es de estilo: en el listado de autores, la versión con paréntesis devuelve las 12 consultas de siempre, y la versión sin paréntesis baja a 2.</p>
+<h3 id="contar-sin-cargar-withcount">Contar sin cargar: <code>withCount</code></h3>
+<p>Puede pasar que lo único que te interese de la relación sea el número. En la vista de autores no importa el nombre del libro ni la fecha de creación ni ningún otro dato: solo cuántos libros tiene cada autor. Cargar la relación completa trae todos esos registros a memoria para después contarlos en PHP, lo cual es trabajo desperdiciado. Para ese caso existe <code>withCount</code>: en lugar de <code>with('books')</code> escribís <code>withCount('books')</code> y Laravel resuelve el conteo del lado de la base, agregando a cada registro una propiedad llamada <code>books_count</code>. Después, en la vista, en vez de acceder a la relación y contar, pedís directamente esa propiedad, y todo sigue funcionando igual. El resultado es que el listado pasa de 2 consultas a 1 sola.</p>
+<h3 id="el-accesor-isactive">El accesor <code>isActive</code></h3>
+<p>Queda una tercera vista, la ruta <code>authors active</code>, que muestra el listado de autores y, al costado, un sí o un no según si el autor tiene o no al menos un libro publicado. Esa lógica no vive en la vista: está encapsulada en un <strong>accesor</strong> llamado <code>isActive</code> definido en el modelo <code>User</code>. El accesor consulta la relación entre usuarios y libros y devuelve <code>true</code> si la cantidad de libros asociados es mayor que cero, o <code>false</code> en caso contrario. La vista, entonces, recorre los usuarios y pregunta por <code>isActive</code> para decidir si imprime sí o no.</p>
+<p>El problema es que esa vista vuelve a mostrar el N+1. Y aparece la duda razonable: si la consulta no está escrita en la vista sino dentro del accesor, ¿se puede hacer algo? Sí, y no hay ninguna complicación especial. El accesor no fuerza por sí mismo una consulta nueva: lo que hace es leer la relación, y si esa relación ya viene cargada, la reutiliza. Por eso alcanza con aplicar la carga ansiosa en la ruta, cambiando el <code>get()</code> por <code>User::with('books')-&gt;get()</code>, y la cantidad de consultas baja otra vez a 2.</p>
+<blockquote>
+<p><strong>Ojo.</strong> La regla de los paréntesis vale también dentro del accesor. Si ahí adentro usás la relación con paréntesis, Laravel va a la base de datos en cada iteración y no hay carga ansiosa que lo salve.</p>
+</blockquote>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Qué es el problema N+1: una consulta para el listado principal más una consulta por cada registro al acceder a una relación no cargada.</li>
+<li>Cómo detectar el exceso de consultas con Laravel Debugbar y contar consultas en una vista.</li>
+<li>Cómo usar carga ansiosa con <code>with('relacion')</code> y cambiar <code>all()</code> por <code>get()</code> cuando necesitas encadenar métodos.</li>
+<li>Por qué los paréntesis en una relación fuerzan una nueva consulta y cómo acceder a la relación cargada en memoria sin paréntesis.</li>
+<li>Cómo usar <code>withCount('relacion')</code> para obtener <code>relacion_count</code> cuando solo necesitas la cantidad de registros asociados.</li>
+<li>Cómo aplicar carga ansiosa aunque la consulta de la relación esté dentro de un accesor como <code>isActive</code>.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Por qué una vista que muestra 20 libros y su usuario puede terminar haciendo 21 consultas?</li>
+<li>¿Qué representa el “N+1” en el nombre del problema?</li>
+<li>¿Qué método de Eloquent permite cargar una relación de manera ansiosa?</li>
+<li>¿Por qué el método <code>all()</code> no sirve para encadenar <code>with()</code> y qué se usa en su lugar?</li>
+<li>¿Cuántas consultas quedan al cargar ansiosamente la relación en la primera vista y por qué?</li>
+<li>¿Qué ocurre si accedes a una relación cargada usando paréntesis después del nombre de la relación?</li>
+<li>¿Qué diferencia hay entre usar <code>with('books')</code> y <code>withCount('books')</code> cuando solo necesitas la cantidad de libros?</li>
+<li>¿Cómo se llama la propiedad que agrega <code>withCount</code> en cada registro del resultado?</li>
+<li>¿Qué hace el accesor <code>isActive</code> creado en el modelo <code>User</code>?</li>
+<li>¿Cómo se soluciona el problema N+1 en la vista <code>authors active</code> si la consulta está dentro del accesor?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="10-10-orm-y-migraciones.html"><small>← clase 10</small>ORM y migraciones</a>
+      
+      
+        <a href="12-12-docker-y-docker-compose.html"><small>clase 12 →</small>Docker: containers, Docker Compose y entorno reproducible</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

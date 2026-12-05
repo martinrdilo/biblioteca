@@ -1,0 +1,453 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comunicación asíncrona versus síncrona: Kafka, HTTP y criterio de elección · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>06 · Entrevistas técnicas: back</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 18 de 24</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>06 · Entrevistas técnicas: back</b>
+      clase 18 de 24
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#comunicacion-asincrona-desacoplamiento-temporal-y-ventajas" data-toc-target="comunicacion-asincrona-desacoplamiento-temporal-y-ventajas">
+          Comunicación asíncrona: desacoplamiento temporal y ventajas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#escalabilidad" data-toc-target="escalabilidad">
+          Escalabilidad
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#tolerancia-a-fallos" data-toc-target="tolerancia-a-fallos">
+          Tolerancia a fallos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#flexibilidad-desacople-y-uso-de-recursos" data-toc-target="flexibilidad-desacople-y-uso-de-recursos">
+          Flexibilidad, desacople y uso de recursos
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#http-transacciones-distribuidas-y-criterios-para-elegir" data-toc-target="http-transacciones-distribuidas-y-criterios-para-elegir">
+          HTTP, transacciones distribuidas y criterios para elegir
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#lo-que-http-te-resuelve-bien" data-toc-target="lo-que-http-te-resuelve-bien">
+          Lo que HTTP te resuelve bien
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#debugging-y-monitoreo" data-toc-target="debugging-y-monitoreo">
+          Debugging y monitoreo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#los-cuatro-criterios-para-decidir" data-toc-target="los-cuatro-criterios-para-decidir">
+          Los cuatro criterios para decidir
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#ejemplos-realistas-para-usar-cosas-asincronas" data-toc-target="ejemplos-realistas-para-usar-cosas-asincronas">
+          Ejemplos realistas para usar cosas asíncronas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#aprobaciones-con-largos-periodos-de-espera" data-toc-target="aprobaciones-con-largos-periodos-de-espera">
+          Aprobaciones con largos periodos de espera
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#una-sola-accion-varias-consecuencias" data-toc-target="una-sola-accion-varias-consecuencias">
+          Una sola acción, varias consecuencias
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#metricas-etl-y-auditoria" data-toc-target="metricas-etl-y-auditoria">
+          Métricas, ETL y auditoría
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cron-jobs" data-toc-target="cron-jobs">
+          Cron jobs
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#envio-de-notificaciones" data-toc-target="envio-de-notificaciones">
+          Envío de notificaciones
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#la-cola-de-mensajeria-el-request-response-y-la-idempotencia" data-toc-target="la-cola-de-mensajeria-el-request-response-y-la-idempotencia">
+          La cola de mensajería, el request-response y la idempotencia
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#de-la-linea-al-tubo" data-toc-target="de-la-linea-al-tubo">
+          De la línea al tubo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#como-viaja-un-evento" data-toc-target="como-viaja-un-evento">
+          Cómo viaja un evento
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#idempotencia-la-misma-entrada-el-mismo-resultado" data-toc-target="idempotencia-la-misma-entrada-el-mismo-resultado">
+          Idempotencia: la misma entrada, el mismo resultado
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#idempotencia-con-proveedores-externos-409-tiempo-y-external-id" data-toc-target="idempotencia-con-proveedores-externos-409-tiempo-y-external-id">
+          Idempotencia con proveedores externos: 409, tiempo y external ID
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#idempotencia-por-tiempo" data-toc-target="idempotencia-por-tiempo">
+          Idempotencia por tiempo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#external-id-y-get-previo" data-toc-target="external-id-y-get-previo">
+          External ID y GET previo
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#orden-de-los-eventos-y-mezcla-entre-sincrono-y-asincrono" data-toc-target="orden-de-los-eventos-y-mezcla-entre-sincrono-y-asincrono">
+          Orden de los eventos y mezcla entre síncrono y asíncrono
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#escenario-1-primero-procesa-b" data-toc-target="escenario-1-primero-procesa-b">
+          Escenario 1: primero procesa B
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#escenario-2-primero-procesa-d" data-toc-target="escenario-2-primero-procesa-d">
+          Escenario 2: primero procesa D
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#mezcla-entre-sincrono-y-asincrono" data-toc-target="mezcla-entre-sincrono-y-asincrono">
+          Mezcla entre síncrono y asíncrono
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#criterio-y-trade-offs-no-forzar-el-asincronismo" data-toc-target="criterio-y-trade-offs-no-forzar-el-asincronismo">
+          Criterio y trade-offs: no forzar el asincronismo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#criterio-contra-recetas-magicas" data-toc-target="criterio-contra-recetas-magicas">
+          Criterio contra recetas mágicas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#los-trade-offs-en-concreto" data-toc-target="los-trade-offs-en-concreto">
+          Los trade-offs en concreto
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#publisher-subscriber-y-flujos-independientes" data-toc-target="publisher-subscriber-y-flujos-independientes">
+          Publisher subscriber y flujos independientes
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#flujos-independientes" data-toc-target="flujos-independientes">
+          Flujos independientes
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 06 · Entrevistas técnicas: back · 33 min de lectura</p>
+      <h1>Comunicación asíncrona versus síncrona: Kafka, HTTP y criterio de elección</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Entender la diferencia entre comunicación asíncrona, por ejemplo con Kafka, y síncrona, por ejemplo con HTTP, y cuándo conviene cada una.
+Reconocer las ventajas asíncronas: desacoplamiento temporal, escalabilidad horizontal, tolerancia a fallos, comunicación indirecta y auditoría.
+Identificar las ventajas de HTTP: simplicidad, respuesta inmediata y utilidad en transacciones distribuidas.
+Aplicar criterios de latencia, tolerancia a fallos, escalabilidad y complejidad, con criterio y sin recetas mágicas.
+Diseñar con idempotencia y entender problemas de orden, proveedores externos y flujos independientes.</p>
+<hr />
+<h2 id="comunicacion-asincrona-desacoplamiento-temporal-y-ventajas">Comunicación asíncrona: desacoplamiento temporal y ventajas</h2>
+<p>Cuando una operación tarda y no necesitás la respuesta en el momento, la pregunta correcta no es cómo hacerla más rápida sino si hace falta esperarla. Ahí aparece el <strong>desacoplamiento temporal</strong>: emisor y receptor no tienen que coincidir en el tiempo. El emisor deja el pedido y sigue; el receptor lo procesa cuando puede. Esto evita una de las peores cosas que puede hacer un proceso: quedarse bloqueado esperando.</p>
+<p>Las <strong>acciones bloqueantes</strong> son las que detienen la ejecución hasta que llega una respuesta. Si esa respuesta tarda mucho, el proceso queda ocupado sin producir y, además, mucho antes de que termine va a aparecer un <em>timeout</em>. Pensá en la creación de una cuenta en un banco: hay que validar que el documento de identidad sea válido, y esa comprobación puede tardar un día. Si lo hacés síncrono, bloqueás todo el proceso durante un día para recién ahí terminar la solicitud y pasar a otra; con un solo hilo, no atendés nada más. Con asincronía, disparás la validación, seguís con otras tareas y cuando el resultado llega se completa el flujo.</p>
+<p>Para eso se usa una cola de mensajería: Kafka, SQS, RabbitMQ o cualquier servicio equivalente. Kafka suele asociarse a AMQP, aunque no hace falta entrar en el protocolo para entender la idea. Lo importante es que el pedido no se responde en el mismo instante: se encola y se procesa después. Eso no significa que todo deba ser asíncrono; significa que hay casos donde esperar no aporta nada y sí cuesta recursos.</p>
+<h3 id="escalabilidad">Escalabilidad</h3>
+<p>La asincronía facilita el <strong>escalado horizontal</strong>, que es sumar más instancias en vez de agrandar una sola. El escalado vertical —pasar de 4 GB a 8 GB de RAM en la misma máquina— tiene un límite físico y del sistema operativo: no podés agregar memoria infinita. Cuando la comunicación es muy masiva, agregar consumidores o repartir carga sobre una cola como Kafka es mucho más directo que forzar una única máquina a absorber todo. Esa facilidad para distribuir el trabajo es una de las ventajas concretas de desacoplar el ritmo del productor y el del consumidor.</p>
+<h3 id="tolerancia-a-fallos">Tolerancia a fallos</h3>
+<p>En un esquema de publicación y suscripción, cada servicio se suscribe al tópico que le interesa —por ejemplo, creación de cuentas— y solo recibe esos eventos. La cola entrega el mensaje y espera que el consumidor confirme que lo procesó. Si el consumidor falla, el mensaje se mantiene y se vuelve a entregar cada cierto tiempo hasta que se pueda procesar. Eso es <strong>tolerancia a fallos</strong>: el mensaje no desaparece porque un servicio esté caído.</p>
+<p>El contraste con HTTP es directo. Si hacés un request y falla, el request terminó; salvo que implementes a mano una política de <em>retry</em>, ese procesamiento se perdió. Con una cola, en cambio, si un microservicio quedó fuera de servicio por un error de DevOps, los mensajes quedan retenidos y se reintentan cuando vuelva. No dependés de que el consumidor esté sano en el instante exacto en que se emitió el evento.</p>
+<h3 id="flexibilidad-desacople-y-uso-de-recursos">Flexibilidad, desacople y uso de recursos</h3>
+<p>La <strong>flexibilidad del procesamiento</strong> aparece porque no estás obligado a responder el mensaje en el momento en que lo recibís. El consumidor lo toma cuando tiene capacidad, y eso permite sostener picos de trabajo sin bloquear al productor. Además, hay una <strong>comunicación indirecta</strong>: entre las partes hay un nivel de indirección que es la cola de mensajería.</p>
+<p>Esa indirección cambia la forma de diseñar las dependencias. Sin cola, el microservicio A tiene que avisarle por HTTP al B, al C y al D que se creó una cuenta. Si mañana se suma el E o el D deja de necesitar ese aviso, hay que modificar a A, que no tiene nada que ver con esos cambios. Con una cola, cada servicio interesado se suscribe y el emisor se abstrae de quiénes van a leer el evento. Eso delimita mejor las responsabilidades y evita el acoplamiento: el que publica no carga con la lista de interesados.</p>
+<p>También hay un <strong>mejor uso de los recursos</strong>. Un mensaje que no pudo procesarse se procesa después, pero no deja un proceso bloqueado esperando la respuesta. Lo mismo vale cuando un servicio está esperando que ocurra un evento: no necesita mantener ocupado un hilo hasta que ese evento suceda.</p>
+<h2 id="http-transacciones-distribuidas-y-criterios-para-elegir">HTTP, transacciones distribuidas y criterios para elegir</h2>
+<p>Cuando terminás de entender las ventajas de la comunicación asíncrona, aparece el riesgo de querer aplicarla en todos lados. La pregunta correcta no es cuál de los dos modelos es mejor, sino cuál corresponde al problema que tenés adelante. HTTP, el <em>request-response</em> de toda la vida, sigue siendo la opción correcta para muchísimos casos, y conviene tener claro qué te da y qué no antes de descartarlo por default.</p>
+<h3 id="lo-que-http-te-resuelve-bien">Lo que HTTP te resuelve bien</h3>
+<p>La primera ventaja es que es simple y familiar: todo el mundo sabe hacer un <em>request</em> HTTP, así que no hay curva de aprendizaje ni infraestructura nueva que montar. La segunda, y la más importante, es que la respuesta es inmediata. Hay consultas que no admiten espera: si querés saber el saldo de tu cuenta bancaria, no te da igual recibirlo ahora que en dos días. Ese <em>request</em> tiene que ser síncrono porque necesitás la respuesta en el momento, no hay discusión posible.</p>
+<p>Y la tercera ventaja es que HTTP se lleva bien con las transacciones distribuidas. Una <strong>transacción</strong> es un proceso con una serie de pasos que se tienen que dar en un orden específico y que, si alguno de esos pasos falla en el medio, tiene que retroceder todo al estado anterior. Pensá en la creación de una cuenta bancaria que necesita generar cuatro accesos: si tres se crean y el cuarto falla, no podés quedarte con una cuenta con tres accesos y sin el cuarto, porque eso puede ser ilegal o directamente no tener sentido. Lo que hacés es el <strong>rollback</strong>: borrás los tres accesos que ya habías creado y volvés al punto anterior, antes de que existiera cualquiera de esas cosas.</p>
+<p>HTTP te sirve justamente para eso porque tenés respuesta inmediata paso a paso y estás acoplado al paso siguiente: si el paso 1 sucedió bien, pasás al 2; si el 2 sucedió bien, pasás al 3. Podés saber con bastante certeza si algo se completó correctamente de punta a punta, y si no, retroceder. Con mensajería asíncrona, en cambio, enviás un mensaje y te absträés de si se procesó bien y en qué orden; incluso puede pasarte que algo se procese dos veces porque el mensaje se envió dos veces.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No armes una transacción distribuida sobre mensajería asíncrona esperando el mismo comportamiento. Lo asíncrono no es amigable con los procesos que necesitan saber en qué orden se ejecutaron las cosas y si conviene o no seguir con las siguientes.</p>
+</blockquote>
+<h3 id="debugging-y-monitoreo">Debugging y monitoreo</h3>
+<p>El cuarto punto a favor del síncrono es operativo: debuguear y monitorear un <em>request</em> HTTP suele ser bastante más sencillo que debuguear algo montado sobre Kafka. Con un <em>request</em> tenés un ida y vuelta identificable, con logs y todo el rastro en un solo lugar. Con un sistema de colas aparecen complejidades propias, como <em>race conditions</em> entre varios microservicios que escuchan la misma cola: quizás el servicio que estás debugueando ni siquiera agarra el mensaje porque lo tomó otra instancia, y tenés que reducir la cantidad de instancias para poder reproducir el problema.</p>
+<p>La contracara del asíncrono es que el mensaje queda persistido con toda la información que se envió, así que reenviarlo es trivial. Con HTTP, reconstruir ese <em>request</em> no es para nada tan sencillo y, salvo que estés persistiendo los <em>requests</em> en algún lado, no tenés esa información disponible.</p>
+<h3 id="los-cuatro-criterios-para-decidir">Los cuatro criterios para decidir</h3>
+<p>A la hora de elegir entre síncrono y asíncrono hay cuatro aspectos que ordenan la decisión.</p>
+<p><strong>Latencia.</strong> Es casi el factor principal. Si lo necesitás ya, no importa cuántas ventajas tenga Kafka: si lo necesitás ya, lo necesitás ya. Ahora, la realidad es que hay muchísimas cosas que sabés que no se necesitan ya. Que el mail de creación de cuenta se envíe ahora o dentro de veinte segundos da igual; no necesitás que el mail se haya enviado correctamente para poder responder que la cuenta se creó con éxito. Le decís al usuario &quot;listo, la cuenta se creó&quot;, respondés el <em>request</em> y el mail de bienvenida sale cuando salga.</p>
+<p><strong>Tolerancia a fallas.</strong> Si necesitás que algo se procese sí o sí y no querés implementar mecanismos de <em>retry</em> propios —decir por HTTP &quot;si este <em>request</em> falló, reintentá en X cantidad de minutos&quot; y gestionarlo vos como programador—, conviene delegarlo en la tecnología de mensajería y confiar en que eventualmente se va a procesar. Si falla una cantidad determinada de veces, lo revisás a mano para ver qué está pasando, pero en principio no deberías tener mayores complicaciones.</p>
+<p><strong>Escalabilidad.</strong> Si vas a tener comunicación muy masiva, priorizá la comunicación asíncrona para asegurarte de no perder información cuando el volumen crece.</p>
+<p><strong>Facilidad de debugging y monitoreo.</strong> Como vimos, el síncrono gana en simplicidad operativa; si el equipo no tiene todavía la madurez para observar un sistema de colas, ese costo entra en la cuenta.</p>
+<p>El orden de evaluación es simple: primero mirá la latencia, porque si necesitás la respuesta ahora el resto de los factores no cambia nada. Si podés tolerar la demora, ahí sí pesan la tolerancia a fallas, la escalabilidad y la comodidad de debugging para inclinar la balanza hacia un lado o hacia el otro.</p>
+<h2 id="ejemplos-realistas-para-usar-cosas-asincronas">Ejemplos realistas para usar cosas asíncronas</h2>
+<p>Ya sabés qué gana y qué pierde la comunicación asíncrona. La pregunta que queda es cuándo conviene usarla. No existe una respuesta única, pero sí hay familias de casos que se repiten y en los que la asincronía mejora la experiencia sin poner en riesgo nada esencial. Reconocerlas te ahorra decidir desde cero cada vez que aparece un endpoint nuevo.</p>
+<h3 id="aprobaciones-con-largos-periodos-de-espera">Aprobaciones con largos periodos de espera</h3>
+<p>El primer caso son las <strong>aprobaciones con largos periodos de espera</strong>. Una validación de una persona, la validación de un trámite, la revisión de una transacción que ya se recibió o de una transacción monetaria: cualquiera de esas situaciones puede tardar minutos, horas o días, y no tiene ningún sentido tener a alguien esperando con la conexión abierta. Se dispara el pedido, se responde que quedó en curso y el resultado se resuelve cuando la aprobación efectivamente ocurre. El usuario sigue trabajando mientras tanto, y el sistema no mantiene recursos colgados de una respuesta que quizás no llegue nunca.</p>
+<h3 id="una-sola-accion-varias-consecuencias">Una sola acción, varias consecuencias</h3>
+<p>El segundo caso es el de procesos múltiples disparados por una sola acción, donde esos procesos no se interbloquean entre sí. Suena a trabalenguas, pero el concepto es simple: si para resolver A no necesitás que B esté resuelta, porque son cosas separadas, no hay motivo para encadenarlas. Pensá en la creación de una cuenta. Quizás no necesitás siete accesos para darla por creada; con tres alcanza. Entonces hacés síncronos esos tres accesos imprescindibles y mandás los otros cuatro por la cola. En cuanto tenés los tres fundamentales aprobados, respondés que la creación fue exitosa, y si alguno de los cuatro falla, te enterarás después, sin bloquear el alta.</p>
+<p>Un caso concreto de esos cuatro es el sistema de <em>analytics</em>. Querés cargar la cuenta ahí para sacar métricas, por ejemplo el promedio de cuentas creadas por mes. No vas a bloquear el alta porque el servicio de analítica no pudo registrar el evento: si los accesos ya están creados, no podés decirle al usuario &quot;no te pude crear la cuenta porque mi microservicio de procesamiento de analíticas no pudo cargarla&quot;. Y a él, con razón, no le importa. El mensaje va a la cola, y si falla, un <em>data engineer</em> o algún <em>developer</em> revisa la cola de mensajes que no se pudieron procesar y define cómo introducir ese registro en el sistema de analítica.</p>
+<p>En sistemas complejos hay diez o quince microservicios escuchando la creación de una cuenta, porque se requiere gestionar muchas cosas. Si tenés múltiples llamados a distintas APIs derivados de una sola acción y esas acciones no se bloquean entre sí, la asincronía es el camino natural. Y hay un beneficio extra de escalabilidad a nivel de código: si mañana en vez de quince son veinticinco, el emisor del mensaje no cambia nada, porque son los diez nuevos los que se suscriben a la cola y listo. En comunicación síncrona tendrías que cambiar el productor y los consumidores; acá solo cambia el que consume, que es lo que tiene más sentido.</p>
+<h3 id="metricas-etl-y-auditoria">Métricas, ETL y auditoría</h3>
+<p>El <strong>ETL</strong> y el procesamiento de eventos distribuidos son otro candidato claro. Si tenés que procesar grandes volúmenes de información y esa información no es necesaria para darle al usuario la experiencia de la aplicación, no hay razón para bloquear el proceso. Todo lo que sea métricas, ETL y auditoría no lo querés perder, pero tampoco es fundamental para que el usuario acceda al sistema. Esa combinación —importante de conservar, irrelevante para la respuesta inmediata— es exactamente la firma de un buen candidato para la cola.</p>
+<h3 id="cron-jobs">Cron jobs</h3>
+<p>Un <strong>cron job</strong> es un proceso disparado por el tiempo, y ahí rara vez importa la respuesta. Cuando el <em>frontend</em> consulta al <em>backend</em>, sí querés la respuesta inmediata: si no llega un 200 o un 201, el front no tiene cómo saber si lo que hizo funcionó. Pero en un cron job no hay ningún front esperando. Suponé que a las 9 de la mañana de cada día querés enviar un mail a los usuarios con los buenos días y las noticias del día anterior. Si a alguien le llega a las 9:05 en vez de a las 9:00, la experiencia no cambia en nada. En cambio, si creando una cuenta tenés que esperar media hora para saber si se creó, ahí sí la empeoraste. La distinción entre la newsletter y el alta de cuenta es toda la diferencia.</p>
+<h3 id="envio-de-notificaciones">Envío de notificaciones</h3>
+<p>El envío de notificaciones cae en la misma lógica. A más de uno le pasó hacer una compra en una aplicación de <em>delivery</em> y recibir la notificación de que el pedido llegó diez minutos después de haberlo recibido. Uno piensa &quot;si ya me llegó hace rato&quot;, y es cierto, pero para el sistema ese evento se procesó y la notificación tardó en salir. ¿Cambia en algo la experiencia que la notificación llegue en tres minutos o en diez? No, el pedido igual llegó.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Esto no es una regla escrita en piedra. Un banco que te avisa dos horas después de un consumo en tu cuenta llega tarde, y si el débito fue de 4.000 dólares querés enterarte en el acto: si no lo hiciste vos y te informan dos días después, ya no podés desconocerlo. Hay matices, y la única forma de resolverlos es relevar con el negocio si lo que se necesita se necesita ya o si puede esperar cinco minutos, diez minutos o dos horas.</p>
+</blockquote>
+<h2 id="la-cola-de-mensajeria-el-request-response-y-la-idempotencia">La cola de mensajería, el request-response y la idempotencia</h2>
+<h3 id="de-la-linea-al-tubo">De la línea al tubo</h3>
+<p>Cuando dibujás dos microservicios que se hablan, lo más común es poner un cuadrado, otro cuadrado y una línea que los une. Esa línea, si sos purista, son en realidad dos: una de ida con el request y una de vuelta con la response. En el gráfico se sobreentiende que representa el <strong>request-response</strong>, y arriba le ponés el nombre de la operación: creación de cuenta, por ejemplo. Es la comunicación de toda la vida: A pide, B responde y, mientras tanto, A espera.</p>
+<p>La comunicación asíncrona se dibuja distinto. En vez de una línea entre dos, aparece un tubo —o un círculo, que también es un tubo— que es la <strong>cola de mensajería</strong>. La diferencia no es estética: en el request-response hay un destino conocido y una espera; en la cola hay una indirección. El que publica no sabe quién va a leer, y el que lee no sabe quién publicó. Varios microservicios quedan escuchando la cola y, además de escuchar la cola, escuchan el mensaje específico que les interesa.</p>
+<h3 id="como-viaja-un-evento">Cómo viaja un evento</h3>
+<p>Supongamos que el microservicio A crea una cuenta y publica un evento <strong>CA</strong> (create account) en la cola. Hay varios suscriptos: B está suscripto a CA; C está suscripto a otro mensaje, digamos D (delete account); y D también escucha CA. Cuando A publica, el mensaje corre por la cola y esta va preguntando quién está escuchando ese tipo de mensaje. A B le toca CA y se le entrega; si B lo procesa exitosamente, no se le vuelve a pasar. A C le toca CA, pero como no está suscripto no se procesa y no pasa nada. A D le toca CA y se le entrega.</p>
+<p>Hasta acá el dibujo es prolijo. El problema es que la cola no garantiza que el mensaje llegue una sola vez. Lo que garantiza es <strong>al menos una vez</strong>: puede llegar dos, tres, las que hagan falta hasta que alguien lo confirme. Esa garantía es la que hace útil a la indirección —nada se pierde— y la que te obliga a pensar qué pasa si el mismo mensaje se procesa de nuevo.</p>
+<h3 id="idempotencia-la-misma-entrada-el-mismo-resultado">Idempotencia: la misma entrada, el mismo resultado</h3>
+<p><strong>Idempotencia</strong> significa que si le das la misma entrada a una operación, te devuelve la misma salida sin generar efectos secundarios. Volvé a la creación de cuenta: A no guarda nada en la base, pero B sí. Si B no es idempotente y el mensaje CA llega tres veces, B guarda tres veces, y en la base parecen tres cuentas cuando en realidad fue la misma cuenta procesada tres veces. La mayoría de las veces el mensaje llega una sola vez, pero el sistema tiene que poder soportar que llegue más de una sin cometer errores.</p>
+<p>La solución habitual es generar un <strong>UUID</strong> en el backend —un string largo con muchos caracteres— y mandarlo dentro del mensaje. Según el proveedor o el equipo lo vas a ver como <strong>reference ID</strong>, <strong>external ID</strong> o <strong>idempotent ID</strong>; es el mismo concepto. B guarda ese ID junto con la cuenta. Cuando vuelve a llegar un evento con el mismo ID, antes de procesar revisa si ya existe algo guardado con ese valor. Si ya existe, le responde OK a la cola —para que no crea que hubo un error y siga reintentando— pero no vuelve a escribir nada: lo que había que guardar ya está guardado.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El OK a la cola es parte del mecanismo. Si en vez de confirmar devolvés un error porque &quot;ya existía&quot;, la cola interpreta que el mensaje no se procesó y lo reintenta, y entrás en un loop de entregas de un evento que ya habías resuelto.</p>
+</blockquote>
+<p>Con eso te garantizás que, si el mensaje llega más de una vez, no se duplica el efecto. Es la diferencia entre recibir el mensaje y procesarlo: la cola te asegura lo primero, la idempotencia te asegura lo segundo. Y cuando el que persiste no es tu base sino un proveedor externo —pensá en D guardando al usuario en un servicio que almacena tarjetas de crédito y cobra por vos— el mismo ID tiene que viajar hasta ese proveedor, porque ahí la idempotencia ya no depende solo de tu código.</p>
+<h2 id="idempotencia-con-proveedores-externos-409-tiempo-y-external-id">Idempotencia con proveedores externos: 409, tiempo y external ID</h2>
+<p>Cuando el microservicio D le pega a un proveedor externo para crear algo —una cuenta, un usuario, un recurso— el primer intento sale bien y el segundo no. Ahí aparece el problema: si la cola de mensajería reintenta el mensaje porque no recibió una confirmación, el segundo POST choca contra algo que ya existe y el proveedor devuelve error. Si no contemplás ese caso, el reintento falla, el mensaje vuelve a la cola y entrás en un loop que no se resuelve nunca, aunque el trabajo real ya estaba hecho desde la primera vez.</p>
+<p>Conviene fijar primero qué significa <strong>idempotencia</strong>, porque el uso que le dan los proveedores es bastante más laxo que la definición formal. En matemática, si tenés una función como f(x) = 2x y le aplicás f(2), el resultado es 4; si volvés a aplicarle f(2), otra vez 4, y no importa cuántas veces repitas la operación, siempre vas a obtener 4. Ahora, si la primera vez que mandás un 2 te devuelve 4 y la segunda te devuelve 9, o directamente te dice «error, esto no se puede hacer», eso no es idempotente: la primera vez hizo una cosa y la segunda otra distinta. Es una idempotencia medio trucha, aunque algunos proveedores la publicitan igual con ese nombre.</p>
+<p>El escenario más deseable, y el más común, es el del código de error. Hacés el POST, el proveedor crea el recurso y devuelve un 201; todo bien, le confirmás a la cola que el mensaje se procesó. Si el mensaje se repite y el proveedor responde <strong>409</strong>, que es el código de recurso duplicado, la cuenta ya estaba creada: para vos eso también es un éxito y le respondés lo mismo a la cola. Lo único que tenés que agregar en el código es manejar ese 409 como camino feliz en lugar de tratarlo como falla.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No todos los proveedores devuelven el código que corresponde. Algunos te contestan un 400 <em>bad request</em>, que es un código muy abarcativo que puede significar cualquier cosa, cuando por definición un recurso duplicado debería ser 409. Si asumís que el error siempre viene como 409, ese proveedor te rompe el flujo.</p>
+</blockquote>
+<h3 id="idempotencia-por-tiempo">Idempotencia por tiempo</h3>
+<p>Un escalón menos deseable es la <strong>idempotencia por tiempo</strong>, que en el fondo es un subcaso de la anterior pero con una ventana. El proveedor te dice: si en las próximas 24 horas me mandás un request con este <em>idempotency ID</em>, te devuelvo la respuesta original que te di la primera vez; si pasadas las 24 horas me lo volvés a mandar, asumo que es algo nuevo y lo creo de cero. La motivación del proveedor suele ser poder reciclar los identificadores en lugar de acumularlos para siempre, pero el resultado no sirve.</p>
+<p>Volvé al ejemplo de la función: si te mando f(2) hoy tiene que dar el mismo resultado que si te lo mando en diez años, no puede variar según cuándo llega el request. Con la ventana de 24 horas, en cambio, el mismo valor enviado dos veces en treinta minutos da error, pero enviado al día siguiente crea un recurso nuevo; la respuesta depende del momento en que lo mandás. Tener esta idempotencia y no tenerla es casi lo mismo. Lo ideal es guardar el <em>idempotency ID</em> en tu propia base y garantizar que exista un único usuario asociado a ese identificador, sin ventanas que se venzan.</p>
+<h3 id="external-id-y-get-previo">External ID y GET previo</h3>
+<p>El último escenario, todavía peor, es el del <strong>external ID</strong>: el proveedor te da un campo libre para que guardes lo que quieras —un <em>reference ID</em>, un <em>external ID</em>, el nombre que prefieras— pero no ejecuta ningún control sobre ese valor. Podés terminar con cien usuarios distintos que comparten el mismo external ID y al proveedor no le importa; a lo sumo alguno valida duplicados, pero no es lo habitual. La consecuencia es que la idempotencia deja de ser responsabilidad del proveedor y pasa a ser tuya, en tu código.</p>
+<p>La forma de resolverlo es invertir el orden de las operaciones: en vez de arrancar con un POST a ciegas, arrancás con un GET. Le mandás el external ID como <em>query param</em> y mirás qué responde. Si la respuesta viene vacía, significa que no existe ninguna cuenta con ese identificador y procedés con el POST; si el POST sale bien, le confirmás a la cola que todo se procesó. Si la respuesta trae una cuenta, entonces ya estaba creado: le confirmás a la cola igual y no ejecutás el POST. De esta manera sos vos quien sostiene la idempotencia chequeando con un GET que el recurso existe antes de crearlo.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Existen proveedores que te dejan guardar el external ID pero no te permiten usarlo como <em>query param</em> en el GET. En ese caso la única salida es traerte todos los usuarios con un GET y filtrar a mano cuál tiene el external ID que buscás. Es mega ineficiente, pero no hay alternativa si el proveedor no expone el filtro.</p>
+</blockquote>
+<p>Hay una mitigación posible, aunque complica bastante el flujo. Si lograste crear la cuenta, guardá en tu base de datos el <strong>provider ID</strong>, el identificador que te devolvió el proveedor. Cuando llegue un reintento y necesites saber si esa cuenta ya existe, en lugar de traer todos los usuarios y filtrar, buscás en tu base la cuenta creada en ese proceso y usás el provider ID que ya tenés guardado para hacer un GET por ID. Es más trabajo, pero evita el listado completo y te deja el chequeo acotado a un solo recurso.</p>
+<h2 id="orden-de-los-eventos-y-mezcla-entre-sincrono-y-asincrono">Orden de los eventos y mezcla entre síncrono y asíncrono</h2>
+<p>Cuando pasás de HTTP a una cola de mensajería ganás desacople, pero perdés algo que en HTTP venía gratis: el orden. Con una llamada directa sabés que el paso uno terminó antes de que empiece el dos, porque el dos no existe hasta que volvés de la primera llamada. Con mensajes en una cola, dos microservicios que participan del mismo flujo pueden procesar en cualquier orden, y el sistema tiene que estar en condiciones de funcionar igual. Esa es la complejidad que el asincronismo te cobra a cambio de la simplicidad que tenías antes.</p>
+<p>El caso típico es la creación de una cuenta en un proveedor externo. Tenés el microservicio A, que dispara el pedido; el microservicio B, que guarda la información del usuario en tu base; y el microservicio D, que es el que efectivamente habla con el proveedor. Los tres participan del flujo y los tres ven el mismo evento, así que nada garantiza quién lo procesa primero.</p>
+<p>Para seguir el hilo hay que tener clara la diferencia entre los dos identificadores. El <strong>external ID</strong> lo definís vos: podés mandar el nombre que quieras, incluso la palabra &quot;Jose&quot;. El <strong>provider ID</strong> lo asigna el proveedor cuando crea el usuario, y va a ser una combinación de letras y números de dieciséis dígitos, algo único que ellos eligen. Cuando después querés consultar ese usuario, el <code>GET</code> del proveedor normalmente se hace por su propio ID, no por el external ID que le mandaste. Si el proveedor no te deja filtrar por external ID en los <em>query params</em>, estás en el peor de los casos: el único que sabe qué external ID corresponde a qué provider ID es B, porque es el que lo tiene guardado en la base.</p>
+<h3 id="escenario-1-primero-procesa-b">Escenario 1: primero procesa B</h3>
+<p>A emite el mensaje y lo consume B. En ese momento B recibe el external ID y todos los datos del usuario, pero no el provider ID, simplemente porque el usuario todavía no existe en el proveedor: lo guardaste en tu base pero nadie lo creó afuera. B escribe el registro completo menos ese campo.</p>
+<p>Después el mismo mensaje llega a D. D crea la cuenta en el proveedor, obtiene el provider ID y emite un evento propio diciendo &quot;se creó la cuenta con este external ID y este provider ID&quot;. B consume ese evento, busca por external ID, encuentra que ya tiene el registro creado pero sin provider ID, y lo único que hace es completarlo. A partir de ahí B tiene la información entera.</p>
+<h3 id="escenario-2-primero-procesa-d">Escenario 2: primero procesa D</h3>
+<p>El orden inverso también puede pasar, y el flujo tiene que resolverlo igual. D procesa primero, crea la cuenta en el proveedor y emite el evento con el provider ID. Cuando ese evento llega a B, B no encuentra nada con ese external ID en su base, así que en lugar de actualizar, inserta: guarda el external ID y el provider ID juntos, de una.</p>
+<p>Ahora, si lo pensás un segundo, hay una simplificación posible: que B directamente no escuche el evento original de A, y que sólo esté suscripto a lo que emite D. A emite un evento —llamalo CA— y el único suscripto es D. D crea la cuenta y emite CA2. El único suscripto a CA2 es B, que ahora guarda correctamente el external ID y el provider ID, sin importar el orden porque hay un solo orden. El flujo queda lineal y mucho más fácil de razonar.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Esa simplificación resuelve el orden pero abre otro agujero. Si B sólo se entera después de que D creó la cuenta, perdés la posibilidad de consultar antes de crear, y ahí es donde aparecen los duplicados: dos pedidos que llegan a D sin que nadie sepa que ya hay uno en curso.</p>
+</blockquote>
+<h3 id="mezcla-entre-sincrono-y-asincrono">Mezcla entre síncrono y asíncrono</h3>
+<p>La solución a ese agujero no es más asincronismo, es una mezcla. B es el único que tiene en la base la relación entre external ID y provider ID, así que B expone un <em>endpoint</em> al que le pasás un external ID y te devuelve el provider ID correspondiente. D, antes de crear la cuenta en el proveedor, consulta a B: &quot;este external ID, ¿a qué provider ID corresponde?&quot;.</p>
+<p>Si B ya lo tiene guardado, te devuelve el provider ID y D se ahorra la creación entera, porque la cuenta ya existe. Si B contesta que no lo tiene, no hay problema: D crea la cuenta en el proveedor y emite el evento con el provider ID y el external ID para que B termine de guardar todo. La consulta puntual resuelve el orden y la creación asíncrona resuelve el desacople; cada mecanismo hace lo que el otro no puede.</p>
+<p>Vale aclarar que todo esto es el peor de los casos: un proveedor que no te deja buscar por external ID. Si podés resolver la consulta con el identificador que vos definiste, el problema del orden se vuelve mucho más manejable y ni siquiera necesitás el endpoint de B. Y en cualquier caso, estas decisiones no salen de una sola cabeza: se piensan en equipo, con el diagrama de secuencia arriba de la mesa, porque cada arreglo mueve el problema de lugar y conviene verlo antes de escribir código.</p>
+<h2 id="criterio-y-trade-offs-no-forzar-el-asincronismo">Criterio y trade-offs: no forzar el asincronismo</h2>
+<p>¿Todo puede ser asíncrono? No. La comunicación asíncrona está buenísima y trae muchas ventajas, pero también trae problemas de orden, de idempotencia, de tener que pensar qué pasa si una cosa llega antes que otra. Por eso la pregunta que tenés que hacerte no es &quot;¿puedo hacer esto asíncrono?&quot;, sino &quot;¿este flujo tiene sentido que sea asíncrono?&quot;. Y hay casos donde la respuesta es un no rotundo.</p>
+<p>El ejemplo por definición de un flujo que no puede resolverse asíncronamente es una <strong>transacción bancaria</strong>. Suponé que el usuario 1 le quiere enviar dinero al usuario 2. El microservicio A revisa primero que el usuario 1 tenga el saldo suficiente: si va a enviar 200 dólares, le pregunta al microservicio B si tiene esos 200 dólares. Si B dice que sí, sigue. Después revisa que exista la cuenta a la que quiere enviar el dinero. Si existe, avanza al paso final, donde un microservicio E efectivamente hace el envío. Recién ahí E devuelve que pudo hacer la transacción.</p>
+<p>En este caso no da igual en qué orden se ejecutan las cosas. Si primero enviás el dinero y después revisás el saldo, es un desastre. Si primero enviás el dinero y después revisás si existe la cuenta destino, también está mal. Es un problema de naturaleza síncrona, y si lo querés meter en un esquema asíncrono va a dar problemas sí o sí, porque estás encajando a la fuerza algo que no encaja. Es el típico caso de &quot;aprendí el asincronismo ayer y lo quiero aplicar en todos lados, hasta donde no va&quot;.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si estás por meter un flujo en una cola solo porque &quot;así es más escalable&quot;, preguntate primero si el orden de los pasos importa. Si la respuesta es sí, ese flujo no va en una cola.</p>
+</blockquote>
+<h3 id="criterio-contra-recetas-magicas">Criterio contra recetas mágicas</h3>
+<p>Por eso siempre tenés que tener criterio y entender lo que estás haciendo. Cuando entendés lo que estás haciendo, sabés dónde va y dónde no va. El problema es cuando aprendés la buena práctica sin entender qué hay detrás: parece que todo son ventajas, entonces &quot;el asincronismo lo pongo en todos lados y listo&quot;. Lo mismo pasa con <strong>Clean Architecture</strong>, o con <strong>microservicios</strong>. Si microservicios tiene 100 beneficios, los aplico en todos lados. Y sí, está bien, pero...</p>
+<p>Pensá en un <strong>MVP</strong> que tenés que hacer en una semana, que ni siquiera tiene usuarios reales, donde hay un solo desarrollador programando en todo el equipo y no hay ninguna proyección de que eso cambie en el corto plazo. Si hacés microservicios, vas a perder mucho más tiempo que si lo hacés con un monolito. Y eso no es un juicio de valor: es que la ganancia que te dan los microservicios no la vas a ver reflejada en ese contexto. Entonces, para ese caso específico, la mejor solución es no hacerlo.</p>
+<p>No hay, en ingeniería, ninguna receta mágica que para cualquier problema la mejor solución siempre sea la misma. Si tenés una receta que aplica a todas las situaciones, seguramente hay algo que se te está pasando. Sí puede haber una mejor solución para un problema específico, pero una solución genérica que resuelva todos los problemas de la mejor manera posible, no existe. Siempre hay un compromiso, un <strong>trade-off</strong>: &quot;pierdo esto, pero gano esto otro&quot;.</p>
+<h3 id="los-trade-offs-en-concreto">Los trade-offs en concreto</h3>
+<p>Si ponés más escalabilidad horizontal, tenés que manejar condiciones de carrera, procesamiento distribuido, pelearte con el <strong>teorema CAP</strong>, y todo eso te cuesta más mantenimiento. Pero podés dar soporte a muchos más usuarios al mismo tiempo. Perdiste una cosa, ganaste otra. Lo mismo con microservicios y Clean Architecture: ganás escalabilidad a nivel de equipo, buenas prácticas, abstracción, mantenibilidad, pero perdés tiempo de desarrollo. Si tenés un solo desarrollador, quizás terminás perdiendo mucho más tiempo del que ganás, porque la ganancia no se materializa en tu contexto.</p>
+<p>Lo mismo pasa con el testing. Lo ideal es que todo vaya testeado. Pero si tenés una semana para un MVP, sabés que ese MVP se va a desechar y se va a rehacer una vez que se pruebe la idea, entonces no hagas testing, porque estás testeando algo que va a desaparecer. Siempre hay que analizar la situación y preguntar antes de aplicar una receta.</p>
+<h2 id="publisher-subscriber-y-flujos-independientes">Publisher subscriber y flujos independientes</h2>
+<p>Hasta acá el productor y el consumidor estaban acoplados: el que genera el evento necesita que el otro exista, esté disponible y confirme. ¿Qué pasa si esa necesidad desaparece? Ahí entra el patrón <strong>publisher subscriber</strong>. En lugar de que el consumidor conozca al productor, tenés un publicador que emite información sobre un <strong>tema</strong> y uno o más suscriptores que se suscriben a ese tema para recibir los eventos y las novedades. Al publicador no le importa qué hace el suscriptor con lo que recibe: publica y sigue.</p>
+<p>La diferencia se mide en el acoplamiento. Si las cosas están acopladas, para responder que todo salió bien necesitás que todos los participantes te respondan que está todo bien: la respuesta final depende de cada eslabón de la cadena. Con el patrón, en cambio, el suscriptor resuelve cómo procesa la información que le llegó, y si falla o se demora, el publicador no se bloquea ni se entera. Ganás desacople y perdés la confirmación inmediata: por eso el patrón no se adopta solo, hay que resolver antes qué pasa con los reintentos y con los mensajes duplicados.</p>
+<h3 id="flujos-independientes">Flujos independientes</h3>
+<p>Siempre que puedas hacer algo de forma asíncrona y amerite hacerlo, conviene hacerlo. Es una buena práctica y da muchos beneficios. Al principio suma un poco de complejidad al proyecto, pero a la larga la remueve: al desacoplar y agregar abstracciones queda algo más mantenible, más abstraído y más fácil de manejar.</p>
+<p>La pregunta que decide es si los flujos que estás manejando son independientes o interdependientes. Si son interdependientes —es decir, te importa en qué orden se ejecutan—, no da igual, y el asincronismo te va a jugar en contra. Si son independientes, son candidatos naturales a una cola de mensajería.</p>
+<p>Mirá el caso de un alta de usuario. Después del alta tenés que enviar un mail de bienvenida, publicar la información en el sistema de métricas para sacar proyecciones a futuro y dar de alta a la persona en un proveedor de detección de fraudes. Ninguna de esas tres cosas depende de las otras para poder realizarse: son tres flujos claramente independientes. Entonces son tres flujos claramente candidatos a ir a una cola de mensajería y ser procesados de forma paralela, cada uno a su ritmo y sin esperar a los demás.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Que un flujo sea independiente no se asume: se verifica. Recién cuando confirmás que a nadie le importa el orden en que se ejecutan podés separarlos, y si alguno de los tres necesita el resultado de otro para arrancar, ya no estás en este escenario.</p>
+</blockquote>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Diferenciar comunicación asíncrona, como Kafka, SQS o RabbitMQ, de síncrona, como HTTP, y explicar por qué no todo debe resolverse igual.</li>
+<li>Explicar el desacoplamiento temporal y cómo evita bloquear un proceso esperando una respuesta que puede tardar o dar timeout.</li>
+<li>Nombrar las ventajas asíncronas: escalabilidad horizontal, tolerancia a fallos, comunicación indirecta, flexibilidad de procesamiento, mejor uso de recursos y auditoría con DLQ.</li>
+<li>Justificar HTTP por simplicidad, respuesta inmediata, transacciones distribuidas y debugging más sencillo.</li>
+<li>Elegir con criterio según latencia, tolerancia a fallos, escalabilidad y complejidad del sistema, evitando recetas mágicas.</li>
+<li>Implementar idempotencia con reference ID, external ID o idempotent ID, manejar el 409 y contemplar el orden de eventos y proveedores externos.</li>
+<li>Reconocer cuándo usar asincronía: aprobaciones largas, procesos no interbloqueantes, ETL o métricas, cron jobs, notificaciones y flujos independientes.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué diferencia hay entre comunicación asíncrona y síncrona según la clase?</li>
+<li>¿Qué significa desacoplamiento temporal y qué problema evita?</li>
+<li>¿Por qué la comunicación asíncrona facilita la escalabilidad horizontal?</li>
+<li>¿Cómo se da la tolerancia a fallos en una cola de mensajería?</li>
+<li>¿Qué ventaja tiene HTTP para una transacción distribuida?</li>
+<li>¿Qué cuatro aspectos se consideran para elegir entre síncrono y asíncrono?</li>
+<li>¿Qué significa idempotencia y por qué importa si un mensaje puede llegar más de una vez?</li>
+<li>¿Qué rol cumple un UUID, reference ID o external ID para evitar duplicados?</li>
+<li>¿Qué debe hacer el sistema si un proveedor externo devuelve 409 al crear un recurso duplicado?</li>
+<li>¿Por qué una transacción bancaria de envío de dinero no debería resolverse asíncronamente?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="17-17-teorema-cap.html"><small>← clase 17</small>Teorema CAP, escalabilidad y elección de soluciones de persistencia</a>
+      
+      
+        <a href="19-19-auth-api-keys-env-vars-seguridad.html"><small>clase 19 →</small>API keys, autenticación y variables de entorno</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

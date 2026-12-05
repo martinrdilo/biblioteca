@@ -1,0 +1,435 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CQRS, ETL y buenas prácticas: arquitecturas orientadas a datos · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>06 · Entrevistas técnicas: back</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 20 de 24</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>06 · Entrevistas técnicas: back</b>
+      clase 20 de 24
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#monolito-lecturas-y-escrituras-por-que-aparece-cqrs" data-toc-target="monolito-lecturas-y-escrituras-por-que-aparece-cqrs">
+          Monolito, lecturas y escrituras: por qué aparece CQRS
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#microservicios-y-api-gateway" data-toc-target="microservicios-y-api-gateway">
+          Microservicios y API Gateway
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cqrs-separar-comandos-de-consultas" data-toc-target="cqrs-separar-comandos-de-consultas">
+          CQRS: separar comandos de consultas
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#desventajas-de-cqrs-y-consistencia-eventual" data-toc-target="desventajas-de-cqrs-y-consistencia-eventual">
+          Desventajas de CQRS y consistencia eventual
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#sincronizar-lectura-y-escritura-listeners-reactiva-o-cron" data-toc-target="sincronizar-lectura-y-escritura-listeners-reactiva-o-cron">
+          Sincronizar lectura y escritura: listeners, reactiva o cron
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#como-elegir-el-mecanismo" data-toc-target="como-elegir-el-mecanismo">
+          Cómo elegir el mecanismo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-separacion-de-responsabilidades-se-vuelve-doble" data-toc-target="la-separacion-de-responsabilidades-se-vuelve-doble">
+          La separación de responsabilidades se vuelve doble
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#por-que-importa-en-una-entrevista" data-toc-target="por-que-importa-en-una-entrevista">
+          Por qué importa en una entrevista
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#arquitectura-etl-y-data-warehouse" data-toc-target="arquitectura-etl-y-data-warehouse">
+          Arquitectura ETL y data warehouse
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-vive-en-cada-base" data-toc-target="que-vive-en-cada-base">
+          Qué vive en cada base
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#separar-por-base-no-por-tabla" data-toc-target="separar-por-base-no-por-tabla">
+          Separar por base, no por tabla
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-historico-viejo-se-pide-no-se-navega" data-toc-target="el-historico-viejo-se-pide-no-se-navega">
+          El histórico viejo se pide, no se navega
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#historicos-monitoreo-y-cuando-justificar-cqrs-y-etl" data-toc-target="historicos-monitoreo-y-cuando-justificar-cqrs-y-etl">
+          Históricos, monitoreo y cuándo justificar CQRS y ETL
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#monitoreo-de-la-sincronizacion-con-kafka-y-sqs" data-toc-target="monitoreo-de-la-sincronizacion-con-kafka-y-sqs">
+          Monitoreo de la sincronización con Kafka y SQS
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#eleccion-de-bases-y-criterios-para-aplicar-estas-arquitecturas" data-toc-target="eleccion-de-bases-y-criterios-para-aplicar-estas-arquitecturas">
+          Elección de bases y criterios para aplicar estas arquitecturas
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#procesos-criterios-de-aceptacion-y-magic-numbers" data-toc-target="procesos-criterios-de-aceptacion-y-magic-numbers">
+          Procesos, criterios de aceptación y magic numbers
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#depender-de-procesos-no-de-personas" data-toc-target="depender-de-procesos-no-de-personas">
+          Depender de procesos, no de personas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#criterios-de-aceptacion" data-toc-target="criterios-de-aceptacion">
+          Criterios de aceptación
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#magic-numbers" data-toc-target="magic-numbers">
+          Magic numbers
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#tests-deuda-tecnica-y-codigo-autodocumentado" data-toc-target="tests-deuda-tecnica-y-codigo-autodocumentado">
+          Tests, deuda técnica y código autodocumentado
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#trabajar-sin-tests-es-programar-a-ciegas" data-toc-target="trabajar-sin-tests-es-programar-a-ciegas">
+          Trabajar sin tests es programar a ciegas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-deuda-tecnica-se-gestiona-en-el-tablero-no-en-post-its" data-toc-target="la-deuda-tecnica-se-gestiona-en-el-tablero-no-en-post-its">
+          La deuda técnica se gestiona en el tablero, no en post-its
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#hay-sistemas-donde-fallar-no-es-una-opcion" data-toc-target="hay-sistemas-donde-fallar-no-es-una-opcion">
+          Hay sistemas donde fallar no es una opción
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#los-comentarios-se-desactualizan-el-codigo-no" data-toc-target="los-comentarios-se-desactualizan-el-codigo-no">
+          Los comentarios se desactualizan, el código no
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#como-se-ve-el-codigo-autodocumentado" data-toc-target="como-se-ve-el-codigo-autodocumentado">
+          Cómo se ve el código autodocumentado
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#poner-buenos-nombres-a-las-cosas" data-toc-target="poner-buenos-nombres-a-las-cosas">
+          Poner buenos nombres a las cosas
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 06 · Entrevistas técnicas: back · 32 min de lectura</p>
+      <h1>CQRS, ETL y buenas prácticas: arquitecturas orientadas a datos</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a entender por qué un monolito con una sola base de datos se complica cuando crecen las lecturas o las escrituras, y cómo CQRS separa command y query con microservicios y bases distintas.
+Vas a poder explicar la sincronización mediante service bus, listeners reactivos o cron, y qué es la consistencia eventual.
+Vas a reconocer los costos de CQRS y cuándo no conviene aplicarlo, además de la arquitectura ETL y el data warehouse para reporting y data mining.
+Vas a llevarte criterios de proceso, tests, deuda técnica y código autodocumentado para trabajar en sistemas mantenibles.</p>
+<hr />
+<h2 id="monolito-lecturas-y-escrituras-por-que-aparece-cqrs">Monolito, lecturas y escrituras: por qué aparece CQRS</h2>
+<p>La arquitectura más habitual es también la más simple: un frontend, un <strong>monolito</strong> y una base de datos. Todo lo que hace el usuario pasa por el monolito, y el monolito lee y escribe contra la misma base. Con cinco usuarios simultáneos eso no genera ningún problema. El tema aparece cuando escalás a miles de millones de usuarios: ahí la lectura y la escritura empiezan a competir por los mismos recursos, y una puede comprometer a la otra.</p>
+<p>Para decidir cómo atacar ese cuello de botella, lo primero que tenés que analizar es la proporción entre lecturas y escrituras. No es lo mismo un sistema que escribe mucho y lee poco que uno que lee mucho y escribe poco. Una base de datos de logs, por ejemplo, escribe todo el tiempo y casi no se consulta: ahí lo preponderante es la escritura. El caso opuesto es la banca: hacés muy pocas transacciones, pero cada vez que traés el resumen de cuenta tenés que leer el detalle de todos los gastos, y si pasás de página, seguís leyendo. Ahí el componente de lectura es mucho más fuerte que el de escritura.</p>
+<p>El problema de fondo es que en un monolito está todo junto: la misma base y el mismo servicio atienden las dos operaciones. Por eso cualquiera de las dos puede degradar a la otra. Muchas lecturas pueden demorar las escrituras, y muchas escrituras pueden demorar las lecturas.</p>
+<h3 id="microservicios-y-api-gateway">Microservicios y API Gateway</h3>
+<p>La primera solución —parcial, porque no arregla el problema de raíz— es separar el backend en <strong>microservicios</strong> detrás de un <strong>API Gateway</strong>. El frontend pega contra el gateway, y el gateway deriva a un microservicio u otro. Lo ideal es que cada microservicio tenga su propia base de datos.</p>
+<p>Volvé al caso bancario: tenés un microservicio de usuarios con su base y un microservicio de transacciones con la suya. La base de usuarios va a responder muy rápido porque ya no la sobrecarga la base de transacciones, que es la que más se usa. Ahora hacé la cuenta: si el 95% de las interacciones estaban en transacciones y solo el 5% en usuarios, separarlas te da una mejora del 5%. Es una mejora real, pero si el cuello de botella estaba en transacciones, lo seguís teniendo. Por eso este paso alivia pero no termina de resolver.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Pasar a microservicios no elimina el cuello de botella si la mayor parte del tráfico se concentra en un solo servicio. Separa responsabilidades, pero no cambia la proporción de carga.</p>
+</blockquote>
+<h3 id="cqrs-separar-comandos-de-consultas">CQRS: separar comandos de consultas</h3>
+<p>El paso siguiente es <strong>CQRS</strong>, <em>Command Query Responsibility Segregation</em>. La idea es dividir todavía más: en vez de tener un microservicio de facturación que hace todas las lecturas y escrituras de facturas, lo partís en dos servicios, por ejemplo un generador de facturas y un lector de facturas.</p>
+<p>El API Gateway mira lo que quiere hacer el usuario y decide. Si quiere leer, lo deriva al microservicio de <em>query</em>, que tiene su propia base de datos de solo lectura: el usuario no puede escribir ahí. Si quiere crear una factura, lo deriva al microservicio de escritura.</p>
+<p>Ahora, ¿cómo se mantiene actualizada la base de lectura? Si el servicio de escritura crea facturas y nadie actualiza la base de lectura, esta queda desactualizada. Para eso se agrega un mecanismo de sincronización asincrónico. Cada vez que se escribe una factura nueva, el servicio de escritura manda un mensaje a través de un <strong>service bus</strong> avisando que se escribió, y la base de lectura se actualiza a partir de ese mensaje. Ese bus puede ser Kafka, SQS, RabbitMQ o incluso Redis usado como cola de mensajería.</p>
+<p>El beneficio es doble. Por un lado, las lecturas dejan de sobrecargar la escritura y viceversa: con este patrón el problema se resuelve bastante. Por el otro, ayuda a separar la lógica, porque es como un microservicio de microservicios: en vez de tener un solo servicio que hace todas las lecturas y escrituras, tenés un servicio dedicado a cada una.</p>
+<h2 id="desventajas-de-cqrs-y-consistencia-eventual">Desventajas de CQRS y consistencia eventual</h2>
+<p>Si CQRS separa lecturas y escrituras y ofrece ventajas, la pregunta inevitable es por qué no se aplica a todo. La respuesta es que no es gratis: cada beneficio viene con un costo operativo y de infraestructura que hay que poder sostener. No se trata solo de escribir dos servicios, sino de operar dos sistemas que tienen que coordinarse.</p>
+<p>En una implementación de CQRS tenés un API Gateway y, por cada caso de uso, dos microservicios: uno de escritura y uno de lectura. Eso implica doble <em>deployment</em>, doble repositorio y doble <em>code base</em>. También implica configurar correctamente el <em>service bus</em> para que ambos lados queden sincronizados, y mantener una cola de mensajería desplegada y comunicada. A eso se suma la doble base de datos y, por lo tanto, el doble de espacio de almacenamiento. En una empresa como Mercado Libre, que puede guardar unos 700 terabytes de información, duplicar el esquema significa multiplicar por dos ese volumen. El costo no es solo dinero: también es complejidad de operación y despliegue.</p>
+<blockquote>
+<p><strong>Ojo.</strong> CQRS no duplica únicamente código. Duplica todo lo que hace falta para que ese código viva en producción: despliegues, configuración, bases, colas y esfuerzo de sincronización. Si no tenés equipo o herramientas para sostener esa operación, el beneficio se diluye.</p>
+</blockquote>
+<p>Después aparece el problema conceptual más importante: la <strong>consistencia eventual</strong>. Para entenderlo, primero fijate qué es la consistencia. Si creaste una factura y registraste que el usuario 1 gastó 5 dólares, cuando consultás el balance de ese usuario tiene que figurar ese gasto de 5 dólares. Sería raro que hayas gastado 5 y el balance diga 500, o que el gasto directamente no aparezca. Cuando lo escrito y lo leído no coinciden, no hay consistencia. En sistemas que manejan dinero, esa diferencia no es un detalle estético: es un problema serio.</p>
+<p>El <strong>teorema CAP</strong> explica por qué no siempre se puede garantizar la consistencia instantánea. En un sistema distribuido no podés tener al mismo tiempo consistencia, disponibilidad —<em>availability</em>— y tolerancia a particiones —<em>partitioning</em>—. Podés elegir, por ejemplo, disponibilidad y tolerancia a particiones, pero entonces renunciás a la consistencia fuerte. No es una decisión arbitraria ni una moda: es una limitación del teorema. Lo que sí podés tener, en lugar de consistencia instantánea, es consistencia eventual.</p>
+<p>La <strong>consistencia eventual</strong> significa que el sistema va a quedar consistente en algún momento, pero no en el instante en que se hace la escritura. Puede tardar un rato, una hora o un día. Mientras tanto, la escritura ya ocurrió, pero el servicio de lectura todavía no la refleja. El proceso de sincronización está en camino; simplemente no terminó. Esa ventana es la inconsistencia eventual.</p>
+<p>Un ejemplo cotidiano es el banco. Hacés un gasto con la tarjeta y es probable que no lo veas reflejado hasta el día siguiente, o a los dos o tres días. Vos ya gastaste, porque para gastar tuvo que escribirse en la base de datos. Sin embargo, cuando consultás el balance, el movimiento tarda en aparecer. Entre otros motivos, pasa porque el sistema es eventualmente consistente: la escritura y la lectura no están sincronizadas al instante.</p>
+<p>Otro ejemplo es Instagram. Cambiás tu foto de perfil y la escritura se hace, pero seguís navegando y ves que tu miniatura en un costado sigue siendo la vieja. No es que el cambio se perdió: todavía no se replicó en todas las partes que sirven la lectura. En algún momento la miniatura va a actualizarse y el sistema va a quedar consistente. Hasta entonces, convivís con una lectura vieja.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Consistencia eventual no es lo mismo que inconsistencia permanente. El sistema no queda roto: converge. Pero durante esa ventana una lectura puede devolver datos viejos, y si el negocio no tolera esa ventana, CQRS te obliga a resolverlo o a no usarlo.</p>
+</blockquote>
+<p>Entender estos costos es lo que permite decidir cuándo CQRS se justifica. No alcanza con que la separación de lecturas y escrituras suene elegante: tenés que poder pagar la infraestructura duplicada y aceptar que, por un tiempo, lectura y escritura no van a coincidir. Cuando el dominio maneja dinero o decisiones críticas, esa ventana de inconsistencia es parte del diseño, no un accidente.</p>
+<h2 id="sincronizar-lectura-y-escritura-listeners-reactiva-o-cron">Sincronizar lectura y escritura: listeners, reactiva o cron</h2>
+<p>Separaste las bases: una recibe todas las escrituras, la otra responde todas las lecturas. Pero la base de lectura quedó congelada en el instante en que se creó. Si nadie la actualiza, los usuarios leen datos viejos y el patrón no sirve. La pregunta entonces es cómo se entera la base de lectura de lo que se escribió del otro lado, y ahí hay varias estrategias posibles.</p>
+<p>La primera es poner un <strong>listener</strong> que escuche que se creó algo en la base de datos y que eso dispare, de la base de escritura hacia la de lectura, un proceso de sincronización por colas. El listener detecta el cambio, encola el evento y el consumidor actualiza la base de lectura. También existen mecanismos que permiten hacerlo directamente entre bases de datos, sin que la aplicación participe del medio.</p>
+<blockquote>
+<p><strong>Ojo.</strong> La base de lectura solo gestiona lecturas: ahí no va a haber escrituras de la aplicación. La única escritura que recibe es la que produce la sincronización, cuando el sistema le informa que se creó una nueva transacción y hay que reflejarla.</p>
+</blockquote>
+<p>La segunda variante es un listener del lado del servicio de escritura: una vez que termina de escribir en su base, manda la notificación por Kafka hacia el consumidor que actualiza la base de lectura. Hay como mínimo dos o tres formas de gestionar esto, y todas apuntan a lo mismo.</p>
+<p>La tercera es un <strong>cron job</strong>: cada cierta cantidad de tiempo —una vez por hora, una vez por día— el microservicio de lectura revisa la base de escritura, se fija si hubo cambios y, si los hubo, los persiste en la base de lectura. Es una estrategia que se usa mucho, sobre todo cuando la latencia no es crítica.</p>
+<h3 id="como-elegir-el-mecanismo">Cómo elegir el mecanismo</h3>
+<p>La decisión depende del uso que le vayas a dar a la base de lectura. Si la vas a usar para fines de largo plazo, donde no importa tanto el día a día, con un cron cada una hora es más que suficiente. Ahora, si necesitás tener todo sincronizado lo más rápidamente posible, conviene una estrategia de <strong>programación reactiva</strong>, un <strong>service bus</strong> o algo de ese estilo: no lo vas a tener instantáneamente sincronizado, pero en poco tiempo lo tenés casi en tiempo real, y eso es un beneficio enorme.</p>
+<p>Con cualquiera de estas formas mantenés todo actualizado y eventualmente tu sistema queda consistente, que es lo que permite la división en dos bases: si tenés muchas escrituras, las lecturas siguen siendo rápidas, y viceversa.</p>
+<h3 id="la-separacion-de-responsabilidades-se-vuelve-doble">La separación de responsabilidades se vuelve doble</h3>
+<p>Hay un beneficio adicional que no es de performance. El microservicio de facturación, por ejemplo, ya no lee y escribe las facturas: hay uno que solo crea facturas y otro que solo lee facturas. Es una separación de responsabilidades todavía más fuerte que la que tenías con un monolito.</p>
+<p>Todo esto se puede aplicar en conjunto con <em>Clean Architecture</em>, porque los conceptos no se contradicen. La diferencia es el eje: CQRS está más orientado a las bases de datos y a una separación a nivel de persistencia, mientras que <em>Clean Architecture</em> es una separación a nivel lógico de negocio, a nivel de backend.</p>
+<h3 id="por-que-importa-en-una-entrevista">Por qué importa en una entrevista</h3>
+<p>Más allá de cómo sincronices, lo importante es entender que se hace una separación a nivel de persistencia y por qué se hace. Es un tema avanzado, bastante avanzado, y probablemente nunca te toque implementarlo. Pero saber hacerlo está bueno igual, porque menos del 5% de los desarrolladores lo sabe. En una entrevista de <em>data engineer</em>, o de <em>backend</em> con fuerte orientación a la data y la persistencia, tener en el radar CQRS no es para nada menor: indica que manejás escritura, lectura, separación de responsabilidades, buenos patrones de arquitectura, API Gateway, consistencia eventual y sistemas distribuidos. Indica mucho <em>seniority</em>.</p>
+<h2 id="arquitectura-etl-y-data-warehouse">Arquitectura ETL y data warehouse</h2>
+<p>Hay una pregunta que ordena toda esta discusión: ¿dónde corrés una consulta que tarda mucho y castiga el disco? Si la respuesta es &quot;en la misma base donde los usuarios están creando facturas en este momento&quot;, tenés un problema de arquitectura, no de hardware. La solución que se usa desde hace décadas es mover el análisis a otro lado, y ese otro lado se arma con un proceso <strong>ETL</strong>.</p>
+<p>ETL son tres letras y tres pasos. La <strong>E</strong> es de <em>extract</em>: sacar los datos de las bases de producción, de las fuentes transaccionales donde la aplicación escribe todo el día. La <strong>T</strong> es de <em>transform</em>: procesar esos datos, limpiarlos, unificarlos, dejarlos exactamente como los querés mostrar, con las columnas y las agregaciones que el negocio necesita. La <strong>L</strong> es de <em>load</em>: cargar el resultado en una base de datos SQL de toda la vida, que es súper fácil de consumir. Esa base final es el <strong>data warehouse</strong>.</p>
+<p>La diferencia central entre las dos bases no es el tamaño ni la tecnología: es para qué están hechas. La base de producción está optimizada para que un usuario lea una factura de hace tres meses y para que otro cree una factura nueva en el mismo segundo. El data warehouse está optimizado para lo contrario: ahí sí se pueden hacer <em>queries</em> que tarden mucho, que sean demandantes, que recorran años de historia. Ahí sí tienen sentido los reportes, los <em>dashboards</em>, y ahí sí se le puede aplicar un modelo de inteligencia artificial para hacer predicciones, que es lo que se conoce como <em>data mining</em>.</p>
+<p>Y esa separación no es un lujo, es una cuestión de no romperle el día a nadie. Si estás leyendo los últimos veinte años de información y aplicando un modelo de IA sobre la misma base donde hay usuarios trabajando, puede pasar que alguien quiera crear una factura y no pueda, porque el proceso de estimación de cuánto se va a vender el año que viene tiene la base tomada. Esa inhabilitación no tendría que haber existido: si el análisis estuviera correctamente aislado en un data warehouse, el usuario crea su factura sin enterarse.</p>
+<p>Sobre las herramientas, la división es bastante estable. Para el ETL se usa generalmente Python. En el data warehouse, SQL bien conservador. Para <em>reporting</em>, Power BI o Tableau. Para análisis exploratorio, muchas veces alcanza con <em>queries</em> directas y nada más. Para <em>data mining</em>, cualquier modelo de inteligencia artificial: Scikit-Learn, Keras, TensorFlow, el que prefieras. Lo que importa es que cada capa haga su trabajo y que el modelo predictivo nunca comparta motor con la transacción.</p>
+<p>Vale la pena ver la relación con CQRS: son arquitecturas parecidas, no iguales. Las dos separan la lectura, pero no es lo mismo que un usuario lea una factura de hace tres meses que leer veinte años de facturas para proyectar ventas. Son dos lecturas de naturaleza completamente distinta, con costos completamente distintos, y por eso merecen bases distintas: una puede comprometer a la otra. La diferencia es que en CQRS la separación suele ser dentro del mismo sistema, mientras que acá la separación es entre la operación y el análisis, con un proceso de por medio que mueve los datos.</p>
+<h3 id="que-vive-en-cada-base">Qué vive en cada base</h3>
+<p>El data warehouse puede tener un histórico de veinte años, mientras que en la aplicación quizás ves la data de los últimos dos. Y esa asimetría es deliberada. Si la aplicación tuviera que revisar veinte años de historia cada vez que hace una <em>query</em>, sería lentísima. Entonces en producción guardás lo reciente y el resto queda en el warehouse, disponible para quien sepa pedirlo.</p>
+<p>Pensá en el caso de una tabla de movimientos que crece sin parar: el 90% de las consultas son sobre los últimos dos meses, un 5% sobre el último año y un 5% se escapa a lo viejo. Los movimientos antiguos pueden vivir perfectamente en otra base. No hace falta que estén en la misma que atiende el día a día, y sacarlos de ahí es una mejora, no una pérdida.</p>
+<h3 id="separar-por-base-no-por-tabla">Separar por base, no por tabla</h3>
+<p>Hay dos formas de hacer esta separación y no son equivalentes. Una es a nivel base de datos: literalmente el warehouse tiene el histórico de toda la vida y producción tiene solo lo reciente. La otra es a nivel tabla: tener <code>facturas</code> y <code>facturas_history</code> en el mismo motor, donde la segunda guarda todo lo viejo.</p>
+<blockquote>
+<p><strong>Ojo.</strong> La separación solo por tabla es tentadora porque es barata, pero no resuelve el problema de fondo. Si <code>facturas</code> y <code>facturas_history</code> están en la misma base, sigue siendo la misma base. Una <em>query</em> densa contra la tabla histórica, con miles de comparaciones sobre información de hace veinte años, igual puede dejar la base ocupada y bloquear al usuario que quiere crear una factura. La tabla histórica, además, va a ser lentísima y pesadísima. Por eso lo ideal es separar a nivel base de datos, como propone CQRS o una arquitectura de ETL bien hecha.</p>
+</blockquote>
+<h3 id="el-historico-viejo-se-pide-no-se-navega">El histórico viejo se pide, no se navega</h3>
+<p>Los bancos suelen limitar el histórico a un año, dos como máximo. Si entrás a un <em>home banking</em> y buscás resúmenes de la tarjeta, vas a encontrar los últimos 24. Si querés el resumen número 25 o el 30, te ofrecen hacer un requerimiento: &quot;necesito los resúmenes de hace tres o cuatro años&quot;, y te dicen que vuelvas en uno o dos días. Y literalmente volvés a los dos días y están.</p>
+<p>¿Por qué funciona así? Porque el pedido es asíncrono. No se resuelve en el momento: se encola en una cola de mensajería y se ejecuta cuando se puede. Cuando el proceso termina, el warehouse devuelve la información y esa información se disponibiliza temporalmente en la base de producción. Y ahí viene el detalle interesante: te avisan que va a estar disponible durante quince o treinta días. Si no la revisás en ese plazo, cuando vuelvas no va a estar más y la vas a tener que volver a pedir.</p>
+<p>Esa dinámica es la que le permite a una empresa como American Express sostener el último año o dos de resúmenes para miles de millones de usuarios. La enorme mayoría nunca revisa un resumen de hace 36 meses, así que no tiene sentido tenerlo siempre online; se busca en el warehouse, que es una operación rara y lenta, solo cuando alguien lo pide. Si lo que buscás tiene más de cinco años, a veces directamente no te lo dan o te derivan a soporte, porque ahí hay que destinar a un especialista a buscarlo en la base: fácilmente accesible, hoy no está.</p>
+<p>La arquitectura, en definitiva, es esta. Después se puede complicar bastante más —procesar la información en tiempo real con <em>live streaming</em>, usar colas de mensajería para que no todo sea sincrónico—, pero la estructura tradicional es la que acabas de ver, y es la que resuelve el 90% de los casos.</p>
+<h2 id="historicos-monitoreo-y-cuando-justificar-cqrs-y-etl">Históricos, monitoreo y cuándo justificar CQRS y ETL</h2>
+<p>¿Qué hacés con la información vieja que casi nadie consulta pero no podés borrar? Si la dejás en la misma base operativa, te ocupa espacio y encarece el día a día. Twitch lo resuelve así: la mayoría de los streams no se descargan, entonces no se almacenan de forma permanente. Cuando pedís una descarga, el pedido se encola y te avisan por mail cuando está listo; después de 5, 10 o 15 días el archivo deja de estar disponible. Es un pedido asíncrono que mantiene la base principal con poca carga. Los bancos hacen algo parecido con información antigua: la conservan, pero no en el camino caliente de la operación. La idea es separar lo que se usa todo el tiempo de lo que solo se consulta cada tanto.</p>
+<h3 id="monitoreo-de-la-sincronizacion-con-kafka-y-sqs">Monitoreo de la sincronización con Kafka y SQS</h3>
+<p>Si la lectura se sincroniza de forma eventual, ¿cómo sabés que todo funcionó? Con <strong>Kafka</strong>, el productor reenvía el evento una y otra vez hasta recibir un <strong>ACK</strong> (<em>acknowledge</em>) que confirma que la base de lectura guardó la actualización. Hasta que no llega esa confirmación, el mensaje se reintenta. Eso te da garantía de entrega, pero también exige monitorear la cola: si algo queda trabado, los reintentos no alcanzan. En <strong>SQS</strong>, de Amazon, tenés la <strong>DLQ</strong> (<em>Dead Letter Queue</em>), una lista de mensajes muertos: si un mensaje se intentó transmitir 10 veces y nunca se pudo procesar, queda ahí. Esa cola no es un basurero: se revisa para encontrar el bug o para reenviar los mensajes cuando el servicio que estaba caído vuelve a funcionar. Sin este tipo de mecanismos, la <strong>consistencia eventual</strong> es una caja negra.</p>
+<h3 id="eleccion-de-bases-y-criterios-para-aplicar-estas-arquitecturas">Elección de bases y criterios para aplicar estas arquitecturas</h3>
+<p>Sobre la elección de bases para <strong>CQRS</strong>: no mezcles una base <strong>NoSQL</strong> para escritura con una <strong>SQL</strong> para lectura. Ya de por sí dos bases SQL agregan complejidad; si además tenés que convertir la información de un modelo a otro, esa conversión puede introducir errores. Querés que la réplica sea lo más idéntica posible al original, no un proyecto de traducción de datos. La separación de CQRS ya es suficiente complicación como para sumarle otra.</p>
+<p>El punto central es este: <strong>CQRS</strong> y <strong>ETL</strong> no son gratis. Agregan complejidad, retrasos, costos de infraestructura, costos de <em>deployment</em> y gente manteniendo la estructura. Se justifican cuando hay un volumen grande que realmente rompe la performance o cuando el negocio necesita análisis históricos que la base operativa no puede sostener. Si no tenés ni dos usuarios simultáneos, hacer CQRS es como construir un helipuerto en el patio de tu casa porque en 20 años quizás seas millonario y quieras aterrizar un helicóptero: puede que nunca pase y mientras tanto pagaste una obra innecesaria. En el 95 o 97% de las aplicaciones esto no hace la diferencia. Las mejoras de arquitectura —partir un monolito en microservicios, pasar microservicios a CQRS— se aplican cuando aparecen problemas de performance, no antes por moda. Igual, conocerlo tiene valor: probablemente solo el 3% de los <em>developers</em> sepa qué es CQRS, y tenerlo en el radar te sirve para reconocer el caso.</p>
+<p>Para implementar <strong>ETL</strong>, Python es la base más portable y la que más se pide en los trabajos mejor pagos; Pentaho es una herramienta visual que también permite programar, y no está mal haberla usado. Pero no te cierres a una herramienta: lo importante es entender el flujo de extracción, transformación y carga. Todo este trabajo se justifica cuando la empresa necesita reportes precisos y customizados para decidir con números y no con decisiones estomacales.</p>
+<h2 id="procesos-criterios-de-aceptacion-y-magic-numbers">Procesos, criterios de aceptación y magic numbers</h2>
+<p>Nadie toca un servicio durante meses y un día hay que actualizarlo: subir la versión de Java, cambiar una librería, adaptarlo a una API nueva. Si la documentación está al día, eso es una tarea más o menos mecánica. Si no lo está, arranca el arqueo: leer código ajeno, adivinar qué hace cada endpoint, preguntar a ver quién se acuerda. Con buena documentación, ese escenario no debería ser un problema. Y cuando sí lo es, el problema de fondo no es la documentación: es el proceso que permitió llegar hasta ahí.</p>
+<h3 id="depender-de-procesos-no-de-personas">Depender de procesos, no de personas</h3>
+<p>Una empresa bien definida es una empresa en la que cualquier empleado es prescindible. Si hay alguien imprescindible porque es el único que sabe cómo funcionan las cosas, y encima hay secretismo alrededor de ese conocimiento, tenés una cultura laboral tóxica y una responsabilidad enorme concentrada en una sola persona, siempre para mal. Lo ideal es lo contrario: hoy estás en un equipo y mañana podés estar en otro, y el sistema sigue andando porque no depende de que alguien se acuerde de cómo está todo hecho. Si esa persona se va, se cambia de equipo o se toma tres meses, el sistema no puede dejar de funcionar. La consigna es concreta: pasar de depender de personas a depender de procesos, es decir, que se respete el proceso que tiene que respetarse para que una funcionalidad llegue a producción.</p>
+<p>Cuanto más grande es la empresa, más crítico es esto. En una compañía como Mercado Libre, con alta rotación porque tiene muchísimos empleados, definir los procesos deja de ser una buena intención y se vuelve una necesidad estructural. Si dejás pasar un pull request sin tests, estás abriendo la puerta a que testee el que quiere; y si el que quiere no quiere, no testea. Eso no puede ser una opción. Lo mismo con el swagger: si documentar el endpoint es opcional y nadie controla que esté, vas a tener suerte si aparece. Porque si no pasa nada cuando no lo hacés, y el PR te lo aprueban igual y lo podés mergear igual, adiviná qué: nadie lo va a hacer. ¿Para qué esforzarse en algo que no tiene consecuencia?</p>
+<h3 id="criterios-de-aceptacion">Criterios de aceptación</h3>
+<p>Un buen proceso te dice que no, que eso no cumple los <strong>criterios de aceptación</strong>. Los <em>acceptance criteria</em> son las condiciones que cualquier feature tiene que satisfacer antes de entrar: estar documentada en swagger, en Storybook o en la herramienta que corresponda; estar testeada; estar probada; y estar escrita con buenas prácticas, con código expresivo que se entienda, sin magic numbers. Cuando esos criterios son explícitos y se chequean en el pull request, la calidad deja de depender de la voluntad individual y pasa a ser una propiedad del flujo de trabajo.</p>
+<h3 id="magic-numbers">Magic numbers</h3>
+<p>Un <strong>magic number</strong> es un número sacado de la galera. Aparece en el medio de un cálculo, la persona que lo escribió sabe perfectamente qué significa, y cualquier otro que lo lee no tiene la menor idea. Mirá un cálculo de rentabilidad con valores sueltos: un <code>0.5</code>, un <code>20</code>, un <code>50</code>, un <code>5</code> que se suma por algún motivo. ¿Qué es 0,5? ¿Qué es 20? ¿Por qué se suma 5? El código compila, los tests pasan, y el significado es un misterio.</p>
+<p>Ahora reescribí lo mismo con nombres: el costo operativo es 50, la cuota parte que se paga a socios es 0,5 (o sea, los socios se llevan el 50%), los ingresos del mes son 20. Con esas constantes nombradas, la fórmula se lee sola: la rentabilidad es la cuota parte que se paga a los socios multiplicada por los ingresos del mes, más los costos fijos operativos. Se entiende muchísimo mejor que con los números pelados. Esto es <strong>clean code</strong>, no Clean Architecture: son reglas de escritura del día a día, no decisiones de estructura del sistema.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Mergear código sin tests porque &quot;total es más rápido&quot; es una mala práctica de programación, aunque en la mayoría de las empresas se haga. Si en tu trabajo el staff engineer manda código sin test y crea una tarea aparte para escribir los tests asignándosela a otro, la respuesta es simple: salí de ahí, maravilla.</p>
+</blockquote>
+<h2 id="tests-deuda-tecnica-y-codigo-autodocumentado">Tests, deuda técnica y código autodocumentado</h2>
+<h3 id="trabajar-sin-tests-es-programar-a-ciegas">Trabajar sin tests es programar a ciegas</h3>
+<p>Pasa el tiempo, el sistema crece, y cada <em>feature</em> que agregás es una apuesta: puede funcionar, o puede romper algo que ya estaba andando y que nadie tocó. Sin tests, esa apuesta la hacés sin red. Estás programando a ciegas, y un sistema así no escala, porque el costo de cada cambio nuevo no para de crecer: cuanto más grande es la base de código sin red de seguridad, más errores potenciales dispara cada línea que escribís.</p>
+<p>No es una hipótesis teórica. En una <em>codebase</em> de Fravega, programada entera sin un solo test, el trabajo diario era exactamente eso: llegaba un pedido, programabas la funcionalidad, y el cambio rompía ocho funcionalidades. Arreglabas esas ocho y se rompían diez más. Arreglabas las diez y se rompían quince. Nunca terminaba andando todo, y quedaba esa inseguridad permanente de «¿andará?». La respuesta honesta era que nadie lo sabía.</p>
+<p>Por eso el primer consejo de <em>Refactoring</em> —un libro muy técnico y muy avanzado, pero que vale la pena— es contraintuitivo: si tenés un <em>codebase</em> horrible donde cada cosa que agregás rompe otra, lo primerísimo que tenés que hacer es ponerle tests a lo que sí está andando bien. Recién después de eso tiene sentido refactorizar: si hiciste un cambio que rompió tres funcionalidades, antes de ponerte a arreglar, cubrí con tests las que funcionan, para que el refactor te devuelva la tranquilidad de que esas siguen andando y encima arreglaste las que se rompieron. No hay refactor serio ni código escalable sin tests.</p>
+<p>Ahí aparece la discusión de siempre con producto: hay una falsa sensación de que sin tests se avanza más rápido. Llega el <em>Product Owner</em> y escucha «le puse tests, por eso tardé un rato más», y suena a que invertiste tiempo en algo que no le da funcionalidad nueva. Es cierto: no te da una pantalla más, pero hace que el sistema sea estable. La respuesta del otro lado también es cierta: cuando se rompa todo todo el tiempo, alguien va a tener que hacerse cargo de esos problemas, y nadie quiere vivir apagando incendios.</p>
+<h3 id="la-deuda-tecnica-se-gestiona-en-el-tablero-no-en-post-its">La deuda técnica se gestiona en el tablero, no en post-its</h3>
+<p>La deuda técnica es todo lo que sabés que está mal y que estás dejando para después: un atajo, un acoplamiento feo, una validación que falta. El problema no es que exista —en algún momento aparece en cualquier proyecto—, sino cómo la registrás. En una oficina donde trabajé había un post-it en la ventana por cada ítem de deuda técnica. Después de 54 sprints, se habían retirado cuatro papelitos y la ventana estaba tapada. La deuda se había vuelto decoración.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No uses post-its para esto. Se pierden, se rompen y nadie los mira. La deuda técnica tiene que estar en el tablero, en el <em>Kanban</em>, en el <em>dashboard</em>, en Jira, en Trello, en la herramienta que use el equipo, y entrar en la planificación como cualquier otra tarea.</p>
+</blockquote>
+<h3 id="hay-sistemas-donde-fallar-no-es-una-opcion">Hay sistemas donde fallar no es una opción</h3>
+<p>Cuando el software no puede fallar, cambia el proceso entero. En un banco grande, una funcionalidad puede llevar cuatro meses, y el trabajo se sostiene con documentación de arquitectura, historias de usuario, un arquetipo para crear la base de datos, revisiones automáticas de código con herramientas como Sonar, revisiones de buenas prácticas por <em>practice leads</em> y un equipo de revisión especializado. Las cosas que tienen que estar bien hechas son lentas, y eso es una decisión consciente, no una falla de gestión.</p>
+<p>El otro extremo del mismo razonamiento es el software de los robots quirúrgicos: los que operan personas tienen una cantidad de tests y de redundancia antifallos impresionante, justamente porque no pueden fallar. Existe incluso una corriente que propone programar como el software que se envió a la luna: ultra detallado, con todo documentado, de modo que alguien lea ese código hoy y entienda perfectamente qué hace y por qué. Es una intención deliberada, y hay gente que propone trabajar así.</p>
+<h3 id="los-comentarios-se-desactualizan-el-codigo-no">Los comentarios se desactualizan, el código no</h3>
+<p>Documentar de más tiene un costo concreto: los comentarios envejecen mal. Un <em>endpoint</em> que al principio creaba la factura hoy crea una orden que después genera la factura, pero el comentario sigue diciendo «esto crea la factura». Alguien lo lee, confía, y toma una decisión sobre una descripción que ya no es cierta. Me pasó: uno decide en base a un comentario desactualizado y descubre el error mucho después, cuando el código ya se movió en otra dirección.</p>
+<p>Y hay doble trabajo: cada cambio en el código obliga a actualizar el comentario. Lo más probable es que el comentario nunca se actualice y el código deje de estar reflejado en la documentación. Por eso la escuela de Robert C. Martin sostiene que la mejor documentación es el código. Podés sumar información en un <em>swagger</em> o en la herramienta que uses, pero la explicación de fondo tiene que estar en el código mismo.</p>
+<h3 id="como-se-ve-el-codigo-autodocumentado">Cómo se ve el código autodocumentado</h3>
+<p>Compará dos formas de escribir el mismo cálculo. La primera es un clásico:</p>
+<pre><code>const rentabilidad = 0.5 * 20 + 50;
+</code></pre>
+<p>Arriba, un comentario que aclara que 0.5 es la cuota aparte de los socios, que se multiplica por la cantidad de ingresos semanal, y que a 50 se le descuentan los costos operativos. Funciona hasta que la fórmula cambia: si mañana actualizás el cálculo, tenés que actualizar el comentario, porque si no deja de reflejar lo que hace. Doble trabajo, y una fuente de verdad partida en dos.</p>
+<p>La segunda forma es la que se banca el paso del tiempo: nombres de variables, funciones, objetos, clases y métodos que expliquen por sí solos qué hacen. Una función <code>calcularCoeficienteX</code> con sus parámetros bien nombrados se lee como si fuera inglés: <code>calcularSueldoEmpleado(sueldoDelEmpleado)</code> y listo, se entiende perfecto. Esa es la verdadera definición de <strong>código autodocumentado</strong>.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Mucha gente dice «mi código es autodocumentado» cuando en realidad no quiere documentar nada. Autodocumentado no es ausencia de explicación: es que los nombres explican lo que pasa.</p>
+</blockquote>
+<p>Aun así llegan cosas rotas a los bancos: nada es infalible. Y hay un detalle que aparece cuando mirás los nombres de cerca: una función que se llama <code>findFactura</code> y devuelve un <code>boolean</code> no está encontrando ninguna factura, está diciendo si existe. Los programadores suelen decir que nombrar bien las cosas es uno de los desafíos más grandes del oficio, y no es una exageración: es la diferencia entre un código que se explica solo y uno que necesita un comentario que, tarde o temprano, va a mentir.</p>
+<h2 id="poner-buenos-nombres-a-las-cosas">Poner buenos nombres a las cosas</h2>
+<p>Nombrar es la parte del trabajo que menos se enseña y la que más veces se vuelve un dolor de cabeza. No es que falten palabras: es que el nombre tiene que decir qué hace la cosa, para qué existe y por qué está ahí, todo junto y sin ambigüedad. Cuando eso no sale, la reacción habitual es agregar un comentario que lo explique, y ahí ya hay una señal de que el nombre quedó corto.</p>
+<p>El caso más claro aparece con las funciones que hacen demasiadas cosas. Si te sentás a nombrar una función y no encontrás la palabra justa, casi siempre el problema no es el nombre sino el diseño: estás intentando meter en una sola etiqueta dos o tres responsabilidades distintas. Fijate qué pasa cuando el nombre necesita un &quot;y&quot; en el medio, del estilo &quot;validaYGuarda&quot; o &quot;calculaYNotifica&quot;. Ese &quot;y&quot; es la prueba de que hay dos operaciones conviviendo donde debería haber dos funciones separadas, cada una con su nombre corto y preciso. Dividí primero, nombrá después: el nombre sale solo.</p>
+<p>Lo mismo vale para las variables, los parámetros y las tablas. Un nombre que no dice nada obliga a quien lee a reconstruir la intención desde cero, y esa reconstrucción se paga en cada lectura, en cada revisión y en cada bug que aparece seis meses más tarde. Un nombre que dice demasiado poco y un nombre que dice de más son igual de costosos: el segundo suele esconder que la cosa hace más de lo que debería.</p>
+<p>La consecuencia de todo esto es la idea que atraviesa el capítulo entero: <strong>el código sea la documentación</strong>. Si los nombres dicen lo que tienen que decir, si las funciones tienen una sola responsabilidad, si los criterios de aceptación están escritos antes de programar y si los tests describen el comportamiento esperado, entonces no hace falta un documento aparte que explique el sistema, porque el sistema se explica solo cuando lo leés. La documentación externa se desactualiza el primer día; el código con buenos nombres no puede mentir, porque miente en producción.</p>
+<p>Por eso vale la pena pelearse con el nombre. Es incómodo, es desafiante y muchas veces se resuelve recién en la tercera o cuarta iteración, cuando ya entendés mejor qué estabas modelando. Pero cada minuto invertido ahí se recupera en la primera persona que abra ese archivo sin contexto, que puede ser otro o podés ser vos dentro de un año.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Explicar la diferencia entre un monolito con una sola base y una arquitectura con microservicios y API Gateway.</li>
+<li>Definir CQRS como separación entre microservicio de escritura y microservicio de lectura, cada uno con su base.</li>
+<li>Justificar el uso de un service bus o cola de mensajería para sincronizar la base de lectura con la de escritura.</li>
+<li>Explicar consistencia eventual y por qué no es consistencia instantánea.</li>
+<li>Reconocer los costos de CQRS: doble deployment, repositorio, codebase, base de datos y sincronización.</li>
+<li>Describir ETL y por qué el data warehouse se separa de las bases de producción.</li>
+<li>Aplicar buenas prácticas: tests, criterios de aceptación, evitar magic numbers y código autodocumentado.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué problema aparece en un monolito cuando crecen mucho las lecturas o las escrituras?</li>
+<li>¿Qué ventaja aporta tener microservicios con bases de datos separadas y qué límite tiene frente a un cuello de botella?</li>
+<li>¿Cómo divide CQRS las responsabilidades entre lectura y escritura?</li>
+<li>¿Para qué se usa un service bus en CQRS y qué tecnologías menciona la clase?</li>
+<li>¿Qué es la consistencia eventual y qué ejemplo bancario se usa?</li>
+<li>¿Qué relación hace la clase entre CAP y consistencia eventual?</li>
+<li>¿Qué es programación reactiva y cómo puede usarse para sincronizar bases?</li>
+<li>¿Qué es ETL y qué papel cumple el data warehouse frente a las bases de producción?</li>
+<li>¿Por qué se recomienda separar reporting, data mining y análisis de las bases de producción?</li>
+<li>¿Qué son los magic numbers y por qué se prefiere código autodocumentado?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="19-19-auth-api-keys-env-vars-seguridad.html"><small>← clase 19</small>API keys, autenticación y variables de entorno</a>
+      
+      
+        <a href="21-21-aws-conocimientos-de-la-nube-para-entrevistas.html"><small>clase 21 →</small>Hasta dónde saber de cloud y cómo defender AWS en una entrevista</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

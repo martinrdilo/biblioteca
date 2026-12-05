@@ -1,0 +1,405 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patrón strategy: qué hace el ordenador y cómo lo hace la strategy · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>08 · Entrevistas técnicas: general</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 15 de 25</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>08 · Entrevistas técnicas: general</b>
+      clase 15 de 25
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#el-ordenador-que-hace-y-como-lo-hace-la-strategy" data-toc-target="el-ordenador-que-hace-y-como-lo-hace-la-strategy">
+          El ordenador: qué hace y cómo lo hace la strategy
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-ordenador-y-los-ifs-que-crecen" data-toc-target="el-ordenador-y-los-ifs-que-crecen">
+          El ordenador y los ifs que crecen
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-caja-negra-que-contra-como" data-toc-target="la-caja-negra-que-contra-como">
+          La caja negra: qué contra cómo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-contrato" data-toc-target="el-contrato">
+          El contrato
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#respetar-el-contrato-y-no-tocar-el-ordenador" data-toc-target="respetar-el-contrato-y-no-tocar-el-ordenador">
+          Respetar el contrato y no tocar el ordenador
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#por-que-no-escribir-el-codigo-adentro" data-toc-target="por-que-no-escribir-el-codigo-adentro">
+          Por qué no escribir el código adentro
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-interfaz-como-contrato-de-las-estrategias" data-toc-target="la-interfaz-como-contrato-de-las-estrategias">
+          La interfaz como contrato de las estrategias
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#solid-detras-de-la-interfaz" data-toc-target="solid-detras-de-la-interfaz">
+          SOLID detrás de la interfaz
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#contra-la-solucion-con-ifs-inyeccion-de-dependencias-y-map-filter-reduce" data-toc-target="contra-la-solucion-con-ifs-inyeccion-de-dependencias-y-map-filter-reduce">
+          Contra la solución con ifs: inyección de dependencias y map/filter/reduce
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#romper-open-close-y-dependency-inversion-sin-strategy" data-toc-target="romper-open-close-y-dependency-inversion-sin-strategy">
+          Romper Open/Close y dependency inversion sin strategy
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#como-se-usa-la-strategy" data-toc-target="como-se-usa-la-strategy">
+          Cómo se usa la strategy
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#analogia-con-map-filter-y-reduce" data-toc-target="analogia-con-map-filter-y-reduce">
+          Analogía con map, filter y reduce
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#inyeccion-de-dependencias" data-toc-target="inyeccion-de-dependencias">
+          Inyección de dependencias
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#un-calculador-de-sueldos-la-estrategia-del-vendedor" data-toc-target="un-calculador-de-sueldos-la-estrategia-del-vendedor">
+          Un calculador de sueldos: la estrategia del vendedor
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-estructura-del-calculador" data-toc-target="la-estructura-del-calculador">
+          La estructura del calculador
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-caso-del-vendedor" data-toc-target="el-caso-del-vendedor">
+          El caso del vendedor
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#la-estrategia-del-gerente-y-agregar-recepcionista" data-toc-target="la-estrategia-del-gerente-y-agregar-recepcionista">
+          La estrategia del gerente y agregar recepcionista
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#agregar-recepcionista" data-toc-target="agregar-recepcionista">
+          Agregar recepcionista
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#metodo-estatico-funcional-y-donde-va-el-id-del-empleado" data-toc-target="metodo-estatico-funcional-y-donde-va-el-id-del-empleado">
+          Método estático, funcional y dónde va el ID del empleado
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#un-calculador-por-tipo-de-empleado" data-toc-target="un-calculador-por-tipo-de-empleado">
+          ¿Un calculador por tipo de empleado?
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-metodo-estatico-y-su-limite" data-toc-target="el-metodo-estatico-y-su-limite">
+          El método estático y su límite
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#donde-va-el-id-del-empleado" data-toc-target="donde-va-el-id-del-empleado">
+          Dónde va el ID del empleado
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#tres-formas-un-mismo-concepto" data-toc-target="tres-formas-un-mismo-concepto">
+          Tres formas, un mismo concepto
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#strategy-polimorfismo-y-lo-que-importa-el-concepto" data-toc-target="strategy-polimorfismo-y-lo-que-importa-el-concepto">
+          Strategy, polimorfismo y lo que importa: el concepto
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#liskov-el-quinto-principio-y-el-caso-borde" data-toc-target="liskov-el-quinto-principio-y-el-caso-borde">
+          Liskov, el quinto principio y el caso borde
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#lo-que-importa-de-verdad" data-toc-target="lo-que-importa-de-verdad">
+          Lo que importa de verdad
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 08 · Entrevistas técnicas: general · 27 min de lectura</p>
+      <h1>Patrón strategy: qué hace el ordenador y cómo lo hace la strategy</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a entender strategy desde el problema: separar el qué (contrato del ordenador o calculador) del cómo (estrategia concreta).
+Vas a ver cómo evita ifs y hardcodeo, y por qué respeta Open/Close, Single Responsibility, Dependency Inversion e Interface Segregation.
+Vas a aplicar el patrón a un ordenador y a un calculador de sueldos, agregando estrategias nuevas sin modificar el código genérico.
+Vas a reconocer que strategy no es exclusivo de objetos: también se piensa con map/filter/reduce y con un enfoque funcional.
+Vas a distinguir strategy de polimorfismo en general y a priorizar los principios por sobre la sintaxis del lenguaje.</p>
+<hr />
+<h2 id="el-ordenador-que-hace-y-como-lo-hace-la-strategy">El ordenador: qué hace y cómo lo hace la strategy</h2>
+<p>El patrón <strong>strategy</strong> produce la misma reacción la primera vez que lo ves aplicado: funciona, resuelve el problema, pero no queda claro qué hace, por qué se lo eligió y cuál fue el criterio. La confusión casi nunca viene del patrón en sí, sino de una distinción que todavía no está hecha: la diferencia entre <strong>qué</strong> hace una cosa y <strong>cómo</strong> la hace. Toda la mecánica del strategy se apoya sobre esa separación, y una vez que la ves, el resto cae solo. Para entenderla alcanza con manejar objetos y polimorfismo, que es lo que hace funcionar todo esto; los detalles de sintaxis después dependen del lenguaje con el que trabajes.</p>
+<h3 id="el-ordenador-y-los-ifs-que-crecen">El ordenador y los ifs que crecen</h3>
+<p>Tomá un ejemplo chico: un <strong>ordenador</strong> (de ordenar, no la computadora). Le pasás un array y te devuelve lo que le mandaste, ordenado. La forma en que esto se resuelve típicamente es a fuerza de ifs: si el empleado es gerente, ejecuto este bloque de código; si es vendedor, este otro; si es recepcionista, este otro más. Cada criterio nuevo es un if nuevo, y cada if nuevo es una modificación al mismo código de siempre.</p>
+<p>Ahí aparece el <strong>open-close principle</strong>: el código tiene que estar abierto para la extensión y cerrado para la modificación. Suena abstracto dicho así, pero el ordenador es el lugar donde se ve con claridad. Si cada vez que cambia el criterio de ordenamiento tenés que meter mano en el ordenador, entonces el ordenador se modifica todo el tiempo, y eso es exactamente lo que el principio prohíbe. El ordenador no debería cambiar nunca. Lo que debería cambiar, si cambia el criterio con el que se ordenan las cosas, es lo que le pasás por argumento: algo que le diga cómo ordenar distinto. Pero la lógica de ordenar no se toca.</p>
+<h3 id="la-caja-negra-que-contra-como">La caja negra: qué contra cómo</h3>
+<p>Para pensar esto conviene imaginar el ordenador como una caja negra. No importa qué pasa adentro: importa que le entregás un valor de tipo A y que del otro lado te devuelve algo de tipo B. Mientras eso se respete, está todo bien. Si le mandás el array <code>[0, 9, 2]</code>, sin importar la magia que ocurra adentro, tiene que devolverte <code>[0, 2, 9]</code>. Y no te puede devolver un número, ni un texto, ni un objeto: te tiene que devolver otro array, y ese array tiene que estar ordenado.</p>
+<p>Esa entrada y esa salida son el ordenador: el qué. El signo de pregunta que queda adentro, ese lugar donde sucede la magia, es la <strong>strategy</strong>: el cómo. ¿Qué hace un ordenador? Ordena. ¿Cómo ordena? Eso es lo que en programación se llama un <strong>detalle de implementación</strong>. Si adentro hay un <em>bubble sort</em> o un <em>quick sort</em>, da igual: filosóficamente sigue siendo un ordenador. Uno será más eficiente que el otro, pero ninguno de los dos altera el hecho de que le das una entrada y te devuelve una salida ordenada. El algoritmo es parte de la strategy, no del ordenador.</p>
+<h3 id="el-contrato">El contrato</h3>
+<p>Si lo único que cambia es la estrategia y la entrada y la salida se siguen respetando, lo que tenés es un <strong>contrato</strong>. Los contratos son fundamentales porque te obligan a pensar en términos de abstracción: sé que te doy esta entrada y sé que siempre me vas a dar esta salida. El día que no me des esa salida, rompiste el contrato: me dijiste que ibas a devolver una cosa y devolviste otra, y ahí hay un problema.</p>
+<p>Cuando se habla de respetar el contrato se habla de la interfaz, es decir, del tipo de dato de entrada y del tipo de dato de salida. Si el ordenador recibe un array de números y le mandás un array de strings, es lógico que se rompa. Y también se rompe si cambiás la lógica del ordenador y ahora, en vez de recibir un array de números, recibe un array de strings, o si empezás a devolver otro tipo de dato. Fijate que el contrato no dice nada sobre el orden en que quedan los elementos ni sobre el algoritmo: dice qué entra y qué sale.</p>
+<p>Esto no aplica solo a funciones. En una API el contrato es el <em>endpoint</em>, el método y la forma de lo que devuelve. Si antes, para traerte el usuario, ibas al <em>endpoint</em> user con un <em>get</em>, y ahora tenés que ir a <code>accounts/users</code> con un <em>put</em> —ejemplo exagerado, pero pasa—, cambiaste el contrato. Ya no es el mismo <em>endpoint</em>, ya no es el mismo método, y si encima ahora te devuelve otra cosa en lugar del objeto con todos los datos, el contrato está roto por todos lados.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Respetar el contrato no quiere decir que todas las estrategias ordenen igual por dentro. Cambiar un <em>bubble sort</em> por un <em>quick sort</em> es perfectamente válido: cambia el cómo, no el qué. Devolver un número donde iba un array es romper el contrato. La línea entre una cosa y la otra es el tipo de entrada y de salida, no el algoritmo.</p>
+</blockquote>
+<h2 id="respetar-el-contrato-y-no-tocar-el-ordenador">Respetar el contrato y no tocar el ordenador</h2>
+<p>¿Qué tiene que garantizar un <strong>ordenador</strong> para que no haga falta tocarlo cada vez que cambia el criterio de ordenamiento? Su <strong>contrato</strong>. El ordenador recibe un array desordenado y devuelve un array ordenado. Ese es su contrato, pero un contrato no es solo el tipo de dato de entrada y salida: también es el comportamiento esperado. Si el ordenador devuelve el mismo array que le pasaste, el tipo de dato coincide y el contrato formal se respeta, pero el resultado es incorrecto: no ordenó nada. Con tests automáticos, eso falla. Podés culpar a la strategy interna, pero al consumidor no le importa qué pasó adentro: el resultado final no cumple la función de ordenador. Lo que hay que respetar es eso, entrada, salida y comportamiento; el cómo lo resuelve la strategy es otra discusión.</p>
+<p>Esto aplica a funciones, métodos y APIs. Siempre hay una entrada y una salida, y tienen que mantenerse para que el contrato siga teniendo sentido. Si cambiás la entrada o la salida, cambiás cómo se consume. Por eso el ordenador no debe modificarse cada vez que cambia el criterio de ordenamiento.</p>
+<h3 id="por-que-no-escribir-el-codigo-adentro">Por qué no escribir el código adentro</h3>
+<p>¿Por qué no escribir directamente el código del ordenamiento adentro del ordenador? La tentación es poner todo entre llaves y listo. Si mañana querés ordenar con otro criterio porque encontraste uno más eficiente, tenés que ir a modificar la lógica del ordenador. Pero la lógica del ordenador no falló ni cambió: sigue recibiendo lo mismo desordenado y devolviendo lo mismo ordenado. Si no cambió su responsabilidad, no hay razón para tocar el ordenador. Lo que cambia es el criterio, no el ordenador.</p>
+<p>Además, escribir todo adentro empeora la reutilización. Suponé que el ordenador no solo ordena números sino también strings. Para números puede convenir quicksort; para strings, radixsort puede ser mucho más eficiente. ¿Cambió la lógica del ordenador? No: su única función sigue siendo recibir un array desordenado y ordenarlo. Pero querés que sea más eficiente según el tipo. Con una estrategia para enteros y otra para strings, mantenés la misma lógica genérica y cambiás solo el detalle específico. Reutilizás el ordenador y ordenás ambos tipos de la forma más eficiente posible.</p>
+<h3 id="la-interfaz-como-contrato-de-las-estrategias">La interfaz como contrato de las estrategias</h3>
+<p>¿Cómo se implementan las estrategias sin que el ordenador sepa cuál usa? El <strong>sorter</strong> —el ordenador— recibe una <strong>sorting strategy</strong>, que define cómo se ordena. La lógica genérica es siempre la misma: <code>this.strategy.sort</code>, le pasás el array y te lo devuelve ordenado, sin importar cuál sea la estrategia. En el sorter no aparece QuickSort ni BubbleSort: no se habla de qué algoritmo usar. Solo dice que un ordenador necesita recibir una estrategia y tener un método <code>ordenar</code> que recibe un array de números y devuelve otro array de números ordenado. Después se construyen las estrategias concretas.</p>
+<p>Cada estrategia implementa una interfaz. En tipado estático, <code>implements</code> significa que la clase respeta ese contrato. Si la interfaz de <strong>SortingStrategy</strong> exige un método <code>sort</code>, la clase tiene que tenerlo, con la entrada y la salida indicadas. Si lo llamás <code>ordenar</code>, falla: no está implementando la interfaz. Si una estrategia intenta recibir strings cuando la interfaz declara números, también falla. Eso es respetar el contrato: no alcanza con que “funcione”, tiene que coincidir con lo que la interfaz promete.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Una strategy puede respetar el tipo de dato y aun así estar mal. Si devuelve el mismo array sin ordenar, el contrato de tipos se cumple, pero el comportamiento no. Los tests automáticos detectan ese caso; el consumidor solo ve que el ordenador no ordenó.</p>
+</blockquote>
+<h3 id="solid-detras-de-la-interfaz">SOLID detrás de la interfaz</h3>
+<p>¿Qué principios sostienen esta separación? Esta forma de organizar el código toca varios puntos de SOLID. El <strong>single responsibility principle</strong> aparece porque el ordenador tiene una única función —recibir un array desordenado y devolverlo ordenado— y el criterio queda separado en las estrategias. El <strong>interface segregation</strong> aparece porque cada strategy implementa una interfaz específica con lo que necesita, no con información de más. La <strong>dependency inversion</strong> aparece porque el sorter depende de una abstracción —la interfaz de sorting strategy— y no de QuickSort o BubbleSort concretos. Y el <strong>open/close</strong> aparece porque podés agregar una estrategia nueva sin modificar el ordenador: está abierto a extensión y cerrado a modificación.</p>
+<p>De los cinco principios de SOLID, este patrón respeta cuatro, que es mucho. No hace falta detenerse en cada uno para usar el patrón, pero sí entender la consecuencia: el ordenador queda cerrado. Si mañana necesitás ordenar de otra manera, agregás una estrategia que implemente <code>sort</code> y se la pasás al sorter. No tocás el ordenador, no rompés su contrato y no obligás a los consumidores a cambiar. Esa es la diferencia entre cambiar el criterio y cambiar la pieza que ordena.</p>
+<h2 id="contra-la-solucion-con-ifs-inyeccion-de-dependencias-y-map-filter-reduce">Contra la solución con ifs: inyección de dependencias y map/filter/reduce</h2>
+<p>Si resolvés el ordenador con una cadena de <code>if</code>, el código funciona, pero a qué costo. La pregunta que importa no es si ordena, sino qué principios estás rompiendo cuando metés el criterio de ordenamiento adentro del ordenador. La respuesta corta: rompés <strong>Open/Close</strong>, <strong>Single Responsibility</strong> y <strong>Dependency Inversion</strong>. La respuesta larga es la que sigue, porque cada una de esas rupturas tiene consecuencias concretas cuando mañana querés extender o cambiar algo.</p>
+<h3 id="romper-open-close-y-dependency-inversion-sin-strategy">Romper Open/Close y dependency inversion sin strategy</h3>
+<p>Imaginá el ordenador sin strategy. Para que sepa cómo ordenar, le pasás un tipo de dato o un identificador de criterio, y adentro escribís algo así como: si el tipo es <code>string</code>, hacé toda la lógica de ordenamiento de strings; si el tipo es <code>number</code>, hacé toda la lógica de números. Copiás y pegás los algoritmos dentro de cada rama del <code>if</code>. Ahora supongamos que mañana querés ordenar otro tipo de dato, o simplemente querés ordenar los strings más eficientemente porque descubriste que para tu caso bubble sort funciona mejor que quicksort. ¿Qué tenés que hacer? Meterte en el ordenador y cambiar el código. Y ahí está el problema: la lógica del ordenador no cambió. Sigue recibiendo una entrada y devolviendo una salida del mismo tipo. Lo único que cambió es cómo ordena internamente, pero para modificarlo tuviste que tocar el ordenador.</p>
+<p>Eso rompe <strong>Open/Close</strong> de forma directa. Open/Close dice que el código tiene que estar abierto a extensión y cerrado a modificación. Con los <code>if</code> hardcodeados no estás extendiendo: estás modificando el ordenador cada vez que agregás un criterio. También rompe <strong>Single Responsibility</strong>, porque el ordenador ya no hace una sola cosa. Ahora ordena y además decide cuál es el criterio de ordenamiento. Son dos responsabilidades metidas en la misma clase. Y rompe <strong>Dependency Inversion</strong>, porque el criterio de ordenamiento no lo recibís por parámetro: está escrito adentro del ordenador. La dependencia está hardcodeada. Si mañana querés cambiar el criterio o agregar otro, tenés que cambiar el código del ordenador otra vez. Con los <code>if</code> rompés los cuatro principios que venimos cuidando; con la strategy los respetás todos.</p>
+<p>La contraposición es exactamente esa: la <strong>strategy</strong> extiende y no modifica. Acota al ordenador a su esencia más básica, que es ordenar, y por eso también respeta Single Responsibility. El ordenador queda genérico, inmutable en su lógica central. Lo que cambia es la estrategia que le inyectás desde afuera.</p>
+<h3 id="como-se-usa-la-strategy">Cómo se usa la strategy</h3>
+<p>La strategy se divide en tres partes: las estrategias, el utilizador de esas estrategias y el utilizador del utilizador de estrategias. ¿Cómo se usa en la práctica? Instanciás un ordenador, y el ordenador para instanciarse necesita recibir por argumento la estrategia. Ahí está la <strong>inyección de dependencias</strong>: el criterio no está hardcodeado adentro del código, lo recibís dinámicamente desde afuera. Eso es lo potente.</p>
+<p>Hoy le pasás <code>BabelSort</code>. Si mañana descubrís que <code>RadixSort</code> es espectacular, agregás una clase nueva que se llame <code>RadixSort</code>, programás su criterio de ordenamiento y en el utilizador del ordenador le pasás esa nueva estrategia. Fijate que el ordenador nunca se modificó. Quedó inmutable, quedó genérico. Si querés extenderlo para que ordene otras cosas o para que ordene más eficiente, es tan sencillo como ponerle otro criterio de ordenamiento: programás otra clase, por ejemplo <code>RadixSort</code>, y se la mandás por argumento. Si mañana tenés 150 métodos distintos de ordenamiento, el ordenador queda igual, no cambia nada. Lo que cambiará será cómo lo instanciás por fuera, pero el código interno del ordenador no se toca. Y eso es súper potente, porque si ya sabés que el ordenador funciona bien, no lo modificás más.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si el <code>if</code> está dentro del ordenador, no estás inyectando la estrategia: la estás hardcodeando. La inyección de dependencias exige que el criterio llegue por parámetro y que respete el contrato de la interfaz.</p>
+</blockquote>
+<h3 id="analogia-con-map-filter-y-reduce">Analogía con map, filter y reduce</h3>
+<p>¿Qué es muy parecido a esto? De hecho, es idéntico a un <code>map</code>, un <code>filter</code> o un <code>reduce</code>, esas funciones más del estilo funcional. ¿Qué hace un <code>filter</code>? Filtra. Respeta que le das una entrada de un array con cierta cantidad de elementos y te devuelve otro array con otra cantidad, pero del mismo tipo de datos: si le mandaste un array de números, te devuelve un array de números. Puede tener la misma cantidad de cosas o menos, pero no afecta lo que filosóficamente es un filtrador: filtra y no hace otra cosa. Ahora, ¿con qué criterio filtrás? Eso es la estrategia. Cuando le pasás una función al <code>filter</code>, al <code>map</code> o al <code>reduce</code>, le estás mandando justamente una strategy con la cual va a realizar esa tarea más grande.</p>
+<p>El <code>map</code> y el <code>filter</code> tienen una capacidad de extensión infinita. No nos metemos en el código interno del <code>map</code> cuando antes mapeábamos objetos y ahora mapeamos números: no cambia, da igual. Lo mismo pasa cuando filtrás. No tenemos que decirle al equipo que programó JavaScript: “¿Pueden agregar el caso de que quiero filtrar tal cosa?”. Porque si tenés que hacer un nuevo criterio de filtrado, lo mandás por argumento dinámicamente y listo. Ese código está abierto a extensión: mientras le mandes la dependencia, es decir, la estrategia, va a seguir funcionando y haciendo cosas nuevas. El cómo puede ser diferente, y ahí está el potencial.</p>
+<h3 id="inyeccion-de-dependencias">Inyección de dependencias</h3>
+<p>Todo esto funciona solamente porque existe el <strong>polimorfismo</strong>. La inversión de dependencias está íntimamente relacionada con la inyección de dependencias. Cuando no hacés inyección de dependencias, lo que sucede es que está todo hardcodeado: en una función tenés todos los <code>if</code> y, si mañana aparece un nuevo criterio de ordenamiento, tenés que agregar otro <code>if</code> a ese código enorme. Cuando hacés inyección de dependencias, decís: no te voy a hardcodear acá cómo vas a ordenar; te lo mando por argumento. Y como por argumento podés mandar lo que quieras, siempre y cuando respete el contrato, el mecanismo es súper potente. Si para un tipo de dato o un tipo de ordenamiento es más útil una estrategia, cuando sabés que estás ordenando números le pasás la estrategia adecuada y listo. El ordenador no se entera del cambio: sigue haciendo su trabajo con la estrategia que le inyectaste.</p>
+<h2 id="un-calculador-de-sueldos-la-estrategia-del-vendedor">Un calculador de sueldos: la estrategia del vendedor</h2>
+<p>El ejemplo del ordenador es académico. Este otro es un caso que tranquilamente te podés encontrar en el trabajo: un <strong>calculador de sueldos</strong>. Suponé que en la empresa hay empleados de muchísimos tipos —vendedores, gerentes, recepcionistas, supervisores— y que querés que el proceso de calcular el sueldo sea uno solo: &quot;calcular sueldo&quot;, que devuelva el número, independientemente de todas las complejidades internas que tenga cada caso.</p>
+<p>La tentación es poner un if detrás de otro: si es gerente se le paga tal cosa, si es vendedor se le pagan comisiones, si es recepcionista gana el sueldo base y nada más. Ese camino tiene el mismo problema que ya conocés: cada vez que aparece un rol nuevo, tenés que tocar el calculador, y a medida que crecen los roles ese método se vuelve un nido de condiciones imposible de sostener. Si mañana existe el supervisor y cobra por cada fraude evitado, volvés a modificar la implementación del calculador. Y eso es exactamente lo que no querés.</p>
+<p>Querés algo genérico: si mañana tenés 190 tipos distintos de empleados, el calculador de sueldos sigue exactamente igual. A lo sumo programás 190 estrategias diferentes, una por tipo de empleado, pero nunca tocás el calculador.</p>
+<h3 id="la-estructura-del-calculador">La estructura del calculador</h3>
+<p>El strategy acá es bastante sencillo. El calculador de sueldo recibe por argumento un strategy que implementa una interfaz con un solo método: &quot;calcular sueldo&quot;, sin argumentos, que devuelve un número, que es el sueldo a pagarle al empleado. En el constructor se define ese strategy igual al que llegó por argumento. El set strategy es anecdótico: depende del lenguaje; si el lenguaje tiene constructor, se hace ahí.</p>
+<p>Lo que importa es lo siguiente: cuando llamás a <code>.calcularSueldo()</code>, el calculador ejecuta el <code>.calcularSueldo()</code> del strategy que tiene guardado en su atributo. Todo lo que hace el calculador de sueldo es eso. Nada más.</p>
+<h3 id="el-caso-del-vendedor">El caso del vendedor</h3>
+<p>Veamos una estrategia puntual. Para el vendedor, el sueldo es un sueldo base más comisiones. La estrategia tiene una función interna que trae los parámetros que necesita para este tipo de empleado. Para los vendedores, esos parámetros son el sueldo base y las comisiones acumuladas, y los tiene guardados en la base de datos: por un lado la tabla de comisiones, por otro la tabla de sueldos. En el código no vas a ver la integración con la base, hay un <code>console.log</code> que simula esa consulta. Lo importante es entender que esa información vino de ahí.</p>
+<p>Una vez que traés los datos, la estrategia los devuelve, y el cálculo es simple: el sueldo del vendedor es el sueldo base más las comisiones acumuladas. Punto. Esa es toda la lógica que encapsula la estrategia del vendedor. Y acá está lo bueno: el calculador no sabe nada de esto, no sabe que hay sueldo base ni comisiones ni de dónde vienen. Cada estrategia se encarga de buscar sus propios datos y hacer su propia cuenta; el calculador solo recibe la estrategia y le pide que calcule.</p>
+<h2 id="la-estrategia-del-gerente-y-agregar-recepcionista">La estrategia del gerente y agregar recepcionista</h2>
+<p>El calculador de sueldos ya funciona con la estrategia del vendedor, pero la pregunta es qué pasa cuando un empleado no se calcula para nada como ese. El gerente es el caso: para el vendedor alcanza con leer la base de datos, mientras que para el gerente hay que leer la base y además consultar un microservicio externo. No cambia solo el origen de los datos: también cambia la fórmula. El sueldo del gerente es el sueldo base más las acciones ganadas; el del vendedor es el sueldo base más las comisiones acumuladas. Sin embargo, las dos estrategias exponen el mismo método <code>calcularSueldo</code>, sin argumentos y devolviendo un número, y por eso el calculador las usa igual.</p>
+<p>Dentro de cada estrategia puede haber una función auxiliar como <code>getSueldoParams</code>, y esa función también puede ser distinta en cada una. De hecho, podría no existir y tener todo dentro de <code>calcularSueldo</code>: es una decisión de prolijidad, no del patrón. Lo que importa es que el calculador no sabe de dónde salen los datos ni cómo se combinan. Cuando ejecutás el calculador con la estrategia del gerente, obtenés 29.000: 20.000 de acciones ganadas más 9.000 de sueldo base. Con la del vendedor, obtenés 7.000: 5.000 de sueldo base más 2.000 de comisiones. El log confirma que el gerente trajo datos del microservicio y de la base, y el vendedor solo de la base. La lógica del calculador no cambió.</p>
+<h3 id="agregar-recepcionista">Agregar recepcionista</h3>
+<p>Ahora supongamos que aparece un recepcionista: no tiene comisiones ni acciones, solo sueldo base. La estrategia nueva se escribe como una clase más que implementa la misma interfaz. Al principio el compilador va a marcar errores, y esos errores son útiles porque muestran qué partes del contrato no se respetaron. El primer error aparece porque falta la función <code>calcularSueldo</code>. El segundo, porque la firmaste con un parámetro —por ejemplo, una lista de números— cuando el contrato dice que no recibe nada. Se corrige borrando ese argumento e implementando el método con la firma acordada.</p>
+<p>Con eso, el recepcionista ya se puede calcular sin tocar el calculador de sueldos. Podés incluso llevar el ejemplo al extremo: que el sueldo base del recepcionista venga de una variable de entorno, mientras el gerente lo trae de un microservicio más la base y el vendedor solo de la base. Los tres respetan la misma entrada y salida, así que el calculador los trata a todos por igual y el polimorfismo hace el resto. Al ejecutarlo, el recepcionista devuelve 2.000 y el log muestra que se trajo el sueldo base del empleado 3 de la EMBAR genérica para sueldos de recepcionistas. Si mañana aparecen 180 o 190 tipos de empleados, el calculador no se modifica: solo se agregan las estrategias nuevas y se las llama desde donde corresponde.</p>
+<h2 id="metodo-estatico-funcional-y-donde-va-el-id-del-empleado">Método estático, funcional y dónde va el ID del empleado</h2>
+<h3 id="un-calculador-por-tipo-de-empleado">¿Un calculador por tipo de empleado?</h3>
+<p>La objeción aparece apenas el cálculo empieza a repetirse: si cada llamada construye un calculador nuevo, ¿no conviene tener un calculador de gerentes, otro de vendedores, otro de recepcionistas, y recién ahí pasarle el ID? La respuesta depende del caso. Si los sueldos de los gerentes se calculan de forma muy distinta al resto, y además hay subtipos de gerentes con reglas propias, un calculador dedicado a gerentes puede tener sentido. Lo que no tiene sentido es un calculador por cada tipo de empleado: en ese esquema no queda nada genérico, y lo único que ganás es una clase por cada variante.</p>
+<p>La versión que sí vale la pena evaluar es la de un calculador que se reutiliza para todos los empleados del mismo tipo: instanciás uno solo y lo pasás por toda la lista de IDs de gerentes. Pero ahí conviene mirar el costo real de lo que estás evitando. Si el objetivo es no crear una instancia del calculador cada vez que calculás un sueldo, el ahorro es menor, y la solución puede volverse más pesada que el problema que resuelve. En objetos, toda operación termina en crear un objeto; si eso te molesta, el problema no es el calculador, es el paradigma.</p>
+<h3 id="el-metodo-estatico-y-su-limite">El método estático y su límite</h3>
+<p>A nivel de objetos, todo termina en instanciar algo. La excepción es un método <strong>estático</strong>, que no necesita que instancies la clase para usarlo. La tentación es inmediata: convertí <code>calcularSueldo</code> en un método estático y te ahorrás el <code>new</code>. El problema es que el calculador tiene un atributo, la <em>strategy</em>, y si no instanciás la clase, ¿qué strategy toma? Ahí el atajo se rompe. El estático solo funciona si la strategy deja de ser un atributo y pasa a ser un argumento: en lugar de <code>this.strategy</code>, el método recibe la strategy por parámetro. Con ese cambio, la llamada al calculador ya no requiere instanciarlo; lo único que instanciás es la strategy, que es justamente la parte que varía.</p>
+<p>Ese mismo movimiento se puede leer como un paso hacia lo funcional. Y podés seguir hasta el final: así como el calculador se volvió estático, la strategy también puede volverse una función que se pasa por argumento. En vez de una clase con un método estático, tenés una función suelta que recibe otra función y listo; resolvés lo mismo, con la misma strategy, sin objetos.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No mezcles el cambio de forma con una optimización. Si decidís usar objetos, no te pongas a economizar objetos: si empezás a analizar el costo de instanciar, terminás concluyendo que preferís ahorrar variables, funciones y todo lo demás porque consume memoria. Y lo mismo del otro lado: si elegís funcional y después renegás porque tenés que escribir muchas funciones, no elegiste funcional. Con ese criterio, hacés un <code>main</code> con 500 <code>if</code> y no gastás memoria en nada. Asumimos que el costo de crear objetos es cero, aunque sabemos que no lo es.</p>
+</blockquote>
+<h3 id="donde-va-el-id-del-empleado">Dónde va el ID del empleado</h3>
+<p>La segunda decisión es dónde recibe el calculador (o la strategy) el ID del empleado. Hay dos ubicaciones posibles y las dos funcionan. En una, el ID se guarda en el constructor: el calculador se instancia con el empleado y después <code>calcularSueldo</code> no recibe nada. En la otra, <code>calcularSueldo</code> recibe el ID como parámetro y la strategy no lo conoce.</p>
+<p>El argumento a favor de la segunda es que a la strategy no le importa qué ID le pasás. La strategy dice cómo se calcula el sueldo de un gerente y cómo se calcula el de un vendedor; después pasale el ID que quieras, y si ese ID no corresponde a un gerente, que el sistema tire un error. El argumento a favor de la primera también es concreto: dos gerentes pueden tener distinto sueldo base, y ese dato viene con el ID. La respuesta es que ese dato se busca después, en el momento del cálculo: la strategy define que el gerente suma sueldo base y acciones ganadas, y cuando tenés el ID vas a la base de datos a buscar los valores que corresponden.</p>
+<p>La elección tiene una consecuencia práctica sobre la repetición. Con el ID en el constructor, cada strategy necesita su propio constructor que guarde <code>this.idEmpleado</code>, y ese código se repite en todas. Con el ID como parámetro de <code>calcularSueldo</code>, el atributo desaparece y la repetición también. Es el mismo cálculo, ordenado distinto.</p>
+<h3 id="tres-formas-un-mismo-concepto">Tres formas, un mismo concepto</h3>
+<p>Contá las variantes: el calculador de objetos con la strategy en el constructor; el calculador con método estático que recibe la strategy por argumento; la función suelta que recibe otra función; y, en cualquiera de ellas, el ID en el constructor o en el método. En todos los casos estás usando una strategy, y en todos los casos se respetan los mismos principios de diseño. Ninguna de esas formas es la respuesta correcta.</p>
+<p>Por eso no importa copiar el código exacto de un ejemplo. Lo que importa es entender el concepto: qué problema soluciona la strategy y qué principio sigue. Una vez que lo tenés claro, elegís el <em>flavor</em> que te resulte más cómodo —más objetoso, más funcional, con el ID acá o allá— sabiendo siempre que estás usando una strategy. El cómo es anecdótico; el concepto es lo que se lleva.</p>
+<h2 id="strategy-polimorfismo-y-lo-que-importa-el-concepto">Strategy, polimorfismo y lo que importa: el concepto</h2>
+<p>¿Strategy y polimorfismo son lo mismo? No, y la confusión es común porque aparecen siempre juntos. La relación existe, pero va en una sola dirección: <strong>strategy</strong> usa polimorfismo por dentro. Al revés no vale. Podés estar usando polimorfismo y no estar haciendo un strategy en absoluto.</p>
+<p>Pensá qué es el polimorfismo, más allá del nombre rimbombante. Es la garantía de que, indistintamente de qué objeto estés llamando, ese objeto va a tener el método que le vas a invocar, lo va a resolver y te va a devolver un resultado respetando el contrato. No te importa cuál sea la clase concreta: sabés que hay un método que le podés preguntar y que ese método te va a responder bien. Eso es todo. Strategy se apoya en esa garantía para que el ordenador pueda hablarle a cualquier empleado sin saber si es vendedor, gerente o recepcionista, pero el polimorfismo por sí solo no te da una familia de algoritmos intercambiables: podés tener una jerarquía de clases con métodos sobrescritos y no tener ninguna estrategia.</p>
+<h3 id="liskov-el-quinto-principio-y-el-caso-borde">Liskov, el quinto principio y el caso borde</h3>
+<p>Ahí entra el último de los principios SOLID, <strong>Liskov</strong> —el de sustitución de Liskov—, que es el más complejo de todos y, honestamente, el menos aplicable en el día a día. Por eso conviene mirarlo como un detector de anomalías más que como una regla que vas a estar chequeando todo el tiempo.</p>
+<p>El caso clásico: tenés 180 empleados, la estrategia funciona perfecto para todos, y hay uno que cuando le preguntás el sueldo tira un error. O la superclase misma tira error. Eso es un <em>red flag</em> de que no se está respetando la sustitución de Liskov, porque una implementación de la interfaz no puede romper el contrato que la interfaz promete. Lo mismo con el empleado sin estrategia: cada empleado tiene que tener la suya, no podés dejar uno colgado, porque si no, ¿cómo calcula el sueldo? Suena obvio, pero es exactamente de lo que habla el principio, y es el tipo de cosa que se pasa por alto cuando el sistema crece y aparecen roles nuevos.</p>
+<h3 id="lo-que-importa-de-verdad">Lo que importa de verdad</h3>
+<p>Si respetás los cinco principios y el polimorfismo está bien usado, el resto son detalles de implementación. Y esa es la parte que se extrapola: los principios no son propiedad de un lenguaje ni de una sintaxis. Cambiás de lenguaje, cambian los nombres, cambian los modificadores de acceso, y el contrato sigue significando lo mismo. Un strategy mal armado se reconoce igual en Java, en C# o en TypeScript, porque el problema nunca fue el lenguaje sino el diseño.</p>
+<p>Por eso vale la pena entender el concepto antes que la receta. La receta te sirve hasta que el ejemplo se parece demasiado al del libro; el concepto te sirve cuando el caso real tiene tres roles, un empleado que factura por comisión y un requisito que aparece el jueves a la tarde.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>La diferencia entre qué hace un ordenador o calculador y cómo lo hace la estrategia concreta.</li>
+<li>Por qué debe respetarse el contrato de entrada/salida y cómo también se rompe en funciones y APIs.</li>
+<li>Qué principios de SOLID sostiene strategy y cuáles rompe una solución llena de ifs hardcodeados.</li>
+<li>Cómo se inyecta la estrategia por constructor o argumento para extender el comportamiento sin tocar el código genérico.</li>
+<li>Cómo se agrega una nueva estrategia de sueldo, por ejemplo recepcionista, sin modificar el calculador.</li>
+<li>Cómo se relaciona strategy con polimorfismo, inyección de dependencias y el paradigma funcional mediante map/filter/reduce.</li>
+<li>Por qué conviene entender el concepto y no memorizar una implementación particular en un lenguaje.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué diferencia hay entre el qué y el cómo en el ejemplo del ordenador?</li>
+<li>¿Qué contrato debe respetar una sorting strategy y qué pasa si se cambia el tipo de dato de entrada o salida?</li>
+<li>¿Por qué cambiar el criterio de ordenamiento no debería implicar modificar el ordenador?</li>
+<li>¿Qué principios SOLID se rompen al resolver el ordenamiento con ifs y código hardcodeado?</li>
+<li>¿Qué significa inyectar la estrategia por parámetro y cómo se relaciona con dependency inversion?</li>
+<li>¿Qué tres partes menciona el docente al explicar cómo se usa strategy?</li>
+<li>¿Por qué map, filter y reduce se pueden pensar como ejemplos de strategy?</li>
+<li>En el calculador de sueldos, ¿qué cambia entre vendedor, gerente y recepcionista y qué permanece igual?</li>
+<li>¿Qué error aparece al agregar la estrategia de recepcionista y por qué se corrige respetando la interfaz y el tipo de dato?</li>
+<li>¿Strategy usa polimorfismo? ¿Todo uso de polimorfismo implica estar aplicando strategy?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="14-14-reproducibilidad.html"><small>← clase 14</small>Reproducibilidad y observabilidad: colas, logs y alertas</a>
+      
+      
+        <a href="16-16-patron-adapter.html"><small>clase 16 →</small>El patrón adapter: convertir de una estructura A a una estructura B</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

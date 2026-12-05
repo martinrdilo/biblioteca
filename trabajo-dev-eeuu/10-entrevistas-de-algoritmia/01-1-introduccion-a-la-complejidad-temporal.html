@@ -1,0 +1,398 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Complejidad algorítmica y notación Big O · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>10 · Entrevistas de algoritmia</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 01 de 13</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>10 · Entrevistas de algoritmia</b>
+      clase 01 de 13
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#notacion-big-o-eficiencia-sin-depender-de-la-computadora" data-toc-target="notacion-big-o-eficiencia-sin-depender-de-la-computadora">
+          Notación Big O: eficiencia sin depender de la computadora
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#la-n-la-entrada-y-las-reglas-para-analizar" data-toc-target="la-n-la-entrada-y-las-reglas-para-analizar">
+          La n, la entrada y las reglas para analizar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#ignorar-las-constantes" data-toc-target="ignorar-las-constantes">
+          Ignorar las constantes
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#dominancia-y-peor-caso" data-toc-target="dominancia-y-peor-caso">
+          Dominancia y peor caso
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#el-grafico-mientras-mas-sube-la-recta-peor" data-toc-target="el-grafico-mientras-mas-sube-la-recta-peor">
+          El gráfico: mientras más sube la recta, peor
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#o-1-o-n-y-for-anidados" data-toc-target="o-1-o-n-y-for-anidados">
+          O(1), O(n) y for anidados
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#constante-o-1" data-toc-target="constante-o-1">
+          Constante: O(1)
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#lineal-o-n" data-toc-target="lineal-o-n">
+          Lineal: O(n)
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cuadratica-o-n2-y-o-n-m" data-toc-target="cuadratica-o-n2-y-o-n-m">
+          Cuadrática: O(n²) y O(n·m)
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#sumas-if-else-checkpoint-y-otras-notaciones" data-toc-target="sumas-if-else-checkpoint-y-otras-notaciones">
+          Sumas, if/else, checkpoint y otras notaciones
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#n-por-n" data-toc-target="n-por-n">
+          N por N
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#suma-de-complejidades" data-toc-target="suma-de-complejidades">
+          Suma de complejidades
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#if-else-y-el-peor-caso" data-toc-target="if-else-y-el-peor-caso">
+          `if`/`else` y el peor caso
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#checkpoint-big-o-y-los-tres-casos" data-toc-target="checkpoint-big-o-y-los-tres-casos">
+          Checkpoint: Big O y los tres casos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#big-omega-big-theta-y-lo-que-queda-afuera" data-toc-target="big-omega-big-theta-y-lo-que-queda-afuera">
+          Big Omega, Big Theta y lo que queda afuera
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#recursivos-iterativos-y-cierre" data-toc-target="recursivos-iterativos-y-cierre">
+          Recursivos, iterativos y cierre
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#casos-iterativos-y-recursivos" data-toc-target="casos-iterativos-y-recursivos">
+          Casos iterativos y recursivos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cierre" data-toc-target="cierre">
+          Cierre
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 10 · Entrevistas de algoritmia · 21 min de lectura</p>
+      <h1>Complejidad algorítmica y notación Big O</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a entender qué mide la notación Big O y por qué no alcanza con medir el tiempo de ejecución.
+Vas a poder identificar la entrada n, aplicar reglas de constantes y dominancia, y quedarte con el peor caso.
+Vas a reconocer O(1), O(n), O(n^2) y O(n*m) en código iterativo con for, while e if/else.
+Vas a interpretar el gráfico de complejidades y distinguir el alcance de Big O, Big Omega, Big Theta y los algoritmos recursivos.</p>
+<hr />
+<h2 id="notacion-big-o-eficiencia-sin-depender-de-la-computadora">Notación Big O: eficiencia sin depender de la computadora</h2>
+<p>Cuando tenés dos algoritmos que resuelven lo mismo, la pregunta que aparece es cuál conviene. No alcanza con una opinión ni con decir “a mí este me parece mejor”: necesitás una medida objetiva que te permita compararlos. La <strong>notación Big O</strong> —también llamada <strong>complejidad algorítmica</strong> o <strong>time complexity</strong>— sirve justamente para eso: saber qué tan eficiente es un algoritmo o una función de manera sencilla, y expresar esa eficiencia en función del tamaño de entrada. La idea es comparar algoritmos sin depender de una percepción personal.</p>
+<p>El error más común es pensar que podés decidir cuál algoritmo es mejor poniéndolos a correr y mirando cuál tarda menos. A primera vista parece lógico: si un programa tarda más que otro, sería menos eficiente. El problema es que ese tiempo depende de la computadora donde lo ejecutás. Un algoritmo puede correr en una máquina vieja y tardar mucho, mientras que otro, peor, puede correr en una máquina más nueva y parecer más rápido. También influye qué tan ocupado está el procesador en ese momento. Por eso, el tiempo de ejecución no es una buena métrica para comparar algoritmos.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Medir cuánto tarda un algoritmo en tu computadora no te dice qué tan eficiente es. El resultado cambia según el hardware y la carga de la máquina, así que no sirve como medida objetiva.</p>
+</blockquote>
+<p>La alternativa es calcular la complejidad algorítmica. Es un cálculo matemático que se hace analizando las sentencias propias del código, no el tiempo real que tarda en ejecutarse. Por eso no importa la máquina o computadora en la que corras el algoritmo: lo que importa es cómo se comporta el código a medida que cambia el tamaño de la entrada. Esa es la diferencia central: Big O no mide segundos ni velocidad de una máquina, mide eficiencia a partir de la estructura del algoritmo.</p>
+<p>Entender esto es lo que permite comparar dos algoritmos de forma justa. Si te apoyás en el tiempo, cualquier comparación queda atada a la computadora y al momento en que la hacés. Si te apoyás en el cálculo de complejidad, tenés una medida que no cambia porque cambiaste de notebook o porque el procesador estaba ocupado con otra cosa. La notación Big O te da una forma objetiva de hablar de eficiencia, y por eso es la métrica que se usa para analizar algoritmos.</p>
+<h2 id="la-n-la-entrada-y-las-reglas-para-analizar">La n, la entrada y las reglas para analizar</h2>
+<p>¿Cómo analizás la complejidad de un algoritmo si no sabés con qué cantidad de datos va a correr? No podés calcular usando un número fijo, porque el mismo código puede recibir un array de cinco elementos o uno de un millón. Para resolver eso se usa <strong>n</strong>, que representa la cantidad de elementos que entran al algoritmo. Si tenés un array de cinco elementos, en ese caso n vale 5; si mañana recibís diez, mil o un millón, n cambia. Pero a la hora de hacer el cálculo matemático no importa el valor concreto: importa la forma en que crece, si es n, n al cuadrado, logaritmo de n, etc. Por eso analizás las sentencias del código y no la máquina donde se ejecuta: tu objetivo es describir cómo evoluciona el algoritmo, no cuánto tarda en una computadora puntual.</p>
+<h3 id="ignorar-las-constantes">Ignorar las constantes</h3>
+<p>La primera regla es que las <strong>constantes</strong> se ignoran. Si una complejidad aparece multiplicada por 3 o dividida por 2, ese factor no te cambia el análisis. Pensá en un algoritmo que recorre el array completo tres veces: si lo calculás, te da 3n. A medida que n crece, esa multiplicación por 3 se vuelve insignificante frente al crecimiento de n; lo que importa es que la evolución sigue siendo lineal. Lo mismo pasa con n dividido 2, o con n + 4 si después de recorrer todo el array te quedan cuatro elementos por revisar. Ninguno de esos casos se convierte en n al cuadrado: siguen siendo lineales.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Ignorar constantes no significa que no existan, sino que no cambian la categoría de complejidad. 3n, n/2 y n + 4 son todas lineales; la constante no las transforma en otro tipo de crecimiento.</p>
+</blockquote>
+<h3 id="dominancia-y-peor-caso">Dominancia y peor caso</h3>
+<p>La segunda regla es la <strong>dominancia de términos</strong>: siempre te quedás con el término más complejo, con el peor caso. Si una función en un determinado escenario puede ser lineal, O(n), pero en el peor escenario es cuadrática, O(n²), la complejidad que reportás es la cuadrática. No te quedás con el caso favorable porque no representa lo que puede llegar a pasar con una entrada arbitraria. Esta regla se conecta directamente con la idea de <strong>peor caso</strong>: cuando te preguntan la complejidad de un algoritmo, siempre respondés pensando en el escenario más desfavorable.</p>
+<p>Un ejemplo típico es la búsqueda de un elemento dentro de un array. Podés tener suerte y que el elemento buscado esté en la primera posición: en ese caso revisás un solo elemento y podrías decir que es O(1). Pero también puede pasar que esté en la última posición, o que directamente no esté y tengas que recorrer todas las posiciones para verificar que no está. En esos casos tenés que recorrer todos los elementos al menos una vez, así que la complejidad es lineal, O(n). El escenario optimista no define el algoritmo; el peor caso sí.</p>
+<p>Por eso tampoco sirve medir el tiempo de ejecución para decidir si un algoritmo es mejor que otro. Puede ocurrir que justo tengas una entrada con la que tenés suerte, el elemento está al principio y el algoritmo corre muy rápido. Eso no significa que el algoritmo sea bueno: significa que esa entrada se comportó bien. La complejidad algorítmica busca una medida objetiva, independiente de la máquina y de la entrada puntual, y por eso se calcula mirando el código y aplicando estas reglas.</p>
+<h2 id="el-grafico-mientras-mas-sube-la-recta-peor">El gráfico: mientras más sube la recta, peor</h2>
+<p>Para comparar algoritmos no alcanza con medir cuánto tardan en una máquina: el gráfico de Big O pone en el eje horizontal el tamaño de la entrada, n, y en el vertical el crecimiento del costo. Cada complejidad es una curva, y lo que importa no es solo dónde arranca sino cómo sigue cuando n se agranda. Al principio, con entradas chicas, varias curvas parecen comportarse parecido; la diferencia aparece después. La logarítmica, por ejemplo, sube un poco al comienzo y luego se aplana: si le pasás 3.000 o 600 millones de elementos, el costo es más o menos el mismo. Con 1, 2, 3, 4 o 5 sí notás diferencias, porque estás en el tramo inicial donde todavía sube un poquito. La lineal, en cambio, sigue creciendo de forma sostenida. De ahí sale la regla central: <strong>mientras más rápido sube la recta, peor es la complejidad</strong>.</p>
+<p>El orden de mejor a peor es O(1), O(log n), O(n), O(n log n), O(n^2), exponencial y O(n!). En el gráfico, las curvas verdes son las mejores y las rojas las peores; el factorial es el peor caso de todos. O(1) es una línea plana: no depende del tamaño de entrada. O(log n) es casi aceptable y muchas veces es lo mejor que se puede conseguir. O(n) es una recta que sube de manera constante. O(n log n) queda un poco por encima de la lineal y es habitual en problemas de ordenamiento. O(n^2) ya es una parábola: es mucho mejor que una exponencial, pero sigue siendo bastante mala. La exponencial y la factorial se disparan con poquísima entrada: avanzás muy poco en el eje horizontal y ya estás altísimo en el vertical. Por eso, con poca entrada, la factorial y la exponencial ya están muy arriba, y la cuadrática, aunque menos grave, también se aleja de las buenas.</p>
+<table>
+<thead>
+<tr>
+<th>Complejidad</th>
+<th>Cómo se lee en el gráfico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O(1)</td>
+<td>línea plana; no crece con n</td>
+</tr>
+<tr>
+<td>O(log n)</td>
+<td>sube al principio y se aplana; casi aceptable</td>
+</tr>
+<tr>
+<td>O(n)</td>
+<td>recta que sube de forma sostenida</td>
+</tr>
+<tr>
+<td>O(n log n)</td>
+<td>un poco por encima de la lineal; habitual en ordenamientos</td>
+</tr>
+<tr>
+<td>O(n^2)</td>
+<td>parábola; mejor que exponencial, pero mala</td>
+</tr>
+<tr>
+<td>Exponencial</td>
+<td>se dispara con poca entrada</td>
+</tr>
+<tr>
+<td>O(n!)</td>
+<td>la peor; explota con poquísima entrada</td>
+</tr>
+</tbody>
+</table>
+<p>Esto no significa que haya complejidades “malas” y “buenas” en abstracto. Hay operaciones que por la naturaleza del problema nunca van a ser lineales. Un ordenamiento, por ejemplo, no va a ser O(n); ahí podés tener soluciones cuadráticas y soluciones O(n log n), y obviamente te quedás con las O(n log n). Pero es lo máximo que podés optimizar ese tipo de problema. Otros problemas sí se pueden resolver en O(1) o en O(log n), y ahí sí estás en una situación muy buena. Y hay problemas tan complejos que es imposible evitar una complejidad alta; en esos casos, el <em>time complexity</em> no da para hacer demasiado.</p>
+<p>Lo que pasa muchas veces es que se programa sin tener en cuenta esto y termina siendo un O(n^2) cuando el problema era perfectamente resoluble con un O(n). La diferencia se nota cuando la entrada crece: una lineal y una exponencial con la misma cantidad de entradas no se parecen en nada; la exponencial está mucho más arriba y tarda muchísimo más.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No mires solo el arranque de la curva. Con n chico, casi todo parece aceptable; la comparación se hace con n grande. Tampoco interpretes que una complejidad alta siempre se puede bajar: hay pisos naturales que dependen del problema.</p>
+</blockquote>
+<h2 id="o-1-o-n-y-for-anidados">O(1), O(n) y for anidados</h2>
+<p>Cuando analizás un algoritmo, no alcanza con mirar si tiene un <code>for</code> o dos <code>for</code>. La pregunta de fondo es cuántas veces se ejecuta el trabajo en función del tamaño de la entrada. Big O no es una escala moral donde todo lo que no es O(1) está mal: hay problemas que por su naturaleza no se pueden resolver mejor que cierta complejidad, como un ordenamiento, que nunca va a ser lineal. Si las opciones son una solución cuadrática y una n log n, te quedás con la n log n, porque es lo máximo que podés optimizar. También hay problemas que sí se pueden resolver en O(1) o en log n. Pero en el código que escribís, muchas veces terminás pagando una complejidad mayor por no revisar cómo se anidan los ciclos.</p>
+<h3 id="constante-o-1">Constante: O(1)</h3>
+<p>La primera complejidad es la constante, <strong>O(1)</strong>. Una asignación a una variable es O(1): no depende del tamaño de entrada, siempre lleva el mismo esfuerzo. No significa que haya exactamente una operación o un elemento. Si sabés que un arreglo siempre va a tener dos posiciones, el costo es constante; no lo llamás O(2), lo seguís llamando O(1). Lo mismo pasa con O(4) u O(5): son casos constantes, porque la cantidad de trabajo no cambia según la entrada.</p>
+<p>Si tenés dos asignaciones de variables y un print, cada una es O(1), y el conjunto también es O(1). Podrías preguntarte por qué no es O(3). La respuesta es que no importa si son tres operaciones de una sola ejecución: ya sabés cuántas veces se van a ejecutar. La complejidad sube cuando no sabés cuántas veces se va a repetir algo y esa repetición depende de la entrada.</p>
+<h3 id="lineal-o-n">Lineal: O(n)</h3>
+<p>La complejidad <strong>O(n)</strong> es la que aparece cuando recorrés o buscás en un arreglo, sobre todo con ciclos <code>for</code> o <code>while</code>. El caso típico es un ciclo que recorre un arreglo de tamaño n e imprime sus elementos. El print, por sí solo, es O(1); pero se ejecuta n veces, y n es el tamaño del arreglo, que no conocés de antemano. Entonces tenés O(n) por O(1): la operación constante se repite n veces.</p>
+<p>Ahí la constante se omite y te quedás con O(n). Si el arreglo tiene más elementos, el recorrido hace más trabajo; si tiene menos, hace menos. Esa relación proporcional es la que define la complejidad lineal.</p>
+<p>Ahora agregá una asignación de variable antes del ciclo. La asignación es O(1) y el recorrido es O(n). Al sumar O(n) + O(1), te quedás con el peor caso, que es O(n), porque O(n) crece más que O(1) cuando la entrada aumenta. Por eso el algoritmo completo sigue siendo lineal.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Que haya un <code>for</code> no convierte automáticamente al algoritmo en O(n). Si el ciclo no recorre toda la entrada, o si la cantidad de iteraciones no depende de n, el análisis es distinto. La O(n) aparece cuando el trabajo crece en proporción al tamaño de la entrada.</p>
+</blockquote>
+<h3 id="cuadratica-o-n2-y-o-n-m">Cuadrática: O(n²) y O(n·m)</h3>
+<p>La complejidad <strong>cuadrática</strong> es la más fea de las que vas a ver acá: castiga muchísimo el rendimiento. Normalmente aparece cuando tenés <strong>for anidados</strong>, es decir, un ciclo dentro de otro. Pero no todos los for anidados son O(n²): depende de qué recorre cada ciclo.</p>
+<p>Supongamos que tenés un arreglo de nombres y otro de apellidos, y no sabés cuántos elementos tiene cada uno. A los nombres los llamás n y a los apellidos m. Si querés combinar cada nombre con todos los apellidos —Jose Rodríguez, Jose López, Jose Gutiérrez, y así con cada apellido—, vas a tener un ciclo sobre los nombres y, dentro, un ciclo sobre los apellidos. La complejidad es O(n·m), porque recorrés n nombres y, por cada uno, m apellidos. No es lo mismo que O(n²), salvo que n y m sean iguales.</p>
+<p>En cambio, si querés combinar todos los nombres con todos los nombres, los dos ciclos iteran sobre el mismo arreglo. Ahí tenés n nombres y, por cada uno, otra vez n nombres: n por n, o sea O(n²). Ese sí es el caso cuadrático clásico.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Dos <code>for</code> anidados no siempre significan O(n²). Si recorren arreglos de distinto tamaño, la complejidad es O(n·m); la cuadrática aparece cuando ambos ciclos dependen del mismo n. Confundir estos casos te hace estimar mal el costo.</p>
+</blockquote>
+<p>La diferencia importa porque un problema que podía resolverse con un recorrido lineal puede terminar convertido en uno cuadrático por no mirar cómo se anidan los ciclos. Cuando la entrada crece, esa diferencia deja de ser teórica: el tiempo empieza a subir mucho más rápido.</p>
+<h2 id="sumas-if-else-checkpoint-y-otras-notaciones">Sumas, if/else, checkpoint y otras notaciones</h2>
+<p>Cuando el código tiene varias partes, aparece la pregunta inevitable: ¿las complejidades se suman o se multiplican? La regla rápida es que se multiplican cuando están anidadas —una cosa adentro de la otra— y se suman cuando están una después de la otra. Y cuando hay un <code>if</code>/<code>else</code>, en realidad ni siquiera es una suma.</p>
+<h3 id="n-por-n">N por N</h3>
+<p>Con dos <code>for</code> anidados y un <code>print</code> dentro de los dos, lo que tenés es algo así como imprimir los elementos de una matriz: el <code>print</code> cuesta O(1), pero se repite n² veces, así que esa complejidad constante se multiplica. Siempre que tengas n por n es n al cuadrado, y la complejidad final es O(n²). Si tuviéramos tres <code>for</code> anidados y un <code>print</code> adentro del último, sería O(n³).</p>
+<p>Una cuadrática es una complejidad algorítmica muy alta, de las peores que se puede tener. Hay un par peor —la exponencial y la factorial—, pero igual es mala. Y a veces no hay opción: si tenés que combinar todos los nombres con todos los apellidos, no te queda otra que una n por m. La combinación es cuadrática por la naturaleza del problema, no por una mala decisión de diseño.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Hay autores que en este caso prefieren hablar de n por m en lugar de n², porque <code>k</code> podría ser un número distinto de <code>n</code> aunque en el código los dos índices iteren hasta lo mismo. Decir n² acá es poco preciso y es materia de debate entre quienes definen estas cosas; no está del todo mal, pero tampoco del todo bien. Si los dos <code>for</code> recorren hasta la misma n, la posición más defendible sigue siendo O(n²).</p>
+</blockquote>
+<h3 id="suma-de-complejidades">Suma de complejidades</h3>
+<p>Imaginate una pieza de código donde una parte es O(n) y otra es O(n²). Lo natural es escribir n + n², y está bien calcularlo así, pero la regla de la suma dice que cuando separás en términos y los sumás, te quedás con el término más grande. Si recordás de la secundaria, al separar en términos se separa por los más y los menos, y las multiplicaciones engloban todo dentro de un mismo término. Acá tenés dos términos —O(n) y O(n²)—, así que el término que sobrevive es O(n²), y esa es la complejidad total del algoritmo. En el caso de dos <code>for</code> anidados no hay suma: hay un solo término, porque la multiplicación lo engloba todo, y no hay nada que descartar.</p>
+<h3 id="if-else-y-el-peor-caso"><code>if</code>/<code>else</code> y el peor caso</h3>
+<p>Otro caso clásico: un condicional donde el <code>true</code> cuesta O(n) y el <code>else</code> cuesta O(n log n). Siguiendo la regla del peor caso, la respuesta es O(n log n), y el resultado es correcto. El razonamiento, en cambio, no lo es: plantear esto como una suma implica que se ejecutan los dos bloques, el <code>true</code> y el <code>false</code>, y eso es imposible. Lo que hay es un <strong>OR</strong>: O(n) o n log n. Son dos alternativas y te quedás con la peor —en el gráfico de complejidades, n log n es peor que n—, pero no es una suma.</p>
+<p>La suma sí aparecería si sacaras el <code>if</code>/<code>else</code> y pusieras las dos sentencias en secuencia: &quot;ejecutame esta que es lineal&quot; y después &quot;ejecutame esta otra que es n log n&quot;. Ahí sí hay dos términos que se ejecutan los dos.</p>
+<p>Todo depende de la condición. Si el <code>if</code> fuera <code>if true</code> —algo que siempre es verdadero—, nunca entrarías al <code>else</code> y la complejidad sería O(n), lineal. Pero como <code>x</code> puede o no ser <code>true</code>, tenés que asumir el peor caso y quedarte con la rama del <code>else</code>. Y de ahí sale la pregunta lógica: ¿qué pasa si <code>x</code> es <code>true</code> y nunca se ejecuta la parte de O(n log n)? Está perfecto preguntarlo, y la respuesta es que Big O siempre mira el peor caso: aunque nunca entre al <code>else</code>, la complejidad de la función es O(n log n).</p>
+<h3 id="checkpoint-big-o-y-los-tres-casos">Checkpoint: Big O y los tres casos</h3>
+<p>Big O mira el peor caso, pero hay un matiz importante. En realidad la notación Big O no dice exactamente eso: lo que dice es que hay tres casos —el mejor, el promedio y el peor—. Lo que pasa es que en las entrevistas de programación se toma siempre el peor de los tres, y por eso elegimos ese. Académicamente no es que la notación Big O siempre tome lo peor: es una forma de calcular y puede ser cualquiera de los tres casos.</p>
+<p>De ahí que cuando te piden &quot;la complejidad algorítmica&quot; sin aclarar nada, en realidad están hablando del peor caso por defecto. Deberían decir &quot;la complejidad algorítmica del peor caso&quot;, pero no se suele decir: se pide directamente la complejidad algorítmica, y si nadie especifica, es el peor caso. Si querés profundizar en esto, <em>Cracking the Code Interview</em> es el libro que lo explica en detalle; poca gente habla de este matiz porque no tanta gente lo leyó. Saber un poco más de lo que te piden siempre conviene.</p>
+<h3 id="big-omega-big-theta-y-lo-que-queda-afuera">Big Omega, Big Theta y lo que queda afuera</h3>
+<p>Además de Big O existen <strong>Big Omega</strong> y <strong>Big Theta</strong>, que sirven de manera similar para analizar la complejidad de un algoritmo. Para lo que cubre este análisis no las vamos a usar, pero conviene que sepas que existen.</p>
+<p>También quedan afuera los algoritmos recursivos, cuya complejidad se analiza de otra manera, y el <strong>space complexity</strong>, que mide cuánta memoria usa un algoritmo en lugar de cuánto tiempo tarda.</p>
+<h2 id="recursivos-iterativos-y-cierre">Recursivos, iterativos y cierre</h2>
+<p>Hay que decirlo: el tema es complejo, requiere esfuerzo mental y al principio genera rechazo, porque no se parece a nada de lo que hacés trabajando. Es algo muy académico, con un poco de matemática, pero no extrema. No hay más complejidades algorítmicas que las que ya se mencionaron: en el fondo tenés que acordarte de seis o siete, cuál es peor que cuál y por qué. Y eso es toda la matemática que necesitás: interpretar un gráfico —que mientras avanza la x la y no suba mucho, como pasa con O(1) o con log n, aunque a veces sea inevitable y no importe— y saber cómo evoluciona una complejidad frente a otra. Nada más. Lo que sigue es una introducción: después cada caso se ve en mejor detalle.</p>
+<h3 id="casos-iterativos-y-recursivos">Casos iterativos y recursivos</h3>
+<p>En programación hay dos formas de recorrer listas de cosas. La <strong>iterativa</strong> es la de tomar uno, después el otro, después el otro y demás: un <code>for</code> y esas cosas. La <strong>recursiva</strong> es una forma bastante más compleja de recorrer este tipo de estructuras; tiene algunos beneficios muy buenos, pero suele ser poco intuitiva y cuesta muchísimo entenderla —cómo funciona, cuál es el caso base y demás cuestiones—. A cualquiera le cuesta.</p>
+<p>Casi siempre que analizás complejidad algorítmica en una entrevista se trata de cosas iterativas: un <code>for</code>, o quizás no un <code>for</code> sino un <code>map</code>, un <code>filter</code> o un <code>reduce</code>, pero en el fondo es como si fuera un <code>for</code>, así que también es iterativo. El problema aparece cuando hacés algo como un Fibonacci recursivo: eso se calcula de una forma diferente, bastante más avanzada, y ni siquiera tiene demasiado sentido ponerse a analizarlo. Hay un par de truquitos para recordar de memoria y no tener que ahondar en cómo se calcula algo recursivo. Es muy complejo para algo que probablemente no te tomen nunca en la vida, así que conviene ahorrar esfuerzo mental y apuntar a lo que más habitualmente se evalúa en este tipo de entrevistas.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si te aparece un caso recursivo, no pretendas deducir la complejidad desde cero: con esos truquitos de memoria alcanza.</p>
+</blockquote>
+<h3 id="cierre">Cierre</h3>
+<p>Con esto queda terminada la introducción a la complejidad algorítmica: qué es, cuáles son las que hay, cómo se calcula cada una, cómo se interpreta el gráfico, qué operaciones en general son lineales, cuál podría ser cuadrática, cuáles son O(1) y qué pasa con las constantes. Eso es básicamente todo. Después vienen las cuestiones más particulares, con otros ejercicios y demás.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Big O mide eficiencia en función de n, no el tiempo de ejecución de una computadora.</li>
+<li>n es la cantidad indeterminada de elementos de entrada; no importa el valor concreto al calcular.</li>
+<li>Se ignoran constantes: 3n, n/2 o n+4 se simplifican a O(n) o al término dominante.</li>
+<li>Se toma el peor caso, no el escenario optimista.</li>
+<li>O(1) es constante; O(n) aparece al recorrer un array; O(n^2) aparece con dos for anidados sobre el mismo n.</li>
+<li>O(n*m) aparece con dos arrays de tamaños distintos; una suma O(n)+O(n^2) queda O(n^2).</li>
+<li>En un if/else no se suman ambos caminos: se elige el peor, y por defecto en entrevistas se pide el peor caso.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Por qué medir el tiempo de ejecución no es una buena forma de comparar algoritmos?</li>
+<li>¿Qué representa la n en el análisis de complejidad y por qué se usa una incógnita?</li>
+<li>¿Qué se hace con una complejidad 3n o n+4 y por qué?</li>
+<li>¿Qué regla se aplica cuando un algoritmo tiene una parte O(n) y otra O(n^2)?</li>
+<li>¿Qué complejidad tienen una asignación, un print o tres sentencias constantes seguidas?</li>
+<li>¿Qué complejidad tiene recorrer un array con un for e imprimir cada elemento, y por qué no importa que el print sea O(1)?</li>
+<li>¿Cuándo aparece O(n^2) y cuándo se habla de O(n*m)?</li>
+<li>¿Por qué una búsqueda en un array se considera O(n) aunque a veces el elemento esté en la primera posición?</li>
+<li>En el ejemplo con if/else, ¿por qué no corresponde sumar O(n)+O(n log n) y qué complejidad se toma?</li>
+<li>¿Qué son Big Omega y Big Theta, y por qué el video no analiza algoritmos recursivos?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="../09-entrevistas-teorico-tecnicas/06-6-entrevista-de-9000-usd-parte-2.html"><small>← clase 06</small>Kafka, escalabilidad y feedback: cómo defender decisiones de arquitectura</a>
+      
+      
+        <a href="02-2-ejercicio-solucion-matematica-algoritmia.html"><small>clase 02 →</small>Algoritmos de entrevista y el ejercicio de contar banana</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

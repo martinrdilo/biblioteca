@@ -1,0 +1,457 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Optimización de bases de datos: índices, queries, clústeres y más · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>06 · Entrevistas técnicas: back</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 05 de 24</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>06 · Entrevistas técnicas: back</b>
+      clase 05 de 24
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#indices-que-son-cuando-ayudan-y-que-cuestan" data-toc-target="indices-que-son-cuando-ayudan-y-que-cuestan">
+          Índices: qué son, cuándo ayudan y qué cuestan
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-uso-de-indices-no-es-gratis" data-toc-target="el-uso-de-indices-no-es-gratis">
+          El uso de índices no es gratis
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-analogia-del-libro" data-toc-target="la-analogia-del-libro">
+          La analogía del libro
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#mantenimiento-malos-indices-y-consistencia" data-toc-target="mantenimiento-malos-indices-y-consistencia">
+          Mantenimiento, malos índices y consistencia
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#indexar-unique-restricciones-tecnologia-correcta-y-optimizar-la-query" data-toc-target="indexar-unique-restricciones-tecnologia-correcta-y-optimizar-la-query">
+          Indexar unique, restricciones, tecnología correcta y optimizar la query
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#restricciones-segun-el-motor" data-toc-target="restricciones-segun-el-motor">
+          Restricciones según el motor
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#reflexionar-si-la-tecnologia-es-la-correcta" data-toc-target="reflexionar-si-la-tecnologia-es-la-correcta">
+          Reflexionar si la tecnología es la correcta
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#optimizar-la-query" data-toc-target="optimizar-la-query">
+          Optimizar la query
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#subqueries" data-toc-target="subqueries">
+          Subqueries
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#cluster-replicacion-particionamiento-y-consistencia-cuando-los-indices-no-alcanz" data-toc-target="cluster-replicacion-particionamiento-y-consistencia-cuando-los-indices-no-alcanz">
+          Clúster, replicación, particionamiento y consistencia cuando los índices no alcanzan
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#replicacion" data-toc-target="replicacion">
+          Replicación
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#particionamiento" data-toc-target="particionamiento">
+          Particionamiento
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#consistencia" data-toc-target="consistencia">
+          Consistencia
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#data-warehouse-diseno-de-la-base-y-que-se-espera-en-entrevistas" data-toc-target="data-warehouse-diseno-de-la-base-y-que-se-espera-en-entrevistas">
+          Data warehouse, diseño de la base y qué se espera en entrevistas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#data-warehouse" data-toc-target="data-warehouse">
+          Data warehouse
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#diseno-de-la-base" data-toc-target="diseno-de-la-base">
+          Diseño de la base
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-se-espera-en-entrevistas" data-toc-target="que-se-espera-en-entrevistas">
+          Qué se espera en entrevistas
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#procesamiento-columnar-facturas-history-y-vistas-materializadas" data-toc-target="procesamiento-columnar-facturas-history-y-vistas-materializadas">
+          Procesamiento columnar, facturas history y vistas materializadas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#procesamiento-columnar" data-toc-target="procesamiento-columnar">
+          Procesamiento columnar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#separar-facturas-de-facturas-history" data-toc-target="separar-facturas-de-facturas-history">
+          Separar facturas de facturas history
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#vistas-materializadas" data-toc-target="vistas-materializadas">
+          Vistas materializadas
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#orm-u-odbc-problemas-relacionales-y-acid" data-toc-target="orm-u-odbc-problemas-relacionales-y-acid">
+          ORM u ODBC, problemas relacionales y ACID
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cuando-el-esquema-relacional-no-encaja" data-toc-target="cuando-el-esquema-relacional-no-encaja">
+          Cuando el esquema relacional no encaja
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-garantiza-acid" data-toc-target="que-garantiza-acid">
+          Qué garantiza ACID
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#acid-no-es-gratis" data-toc-target="acid-no-es-gratis">
+          ACID no es gratis
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#optimizador-de-consultas-statistics-execution-plan-y-hardware" data-toc-target="optimizador-de-consultas-statistics-execution-plan-y-hardware">
+          Optimizador de consultas, statistics, execution plan y hardware
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cuando-el-software-ya-no-alcanza-hardware" data-toc-target="cuando-el-software-ya-no-alcanza-hardware">
+          Cuando el software ya no alcanza: hardware
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#cubos-olap-profilers-y-como-responder-en-entrevistas" data-toc-target="cubos-olap-profilers-y-como-responder-en-entrevistas">
+          Cubos OLAP, profilers y cómo responder en entrevistas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cubos-olap-vistas-materializadas-2-0" data-toc-target="cubos-olap-vistas-materializadas-2-0">
+          Cubos OLAP: vistas materializadas 2.0
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#profilers-el-bisturi-dentro-del-execution-plan" data-toc-target="profilers-el-bisturi-dentro-del-execution-plan">
+          Profilers: el bisturí dentro del execution plan
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#como-responder-en-la-entrevista" data-toc-target="como-responder-en-la-entrevista">
+          Cómo responder en la entrevista
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#que-se-espera-para-un-puesto-senior-y-como-practicar" data-toc-target="que-se-espera-para-un-puesto-senior-y-como-practicar">
+          Qué se espera para un puesto senior y cómo practicar
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 06 · Entrevistas técnicas: back · 34 min de lectura</p>
+      <h1>Optimización de bases de datos: índices, queries, clústeres y más</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a aprender a diagnosticar una aplicación lenta cuando el cuello de botella está en la base de datos y a ordenar soluciones desde las más básicas hasta las avanzadas.
+Vas a poder explicar índices y sus costos, optimización de queries, clústeres, replicación, particionamiento y consistencia.
+También vas a ver diseño de tablas, facturas history, vistas materializadas, ORM vs ODBC, ACID y execution plans.
+Importa porque en entrevistas y proyectos reales no alcanza con agregar un índice: necesitás criterio para elegir la solución correcta según volumen y caso de uso.</p>
+<hr />
+<h2 id="indices-que-son-cuando-ayudan-y-que-cuestan">Índices: qué son, cuándo ayudan y qué cuestan</h2>
+<p>Suponé que una aplicación web o móvil está lenta y ya descartaste el backend y el frontend: el cuello de botella está en la base de datos. Ahí aparece la tentación de pensar que arreglar una query lo resuelve todo, pero depende del caso: hay un mundo de soluciones y no siempre alcanza con tocar el <code>SELECT</code>. La más clásica, cuando una tabla tiene miles o millones de registros y una búsqueda tarda 45 segundos, 2 minutos o 3 minutos, es agregar índices.</p>
+<p>Un <strong>índice</strong> es información extra que se guarda en la base de datos para mejorar el rendimiento de las consultas. Sirve para operaciones de <code>join</code>, búsquedas por <code>where</code>, ordenamientos por <code>order by</code> y búsquedas de rango con <code>between</code>. La clave está en elegir una columna importante: la que consultás con regularidad, no cualquier columna que se te ocurra.</p>
+<p>Pensá en una tabla <code>facturas</code>. Durante todo el ejercicio se filtra por monto y por fecha, y nunca se hacen consultas para buscar por el detalle —si dice tres tuercas o una camioneta es irrelevante para la búsqueda—. Si tenés millones de facturas, indexar <code>fecha</code> y <code>monto</code> tiene sentido porque son columnas que aparecen todo el tiempo en filtros y ordenamientos. Cuando hacés <code>order by fecha</code>, un <code>join</code> por fecha —aunque sea poco habitual— o un <code>where</code> o <code>between</code> por fecha, la consulta se optimiza y ganás rendimiento. Esa es la ganancia: que la consulta sea mucho más rápida.</p>
+<h3 id="el-uso-de-indices-no-es-gratis">El uso de índices no es gratis</h3>
+<p>Como todo en ingeniería, indexar tiene un costo. El primer impulso suele ser “le pongo índice a todas las columnas y listo”, pero eso es contraproducente. Tener índices impacta la escritura: las inserciones son más lentas, y las actualizaciones y eliminaciones también. Es decir, sí, consultar 3 millones de facturas va a ser más rápido, pero cargar una factura nueva va a tardar más. No es un detalle menor.</p>
+<p>Además, los índices requieren espacio adicional, y a veces mucho espacio. Una base de datos que pesa 5 GB puede pasar a 8 GB solo por los índices. Ese espacio extra se paga para optimizar las búsquedas.</p>
+<h3 id="la-analogia-del-libro">La analogía del libro</h3>
+<p>Esto funciona como los índices de un libro; por eso se llaman así. Si querés buscar algo y no tenés índice, tenés que revisar todas las hojas hasta encontrarlo. Con una, dos, tres o cuatro páginas extra tenés una guía: primero mirás el índice, ves en qué página está y vas directo a esa página o a ese rango, sin revisar el libro completo. En la base de datos pasa lo mismo, con una diferencia: el libro tiene páginas fijas y el índice siempre sirve; la base de datos es como un libro al que le agregás páginas todo el tiempo.</p>
+<h3 id="mantenimiento-malos-indices-y-consistencia">Mantenimiento, malos índices y consistencia</h3>
+<p>Esa comparación con el libro deja ver otro costo: los índices necesitan mantenimiento y deben refrescarse. Si la base crece y cambia todo el tiempo, el índice también tiene que actualizarse todo el tiempo. Y si elegís mal la columna, el problema es doble: no ganás nada y pagás todos los costos. Indexar el detalle de la factura, por ejemplo, no mejora ninguna búsqueda porque nunca filtrás por ese campo.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Poner índice a todas las columnas no es una solución mágica: sumás costos de escritura, espacio y mantenimiento, y si indexás una columna que no usás para filtrar no obtenés ninguna mejora.</p>
+</blockquote>
+<p>También puede aparecer un <strong>problema de consistencia</strong> cuando hay escrituras concurrentes. La concurrencia es cuando más de un proceso escribe sobre lo mismo al mismo tiempo: si tenés tres instancias del backend creando una factura nueva, las tres pueden estar actualizando los índices a la vez. Al tener que actualizar el índice y haber varias modificaciones simultáneas, se genera un problema en el área crítica. No hace falta entrar en ese detalle para quedarse con la idea: muchas escrituras al mismo tiempo pueden traer problemas de consistencia.</p>
+<p>¿Qué es un problema de consistencia? Es cuando una cosa no coincide con la otra. Por ejemplo, los detalles suman un número y el total da otro. Pasa porque un procesamiento hizo una inserción y actualizó los índices de una forma, y otro procesamiento hizo otra actualización sobre esos mismos índices tomando la versión vieja que tenían.</p>
+<h2 id="indexar-unique-restricciones-tecnologia-correcta-y-optimizar-la-query">Indexar unique, restricciones, tecnología correcta y optimizar la query</h2>
+<p>Si una columna ya es <strong>unique</strong> a nivel de esquema, ¿necesita además un índice? ¿Y qué pasa si tiene las dos cosas a la vez? Lo primero que hay que tener claro es el costo: indexar siempre ocupa más espacio y siempre hace más lentas las escrituras. La pregunta es si ese costo extra te compra algo. Un índice ordena bajo ciertos criterios, y el criterio de ordenamiento es el mismo tanto si cada valor del campo es único como si hay muchos repetidos, así que a nivel de ordenamiento y de búsqueda no hay diferencia entre indexar una columna unique y una que no lo es. La validación de unicidad, por su parte, ocurre con o sin índice: si hacés un <code>update</code> sobre, ponele, el <code>user_id</code> de un registro, la base tiene que chequear igual que el valor nuevo no choque con el resto. Son dos mecanismos independientes que conviven.</p>
+<p>Dicho eso, hay un caso que se da en la práctica y que vale la pena reconocer: una tabla con la columna indexada y unique, y un <code>update</code> masivo sobre todos los registros, que se vuelve lentísimo. ¿Es la combinación de las dos cosas, la indexación sola o la validación sola? Sin el contexto completo del caso no se puede separar. Es exactamente el tipo de situación donde la respuesta correcta es &quot;depende&quot; y hay que medir en el caso concreto.</p>
+<p>Conviene además no vender el índice como solución universal. Muchas veces insertando índices el problema se arregla hasta cierto punto, pero llega un punto en que el volumen es demasiado grande y la query no va a andar rápida ni con todos los índices del mundo. Para eso existen otras soluciones, que son las que aparecen cuando los índices ya no alcanzan.</p>
+<h3 id="restricciones-segun-el-motor">Restricciones según el motor</h3>
+<p>Cada motor pone sus propias reglas sobre qué se puede indexar. SQL Server puede negarte un índice sobre algo que otro motor acepta sin problema; incluso alguno puede exigirte que la columna sea única para indexarla, lo cual no tiene mucho sentido si lo que querés es filtrar por fecha o por monto. Es terreno variable y depende del motor. Lo que sí es una práctica común es indexar las <strong>foreign keys</strong>, porque eso ayuda a los <code>join</code>.</p>
+<h3 id="reflexionar-si-la-tecnologia-es-la-correcta">Reflexionar si la tecnología es la correcta</h3>
+<p>Antes de tocar índices y queries, hacete una pregunta más de fondo: ¿la tecnología que estás usando es la adecuada para lo que tenés que hacer? El criterio es la proporción entre escrituras y lecturas. Pensá en un log de operaciones, que se escribe todo el tiempo para auditoría pero se consulta poco y nunca con queries complejas: si ese es tu caso de uso, una base relacional es la elección equivocada y MongoDB es bastante mejor solución, porque está pensada justamente para muchas escrituras y pocas lecturas.</p>
+<p>El caso inverso es el más habitual. En un sistema de facturación, las facturas se crean de a una, no por millones, pero sí hacés queries que recorren millones de facturas para calcular cuánto se facturó en el mes, en la semana o en el día. Y cada dos segundos estás chequeando si la cuenta que quiere operar existe. Eso es lectura intensiva sobre datos relacionales, y ahí SQL es lo que corresponde. No es un detalle menor: hay proyectos en los que se eligió mal la tecnología de base de datos y, cuando se corrigió la elección, la performance aumentó dramáticamente. Es una solución extrema, pero si el proyecto recién arranca es un planteo que vale la pena hacer a tiempo.</p>
+<h3 id="optimizar-la-query">Optimizar la query</h3>
+<p>La otra solución sencilla que resuelve la mayoría de los problemas es escribir bien la query. Es muy habitual encontrarse con consultas mal armadas por productos cartesianos: unir una tabla con otra sin demasiado criterio multiplica todas las columnas, cuando quizás de la segunda tabla solo necesitabas una columna y un <code>inner join</code> alcanzaba. En lugar de eso se armó un <code>left join</code> o lo que fuera, y volvió con un montón de columnas que nadie usa. Lo mismo aplica a los <code>includes</code> de Rails: por debajo son joins entre tablas relacionadas, y ahí también hay que ser específico.</p>
+<p>La regla es traer la mínima cantidad de información necesaria para el backend. Si querés las facturas de un usuario en particular, lo peor que podés hacer es traerte todas las facturas del sistema y filtrar en el backend cuáles son las del usuario: gastás red moviendo datos de la base al servidor de aplicación, podés saturar ese servidor y encima la consulta a base es lentísima. Si además tenés muchas consultas concurrentes de ese estilo, el servidor de aplicación termina cayéndose. Filtrá en la base con las cláusulas <code>where</code> y <code>having</code>, y si estás haciendo un <code>group by</code>, acordate de filtrar con <code>having</code> y no con <code>where</code>. Y no hagas <code>select *</code>: si la tabla tiene 42 columnas y necesitás 5, traé esas 5. Mañana, si necesitás una más, la agregás.</p>
+<h3 id="subqueries">Subqueries</h3>
+<p>Las <strong>subqueries</strong> son otra fuente frecuente de problemas de performance: son esas consultas anidadas dentro de otra consulta para ir a buscar algo más. A veces son evitables y a veces no, pero si lo son, conviene sacarlas. Para reemplazarlas existen estrategias como las tablas temporales, que te permiten resolver en pasos lo que la subquery hacía de una sola vez.</p>
+<h2 id="cluster-replicacion-particionamiento-y-consistencia-cuando-los-indices-no-alcanz">Clúster, replicación, particionamiento y consistencia cuando los índices no alcanzan</h2>
+<p>Hay un punto en el que la consulta está bien escrita, los índices existen y la tecnología elegida es la correcta, y aun así la base de datos anda lenta. No siempre es un error de diseño: a veces la escala es demasiado grande —decenas de millones de registros, muchas columnas, muchas consultas— y las soluciones tienen que buscarse en otra capa. Antes de rediseñar, vale la pena revisar algo básico del backend: las bases de datos soportan una cantidad limitada de conexiones simultáneas. Si tenés una sola conexión activa y muchas instancias de aplicación, abrir más conexiones desde la base puede hacer que todo responda más rápido. Es una solución sencilla, más bien básica, pero no siempre alcanza. Cuando el volumen de consultas satura un servidor, la alternativa de fondo es agregar instancias en un <strong>clúster</strong>.</p>
+<p>Un clúster es un conjunto de servidores que se comportan como si fueran uno solo. La analogía de la obra sirve: con un solo albañil tenés un servidor; con un clúster tenés un jefe de obra —el <strong>load balancer</strong>— al que le pedís la tarea. Vos le hablás a él como si fuera un único albañil, pero él se da vuelta y reparte el trabajo entre diez albañiles. No le pedís la tarea a cada uno: se la pedís al jefe y el resto la ejecuta, de modo que el conjunto se comporta como una sola unidad aunque por dentro sean muchos. En una base de datos pasa lo mismo: si millones de consultas sobrecargan un servidor, dos o tres instancias pueden contestarlas en paralelo y bajar el tiempo de respuesta.</p>
+<p>Eso sí: como todo en ingeniería, el clúster no es gratis. Primero, hay más costo porque hay más servidores. Segundo, aparece el load balancer y su configuración, que en SQL no es sencilla: agregar instancias a un clúster puede ser fácil en MongoDB y bastante más trabajoso en bases relacionales. Depende de la tecnología; en Oracle suele ser más simple que en otras, pero el punto es que no se trata de sumar máquinas y listo.</p>
+<h3 id="replicacion">Replicación</h3>
+<p>Con un clúster aparece un problema nuevo. Si creás una factura en el servidor A, ¿cómo se enteran el B y el C? Si solo existe en A, los otros no pueden contestar por ella. Para que todos tengan la misma información existe la <strong>replicación</strong>: todos tienen todo y cualquiera puede responder lo mismo. Pero replicar también cuesta: si replicás todo el tiempo, cada servidor gasta recursos en copiar y la performance se resiente. Por eso hay que elegir una estrategia: replicar a partir de 50 facturas, cada diez minutos, o cuando el servidor está más descargado. La estrategia se define para cada caso.</p>
+<p>Mientras la replicación no terminó, puede pasar que busques una factura en un servidor donde no está y tengas que revisar los demás. Es poco óptimo. Si ya está replicada en todos, en cambio, el primero que atiende la consulta la encuentra. Es un detalle de implementación, pero afecta la experiencia.</p>
+<h3 id="particionamiento">Particionamiento</h3>
+<p>El <strong>particionamiento</strong> es otra filosofía dentro del clúster. El conjunto sigue comportándose como uno solo, pero en lugar de que todos tengan todo, cada servidor se especializa en una parte de los datos. Si tenés muchas facturas de autos, muchas de motos y muchas de camionetas, podés asignar un servidor a autos, otro a motos y otro a camionetas. Cuando llega una escritura de motos, el load balancer la manda al servidor de motos. El riesgo está en partir mal: si hay diez facturas de motos y cien millones de autos y camionetas, vas a tener una instancia casi ociosa y otra demandada todo el tiempo. Particionar bien exige analizar el dato y entender cómo se distribuye.</p>
+<h3 id="consistencia">Consistencia</h3>
+<p>La <strong>consistencia</strong> es el problema que atraviesa todo lo anterior. Podés recuperar información de un servidor que todavía no tiene escrita una factura que otro ya tiene. Entonces hay que asegurar que los datos que devolvés sean correctos y decidir cómo atacar esa diferencia. Hay varias soluciones válidas. Una es decir: “si no está replicado, te informo que no está; cuando se replique, te lo muestro”. En algunos escenarios eso es aceptable. En otros, no: si hiciste una extracción de dinero y el balance ya lo refleja pero las transacciones todavía no aparecen, el resultado es extraño y no debería ser así. En ese caso la estrategia de replicación y de lectura tiene que ser distinta. La consistencia no se resuelve con una receta única; depende de qué tolera el negocio en cada operación.</p>
+<h2 id="data-warehouse-diseno-de-la-base-y-que-se-espera-en-entrevistas">Data warehouse, diseño de la base y qué se espera en entrevistas</h2>
+<h3 id="data-warehouse">Data warehouse</h3>
+<p>Hay un tipo de servidor de base de datos que se usa exclusivamente para inteligencia artificial, reporting y big data: el <strong>data warehouse</strong>. En ese contexto la precisión del dato pasa a un segundo plano y lo que importa es el volumen. No cambia nada saber si vendimos un millón de dólares o un millón cuatrocientos: lo relevante es si hablamos de millones, de miles, de cientos de miles o de decenas de millones. El análisis es más superficial, no está pensado para el caso específico, y por eso mismo el nivel de exigencia sobre la consistencia de los datos también baja. Cuanto más analítico es el uso, menos te importa que un registro puntual esté desactualizado por unos segundos.</p>
+<h3 id="diseno-de-la-base">Diseño de la base</h3>
+<p>A veces tenés todo bien: los índices están donde corresponde, la query está optimizada y elegiste la tecnología correcta. Y aun así te encontrás con una tabla de 92 millones de registros y 40 columnas, y está bien que sea así porque esas 40 columnas se usan. Ahí lo que toca es revisar el diseño, no la performance inmediata. Si armaste una sola tabla factura con 40 columnas, preguntate si cada consulta realmente necesita las 40. Hay columnas que se consumen muy poco, como el detalle que dice si fue una camioneta Ford EcoSport o una Kangoo, y otras que se consultan todo el tiempo, como el monto, el tamaño del motor o el año del modelo.</p>
+<p>La solución es partir la tabla en dos: <strong>factura</strong> y <strong>factura details</strong>. En factura dejás 5 o 6 columnas con la data más relevante y más consultada, más una columna extra que es factura details ID. En factura details guardás todas las columnas que se usan poco pero que igual necesitás conservar. Esto rinde porque, aunque en el <code>SELECT</code> excluyas esas columnas, el motor igual tiene que procesarlas y quitarlas sobre todo el volumen de información. Separarlas alivia ese costo. Más adelante existen tablas de procesamiento columnar donde tener 90 columnas o 5 da igual, pero eso ya es otro nivel de especificidad.</p>
+<h3 id="que-se-espera-en-entrevistas">Qué se espera en entrevistas</h3>
+<p>Estas cosas son avanzadas y en una entrevista no te van a poner enfrente un clúster de base de datos para que arregles un problema de consistencia con el load balancer. Eso no pasa. Lo que sí importa es que sepas que existe, cuáles son los problemas, los pros y las contras. La diferencia entre no saber que algo existe y saber que existe es enorme: si nunca escuchaste hablar de un tema, no tenés ni por dónde empezar a investigarlo. Me pasó con <strong>RAID</strong>, que es hacer que varios discos rígidos se comporten como uno solo: lo vi en la universidad y nunca lo usé en un trabajo, pero ha aparecido como pregunta de entrevista. Como ya sabía que existía, pude investigarlo en el momento.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No confundas lo que te van a pedir con lo que tenés que saber. No te van a hacer arreglar un clúster, pero sí pueden preguntarte dónde pondrías un índice en una tabla con ciertas características, o qué mejorarías en una query, o en qué te fijarías para optimizarla. Ahí sí hay que responder con criterio.</p>
+</blockquote>
+<p>Lo que se busca en una entrevista de performance es amplitud. Si una persona conoce los dos casitos de siempre (índice y query) y otra además plantea que la tecnología de base de datos es la correcta y que se puede pensar en un clúster, la segunda tiene 15 opciones donde la primera tiene 2. Eso es lo que genera el &quot;wow, cuánta cantidad de cosas que conoce esta persona&quot;. Igual, en el sentido común del profesional, con las tres cosas básicas (índices, queries y tecnología) resolvés la enorme mayoría de los problemas. Los que no se resuelven, como el volumen que maneja Mercado Libre, piden soluciones más profundas. Y cuando llegue el momento de investigarlas, el detalle depende de la base: no es lo mismo replicar y particionar en Oracle que en MySQL o en SQL Server. Eso es demasiado fino para una entrevista, pero saber que existe te pone en otro lugar.</p>
+<h2 id="procesamiento-columnar-facturas-history-y-vistas-materializadas">Procesamiento columnar, facturas history y vistas materializadas</h2>
+<p>Cuando la tabla de facturas crece y las consultas empiezan a pesar, no alcanza con agregar un índice: hay que cambiar cómo se guarda y se consume la información. Aparecen tres herramientas que se complementan: <strong>procesamiento columnar</strong>, separar la tabla de facturas de una tabla de histórico y usar vistas materializadas. La idea central es siempre la misma: evitar que una operación común tenga que atravesar datos que no necesita.</p>
+<h3 id="procesamiento-columnar">Procesamiento columnar</h3>
+<p>En una base de datos orientada a filas, el motor guarda y lee las filas completas. Por eso no da igual tener 5 columnas que 90: aunque en el <code>SELECT</code> pidas solo 5, la tabla con 90 columnas arrastra una sobrecarga de procesamiento mucho mayor. En una base con <strong>procesamiento columnar</strong> sí da bastante más igual: el motor lee únicamente las columnas que necesita y excluye las demás. Esa diferencia es la que permite consultar tablas anchas sin pagar por cada columna que quedó afuera.</p>
+<p>Si tenés una tabla de facturas con muchos detalles que casi nunca se consultan, una buena estrategia es segregarla todavía más: dejar en <code>facturas</code> lo que se usa todo el tiempo y mover a una tabla <code>factura_details</code> esos detalles que se consumen muy poco. Así la tabla principal queda más angosta y las consultas habituales no cargan con columnas que no aportan nada. No se trata de esconder información, sino de ubicarla donde no estorbe al uso frecuente.</p>
+<h3 id="separar-facturas-de-facturas-history">Separar facturas de facturas history</h3>
+<p>Otra estrategia muy usada en empresas grandes es dividir la tabla de facturas en dos: <strong>facturas</strong> y <strong>facturas history</strong>. En <code>facturas</code> tenés, por ejemplo, las facturas de los últimos dos años; en <code>facturas history</code> tenés todo, desde el inicio de la empresa hasta hoy. Con esa división, insertar una factura nueva es rápido y buscar una factura reciente también, porque la tabla viva es mucho más chica. La historia sigue existiendo, pero queda para otro tipo de consulta.</p>
+<p>El ejemplo típico es Mercado Libre: no te deja traer cualquier compra que hiciste. Si la compra tiene más de dos o tres años, te dicen que hables con Soporte y que ellos te la pasan. ¿Por qué hacen eso? Porque en el 99,9% de los casos la gente busca una compra de los últimos dos años; no es normal que alguien quiera consultar una factura de algo que compró hace cinco. Entonces conviene optimizar para ese caso y dejar el histórico para auditorías, investigaciones de Big data, Data Science o análisis de tendencias: si querés predecir cuánto vas a facturar este año, mirar todas las facturas de todos los años sí tiene sentido.</p>
+<p>El mantenimiento se hace con un proceso de archivado. Si el criterio son los últimos dos años y fraccionás por día, al terminar el día, cuando ya son las 00 del día siguiente, el día 731 pasa a <code>facturas history</code> y sale de <code>facturas</code>. Si fraccionás por mes, cuando arranca el primer día de un nuevo mes sacás el mes número 25 y dejás los últimos 24. Si el volumen es gigantesco, quizás convenga fraccionar por año o directamente tener distintas tablas, por ejemplo por rubro: facturas de automotores, facturas de dispositivos de tecnología. Siempre se puede seguir dividiendo para que no haya una tabla ultra pesada.</p>
+<p>En <code>facturas history</code> tenés que decidir qué guardás. Hay quienes incluyen todo, que suele ser una buena práctica, y hay quienes guardan solo lo que no está en <code>facturas</code>. Si querés saber absolutamente todo, tenés que unir <code>facturas</code> y <code>facturas history</code>; esa diferencia, en la práctica, es bastante irrelevante. Lo que sí es cierto es que las <em>queries</em> sobre el histórico van a tardar más. Pero eso es un data warehouse: se acepta y se optimiza para consultas pesadas.</p>
+<h3 id="vistas-materializadas">Vistas materializadas</h3>
+<p>Una <strong>vista materializada</strong> es como un <strong>snapshot</strong>: una foto del resultado de una consulta que ya se ejecutó. En vez de leer siempre de la tabla de facturas, que puede tener todo, hacés un precálculo con una consulta como «traeme las facturas de los últimos dos años» y dejás ese resultado guardado. Después, cuando alguien pide esas facturas, no tiene que filtrar miles de registros: ya están filtrados. Es como tener el resultado en un Excel y copiarlo y pegarlo, en lugar de volver a calcularlo cada vez.</p>
+<p>Por eso hay arquitecturas en las que existe una sola tabla <code>facturas</code> con absolutamente todo, pero nadie lee directamente de ahí: todos leen una vista materializada. La consulta se vuelve mucho más rápida porque el trabajo pesado ya se hizo. El costo es que la vista necesita actualización: si el precálculo se hizo al principio del día, las facturas que se agregaron hoy no van a estar. Ahí aparece el problema de consistencia.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Una vista materializada no es la tabla viva: es una foto del pasado. Si guardaste una factura a las 4 de la tarde y la vista se refrescó a la mañana, la consulta puede no encontrarla. Eso no significa que la factura se haya perdido; significa que la vista quedó vieja.</p>
+</blockquote>
+<p>Por eso hay que definir con qué lógica se actualiza. Puede ser cada equis tiempo, puede ser una mezcla entre la vista con los últimos dos años y las facturas nuevas del día, o puede ser otro criterio. Lo importante es tener claro que una vista materializada funciona como una <em>caché</em>: acelera muchísimo, pero hay que refrescarla para que no entregue información vieja.</p>
+<h2 id="orm-u-odbc-problemas-relacionales-y-acid">ORM u ODBC, problemas relacionales y ACID</h2>
+<p>Antes de elegir cómo hablarle a la base, conviene preguntarte qué naturaleza tiene tu problema. <strong>ODBC</strong> es una conexión mucho más básica: le pasás la query como string y te devuelve el resultado. Es bastante más rápido, pero el mapeo de la información lo tenés que hacer vos, a mano. Por eso ODBC se usa sobre todo en cosas de <em>data</em> y <em>analytics</em>, donde el volumen manda y el código que lo rodea es acotado. Para desarrollo web, en cambio, lo habitual es un <strong>ORM</strong>, por practicidad, por abstracción y por un montón de buenas prácticas que ya vienen resueltas. La trampa es la de siempre: quizás estás agregando <em>overhead</em> innecesario por usar un ORM cuando no corresponde. Saber cuándo va cada uno es parte del oficio.</p>
+<h3 id="cuando-el-esquema-relacional-no-encaja">Cuando el esquema relacional no encaja</h3>
+<p>Hay otro tipo de problema que aparece seguido y que no se arregla cambiando de driver: preguntarte si tu problema es realmente relacional. La señal típica es que cada vez que se agrega algo tenés que crear columnas nuevas todo el tiempo. Terminás con tablas de 50 columnas donde 36 dicen null, porque según el caso usás tres o cuatro y el resto queda vacío, y según otro caso usás otras tres o cuatro y todas las demás quedan en null. Ahí estás queriendo encajar algo donde no va: forzás un esquema relacional sobre un problema cuya naturaleza no parece relacional.</p>
+<p>El ejemplo de los <em>logs</em> es bueno. Si guardás los logs de todos tus proveedores, cada proveedor te da 15 atributos distintos que no tienen nada que ver entre sí, y hasta la naturaleza del problema puede ser diferente. En ese caso puede ser mucho más útil una MongoDB, donde mezclás todo. Después discutan si conviene mezclar o usar <em>collections</em> separadas, eso es otro debate; lo que no deberías hacer es una tabla SQL para problemas tan distintos.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Ese esquema deformado no es solo feo: las bases relacionales cargan con un montón de controles que no ves y que existen para garantizar ACID. Si usás una base relacional donde no va, pagás esos controles sin recibir nada a cambio.</p>
+</blockquote>
+<h3 id="que-garantiza-acid">Qué garantiza ACID</h3>
+<p><strong>ACID</strong> son cuatro propiedades: atomicidad, consistencia, aislamiento (<em>isolated</em>) y durabilidad. En conjunto controlan que la información esté en las condiciones que necesitás. La atomicidad dice que la operación se trata como una sola operación independiente: una vez iniciada, se hace de principio a fin. Si ibas a hacer un depósito y después se canceló, no podés dejar el depósito a medio hacer; o lo hacés completo o no lo hacés. El aislamiento dice que dos procesos no tocan el mismo dato al mismo tiempo; la durabilidad, que en cualquier momento que vayas a buscar la información va a estar ahí.</p>
+<p>El aislamiento se entiende mejor con un caso concreto, aunque sea un ejemplo didáctico y no un diseño que recomendaría: suponé que guardás un campo balance. Tenés 20 dólares y te entran dos depósitos, uno de 5 y otro de 6. El resultado final debería ser 31. Si la operación no es aislada, los dos procesos agarran el valor inicial de 20; uno le suma 5 y guarda 25, el otro a ese mismo 20 le suma 6, llega a 26 y sobrescribe el 25. Te quedó 26 en lugar de 31: recibiste 11 sobre 20 y el valor no es consistente porque no lo manejaste de forma aislada. (Un balance serio no se guardaría como campo, se calcularía a partir de todos los depósitos; el ejemplo sirve solo para ver el mecanismo.)</p>
+<h3 id="acid-no-es-gratis">ACID no es gratis</h3>
+<p>La tentación es decir “que todo sea ACID”. El problema es que ACID tiene carga de procesamiento: hay que controlarlo y validarlo, y si tenés millones de datos, hay que validarlo por millones de datos. Si guardás cosas muy diferentes, quizás el ACID no te importe tanto. De una operación de log no te cambia nada si un <em>provider</em> guardó antes que otro o si quedaron en desorden. En un balance sí importa el orden: con 20, depositás 11 y extraés 31, todo bien, extrajiste lo que tenías; si esas dos operaciones llegan al revés, primero extraés 31 y el sistema te dice que no podés extraer más de lo que tenés, y falla. Para datos de auditoría, para revisar si se rompió algo de hardware o software, donde la consistencia no está en juego, te conviene una base que no haga estos controles y que procese mucho más rápido. Base SQL tiene estos controles por defecto; las NoSQL puede que sí o puede que no. Mongo agregó hace relativamente poco la posibilidad de soportar ACID, pero hay que explicitarlo y no siempre está disponible. La pregunta correcta, entonces, es siempre qué necesitás de verdad.</p>
+<h2 id="optimizador-de-consultas-statistics-execution-plan-y-hardware">Optimizador de consultas, statistics, execution plan y hardware</h2>
+<p>Cuando escribís una consulta SQL, la base no la ejecuta literalmente como la escribiste. Por detrás hay un <strong>optimizador de consultas</strong> que hace el trabajo sucio: agarra lo que le pediste en &quot;idioma humano&quot; y lo traduce a la mejor forma posible de resolverlo. Vos decís qué querés; el optimizador decide cómo conseguirlo para que ande bárbaro.</p>
+<p>Ese &quot;cómo&quot; es el <strong>plan de ejecución</strong>: la secuencia de pasos que va a seguir la query para traer la información. Y el optimizador no elige ese plan a ojo, sino en base a <strong>estadísticas</strong> que guarda el motor sobre los datos. Con eso estima, por ejemplo, cuántas filas va a devolver cada paso y decide por dónde conviene arrancar. Cuando las estadísticas miden mal la realidad de los datos, el optimizador elige un plan malo y la query se arrastra aunque el SQL esté bien escrito.</p>
+<p>El problema aparece justamente cuando esas estadísticas quedaron desactualizadas. Es un caso extremadamente raro, pero en bases muy demandadas puede pasar que el optimizador esté buscando bajo un criterio que ya no refleja los datos, y la consulta se vuelva lenta. Ahí podés intervenir: especificarle bajo qué criterio querés que busque, cumpliendo vos el rol de optimizador. Si por conocimiento de negocio sabés que el plan siempre va a rendir mejor con cierto criterio, se lo explicitás y mejorás la performance.</p>
+<p>La otra opción es resetear las estadísticas: &quot;olvidate lo que aprendiste, cambió la naturaleza de los datos, el criterio ahora es otro&quot;. A veces con eso solo ya se arregla una query que venía fallando.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Esto es avanzadísimo y es un problema rarísimo. Entran en juego varios criterios —el histograma, la cardinalidad, la actualización de las estadísticas— y encima cada motor tiene lo suyo: no es lo mismo SQL Server que Oracle que MySQL. Son detalles específicos del optimizador de cada motor, y la mayoría de la gente ni siquiera sabe que esto existe.</p>
+</blockquote>
+<p>En una entrevista nadie te va a pedir &quot;mejorame el optimizador&quot;. Pero sí es común la pregunta &quot;contame qué analizarías si la base de datos anda lenta&quot;. Si mencionás todo esto, mejor; lo más probable es que a la mitad de la explicación te corten con un &quot;listo, ya entendí que sabés&quot;. No hace falta que lo hayas hecho en producción: con saber que existe y qué cosas se pueden hacer alcanza y sobra.</p>
+<h3 id="cuando-el-software-ya-no-alcanza-hardware">Cuando el software ya no alcanza: hardware</h3>
+<p>Siempre, el procesamiento más rápido es el que se hace a nivel de <strong>hardware</strong>. Un procesador básico quizás solo sabe sumar y restar; por software le creás la multiplicación y la división a partir de esas operaciones. Pero ahí el hardware tiene que hacer un trabajo más complejo porque el software le está pidiendo cosas que no soporta nativamente. Por eso los procesadores se fueron complejizando hasta hacer multiplicaciones y divisiones por sí mismos: si vas a pedir esas operaciones todo el tiempo, es muchísimo más rápido —órdenes de magnitud— que las procese nativamente en vez de andar haciendo conversiones.</p>
+<p>Esa misma lógica se aplica a las bases. Puede que tengas todo bien: índices en orden, queries optimizadas; dejemos de lado el clúster. Pero te toca procesar Big Data de verdad y no hay forma de manejar tanto volumen. Pensá en analizar las ventas de los últimos 100 años de una empresa, con alguien que se tomó el trabajo de cargar a mano las facturas en papel. Si tenés miles de millones de facturas y querés hacer análisis rutinarios sobre eso, quizás lo que necesitás es que el servidor físico esté optimizado para trabajar con bases de datos.</p>
+<p>Empresas como Oracle e IBM crearon <strong>hardware específico para bases de datos</strong>. Son soluciones hiperespecíficas, hipercaras, y las hace un especialista. Hubo un caso en el gobierno de la ciudad en el que se logró que consultas que tardaban 10 minutos bajaran a 10 milisegundos cambiando de un servidor Oracle normal a un <strong>Oracle Exadata</strong>. Es carísimo, pero mirá el orden de magnitud. Igual, el 99,9% —y ponele todos los 9 que quieras— de los problemas se solucionan de forma mucho más básica con índices, mejorando la query o, de última, agregando instancias a un clúster. Solo si necesitás algo tan específico vas por el hardware; si no, por el particionamiento.</p>
+<h2 id="cubos-olap-profilers-y-como-responder-en-entrevistas">Cubos OLAP, profilers y cómo responder en entrevistas</h2>
+<h3 id="cubos-olap-vistas-materializadas-2-0">Cubos OLAP: vistas materializadas 2.0</h3>
+<p>¿Qué hacés cuando necesitás analizar información histórica bajo distintas ópticas todo el tiempo y el cálculo en el momento es demasiado pesado? Aparecen los <strong>cubos OLAP</strong>. Son datos precalculados, muy parecidos a las vistas materializadas, pero en tridimensional. Si querés saber cuánto gastó un cliente de X categoría en X fecha, en lugar de calcularlo en el momento, el cubo ya tiene el resultado guardado y el acceso es rapidísimo. Es una especie de vista materializada 2.0: no solo trae información de una tabla, sino que ya tiene cálculos complejos hechos sobre información relacionada y guardada en un lugar de acceso muy rápido.</p>
+<p>Un caso de uso típico es un <strong>broker</strong>, donde se compran y venden acciones y se analizan datos históricos bajo distintas ópticas constantemente. Para esos casos, usar tecnologías de cubos OLAP (Microsoft, IBM y Oracle tienen soluciones) es una muy buena idea. Si descartaste que el problema está en el backend o el frontend, y el cuello de botella está 100% en la base de datos, estas soluciones te permiten precalcular para consultar rápido. No hace falta que lo hayas usado en tu vida laboral, pero sí que sepas que existe y qué problema específico resuelve.</p>
+<h3 id="profilers-el-bisturi-dentro-del-execution-plan">Profilers: el bisturí dentro del execution plan</h3>
+<p>Dentro del <strong>execution plan</strong> tenés herramientas que se llaman <strong>profilers</strong>. Cuando una query es lenta, en vez de revisar todo el plan, podés ver qué partecita está consumiendo el tiempo. Imaginá que un join tarda 5 minutos mientras el resto de la query se resuelve en 5 segundos; con el profiler te enfocás directamente en ese join para optimizarlo. Es como debuggear la query para encontrar el cuello de botella exacto.</p>
+<h3 id="como-responder-en-la-entrevista">Cómo responder en la entrevista</h3>
+<p>En una entrevista, la pregunta suele ser más abarcativa: &quot;¿La aplicación anda lenta?&quot;. Es una de las mejores preguntas porque te obliga a recorrer todo: backend, frontend y base de datos. Si mencionás execution plan, estadísticas, índices, se da por sobreentendido que trabajaste con eso; generalmente no se ahonda. Si te preguntan directamente &quot;¿trabajaste con Exadata de Oracle?&quot; o &quot;¿con cubos OLAP?&quot;, no pasa nada si decís que no: &quot;No, no me tocó, pero conozco el concepto y sé qué problema resuelve&quot;.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No digas &quot;no trabajé con esto&quot; de entrada. Andá directo a la solución: &quot;Barajaría estas opciones, revisaría el execution plan, vería las estadísticas&quot;. Eso demuestra que sabés.</p>
+</blockquote>
+<p>Si te toca algo que no usaste, armá tu propio laboratorio. Pedile a ChatGPT un script que genere una base de datos con 9 millones de registros (o 9 mil millones) y que las consultas sean lentas a propósito por falta de índices. Pedile también un ejercicio para revisar el execution plan donde un join ande mal. Eso es fácil de reproducir, a diferencia de simular 52.000 usuarios simultáneos en una app de celular. Si hiciste ese ejercicio por tu cuenta, ya trabajaste con eso.</p>
+<p>Para un puesto senior, se espera que sepas de <strong>cluster</strong>, migración de bases y soluciones de hardware. Los cubos OLAP y el detalle teórico-técnico podés mostrarlos aunque no los hayas usado. La diferencia entre ORM y ODBC es básico. En cambio, data warehouse es muy de <em>data</em> y <em>analytics</em>: un <em>backend developer senior</em> no necesariamente lo sabe. Pero si tu objetivo es ser <em>data engineer</em>, como Emilce, ahí sí tenés que dominarlo.</p>
+<h2 id="que-se-espera-para-un-puesto-senior-y-como-practicar">Qué se espera para un puesto senior y cómo practicar</h2>
+<p>¿Qué profundidad te piden en una entrevista senior? No que hayas implementado todo, sino que expliques qué problema resuelve cada tecnología, cómo funciona, por qué conviene y para qué casos de uso se usa. Para un backend developer, por ejemplo, las vistas materializadas son esperables; la mayoría de los temas del capítulo también.</p>
+<p>Los temas más complejos —clúster, estadísticas, hardware y cubos— alcanzan con el detalle conceptual. Si la entrevista ahonda, decí: “No lo trabajé, pero conozco a fondo de qué se trata; si tuviera que implementarlo, sabría por dónde investigar, qué tecnologías hay y sus pros y contras”. Eso vale más que inventar experiencia.</p>
+<p>Con saber pros y contras, de qué se trata, cómo funciona, por qué es mejor y para qué casos de uso se usa, cubrís el 99% de una entrevista teórico-técnica: se sobreentiende que trabajaste con eso aunque quizás no. Si después te toca usar cubos u OLAP, investigás y lo trabajás; como todos los días, se aprende haciendo.</p>
+<p>Para practicar, armá por tema una explicación breve en voz alta que cubra de qué se trata, cómo funciona, pros y contras y caso de uso. Si te trabás en el “por qué”, ahí está el hueco.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No digas “no sé” y listo, ni inventes experiencia. Mostrá que entendés el concepto y que sabés cómo encarar la implementación.</p>
+</blockquote>
+<p>Estas tecnologías están para facilitarte la vida: al principio cuestan, después simplifican problemas. Con eso alcanza.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Qué es un índice, cómo acelera joins, where, order by y between, y por qué no conviene indexar columnas que no se filtran.</li>
+<li>Los costos de indexar: escrituras más lentas, más espacio, mantenimiento/reindexación y riesgos con concurrencia.</li>
+<li>Cómo elegir tecnología y optimizar queries: evitar select estrella, producto cartesiano, filtros en backend, like innecesario y subqueries evitables.</li>
+<li>Cuándo pasar a soluciones de escala: conexiones, clúster, replicación, particionamiento y consistencia según el caso de uso.</li>
+<li>Cómo reducir volumen con diseño: separar factura/factura details, facturas/facturas history y usar vistas materializadas con cuidado.</li>
+<li>Diferencias entre ORM y ODBC, problemas relacionales con columnas nulas y el costo de ACID.</li>
+<li>Qué son statistics/execution plan, profilers, cubos OLAP y hardware especializado; y cómo responder en entrevistas.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué es un índice y qué operaciones mencionadas en la clase puede optimizar?</li>
+<li>¿Qué costos trae el uso de índices sobre las escrituras, actualizaciones, eliminaciones, espacio y mantenimiento?</li>
+<li>En el ejemplo de facturas, ¿por qué tendría sentido indexar fecha y monto, y por qué no el detalle?</li>
+<li>¿Qué malas prácticas de consulta menciona la clase y por qué el like puede ser especialmente pesado?</li>
+<li>¿Qué es un clúster y cómo se diferencian la replicación y el particionamiento para distribuir datos?</li>
+<li>¿Qué problemas de consistencia pueden aparecer con escrituras concurrentes, clústeres y vistas materializadas?</li>
+<li>¿Qué son las vistas materializadas y qué precaución hay que tener con los datos nuevos que se crean después de su actualización?</li>
+<li>¿Qué diferencia hay entre usar un ORM y un ODBC, y en qué casos el docente sugiere cada uno?</li>
+<li>¿Qué significa ACID en la explicación de la clase y por qué el docente dice que ACID no es gratis?</li>
+<li>¿Qué son statistics y execution plan, y qué se espera que sepa para un puesto senior según la clase?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="04-4-escalabilidad-de-procesos.html"><small>← clase 04</small>Escalabilidad de procesos: cuando el problema no se resuelve con software</a>
+      
+      
+        <a href="06-6-odbc-vs-orm.html"><small>clase 06 →</small>ODBC y ORM: dos formas de acceder a una base de datos</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

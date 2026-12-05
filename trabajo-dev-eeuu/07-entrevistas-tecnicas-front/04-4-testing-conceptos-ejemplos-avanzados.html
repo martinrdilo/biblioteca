@@ -1,0 +1,574 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testing de frontend: por qué testear, qué tipos hay y cómo aplicar Jest, React Testing Library y Cypress · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>07 · Entrevistas técnicas: front</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 04 de 06</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>07 · Entrevistas técnicas: front</b>
+      clase 04 de 06
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#por-que-hacemos-test-automatizados-y-que-nos-tiene-que-dar" data-toc-target="por-que-hacemos-test-automatizados-y-que-nos-tiene-que-dar">
+          Por qué hacemos test automatizados y qué nos tiene que dar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#fallar-rapido-y-priorizar-por-costo" data-toc-target="fallar-rapido-y-priorizar-por-costo">
+          Fallar rápido y priorizar por costo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#evitar-regresiones" data-toc-target="evitar-regresiones">
+          Evitar regresiones
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#medir-la-calidad-del-codigo" data-toc-target="medir-la-calidad-del-codigo">
+          Medir la calidad del código
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#documentar-comportamientos-de-dominio" data-toc-target="documentar-comportamientos-de-dominio">
+          Documentar comportamientos de dominio
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#tener-confianza-en-el-codigo" data-toc-target="tener-confianza-en-el-codigo">
+          Tener confianza en el código
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-test-sirve-cuando-falla" data-toc-target="el-test-sirve-cuando-falla">
+          El test sirve cuando falla
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#tipos-de-test-unidad-end-to-end-y-otros-que-conviene-desambiguar" data-toc-target="tipos-de-test-unidad-end-to-end-y-otros-que-conviene-desambiguar">
+          Tipos de test: unidad, end-to-end y otros que conviene desambiguar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#test-de-unidad-y-end-to-end" data-toc-target="test-de-unidad-y-end-to-end">
+          Test de unidad y end-to-end
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#visual-testing" data-toc-target="visual-testing">
+          Visual testing
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#smoke-testing" data-toc-target="smoke-testing">
+          Smoke testing
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#integration-testing" data-toc-target="integration-testing">
+          Integration testing
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-nomenclatura-varia-segun-el-autor" data-toc-target="la-nomenclatura-varia-segun-el-autor">
+          La nomenclatura varía según el autor
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#mutation-combinatorial-y-load-testing-y-que-hace-un-buen-test" data-toc-target="mutation-combinatorial-y-load-testing-y-que-hace-un-buen-test">
+          Mutation, combinatorial y load testing; y qué hace un buen test
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#mutation-testing" data-toc-target="mutation-testing">
+          Mutation testing
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#combinatorial-testing" data-toc-target="combinatorial-testing">
+          Combinatorial testing
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#load-testing" data-toc-target="load-testing">
+          Load testing
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-hace-un-buen-test" data-toc-target="que-hace-un-buen-test">
+          Qué hace un buen test
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#dependencias-cuales-hay-y-como-se-aislan" data-toc-target="dependencias-cuales-hay-y-como-se-aislan">
+          Dependencias: cuáles hay y cómo se aíslan
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cuando-la-dependencia-es-una-decision-de-diseno-redux-y-los-builders" data-toc-target="cuando-la-dependencia-es-una-decision-de-diseno-redux-y-los-builders">
+          Cuando la dependencia es una decisión de diseño: Redux y los builders
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#test-repetible-descriptivo-y-consistente-y-visual-testing-con-storybook-y-loki" data-toc-target="test-repetible-descriptivo-y-consistente-y-visual-testing-con-storybook-y-loki">
+          Test repetible, descriptivo y consistente; y visual testing con Storybook y Loki
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#descriptivo-y-estructurado-arrange-act-assert" data-toc-target="descriptivo-y-estructurado-arrange-act-assert">
+          Descriptivo y estructurado: arrange, act, assert
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#repetible-no-redundante-una-sola-cosa" data-toc-target="repetible-no-redundante-una-sola-cosa">
+          Repetible, no redundante, una sola cosa
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#consistencia-y-el-problema-del-tiempo" data-toc-target="consistencia-y-el-problema-del-tiempo">
+          Consistencia y el problema del tiempo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#storybook-el-componente-aislado" data-toc-target="storybook-el-componente-aislado">
+          Storybook: el componente aislado
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#loki-y-la-comparacion-visual" data-toc-target="loki-y-la-comparacion-visual">
+          Loki y la comparación visual
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#snapshots-fragilidad-y-tests-de-unidad-de-un-combo-box" data-toc-target="snapshots-fragilidad-y-tests-de-unidad-de-un-combo-box">
+          Snapshots, fragilidad y tests de unidad de un combo box
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#fragilidad-y-rigidez" data-toc-target="fragilidad-y-rigidez">
+          Fragilidad y rigidez
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#tests-de-unidad-del-combo-box" data-toc-target="tests-de-unidad-del-combo-box">
+          Tests de unidad del combo box
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#arrange-act-assert" data-toc-target="arrange-act-assert">
+          Arrange, Act, Assert
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#setup-y-eventos" data-toc-target="setup-y-eventos">
+          Setup y eventos
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#mocks-tiempo-y-estado-probar-una-hoja-de-personaje-sin-levantar-todo" data-toc-target="mocks-tiempo-y-estado-probar-una-hoja-de-personaje-sin-levantar-todo">
+          Mocks, tiempo y estado: probar una hoja de personaje sin levantar todo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-tiempo-es-una-dependencia-externa" data-toc-target="el-tiempo-es-una-dependencia-externa">
+          El tiempo es una dependencia externa
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#estado-inicial-y-accion" data-toc-target="estado-inicial-y-accion">
+          Estado inicial y acción
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#uuids-la-otra-dependencia-externa" data-toc-target="uuids-la-otra-dependencia-externa">
+          UUIDs: la otra dependencia externa
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#cuando-usar-cypress-y-como-ordenar-helpers-datos-y-abstracciones" data-toc-target="cuando-usar-cypress-y-como-ordenar-helpers-datos-y-abstracciones">
+          Cuándo usar Cypress y cómo ordenar helpers, datos y abstracciones
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#los-tres-casos-en-los-que-cypress-paga" data-toc-target="los-tres-casos-en-los-que-cypress-paga">
+          Los tres casos en los que Cypress paga
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-caso-del-articulo-informativo-cuando-alcanza-con-cypress" data-toc-target="el-caso-del-articulo-informativo-cuando-alcanza-con-cypress">
+          El caso del artículo informativo: cuándo alcanza con Cypress
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#separar-la-logica-del-test-de-los-datos" data-toc-target="separar-la-logica-del-test-de-los-datos">
+          Separar la lógica del test de los datos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-va-a-un-helper-y-que-se-queda-en-el-archivo" data-toc-target="que-va-a-un-helper-y-que-se-queda-en-el-archivo">
+          Qué va a un helper y qué se queda en el archivo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#hasta-donde-abstraer" data-toc-target="hasta-donde-abstraer">
+          Hasta dónde abstraer
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cypress-no-es-jest-y-por-eso-se-elige-distinto" data-toc-target="cypress-no-es-jest-y-por-eso-se-elige-distinto">
+          Cypress no es Jest, y por eso se elige distinto
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#cypress-ci-y-que-reemplaza-del-qa-manual" data-toc-target="cypress-ci-y-que-reemplaza-del-qa-manual">
+          Cypress, CI y qué reemplaza del QA manual
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#selenium-playwright-y-cypress" data-toc-target="selenium-playwright-y-cypress">
+          Selenium, Playwright y Cypress
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#donde-correrlo-pre-commit-no-ci-si" data-toc-target="donde-correrlo-pre-commit-no-ci-si">
+          Dónde correrlo: pre-commit no, CI sí
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-es-un-ci-y-que-se-puede-automatizar" data-toc-target="que-es-un-ci-y-que-se-puede-automatizar">
+          Qué es un CI y qué se puede automatizar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-reemplaza-del-qa-manual" data-toc-target="que-reemplaza-del-qa-manual">
+          Qué reemplaza del QA manual
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#intercept-cuando-si-conviene-mockear" data-toc-target="intercept-cuando-si-conviene-mockear">
+          Intercept: cuándo sí conviene mockear
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 07 · Entrevistas técnicas: front · 51 min de lectura</p>
+      <h1>Testing de frontend: por qué testear, qué tipos hay y cómo aplicar Jest, React Testing Library y Cypress</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a entender que un test automatizado no se justifica solo por verificar que algo anda: tiene que fallar rápido, evitar regresiones, documentar dominio o darte confianza.
+Vas a distinguir test unitario, de integración, end-to-end, visual, smoke y otros tipos, sabiendo que la nomenclatura no es universal.
+Vas a reconocer las propiedades de un buen test: independiente del orden y del entorno, aislado de dependencias, repetible, descriptivo y consistente.
+Vas a ver cómo se aplican mocks, Arrange-Act-Assert, Storybook, snapshots, Jest/React Testing Library y Cypress en ejemplos concretos.</p>
+<hr />
+<h2 id="por-que-hacemos-test-automatizados-y-que-nos-tiene-que-dar">Por qué hacemos test automatizados y qué nos tiene que dar</h2>
+<p>La pregunta de fondo no es cómo se escribe un test, sino por qué lo hacemos y qué esperamos que nos dé. Cuando alguien empieza con tests automatizados suele traer una explicación corta: el que viene de ciertas filosofías de diseño dice que se testea por diseño; el pragmático dice que se testea para ver si anda y hace lo que tiene que hacer. Las dos cosas pueden sonar razonables, pero se quedan cortas. Testear es un poco más complejo y las ganancias reales no son exactamente esas. El testing de <strong>frontend</strong> comparte cosas con el de <strong>backend</strong>, aunque también tiene diferencias importantes; antes de elegir herramientas conviene entender qué tiene que darnos un test. La regla de base es simple: todo test que escribas tiene que cumplir una o varias de las razones que siguen. Si no cumple ninguna, no está claro para qué está.</p>
+<h3 id="fallar-rapido-y-priorizar-por-costo">Fallar rápido y priorizar por costo</h3>
+<p>La primera razón es <strong>fallar rápido</strong>, o sea, reducir el costo de fallo. Cuando algo falla en el cliente, en producción, eso tiene un costo asociado: clientes enojados, un pago que no se puede hacer, una compra que no se concreta. Lo que sea que falle genera un costo. Nos interesa atrapar ese error antes de que llegue a producción, pero sobre todo nos interesa hacerlo en los lugares donde el costo de falla es alto. Si algo falla y no tiene un costo demasiado grande, fallar no es tan problemático. Por eso, aunque la aspiración sea tener todo testeado, cuando hay que priorizar, lo importante es priorizar aquellos lugares donde hay un costo de fallo. No todos los pedazos de la aplicación valen lo mismo.</p>
+<h3 id="evitar-regresiones">Evitar regresiones</h3>
+<p>La segunda razón es <strong>evitar regresiones</strong>. Cada vez que algo falla y descubrís que el programa no está funcionando como debería, lo coherente, si seguís una filosofía de test, es arreglarlo y agregar un test para ese caso. Así te asegurás de que ese bug no vuelva en el futuro. Es algo que pasa seguido: se rompe algo en una parte fea del código, lo arreglás así nomás y a los meses vuelve. El test convierte ese arreglo en algo que queda fijado: “esto quedó arreglado y va a seguir arreglado, y no lo va a romper el próximo que tenga que tocarlo”.</p>
+<h3 id="medir-la-calidad-del-codigo">Medir la calidad del código</h3>
+<p>Otra razón es <strong>medir la calidad del código</strong>. No es de las más importantes, pero mucha gente la usa, ya sea mediante <strong>coverage</strong> o <strong>mutation testing</strong>. Coverage es la filosofía que dice que cuanto más porcentaje del código tengamos cubierto, mejor: cubierto a nivel de que todos los caminos lógicos tengan algún test que los avale. Mutation testing es más extremo y es otra forma de medir esa cobertura; acá no hace falta entrar en detalle porque es un tema en sí mismo, y porque coverage y mutation son dos filosofías medio contrapuestas pero que se complementan. Lo importante es no tomar el número como una verdad absoluta. No hay que creer que el 100% de coverage sea algo factible siempre, pero es algo bueno a lo que aspirar. Si no se llega, no es necesariamente un problema: hay partes que no son necesarias y a veces no vale la inversión de tiempo frente a la ganancia. Obviamente, cuanto más testees, mejor, pero el número no reemplaza el criterio.</p>
+<h3 id="documentar-comportamientos-de-dominio">Documentar comportamientos de dominio</h3>
+<p>Otra cosa importante que hacen los tests automatizados es <strong>documentar comportamientos de dominio</strong>. Al tener un test que dice “esto se comporta de esta manera”, dejás una constancia, una documentación técnica si querés, de un comportamiento de negocio. Supongamos que cada vez que se pica un botón tiene que cambiar de color y ponerse rojo. Capaz no testeás eso, pero si lo hacés y es algo que tiene que pasar, lo documentás. El próximo que venga va a ver el test y va a saber: “cuando pico el botón se pone rojo”. Va a decir “ok, esto es lo esperado, esto es lo que quiero”. Perfecto: es un comportamiento de negocio. Y de la misma manera, no hagas test de cosas que no son comportamientos de dominio. Lo único que importa es un test de dominio. No testees cómo funciona la aplicación ahora si eso no representa cómo debería funcionar después.</p>
+<h3 id="tener-confianza-en-el-codigo">Tener confianza en el código</h3>
+<p>Los tests también ayudan a <strong>tener confianza en el código</strong>. Cuando estás en una codebase que no conocés, normalmente tardás mucho en tocar y en decir “a ver si rompemos”. Siempre hay que ser criterioso con qué se toca y no romper comportamientos existentes, pero te podés sentir un poco más cómodo si tenés una red de tests que cubre los casos de dominio del código. Al tocar, sabés que si rompés algo grande, algún test debería saltar. Y si no salta un test de esos, si bien es un problema, agregás un test para ese caso y en el futuro ya no debería volver a pasar. Esto se conecta con evitar regresiones: la red no solo te avisa, también te deja el caso cubierto para la próxima.</p>
+<h3 id="el-test-sirve-cuando-falla">El test sirve cuando falla</h3>
+<p>Hay una razón que suele aparecer como la más básica: <strong>verificar comportamientos</strong>. La gente piensa que un test está para comprobar que la aplicación hace lo que tiene que hacer, y en realidad no es tanto para eso. El comportamiento lo verificás a medida que lo vas codeando. El test te ayuda a decir “esto se comporta de esta manera”, pero lo importante es entender que el test es únicamente útil cuando falla. Un test que siempre está verde, por contraintuitivo que sea, no está generando ganancia: ese test que siempre está verde nunca falla y nunca le dio a nadie un indicio de que algo andaba mal.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Un test que nunca falla puede parecer tranquilizador, pero no está cumpliendo la función principal de un test: avisarte cuando algo se rompe. La ganancia aparece cuando el test falla y te obliga a mirar.</p>
+</blockquote>
+<p>Por eso hay comportamientos muy simples o demasiado primitivos, o código que no se toca hace 20 años. Si bien podrías entrar a refactorizar y ver que todo esté testeado, no sería la mejor inversión de tiempo: como no se toca, no es demasiado probable que se rompa. Por lo tanto, no suma valor tener un test que no va a fallar porque está en un código que no se toca. La pregunta no es “¿testeamos todo?” sino “¿dónde duele si falla y qué comportamiento de dominio queremos dejar fijado?”. Un test tiene que hacer una o varias de estas cosas; si no, es costo sin ganancia.</p>
+<h2 id="tipos-de-test-unidad-end-to-end-y-otros-que-conviene-desambiguar">Tipos de test: unidad, end-to-end y otros que conviene desambiguar</h2>
+<p>Cuando te enfrentás a una suite de tests o a una entrevista, la etiqueta importa menos que entender qué verifica cada tipo. En un ambiente productivo vas a escribir mayormente dos: tests de unidad y tests end-to-end. El resto existe, conviene conocerlo y saber para qué sirve, pero no es lo que más te vas a cruzar en el día a día.</p>
+<h3 id="test-de-unidad-y-end-to-end">Test de unidad y end-to-end</h3>
+<p>Cuando hablamos de <strong>test de unidad</strong>, hablamos de una unidad de comportamiento de negocio, y esa unidad varía según el contexto: puede ser una función, un hook, un componente o un flujo entero. Lo que define al test es que verifica una unidad acotada, no que tenga una forma técnica particular.</p>
+<p>El <strong>end-to-end</strong> corre con todo como si estuviera levantado de verdad. No hace falta que sea el ambiente productivo, pero tiene que parecerse lo más posible a producción. Normalmente no tiene ningún tipo de <em>mock</em> ni de comportamiento simulado: va de punta a punta, desde una parte de la aplicación a otra, verificando que todo se integre bien y que el resultado final de las operaciones sea el deseado. Precisamente por eso se llama así. A veces se simulan algunas partes, pero no es lo habitual; Cypress y otras herramientas tienen recursos para eso, aunque no hace falta meterse demasiado en esa obra.</p>
+<h3 id="visual-testing">Visual testing</h3>
+<p><strong>Visual testing</strong> agarra componentes o pantallas y las compara visualmente. Saca una captura de pantalla del componente, de la pantalla o de lo que sea, y la compara con una versión pasada. Sirve para evitar regresiones: si tocás algo y querés refactorizar el CSS, no tiene que romperse cómo se ve; o si tocás un componente interno que usan varios, probablemente eso rompa alguno de ellos y el test te da un indicio de que rompiste algo a nivel visual. No se fija en el comportamiento: lo único que le importa es que visualmente sean iguales.</p>
+<h3 id="smoke-testing">Smoke testing</h3>
+<p><strong>Smoke testing</strong> normalmente es un test end-to-end. Lo que trata de hacer es una verificación rápida para fijarse si algo anda. Si tenés páginas importantes —una landing, una home, la de crear cuenta, la de pagar— querés que sigan andando. Si se rompe una página secundaria no es tan urgente, pero si se rompe una de esas no podés deployar. El smoke test te dice: «como mínimo la página que tiene que andar, anda». No mira si se ve bien o no —eso es otro problema—, sino que no esté tirando un 500 o un 404, que esté visible para los usuarios. Es simplemente «mostrame que anda» con lo mínimo indispensable.</p>
+<h3 id="integration-testing">Integration testing</h3>
+<p><strong>Integration testing</strong> es el término más resbaladizo de todos. Algunos llaman integration a los end-to-end, porque integran distintas partes del sistema; otros, si alguna parte está simulada; otros, a los tests unitarios que abarcan más de una unidad técnica. La línea es fina y depende mucho del autor.</p>
+<p>Una definición útil: delimitás una unidad y querés ver cómo integra con otra parte del sistema —por ejemplo, una base de datos— sin necesariamente llamarla. Tenés una capa que se encarga de hacer los llamados y el test verifica cómo los valores de dominio se convierten en lo que después va a ir a la base. Ese paso, que integra el dominio con la base, es integration testing. Tomalo como una definición entre varias, no como la definición: nunca te agarres de una sola porque varía demasiado.</p>
+<h3 id="la-nomenclatura-varia-segun-el-autor">La nomenclatura varía según el autor</h3>
+<p>Y acá está el problema real: no hay consenso. Hay quien entiende <strong>unit testing</strong> como testear algo muy, muy específico. Si tenés un botón que usa un hook, testear el hook sin el botón es unit testing: las micropartecitas. Con esa definición se hace muy poco unit testing, salvo que haya una lógica de negocio muy densa que justifique testear una función sola. Lo que esa persona llama unit, otra lo llama integration: el flujo completo de negocio de punta a punta pero sin dependencias externas. En un endpoint, desde que hacés el request hasta que consume todo lo que tiene que consumir y devuelve la respuesta.</p>
+<p>Y como si fuera poco, hay gente que a los integration también les llama end-to-end. Un punto donde suele haber más acuerdo: end-to-end es cuando las dependencias son reales. Si tenés que consumir una API externa, la consumís en serio, porque estás probando bajo el entorno más realista posible. En un integration test no esperarías depender de algo externo para ver si anda el flujo de negocio.</p>
+<p>Otra distinción que vale la pena: el end-to-end es caja negra, no sabés qué pasa adentro. Lo puede programar un QA automation que no conoce el codebase. Unit e integration testing los programa generalmente un programador, porque hay algo de idea de qué pasa puertas adentro.</p>
+<p>Si ya venís con una nomenclatura particular, usala en la conversación. En una entrevista puede incluso jugar a favor: decir «yo lo tomaba como esto» abre una charla mucho más copada sobre por qué se toman determinadas decisiones que simplemente afirmar «esto es un unit test y esto no». También hay distintas escuelas de testing y de TDD —los de Londres y los de Chicago, unos testeando de adentro hacia afuera, otros de afuera hacia adentro—, cada una con diferencias propias. Es muy divertido, pero es tema para otra charla. Lo importante es que tengas tu propia filosofía de por qué hacés unit testing y en qué nivel, y que si el otro define distinto, pregunten en los mismos términos: «¿vos con unit testing a qué te referís?».</p>
+<h2 id="mutation-combinatorial-y-load-testing-y-que-hace-un-buen-test">Mutation, combinatorial y load testing; y qué hace un buen test</h2>
+<p>Unidad, integración y end-to-end son los nombres que aparecen en cualquier conversación sobre testing, pero no son los únicos tipos que existen. Hay otros menos frecuentes en frontend que conviene reconocer: primero, porque cuando alguien habla de distintos tipos de test hay que saber de qué está hablando; segundo, porque varios de ellos suman calidad real al código y a los tests.</p>
+<h3 id="mutation-testing">Mutation testing</h3>
+<p>La pregunta que hay atrás del <strong>mutation testing</strong> es incómoda: ¿mis tests realmente prueban algo, o pasan porque nunca miran el lugar donde podría romperse? La técnica se encarga de probar los tests que prueban los tests, y lo hace de forma automatizada: cambia condiciones de manera controlada y se fija si el test lo detecta. Si el test sigue pasando igual después del cambio, es señal de que no estaba verificando nada. No es algo que se vea demasiado seguido en frontend, pero existe, y saber que existe ayuda a evaluar la calidad de los tests de un código.</p>
+<h3 id="combinatorial-testing">Combinatorial testing</h3>
+<p>Otro tipo que se corre del unit testing clásico es el <strong>combinatorial testing</strong>, que se ocupa de probar los distintos tipos de input que puede recibir una aplicación web. Tampoco es de los más comunes, pero aparece en algunas aplicaciones. La idea es declarar los valores posibles de cada parámetro y dejar que la herramienta arme la combinatoria. Si tenés un usuario con nombre, localidad y edad, le pasás tres nombres posibles —Jessica, Eduardo o José—, tres edades —10, 20 o 30— y tres localidades —San Vicente, San Bernardo o San Clemente—, y el test genera todas las combinaciones: 3x3x3, 27 casos. Con muy pocos parámetros probás un espectro enorme de situaciones. Esto puede ser relevante sobre todo en lógica muy matemática, donde las interacciones entre parámetros no son obvias.</p>
+<h3 id="load-testing">Load testing</h3>
+<p><strong>Load testing</strong> responde otra pregunta: cuánto se lo puede cargar. Se prueba qué pasa cuando se hacen muchas llamadas a un determinado lugar, qué pasa si alguna parte de la aplicación queda sobrecargada o sobresaturada, y cuánto puede responder esa aplicación en esas condiciones. Es más un concepto de backend, pero aplica al frontend pensando en cuántas páginas puedo servir por segundo o por minuto. También se lo conoce como <strong>test de estrés</strong>.</p>
+<h3 id="que-hace-un-buen-test">Qué hace un buen test</h3>
+<p>¿Qué características tiene que tener un test para ser un buen test? La primera es que sea <strong>independiente del orden de ejecución</strong>: si tenés dos tests, tiene que dar lo mismo correr A y después B que B y después A. Si el resultado cambia según el orden, lo que estás midiendo no es la funcionalidad sino el arrastre del test anterior.</p>
+<p>La segunda es la independencia del entorno. Si el test pasa en tu Mac con Chrome, tiene que pasar también en Windows con Mozilla Firefox; si falla en uno de los dos, hay un problema. Una salida que se ve seguida es forzar a todo el equipo a un mismo entorno de desarrollo: eso funciona y saca de encima varios dolores del testing local, pero no es una buena solución de fondo, porque las webs las abre cualquiera desde cualquier lugar, y el test tiene que poder correr en cualquier entorno.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Lo que un test no puede hacer es depender de cosas externas a lo que está probando. Si estás midiendo un cálculo y esos datos vienen de la página de la AFIP, el test no puede fallar porque justo se cayó la AFIP: la mockeás, simulás la llamada o la pasás por inyección de dependencias, pero no dependés de ella. La excepción es cuando lo que estás probando es justamente que las dependencias funcionen, como un flujo de n8n donde el objetivo es verificar que todo responde.</p>
+</blockquote>
+<p>Y después vienen las propiedades de forma: tiene que ser <strong>descriptivo</strong>, o sea que se entienda qué prueba y por qué falló sin leerlo dos veces, y tiene que ser fácil.</p>
+<h3 id="dependencias-cuales-hay-y-como-se-aislan">Dependencias: cuáles hay y cómo se aíslan</h3>
+<p>Un request HTTP al exterior es la dependencia más evidente, pero no la única. Están primero las <strong>externas</strong> propiamente dichas: un <em>local storage</em>, una base de datos, un request HTTP que va a otro lado.</p>
+<p>El <strong>input de usuario</strong> también es una dependencia, y puede parecer una pavada, pero he visto <em>fixtures</em> de supuestos QA automatizados que terminaban teniendo que hacer acciones manuales. Eso es una acción externa y, por lo tanto, una dependencia.</p>
+<p>Después están las dependencias internas de la aplicación. Tenés una acción de negocio que querés probar, y esa acción depende de un contexto: cómo se setea, cómo se carga y cómo llegó a determinado estado puede ser algo muy complejo. El test no tiene que reproducir toda esa complejidad; tiene que ser lo más simple posible para lo que está tratando de probar. Y en frontend aparece además el <strong>estado del browser</strong> como dependencia: <em>local storage</em>, <em>session storage</em>, una cookie cargada. Si el usuario tiene la localización en Argentina o en Uganda, el comportamiento del test puede cambiar, y la idea es que eso no pase: el test tiene que quedar al margen de ese tipo de cambios.</p>
+<h3 id="cuando-la-dependencia-es-una-decision-de-diseno-redux-y-los-builders">Cuando la dependencia es una decisión de diseño: Redux y los builders</h3>
+<p>Supongamos que estás testeando agregar o sacar elementos de un carrito y eso usa Redux, un <em>state manager</em> externo. Lo que tenés que hacer es llevar a Redux al estado en el que lo querés, independientemente de cómo se llega. Con un <em>reducer</em> no hay demasiado margen: mandando acciones es lo que se termina manejando el estado, y por eso Redux no resulta cómodo para testear. Podés setear el estado inicial que necesitás, o mockear Redux, pero mockearlo tiene un problema: terminás probando un comportamiento que te pusiste en el test y no cómo funciona realmente la aplicación. Además, es una dependencia interna y en buena medida es culpa nuestra, porque tenerla ahí es una decisión de diseño.</p>
+<p>La forma de sufrirla lo menos posible es generar <strong>builders</strong> en los tests: te abstraés de la dependencia. La tenés por debajo, pero no la manipulás directamente, sino que la usás indirectamente a través de builders y de cosas que te ayudan a dejarla en un estado particular.</p>
+<p>Algo parecido pasa con la base de datos en los <em>integration tests</em>. Aunque ahí se mockea absolutamente todo, la base de datos suele ser la excepción: se levanta una base de testing con las condiciones necesarias, y test a test se borra para dejarla limpia, porque si no dejan de ser independientes. Manejar Redux es lo mismo, o el <em>store</em> de Angular o el que sea: si vas a probar la funcionalidad de sacar un elemento del carrito, como condición preliminar tiene que haber algo en el carrito; si no, no hay nada que probar.</p>
+<h2 id="test-repetible-descriptivo-y-consistente-y-visual-testing-con-storybook-y-loki">Test repetible, descriptivo y consistente; y visual testing con Storybook y Loki</h2>
+<p>Un test que falla por una razón distinta de la que dice probar es peor que no tener test. Te manda a buscar el problema donde no está y te hace perder tiempo en algo que quizás ni tocaste. Por eso, además de elegir qué probar, importa cómo escribís el test: tiene que ser descriptivo, repetible, no redundante, probar una sola cosa y ser consistente.</p>
+<h3 id="descriptivo-y-estructurado-arrange-act-assert">Descriptivo y estructurado: arrange, act, assert</h3>
+<p>El primer rasgo es que sea <strong>descriptivo</strong>. El nombre del test tiene que decir qué hace, no “test 1” ni “prueba del componente”. Si el test se llama “muestra el texto de error cuando el valor no está entre las opciones”, cuando falle ya sabés qué se rompió sin abrir el código.</p>
+<p>Esa claridad también está en la estructura. Casi todos los tests siguen <strong>arrange, act, assert</strong>. <em>Arrange</em> es dejar la aplicación o el componente en el estado que vos querés. <em>Act</em> es actuar sobre la aplicación: ya estaba en un estado y hacés una acción. <em>Assert</em> es verificar que esa acción produjo los resultados esperados, es decir, que el estado cambió o que se hicieron las acciones que esperabas. Si probás un componente que muestra un texto al hacer clic, en el arrange lo montás en el estado inicial, en el act hacés clic y en el assert comprobás que apareció el texto.</p>
+<h3 id="repetible-no-redundante-una-sola-cosa">Repetible, no redundante, una sola cosa</h3>
+<p>Tiene que ser <strong>repetible</strong>: si lo corrés una, dos o cien veces, tiene que comportarse igual. No tiene que haber un estado interno ni nada que te pueda romper ese test, porque la gracia es que sea lo más unitario e independiente posible. Cuando un test no está aislado y no es repetible, falla de las formas más raras posibles y termina fallando por algo que no tiene que ver con el test en sí mismo, sino con otro test. Desenredar esas cosas es muy terrible.</p>
+<p>También tiene que ser <strong>no redundante</strong>. Esto tiene matices: en frontend puede tener sentido redundar un poco, sobre todo en tests de integración, porque inevitablemente terminan probando algo que depende de algo más interno. Pero no querés dos tests que prueben exactamente lo mismo. Si tenés dos tests que prueban lo mismo, uno de los dos está sobrando, y el test es código que mantenés y que lleva su tiempo como cualquier otro tipo de código. Cuantos menos tests tengas, mejor, siempre que cubran toda la funcionalidad que querés cubrir.</p>
+<p>Y tiene que <strong>probar solamente una cosa</strong>. Cuando un test falla, tenés que saber que falló porque se rompió lo que está testeando y no otra cosa. Si cada test prueba una sola cosa y no es redundante, cuando rompés algo normalmente falla un solo test. Hay casos en los que, por cómo funcionan las aplicaciones, esto no se puede cumplir siempre, pero el ideal es ese: que si tocás algo y se rompe, falle solamente un test y sepas directamente qué te está avisando.</p>
+<h3 id="consistencia-y-el-problema-del-tiempo">Consistencia y el problema del tiempo</h3>
+<p>Tiene que ser <strong>consistente</strong>. Si un test depende del paso del tiempo o de la velocidad de procesamiento de la máquina, estás en problemas. Eso es muy común en frontend, sobre todo en tests de integración y <strong>end-to-end</strong>, donde en algún punto estás atado a los constraints físicos. Si una máquina es más lenta, capaz que tarda más de 5 segundos en cargar una determinada información y el test falla. Eso es horrible, pero se puede minimizar.</p>
+<p>La idea es manejarte dentro de <strong>boundaries</strong>: decir “si esto tardó más de 5 segundos en cargarse, no importa si estás en una supercomputadora o en una tostadora, ya debería haber andado”. No siempre se pueden evitar estos problemas, pero cuanto más consistente sea el test, menos veces vas a terminar culpando a la máquina.</p>
+<p>Esto pasa sobre todo porque en frontend muchas cosas se prueban por existencia o inexistencia esperando a que pasen. Picás un botón y querés que aparezca un texto abajo, pero la aplicación tarda un poquito porque tiene que correr JavaScript entre el clic y la aparición del texto. Entonces se hace <strong>polling</strong>: se picó el botón, ahora preguntás “¿está el texto?”, “¿está el texto?”, “¿está el texto?”. Si preguntás inmediatamente, como el JavaScript todavía está corriendo, te da falso aunque en realidad esté andando, solamente que está dando lento. El polling espera y vuelve a preguntar hasta que el texto aparece.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Un test que falla de forma intermitente por timing es de los más caros de diagnosticar: no sabés si se rompió el código o si la máquina venía lenta.</p>
+</blockquote>
+<h3 id="storybook-el-componente-aislado">Storybook: el componente aislado</h3>
+<p><strong>Storybook</strong> es un mini sandbox para probar un componente sin necesidad de meterte en todos los subniveles de la aplicación. Si querés testear un botón raro que armaste, y ese botón está dentro de pasar el login, entrar a un menú, entrar a otro submenú, hacer un pop-up y llegar a la tercera ventana, no querés recorrer esos cuatro lugares cada vez que hacés un cambio. Directamente lo probás en Storybook y ves ese botón de forma aislada, ya cargado.</p>
+<p>Storybook también se usa mucho para probar componentes que todavía no están en producción. Así los puede ver un diseñador, alguien técnico o un stakeholder, y validar antes de que salga: “mirá, ¿estos son los botones que quiero?”, “esto es exactamente lo que diseñé”, “no, esto está mal, hay que cambiarle el tamaño de la letra”. Por eso el mismo componente aparece en muchos estados distintos: el estado normal, el estado de error, el estado vacío y el estado con <strong>Skeleton UI</strong>.</p>
+<p>El estado de error se ve claro cuando el texto que escribís no está dentro de los ítems: aparece en rojo porque no hay un ítem así. El <strong>Skeleton UI</strong> es un patrón muy común en single page applications. La aplicación tarda un poco en cargar, pero ya tenés el JavaScript corriendo en el cliente; lo que falta es la data del servidor. Mientras carga, en vez de poner un spinner, los componentes se ven como un esqueletón. Parece más rápido y da la impresión de que está tardando el componente y no el servidor. Es medio un juego mental de diseño.</p>
+<h3 id="loki-y-la-comparacion-visual">Loki y la comparación visual</h3>
+<p><strong>Loki</strong> es una herramienta de testing visual que se integra con Storybook. Agarra todos los componentes que ya están en Storybook, los renderiza, los corre en Docker para que sea independiente de dónde lo estés corriendo, y los prueba contra imágenes de referencia. En algún momento le dijiste “este es el estado real de todos los componentes”; ahora Loki prueba y fija si está andando.</p>
+<p>Son medio lentos porque tienen que generarse una imagen de cada componente, armarla y contrastarla con otra. No te muestran mucho: lo único que te dicen es si cambió algo visualmente. Si tomás un <code>number input</code> y le cambiás el color del número a rojo, Loki lo detecta en la comparación. No te dice si el cambio es correcto o no; te avisa que la imagen cambió para que vos decidas.</p>
+<h2 id="snapshots-fragilidad-y-tests-de-unidad-de-un-combo-box">Snapshots, fragilidad y tests de unidad de un combo box</h2>
+<p>¿Qué pasa cuando un test compara la foto exacta de un componente antes y después de un cambio? Ese es el punto de partida de los <strong>snapshots</strong>: se saca una “fotito” del componente tal como se renderiza, se guarda como referencia y, en cada ejecución, se compara contra el render actual. Si la imagen cambió, el test falla y muestra la diferencia. Suena práctico, y en una librería de componentes puede servir para que todo siga funcionando dentro del <em>pipeline</em>, pero no es el test principal en el que conviene confiar.</p>
+<p>El problema aparece cuando el componente tiene animaciones o tiempos de render que no son perfectamente estables. El snapshot puede tardar un poco más en sacar la foto, comparar contra una imagen que ya no coincide por ese detalle y marcar un error donde no hay un problema real. Ahí se ve su <strong>fragilidad</strong>: son tests muy propensos a fallar por razones que no tienen que ver con lo que queremos cuidar. No están mal para componentes chicos o para piezas donde el <em>branding</em> es importante y necesitás que se vean bien; el snapshot visual ayuda a detectar que algo se movió de lugar o cambió de aspecto. Pero como herramienta central de confianza deja bastante que desear.</p>
+<h3 id="fragilidad-y-rigidez">Fragilidad y rigidez</h3>
+<p>La fragilidad de un test está emparentada con su <strong>rigidez</strong>. Un test rígido es el que se rompe ante el mínimo cambio interno de cómo funciona algo, aunque el comportamiento que le importa al usuario siga siendo el mismo. Si el test está atado a la implementación —a cómo se hace— y no al resultado —a qué se obtiene—, cualquier refactor interno puede hacer fallar veinte tests de golpe. Ahí el test deja de avisarte sobre un problema real y se convierte en una carga: cada cambio de código obliga a ir a arreglar tests que no estaban probando otra cosa que el detalle que cambiaste.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si cada vez que tocás el código tenés que salir a arreglar una tanda de tests, ya no sabés si fallaron porque falló algo de verdad o porque simplemente son tests que siempre van a fallar ante cualquier cambio. Esa es la clase de test que querés evitar.</p>
+</blockquote>
+<p>Un test flexible, en cambio, prueba el qué y no tanto el cómo. A lo que algunos llaman <em>integration testing</em>, otros lo llaman <em>unit testing</em>; la discusión de nombres importa menos que la propiedad buscada: que el test siga en pie si cambia la forma interna de resolver algo y que falle solamente cuando aquello que está probando efectivamente está mal. Esa flexibilidad se apoya en las mismas ideas que hacen repetible a un test: independencia del orden de ejecución, independencia del entorno y de las dependencias, y foco en una sola cosa. Un entorno mal testeado tiene justamente el problema contrario: sus tests son frágiles, generan más dependencias de las que deberían y terminan fallando por motivos que no queremos que fallen.</p>
+<h3 id="tests-de-unidad-del-combo-box">Tests de unidad del combo box</h3>
+<p>El combo box sirve para ver un test más representativo de lo que suele hacerse en una librería de componentes. Son tests de unidad sin ninguna duda, aunque tengan una dependencia pequeñísima. Lo que se prueba es el componente en sí: cada comportamiento y cada interacción, no solamente los estados iniciales. Por eso los tests tienen nombres descriptivos, del tipo “un combo box debería...”, y permiten entender qué se está verificando sin tener que abrir la implementación.</p>
+<p>Cuando se ejecutan, después de la carga inicial corren en pocos milisegundos. Esa velocidad no es un detalle menor: un buen test tiene que ser rápido porque, si no, la gente no lo corre. También se vuelve corto el <em>feedback loop</em>, es decir, el tiempo que tardás en enterarte de que algo se rompió. Si los tests son lentos, se alargan los <em>deploys</em> y se pierde tiempo justamente en la instancia que debería darte una señal rápida.</p>
+<p>Un caso concreto es el del botón de limpiar del combo box, la X que aparece a la derecha. Si no existe un handler <code>onChange</code>, el valor puede estar seteado pero no hay capacidad de cambiarlo, y el botón no se muestra. Es una decisión de negocio plasmada en un test: el componente no ofrece limpiar algo que no puede modificar. Ese botón no se prueba como unidad separada porque no existe fuera del combo box; lo que se prueba son las interacciones del combo box que hacen que la X se muestre o no se muestre.</p>
+<h3 id="arrange-act-assert">Arrange, Act, Assert</h3>
+<p>Todo test se puede leer con tres partes: <strong>Arrange</strong>, <strong>Act</strong> y <strong>Assert</strong>. <em>Arrange</em> es el armado del estado, <em>Act</em> es la acción sobre el componente y <em>Assert</em> es la verificación. Hay tests que no tienen una acción explícita porque solamente comprueban un estado inicial; en ese caso el <em>Act</em> no aparece y la estructura queda más corta. Pero la lógica es la misma: preparar las condiciones, ejecutar lo que corresponde y comprobar el resultado esperado.</p>
+<p>El ejemplo de las opciones del combo box se apoya en <em>helper methods</em> que hacen más descriptivo el test. Ahí conviven dos decisiones: cuánto detalle de implementación exponer y cuánto texto de negocio querés que se lea. Un helper puede encapsular que las opciones son ciertas opciones, que el valor es el código de una de ellas y que el <code>onChange</code> es indefinido; de ese modo, si el código cambia por dentro, alcanza con ajustar la implementación del helper y el test sigue expresando lo mismo. Incluso sin saber nada del código, alguien puede leer que se renderiza el combo box y que no debe mostrarse el botón de limpiar.</p>
+<p>La unidad que se está manejando es el componente que desarrolla la librería. Cada componente es unitario en el sentido de que anda por sí solo y no tiene dependencia con otros componentes. Por eso no tiene sentido probar la X de forma aislada: esa X solamente existe dentro del combo box. Lo que se testea es qué interacciones con el combo box hacen que aparezca o desaparezca.</p>
+<h3 id="setup-y-eventos">Setup y eventos</h3>
+<p>Cuando varios tests comparten el mismo armado, ese <strong>setup</strong> puede ponerse antes de todos para no repetirlo. Así queda separado lo que siempre es igual de la acción particular que quiere probar cada test. Esa organización también ayuda a leer el test como una secuencia: primero las condiciones, después la interacción, después la verificación.</p>
+<p>También hay tests que incluyen un <em>Act</em> desde el arranque: por ejemplo, el mouse entra al combo box y, por el estado que tiene el componente, el <em>clear button</em> debe estar oculto. La dependencia aparece en forma de evento, y el test la incorpora como parte de la interacción que quiere simular. El objetivo no es esconder esa dependencia, sino controlarla para que el test siga siendo rápido, repetible y claro sobre qué comportamiento está cuidando.</p>
+<h2 id="mocks-tiempo-y-estado-probar-una-hoja-de-personaje-sin-levantar-todo">Mocks, tiempo y estado: probar una hoja de personaje sin levantar todo</h2>
+<p>La pregunta que aparece cuando la aplicación se vuelve compleja es siempre la misma: ¿cómo probás una página que pega a una base de datos en cada acción, sin levantarte todo el sitio ni una base de datos real? La hoja de personaje de un sistema de rol es un buen caso. Podés pensarla como un RPG de computadora: tenés puntitos que se distribuyen en distintos lados y, a medida que los ponés, cambian valores, cambia la experiencia gastada y un montón de cosas más. Se ve sencilla, pero tiene muchas condiciones y complejidades, y todas están probadas. No son como los componentes que testeás en aislamiento, porque acá cada acción dispara un <code>update</code> contra la base de datos: no hay botón de <em>save</em>. Si inspeccionás el elemento y abrís el <em>network</em>, ves que cada clic manda un <em>update</em> con la información de lo que cambió.</p>
+<p>Para probar eso sin levantar la página entera aparece <code>RenderCharacterSheet</code>. El test renderiza toda la página, pero puertas adentro mockea las llamadas. Un <strong>mock</strong> es una simulación del comportamiento: le decís “te vas a comportar de esta manera, no le vas a pegar de verdad; cuando tengas que devolver, devolvé esto”, y en este caso devuelve una nueva fecha para simular que hubo un cambio. Cada acción que se puede hacer está simulada dentro de los providers internos de la aplicación, incluidas las llamadas a base de datos, que se ponen en otro lado. El usuario también está mockeado; hay tests que prueban otro tipo de usuario, pero de base tenés el usuario, las llamadas a base de datos y algunas llamadas internas todas simuladas.</p>
+<h3 id="el-tiempo-es-una-dependencia-externa">El tiempo es una dependencia externa</h3>
+<p>Hay un dato que conviene remarcar porque suena gracioso: el tiempo es una <strong>dependencia externa</strong>, totalmente. Si escribís <code>new Date()</code> —o <code>now</code> en otros lenguajes— y lo ejecutás ahora, te da un número; si lo ejecutás cinco minutos después, te da otro. ¿Cómo hacés para testear algo que depende de eso? Justamente, mockeás la fecha. En el ejemplo del <code>update</code> decidís que esa fecha va a ser la nueva fecha del cambio, no importa si está en el futuro o en el pasado. También podés mockear <code>new Date</code> para que traiga otra cosa, y a veces se hace, pero suele ser preferible tener abstracciones por encima. Cuando el tiempo está mal abstraído es una de las dependencias que más dolores de cabeza da: de repente cosas triviales se vuelven muy difíciles de probar.</p>
+<p>Eso se nota en los tests de bloqueo. Si tenés dos aplicaciones actualizando al mismo tiempo sobre el mismo estado, solo debería poder hacerlo la que vio el último cambio primero; la otra está cambiando algo que contradice lo que hizo la primera y no puede, porque hay un bloqueo. Eso se prueba cambiando la fecha. No hace falta meterse acá en cómo funcionan los bloqueos optimistas y pesimistas: alcanza con ver que es un caso de testeo de tiempo y que es bastante frecuente en todos los ABMs. Cualquier alta, baja o modificación bien hecha va a tener algún tipo de bloqueo de ese estilo, y vas a necesitar manejar el tiempo a gusto.</p>
+<h3 id="estado-inicial-y-accion">Estado inicial y acción</h3>
+<p>Cuando la hoja tiene muchos datos, el test no arma todo: setea solo lo importante del estado actual. Le decís “me importa esto; el resto crealo con datos por defecto”, porque en base a ese estado vas a probar. Después, <code>change dots value</code> busca por <em>role</em> usando React Testing Library: va a buscar un <strong>radio group</strong> que se llama de cierta forma —por ejemplo, por el atributo <code>combat</code>—, agarra el radio de tal botón y le hace clic. Ese grupo son botones mutuamente excluyentes: cuando picás uno, no estás picando el otro. Que parezcan todos pintados es una cuestión visual; funcionalmente es un radio group, y por eso el test se agarra de accesibilidad.</p>
+<p>Ahí se ve el <strong>Arrange, act, assert</strong>. El estado inicial es el <em>arrange</em>, la acción que hacés sobre la aplicación es el <em>act</em> y después viene el <em>assert</em>. Hay dos tipos de assert. El más sencillo es de estado: si pusiste el radio group en 3, ahora tiene que estar en 3. El más interesante prueba que una acción se haya hecho: querés ver que se mandó la llamada a la base de datos, aun sin base de datos. Le decís al mock que la llamada se haga una vez —la cantidad que le indicaste— y que el contenido sea el que pasaste. En ese contenido está el <code>characterId</code>, cuándo se modificó y qué cambios tiene, pero lo único que importa es la acción que va en los <code>changes</code>: que se haga la llamada con esos cambios. Todo el resto —la última modificación, el ID, la lógica— está abstraído detrás de funciones chicas y legibles. Cuánto abstraés depende de la aplicación, pero si el test empieza a ser complejo, conviene ir abstrayendo: lo reutilizás en otros tests y, si algo se rompe, es más fácil de arreglar.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No hace falta, y de hecho no deberías, hacer el <em>request</em> real al exterior: probás que se hizo. El componente debería haber hecho ese <em>request</em> con ese <em>payload</em>. Si lo hizo, bien; si no, está mal. Después simulás la respuesta. No es “como está mockeado, va a andar bien”: tenés que probar que el <em>request</em> se hizo y que no se hizo de verdad. Con eso probás el flujo muy rápido, sin colas ni base de datos, y sabés que del lado del <em>frontend</em> se están haciendo las llamadas correctas según las APIs.</p>
+</blockquote>
+<h3 id="uuids-la-otra-dependencia-externa">UUIDs: la otra dependencia externa</h3>
+<p>Además del tiempo hay otra dependencia externa medio loca: los IDs. Si tenés la librería <code>uuid</code>, cada ejecución genera un ID completamente único; si ejecutás cinco veces esa función, cinco veces te va a dar un UUID diferente. ¿Cómo testeás que esté correcto si siempre cambia? También hay que mockearlo: le decís “cuando te quieran crear un nuevo UUID, ponelo fijo”. O hacés un matcheo más laxo: testeás que sea un <code>string</code>, pero no exactamente este <code>string</code>, porque va a cambiar cada vez que lo ejecutes. Si podés tener control sobre el mecanismo con el que se crean los IDs o el tiempo, mucho mejor. Acá hay control sobre los IDs: existe un <code>Character ID</code> y un <code>utils</code> para crear UUIDs, que es una función mockeable. En producción usa la lógica real y en test le decís “para este test usá este ID”. Así tenés control sobre eso también.</p>
+<h2 id="cuando-usar-cypress-y-como-ordenar-helpers-datos-y-abstracciones">Cuándo usar Cypress y cómo ordenar helpers, datos y abstracciones</h2>
+<p>Cypress levanta la aplicación entera y la maneja como lo haría una persona: abre la página, hace clic, espera que aparezca un elemento. Eso lo vuelve valiosísimo y, al mismo tiempo, caro: es lento comparado con un test unitario y cada flujo tarda en correr. La pregunta entonces no es &quot;¿testeo todo con Cypress?&quot;, sino &quot;¿qué flujos justifican ese costo?&quot;. La respuesta corta es que Cypress se reserva para tres situaciones, y todo lo demás conviene resolverlo con tests más aislados y menos dependientes.</p>
+<h3 id="los-tres-casos-en-los-que-cypress-paga">Los tres casos en los que Cypress paga</h3>
+<p>El primero es el <strong>camino crítico</strong>. Crear un usuario, suscribirse a un plan: los flujos que generan plata. Si eso no anda, la aplicación pierde credibilidad y pierde ingresos, porque el usuario que no puede crear su cuenta en el momento en que quiere hacerlo se va a otra aplicación. Una vez que el usuario ya entró, que una página interna falle un día es molesto pero no es lo mismo. Esos flujos críticos se prueban sin dependencias o mockeando la menor cantidad de dependencias reales posible.</p>
+<p>El segundo es el <strong>smoke test</strong>. Los tests de Cypress son lentos, pero un smoke test es dentro de todo rápido: solamente verifica que la página levante. Pensá en una aplicación que soporta 14 idiomas y tiene tres páginas esenciales —homepage, pricing y crear cuenta—. Hacer pruebas completas sobre cada página en cada idioma es costosísimo, porque cada flujo tendría que repetirse en los 14 lenguajes. Entonces se hace un smoke test del tipo &quot;la homepage abrió en indonesio&quot; y con eso tenés una mínima seguridad de que al menos eso no se rompió. No es un detalle menor: a veces la traducción está mal, o algo del lenguaje rompe el render, y eso no tiene que pasar.</p>
+<p>El tercero es un flujo de dominio <strong>complejo</strong>, aunque no sea completamente crítico. Cuando una página tiene un montón de interacciones y cada test unitario obliga a mockear varias partes, la confianza no es completa. Podés tener todos los tests en verde y que la aplicación no ande, porque tal vez interpretaste mal la API o la llamada a la base de datos no estaba exactamente bien. Ahí un test de Cypress funciona como validación de las asunciones: &quot;el camino anda, lo que asumí sobre mis abstracciones es correcto&quot;. Si ese test falla mientras el resto pasa, tenés que replantearte todos los otros tests o revisar qué cambió. Pasa sobre todo con equipos de frontend y backend separados: de repente el backend decide que la fecha de la última modificación ahora se recibe de otra forma, nadie avisa del impacto, y los unitarios siguen impecables mientras la aplicación real se rompe.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Los tests de Cypress son complementarios a lo que hacés con tests unitarios. Muchas veces los escribe un QA automation, y puede perfectamente pasar que un mismo flujo lo testees desde un test de integración o unitario y el end-to-end lo cubra un QA. Prueban lo mismo, pero el end-to-end lo hace de una forma mucho más realista.</p>
+</blockquote>
+<h3 id="el-caso-del-articulo-informativo-cuando-alcanza-con-cypress">El caso del artículo informativo: cuándo alcanza con Cypress</h3>
+<p>No todo componente merece un test unitario. Tomá un artículo: si inspeccionás el componente, ves que es un tag <code>article</code>, es decir, semánticamente es un artículo. Tiene un <code>name</code> porque el texto que buscás es un <code>h5</code>, un heading, y por las reglas de semántica de HTML el <code>article</code> sabe que su primer heading va a ser su nombre. Con eso podés escribir un test que diga &quot;traeme el artículo que tiene tal nombre y que tenga tal cosa&quot;. Eso es lo que se prueba por accesibilidad y por semántica.</p>
+<p>Como esa página no tiene interacción —no es una página con la que se pueda operar, es solamente informativa—, no tenía mucho sentido agregar un test unitario de otro estilo. Lo único que interesa es que la información se vea, la que ya sabés que se tiene que ver. Si la página levanta y muestra lo que corresponde, alcanza. Por eso un test de Cypress era mejor opción que un unitario. Podrías haber hecho Cypress también para el flujo complejo que mencionamos antes, pero sería redundante con los otros tests que ya cubren esa lógica.</p>
+<h3 id="separar-la-logica-del-test-de-los-datos">Separar la lógica del test de los datos</h3>
+<p>Hay una práctica que cambia por completo la legibilidad de un archivo de tests: separar la lógica de los datos. Imaginá que tenés que testear un payload de 50 atributos y hay muchos tests; el archivo termina siendo de 800 líneas, y cuando lo leés te perdés en la información y no en lo que el test hace. Si llevás esos datos a un archivo aparte, la lógica se reduce a 80 o 100 líneas y todo lo demás es simplemente información de testing. Sobre esto hay detractores y gente a favor, pero la ganancia es concreta: no gastás capacidad mental leyendo un payload gigante y llegás al pedazo de lógica que importa.</p>
+<p>El criterio de fondo es el mismo que rige todo el capítulo: el test tiene que ser descriptivo de lo que está testeando. Si la información es accidental —la necesitás porque sin eso la aplicación no funciona, pero no te ayuda a entender el test—, va afuera. Si no la separás, aparecen dos problemas. El primero es que cuando querés escribir otro test similar te cuesta entender qué datos importan y cuáles no. El segundo es que cuando el test falla, es difícil de interpretar, y es muy propenso a que alguien diga &quot;no lo entiendo, lo comento por ahora&quot;. El test es código también: no hay que descuidar en los tests los mismos patrones que usás en el código de producción. La idea es que puedas entenderlo rápido, saber qué hace y, si falla, entender dónde y cómo arreglarlo.</p>
+<h3 id="que-va-a-un-helper-y-que-se-queda-en-el-archivo">Qué va a un helper y qué se queda en el archivo</h3>
+<p>Cuando hablamos de <strong>helpers</strong>, el criterio para mover algo a otro archivo es una sola pregunta: ¿esto es específico del dominio que estoy probando o lo puedo compartir en otros dominios? Si la llamada REST que estoy verificando se va a repetir en otros tests, la saco a un archivo aparte para que todos puedan reutilizarla. Pero hay algo más profundo: al separar algo en otro archivo estás comunicando una decisión de diseño. Estás diciendo &quot;esto lo separé porque se reutiliza&quot;. Si separás algo único de un test, otro desarrollador va a preguntarse dónde más se usa, va a descubrir que en ningún lado y el resultado es más confusión y más complejidad. Ante la duda, dejalo en el mismo archivo y extraelo cuando otro archivo lo necesite.</p>
+<p>Un detalle menor pero que confunde: no hace falta que el archivo sea <code>.tsx</code>. Si lo único que exportás es una función, alcanza con un <code>.ts</code>.</p>
+<p>El gran candidato a helper, en la mayoría de los proyectos, es el <strong>HTTP mock helper</strong>. La idea es simple: cada vez que hago un request GET o POST, decime a qué URL lo vas a hacer, cuál es el payload que va a recibir y cuál es el payload que tiene que contestar. No querés implementar la lógica de mockear un POST en cada uno de los tests que mockean un POST. Entonces hacés un helper de POST, o un HTTP mock helper que tenga el POST para mockear, y encapsulás la lógica de todos los POST en un solo lugar. Lo mismo con GET, DELETE, PUT y PATCH.</p>
+<p>Ese patrón se repite en otros contextos. En backend puede ser un Kafka helper, un helper de cola, o un mock de AMQP o de WebSocket cuando el pedido no llega por HTTP. De nuevo, la brújula es la misma: ¿tiene sentido en algún otro contexto? Mockear un POST lo tiene en cualquier parte de la aplicación, así que claramente se reutiliza.</p>
+<p>Ahora, si estás testeando la creación de un personaje y hay 20 acciones asociadas a ese flujo, podés armar un mini helper dentro del mismo archivo de tests, porque ese contexto es el único lugar donde se va a usar. Si después ves que otro lugar lo necesita, ahí sí lo delegás a un helper para que lo reutilicen otras personas. Es el famoso <strong>DRY</strong>, <em>don't repeat yourself</em>.</p>
+<h3 id="hasta-donde-abstraer">Hasta dónde abstraer</h3>
+<p>Acá hay una trampa. Hay gente que dice que no está tan bueno delegar tanto comportamiento en funciones auxiliares de test. Es cierto que reutilizás código, pero podés terminar creando una función mega genérica que se adapte a todos los tests, y a medida que crece se vuelve cada vez más difícil de seguir: es esta función, con este argumento, este otro y este otro, entonces cae en este <code>if</code>, en este <code>else</code>, y de repente el test se volvió un rompecabezas. Si explícitamente escribías &quot;a, b y c&quot;, el test era más sencillo, aunque repitieras un poco de lógica.</p>
+<p>Esos son los grises de siempre y no hay una brújula cien por ciento acertada. Si mirás una suite real, vas a encontrar que la mayoría de los tests están abstraídos, pero en algún caso aislado hay una acción que se hace en un único test y se escribe directamente: agarrás el elemento, le hacés un clic y listo, aunque no quede perfecto con la nomenclatura. Lo que importa al final es que el test sea fácil de seguir y de leer.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Abstraer no sirve solo para reutilizar. También te salva cuando cambia la interfaz de un componente: si la propiedad <code>value</code> ahora se llama <code>text</code>, sin abstracción tenés que ir test por test cambiando la firma y agregando parámetros; con abstracción lo cambiás en un solo lugar y todos los tests siguen llamando a lo que les importa. Por eso, ante la duda, conviene extraer; y si es algo chico o que sabés que no va a cambiar, también sirve dejarlo adentro.</p>
+</blockquote>
+<h3 id="cypress-no-es-jest-y-por-eso-se-elige-distinto">Cypress no es Jest, y por eso se elige distinto</h3>
+<p>Vale la pena fijar la diferencia de fondo, porque explica por qué los tres casos anteriores van a Cypress y no a Jest. Jest es un framework de testing de JavaScript que sirve para backend y frontend; en React se complementa muy bien con React Testing Library. Cuando Jest corre ese tipo de tests usa jsdom, que emula un DOM en lugar de usar uno real. Es un test de <strong>caja blanca</strong>: estás en tu repositorio, sabés qué hace el componente y tenés que saber qué llamada mockear y con qué datos dejarlo en el estado que querés.</p>
+<p>Cypress es otra cosa: es un motor que corre contra un deployment. Podés apuntarlo a google.com.ar sin tener idea del código que hay atrás, y no te importa. Es un test de <strong>caja negra</strong>: automatizás lo que haría una persona que entra a la página, hace un clic y verifica que aparezca un elemento, completamente abstraído de lo que pasa puertas adentro. Cypress levanta la página, no te preguntás cómo, y comprobás que la información esté donde tiene que estar. Esa es la razón por la que se reserva para lo crítico, para el smoke test y para el flujo complejo donde las asunciones de tus mocks necesitan una validación en un entorno real.</p>
+<h2 id="cypress-ci-y-que-reemplaza-del-qa-manual">Cypress, CI y qué reemplaza del QA manual</h2>
+<p>Cuando escribís un test end-to-end, la primera decisión es cuánto del sistema tiene que conocer ese test. Cypress resuelve la cuestión de manera tajante: es <strong>caja negra</strong>. No sabés qué pasa adentro y no te vas a meter a configurar Redux ni el <em>state manager</em> para dejar el estado determinado antes de abrir la página. Abrió, cargó, ya está. No tenés idea de qué está haciendo por dentro, y ese es justamente el punto.</p>
+<p>Por eso los tests de Cypress los suele escribir un QA, más precisamente un QA automation. Pensá en las dos formas de verificar una pantalla. Un QA manual se mete en la página, hace clic y se fija con sus propios ojos que aparezca el elemento que tiene que aparecer. Un QA automation programa esa misma secuencia: simula que entra a la página, que espera a que cargue, que hace clic y que se fija que aparezca tal botón. La diferencia es que la automatización no mira con los ojos, sino que busca en el DOM algo con esa etiqueta, ese <em>class name</em> o esas características. Cypress se testea así, y por eso el test se piensa como lo pensaría alguien de afuera del código.</p>
+<h3 id="selenium-playwright-y-cypress">Selenium, Playwright y Cypress</h3>
+<p>¿Selenium es una opción en vez de Cypress? Sí. Hoy tenés tres herramientas conocidas: Cypress, Playwright y Selenium. No hacen exactamente lo mismo, pero a nivel propósito son lo mismo: son test de caja negra, los suele escribir un QA automation y, más allá de cómo esté programado cada uno, prueban lo que tiene que suceder en el contexto más realista posible.</p>
+<p>Selenium es la opción más <em>old school</em>, aunque sigue siendo la más utilizada; Cypress es una opción más moderna. La diferencia grande aparece en las esperas. En Selenium tenías esperas activas y esperas pasivas, y era todo un tema: muchas veces le decías &quot;cargó la página, esperá cinco segundos&quot;, porque tenías más o menos medido que el componente no podía tardar más que eso y, si todo anduvo bien, en cinco segundos iba a estar. Cypress no necesita eso: se da cuenta de que la página terminó de renderizarse y recién ahí empieza a hacer las cosas.</p>
+<h3 id="donde-correrlo-pre-commit-no-ci-si">Dónde correrlo: pre-commit no, CI sí</h3>
+<p>La pregunta que aparece apenas el equipo empieza a escribir tests es dónde correrlos, sobre todo en una startup donde no sobran recursos. Para el <em>pre-commit</em> la respuesta es no. Cypress está totalmente divorciado del <em>code base</em> y del repositorio: hacé de cuenta que nunca tuviste acceso al repo de Git, y por eso nunca puede ser un <em>pre-commit</em>. Jamás.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Meter Cypress en el hook de <em>pre-commit</em> es pedirle a un test de caja negra que corra como si fuera un linter del código. No vive ahí.</p>
+</blockquote>
+<p>El <strong>CI</strong> es otra cosa, porque un <em>Continuous Integration</em> sí puede estar divorciado del código. De hecho no es un mal lugar para ponerlo, y muchas empresas lo tienen ahí. Lo que hay que tener en cuenta es el costo: si tenés mucha carga de <em>commits</em> y de PRs, estos tests tardan mucho en levantar y son caros a nivel de procesamiento. Es común ver empresas que después se ponen a bajar la carga de tests del CI porque el <em>deploy</em> empezó a tardar una hora, y cada <em>commit</em> de alguien se traduce en plata real.</p>
+<p>Y si el ciclo de Cypress te quedó lento y caro, la recomendación es mirar qué tests no son fundamentales ahí y llevarlos a otra alternativa más rápida y más barata. No es resignar cobertura: es recuperar el <strong>feedback loop</strong>. Ese test que moviste lo podés correr antes de hacer <em>commit</em> o de <em>pushear</em>, y lo seguís corriendo igual más adelante, pero más barato.</p>
+<p>Aun así, un CI es la mejor manera de tenerlo, y es fundamental si tenés una etapa previa al <em>deploy</em> a producción: ahí sí o sí, porque si no, no tiene sentido. En muchos lugares Cypress se usa solamente previo a un <em>deployment</em> y nada más; lo encapsulás ahí y no en cada PR, salvo que el PR directamente dispare un <em>deployment</em>. Es lento, nadie dice que sea rápido, pero es la prueba más realista que podés tener. De ahí sale la balanza de si vale la pena correrlo siempre o solo para las interacciones críticas desde la perspectiva del usuario.</p>
+<h3 id="que-es-un-ci-y-que-se-puede-automatizar">Qué es un CI y qué se puede automatizar</h3>
+<p>Un CI es <em>Continuous Integration</em>: hay un montón de soluciones, como GitHub Actions o Jenkins, que antes de mergear tu código corren tests automáticamente. Si esos tests pasan, te deja mergear la <em>branch</em> o te deja deployar; si no pasan, no. Eso es lo mínimo que hace.</p>
+<p>Pero un <em>pipeline</em> hace bastante más, y cada equipo define hasta dónde llega. Hay CI que se fijan si podés habilitar tal cosa, otros que corren el <em>linter</em> y no te dejan pasar si algo no está bien hecho, otros que miran el <em>coverage</em> y te frenan si bajó de un umbral (el 80% es el número que suele aparecer, aunque lo define cada empresa).</p>
+<p>Y el CI no es solo para pruebas automatizadas. También hay <em>pipelines</em> que te generan un ambiente para probar a mano o para compartirlo con el <em>stakeholder</em>: en vez de que alguien configure un ambiente a mano, el <em>pipeline</em> lo arma y te da la URL donde ver la funcionalidad. Imaginá que localmente te anda todo pero no querés deployar a dev todavía, porque querés revisarlo antes con el diseñador y no querés afectar a otros equipos: con un <em>pipeline</em> sólido creás un ambiente ficticio, distinto de dev, le pasás esa URL al diseñador, y recién cuando está todo bien hacés el <em>deployment</em>. Son instancias intermedias antes de deployar, para comprobar que todo anda.</p>
+<h3 id="que-reemplaza-del-qa-manual">Qué reemplaza del QA manual</h3>
+<p>Volviendo al principio: lo que Cypress reemplaza es al QA manual que entra a la página y se fija que todo esté en su lugar. La diferencia es que el QA manual lo hace con todas las dependencias de verdad, como si fuera un usuario de verdad, y Cypress simula a ese usuario. Y el usuario de verdad no sabe si usamos React Testing Library ni si hay un <em>state manager</em>: no tiene ni idea, quiere entrar y ver que todo ande como tiene que andar. Eso es lo que hacen Cypress, Selenium o Playwright.</p>
+<h3 id="intercept-cuando-si-conviene-mockear">Intercept: cuándo sí conviene mockear</h3>
+<p>Hay casos en los que, por razones de dominio o de compañía, necesitás un pequeño mock en Cypress y tenés que conocer algún detalle chico. Son los menos, pero existen. Cypress tiene una capacidad de <strong>intercept</strong> con la que le decís: cuando venga esta respuesta de la base de datos, en vez de generarla de verdad, simulá que vino ya con estos datos. Es un mock a nivel únicamente de HTTP. Si se puede evitar, mucho mejor.</p>
+<p>El caso típico es un proveedor externo que no podés consumir. La herramienta que se usa para esto intercepta todos los paquetes de red y te deja frenar los de un dominio y poner a mano qué querés que diga el <em>payload</em>. Otro escenario: usás el proveedor de verdad solo en producción y en todos los otros ambientes simulás que te contesta. Interceptás el pedido y le decís &quot;el proveedor te respondería esto&quot;, y listo. También aparecen las restricciones de dominio: capaz el pedido ni siquiera sale.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Antes de interceptar, fijate si el proveedor tiene un ambiente de <em>testing</em>. Generalmente lo tienen, y entonces podés hacer el <em>request</em> de verdad contra ese ambiente. Interceptás solo cuando no te queda otra: hay servicios que van siempre sobre producción y no ofrecen un ambiente de prueba, como pasa con algunos trámites de la agencia tributaria. Ahí sí tenés que frenar el paquete y decir &quot;te contestaría algo de este estilo&quot;.</p>
+</blockquote>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Explicar por qué se testea: fallar rápido, evitar regresiones, medir calidad, documentar comportamiento de dominio y ganar confianza; un test siempre verde no aporta por sí solo.</li>
+<li>Diferenciar unidad de comportamiento de negocio de unidad técnica y reconocer que unitario, integración y end-to-end no tienen definiciones universales.</li>
+<li>Nombrar cuándo un test es bueno: independiente del orden y del entorno, aislado de dependencias externas, repetible, descriptivo, no redundante, que pruebe una cosa y sea consistente.</li>
+<li>Aplicar Arrange-Act-Assert y detectar tests rígidos o frágiles que se rompen por cambios internos que no alteran el comportamiento de dominio.</li>
+<li>Explicar para qué sirven Storybook, Loki y los snapshots visuales, y por qué no son el test principal en el que conviene confiar.</li>
+<li>Aislar dependencias como HTTP, base de datos, tiempo, UUIDs, estado del browser y estado global mediante mocks, builders o helpers.</li>
+<li>Decidir cuándo usar Cypress: flujos críticos, smoke tests y flujos complejos; además de cómo organizar helpers, datos y abstracciones.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué significa que un test siempre verde no está generando ganancia por sí solo?</li>
+<li>¿Cuáles son las razones por las que se justifica un test automatizado según la clase?</li>
+<li>¿Por qué se dice que el tiempo y los UUIDs son dependencias externas al testear?</li>
+<li>¿Qué diferencia hay entre un test unitario y un end-to-end en cuanto a dependencias reales y conocimiento del código?</li>
+<li>¿Qué características debe cumplir un buen test para ser confiable?</li>
+<li>¿Qué partes tiene Arrange-Act-Assert y qué se hace en cada una?</li>
+<li>¿Por qué un snapshot visual puede ser frágil y para qué casos puede servir?</li>
+<li>¿Cómo se prueba que se hizo una llamada a la base de datos sin tener una base de datos real?</li>
+<li>¿En qué situaciones se recomienda usar Cypress y por qué no se usa como test principal?</li>
+<li>¿Qué es un CI y qué tipo de cosas se pueden automatizar en un pipeline?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="03-3-rendering-strategies-local-storage-cookies.html"><small>← clase 03</small>Browser storage y estrategias de renderizado</a>
+      
+      
+        <a href="05-5-testing-parte-2-hacer-test-de-front-desde-cero.html"><small>clase 05 →</small>Testing a fondo: React Testing Library, mocks, tests asíncronos y flaky tests</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

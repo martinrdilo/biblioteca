@@ -1,0 +1,856 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git desde cero: versionar, compartir y resolver conflictos · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>08 · Entrevistas técnicas: general</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 04 de 25</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>08 · Entrevistas técnicas: general</b>
+      clase 04 de 25
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#el-guion-de-endgame-y-el-quilombo-de-las-versiones" data-toc-target="el-guion-de-endgame-y-el-quilombo-de-las-versiones">
+          El guión de Endgame y el quilombo de las versiones
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-guion-de-endgame" data-toc-target="el-guion-de-endgame">
+          El guión de Endgame
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#copiar-y-pegar-no-es-colaborar" data-toc-target="copiar-y-pegar-no-es-colaborar">
+          Copiar y pegar no es colaborar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#guion-endgame-v1-txt-la-solucion-que-no-es-solucion" data-toc-target="guion-endgame-v1-txt-la-solucion-que-no-es-solucion">
+          `guion_endgame_v1.txt`, la solución que no es solución
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#google-drive-archivos-binarios-y-git-instalar-y-crear-repositorio" data-toc-target="google-drive-archivos-binarios-y-git-instalar-y-crear-repositorio">
+          Google Drive, archivos binarios y Git: instalar y crear repositorio
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-quilombo-de-coordinar-la-ultima-version" data-toc-target="el-quilombo-de-coordinar-la-ultima-version">
+          El quilombo de coordinar la última versión
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#google-drive-por-que-no-alcanza" data-toc-target="google-drive-por-que-no-alcanza">
+          Google Drive: por qué no alcanza
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#texto-plano-y-binarios" data-toc-target="texto-plano-y-binarios">
+          Texto plano y binarios
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#git-que-es-y-para-que-sirve-el-versionado" data-toc-target="git-que-es-y-para-que-sirve-el-versionado">
+          Git: qué es y para qué sirve el versionado
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#git-no-es-github" data-toc-target="git-no-es-github">
+          Git no es GitHub
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#instalar-git-y-verificar-que-anda" data-toc-target="instalar-git-y-verificar-que-anda">
+          Instalar Git y verificar que anda
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#crear-el-repositorio-con-git-init" data-toc-target="crear-el-repositorio-con-git-init">
+          Crear el repositorio con git init
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-politica-local-first" data-toc-target="la-politica-local-first">
+          La política local first
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#las-cuatro-estaciones-workspace-staging-commit-y-push" data-toc-target="las-cuatro-estaciones-workspace-staging-commit-y-push">
+          Las cuatro estaciones: workspace, staging, commit y push
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#workspace-y-staging" data-toc-target="workspace-y-staging">
+          Workspace y staging
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-commit" data-toc-target="el-commit">
+          El commit
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-push-y-el-repositorio-remoto" data-toc-target="el-push-y-el-repositorio-remoto">
+          El push y el repositorio remoto
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#github-la-nube-que-guarda-tu-repositorio" data-toc-target="github-la-nube-que-guarda-tu-repositorio">
+          GitHub: la nube que guarda tu repositorio
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#los-dos-beneficios" data-toc-target="los-dos-beneficios">
+          Los dos beneficios
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#antes-de-los-comandos-no-es-sincronico" data-toc-target="antes-de-los-comandos-no-es-sincronico">
+          Antes de los comandos: no es sincrónico
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#git-pull-status-add-commit-y-diff-el-flujo-diario" data-toc-target="git-pull-status-add-commit-y-diff-el-flujo-diario">
+          git pull, status, add, commit y diff: el flujo diario
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-version-es-la-correcta-y-cada-cuanto-hacer-pull" data-toc-target="que-version-es-la-correcta-y-cada-cuanto-hacer-pull">
+          Qué versión es la correcta y cada cuánto hacer pull
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#git-status-el-chequeo-que-nunca-sobra" data-toc-target="git-status-el-chequeo-que-nunca-sobra">
+          git status: el chequeo que nunca sobra
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#git-add-preparar-lo-que-va-al-commit" data-toc-target="git-add-preparar-lo-que-va-al-commit">
+          git add: preparar lo que va al commit
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#git-commit-guardar-la-partida" data-toc-target="git-commit-guardar-la-partida">
+          git commit: guardar la partida
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#git-diff-ver-que-cambio-antes-de-versionar" data-toc-target="git-diff-ver-que-cambio-antes-de-versionar">
+          git diff: ver qué cambió antes de versionar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-flujo-resumido-en-comandos" data-toc-target="el-flujo-resumido-en-comandos">
+          El flujo, resumido en comandos
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#conectar-el-repositorio-local-con-github-remote-clone-y-autorizacion" data-toc-target="conectar-el-repositorio-local-con-github-remote-clone-y-autorizacion">
+          Conectar el repositorio local con GitHub: remote, clone y autorización
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#dos-repositorios-que-representan-lo-mismo" data-toc-target="dos-repositorios-que-representan-lo-mismo">
+          Dos repositorios que representan lo mismo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#crear-el-repositorio-desde-github-y-clonarlo" data-toc-target="crear-el-repositorio-desde-github-y-clonarlo">
+          Crear el repositorio desde GitHub y clonarlo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#https-y-ssh-como-se-autoriza-cada-push" data-toc-target="https-y-ssh-como-se-autoriza-cada-push">
+          HTTPS y SSH: cómo se autoriza cada push
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-push-que-falta-por-que-el-otro-clon-no-ve-los-cambios" data-toc-target="el-push-que-falta-por-que-el-otro-clon-no-ve-los-cambios">
+          El push que falta: por qué el otro clon no ve los cambios
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#conflictos-pull-antes-de-push-y-dos-versiones-que-chocan" data-toc-target="conflictos-pull-antes-de-push-y-dos-versiones-que-chocan">
+          Conflictos: pull antes de push y dos versiones que chocan
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-push-rechazado-git-te-frena-antes-de-pisar-a-otro" data-toc-target="el-push-rechazado-git-te-frena-antes-de-pisar-a-otro">
+          El push rechazado: Git te frena antes de pisar a otro
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#del-caso-feliz-al-choque-de-dos-versiones" data-toc-target="del-caso-feliz-al-choque-de-dos-versiones">
+          Del caso feliz al choque de dos versiones
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#decidir-que-version-queda" data-toc-target="decidir-que-version-queda">
+          Decidir qué versión queda
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#guardar-add-commit-y-push-cerrar-el-conflicto" data-toc-target="guardar-add-commit-y-push-cerrar-el-conflicto">
+          Guardar, add, commit y push: cerrar el conflicto
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#branches-ambientes-y-pull-requests-para-trabajar-en-equipo" data-toc-target="branches-ambientes-y-pull-requests-para-trabajar-en-equipo">
+          Branches, ambientes y pull requests para trabajar en equipo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#los-ambientes-produccion-qa-y-desarrollo" data-toc-target="los-ambientes-produccion-qa-y-desarrollo">
+          Los ambientes: producción, QA y desarrollo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-branch-por-defecto-master-o-main" data-toc-target="la-branch-por-defecto-master-o-main">
+          La branch por defecto: master o main
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#crear-una-branch-y-moverse-entre-ramas" data-toc-target="crear-una-branch-y-moverse-entre-ramas">
+          Crear una branch y moverse entre ramas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#pushear-una-branch-nueva" data-toc-target="pushear-una-branch-nueva">
+          Pushear una branch nueva
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#volver-a-master-que-pasa-con-los-archivos" data-toc-target="volver-a-master-que-pasa-con-los-archivos">
+          Volver a master: qué pasa con los archivos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cuando-git-no-deja-cambiar-de-rama" data-toc-target="cuando-git-no-deja-cambiar-de-rama">
+          Cuando Git no deja cambiar de rama
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#una-branch-por-funcionalidad-el-flujo-de-trabajo-real" data-toc-target="una-branch-por-funcionalidad-el-flujo-de-trabajo-real">
+          Una branch por funcionalidad: el flujo de trabajo real
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#armar-un-pull-request" data-toc-target="armar-un-pull-request">
+          Armar un pull request
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#para-que-sirve-un-pull-request" data-toc-target="para-que-sirve-un-pull-request">
+          Para qué sirve un pull request
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#conflictos-lo-que-github-detecta-y-lo-que-no" data-toc-target="conflictos-lo-que-github-detecta-y-lo-que-no">
+          Conflictos: lo que GitHub detecta y lo que no
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#simular-el-conflicto-para-entenderlo" data-toc-target="simular-el-conflicto-para-entenderlo">
+          Simular el conflicto para entenderlo
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#resolver-el-conflicto-en-la-branch-y-mergear-el-pull-request" data-toc-target="resolver-el-conflicto-en-la-branch-y-mergear-el-pull-request">
+          Resolver el conflicto en la branch y mergear el pull request
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#traer-master-a-la-branch" data-toc-target="traer-master-a-la-branch">
+          Traer master a la branch
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#resolver-el-choque-y-volver-a-pushear" data-toc-target="resolver-el-choque-y-volver-a-pushear">
+          Resolver el choque y volver a pushear
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-revision-en-github" data-toc-target="la-revision-en-github">
+          La revisión en GitHub
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#mergear-y-borrar-la-branch" data-toc-target="mergear-y-borrar-la-branch">
+          Mergear y borrar la branch
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-repaso-de-comandos-clave" data-toc-target="el-repaso-de-comandos-clave">
+          El repaso de comandos clave
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#lo-que-se-configura-una-sola-vez" data-toc-target="lo-que-se-configura-una-sola-vez">
+          Lo que se configura una sola vez
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#practicar-git-bisect-y-comandos-avanzados-que-conviene-conocer" data-toc-target="practicar-git-bisect-y-comandos-avanzados-que-conviene-conocer">
+          Practicar, git bisect y comandos avanzados que conviene conocer
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-busqueda-binaria-encontrar-rapido-en-una-lista-ordenada" data-toc-target="la-busqueda-binaria-encontrar-rapido-en-una-lista-ordenada">
+          La búsqueda binaria: encontrar rápido en una lista ordenada
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#git-bisect-el-comando-que-encuentra-el-commit-que-rompio-todo" data-toc-target="git-bisect-el-comando-que-encuentra-el-commit-que-rompio-todo">
+          git bisect: el comando que encuentra el commit que rompió todo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cherry-pick-un-commit-suelto-no-la-branch-entera" data-toc-target="cherry-pick-un-commit-suelto-no-la-branch-entera">
+          Cherry-pick: un commit suelto, no la branch entera
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#git-reset-y-git-stash-arrepentirse-sin-ensuciar-la-historia" data-toc-target="git-reset-y-git-stash-arrepentirse-sin-ensuciar-la-historia">
+          git reset y git stash: arrepentirse sin ensuciar la historia
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#git-rebase-y-la-discusion-filosofica" data-toc-target="git-rebase-y-la-discusion-filosofica">
+          git rebase y la discusión filosófica
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#hooks-automatizar-lo-que-todos-olvidan" data-toc-target="hooks-automatizar-lo-que-todos-olvidan">
+          Hooks: automatizar lo que todos olvidan
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#bloquear-pushes-directos-a-master" data-toc-target="bloquear-pushes-directos-a-master">
+          Bloquear pushes directos a master
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#github-pages-publicar-una-web-con-el-repositorio" data-toc-target="github-pages-publicar-una-web-con-el-repositorio">
+          GitHub Pages: publicar una web con el repositorio
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#issues-bugs-y-pedidos-de-funcionalidad" data-toc-target="issues-bugs-y-pedidos-de-funcionalidad">
+          Issues: bugs y pedidos de funcionalidad
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 08 · Entrevistas técnicas: general · 1 h 23 min de lectura</p>
+      <h1>Git desde cero: versionar, compartir y resolver conflictos</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Entender por qué Git existe: el problema de coordinar versiones entre varias personas.
+Diferenciar Git de GitHub y reconocer archivos de texto plano frente a binarios.
+Manejar el flujo workspace → staging → repositorio local → remoto con add, commit, push y pull.
+Resolver conflictos, trabajar con branches y usar pull requests para revisar y mergear cambios.
+Conocer comandos avanzados y buenas prácticas para no perder cambios ni romper producción.</p>
+<hr />
+<h2 id="el-guion-de-endgame-y-el-quilombo-de-las-versiones">El guión de Endgame y el quilombo de las versiones</h2>
+<p>Antes de definir qué es Git conviene pararse en el problema que resuelve. Pasa algo curioso con esta herramienta: en casi cualquier área de sistemas tenés miles de opciones —querés hacer backend y te encontrás con decenas de lenguajes—, pero para el control de versiones, masivamente usado, hay básicamente uno solo: <strong>Git</strong>. Hubo otras soluciones antes, y Git surgió porque era muchísimo mejor que las que existían. Hoy la industria entera lo usa, y en casi el 100% de los trabajos que vale la pena lo vas a necesitar. Es prácticamente inevitable.</p>
+<p>Existe la tentación de arrancar explicando la herramienta y sus comandos, pero así te entregan la solución a un problema que todavía no tuviste, y eso no se aprende: se memoriza. El orden correcto es al revés. Primero generamos el problema, lo sufrimos un poco, y recién después vemos qué lo resuelve. Y como Git no es exclusivo de la programación —sirve para cualquier cosa que consista en archivos que cambian en el tiempo—, el ejemplo puede ser cualquier cosa. Por ejemplo, el guión de <em>Endgame</em> de Marvel.</p>
+<h3 id="el-guion-de-endgame">El guión de Endgame</h3>
+<p>Supongamos que hay que escribir el guión de esa película. Creás un archivo, <code>guion_endgame.txt</code>, y pegás ahí una parte del guión. No hace falta el guión entero: alcanza con una cita, unos diálogos, los espacios entre escenas. Casi todo el material que encuentres va a estar en inglés, como buena parte de lo que hay en informática; de hecho el guión en español ni debe existir, porque sería una traducción.</p>
+<p>Ahora agregá el supuesto que rompe todo: en ese guión no trabajás solo. Son tres personas: Jose, Jorge y Rodolfo. Son todos re latinos, sí, escribiendo una producción re yanqui, y eso no cambia nada de lo que sigue.</p>
+<h3 id="copiar-y-pegar-no-es-colaborar">Copiar y pegar no es colaborar</h3>
+<p>Vos decís: «Jorge, Rodolfo, esta escena ya está, para mí va así». Ellos contestan «ok, dejame ver si está bien o está mal». Y ahí aparece la primera decisión práctica, la que casi nadie registra como decisión: ¿cómo les hacés llegar el archivo? Poné por mail, poné por WhatsApp. Cada uno se lo descarga en su computadora y lo abre. Es la forma que todo el mundo usa cuando no conoce otra, y funciona… hasta que deja de funcionar.</p>
+<p>Rodolfo decide que no le gusta «I lost the kid» y prefiere decir Spiderman, porque le parece que <em>the kid</em> se refería a Spiderman y quiere nombrarlo así. Guarda el archivo en su computadora con ese cambio. Vos, en la tuya, seguís teniendo el archivo original. Empezaron a existir dos versiones del mismo guión: eso es literalmente un copy paste.</p>
+<p>Y ahí se abren dos problemáticas. La primera: todo el tiempo van a tener que estar pasándose los archivos y todo el tiempo van a tener que estar coordinándose. La segunda: ¿qué pasa si dos personas modifican al mismo tiempo? Jorge, por su lado, cambia «stop him» por «I couldn't kill him», porque prefiere «no pude matarlo» antes que «no pude frenarlo». Ahora hay tres versiones distintas del mismo guión y ninguna es <em>la</em> buena, porque ninguna contiene a las otras.</p>
+<p>Puede pasar que Rodolfo te avise «che, mirá que lo actualicé, te paso el mío», y vos lo pisás y quedás igual que él. Pero después Jorge dice «yo también hice cambios, te paso los míos». Y acá se rompe todo. Si no te das cuenta de que Jorge no tenía la actualización de Rodolfo, pisás tu archivo con el de Jorge y perdés el cambio de Spiderman. Y si te das cuenta, tenés que ponerte a mezclar a mano, cambio por cambio, rezando no olvidarte de ninguno. Fijate que el cambio de Rodolfo no desapareció por una decisión de nadie: se perdió porque Jorge modificó una versión vieja, sin la corrección del otro, y te mandó esa versión vieja modificada.</p>
+<p>Para que esto sea sostenible deberían vivir sincronizados perfectamente. Todo el tiempo preguntando «¿vos tenés la última versión?», «sí, creo que sí». Ese «creo» es justamente el problema: no hay manera de saberlo. Un archivo guardado en tu escritorio no te cuenta quién lo tocó, cuándo lo tocó, ni sobre qué versión trabajó. La información existe —está en la cabeza de las tres personas— pero no está en ningún lado confiable.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El problema no es la cantidad de archivos ni el tamaño del guión. El problema es que la coordinación depende de la memoria y la buena voluntad de la gente. Con dos personas y una escena zafás; con tres personas, varias escenas y dos semanas de trabajo, no.</p>
+</blockquote>
+<h3 id="guion-endgame-v1-txt-la-solucion-que-no-es-solucion"><code>guion_endgame_v1.txt</code>, la solución que no es solución</h3>
+<p>Cuando el quilombo aprieta, aparece la solución espantosa: agarrar y decir «bueno, para asegurarme las versiones vamos a hacer <code>guion_endgame_v1</code>». Y después <code>v2</code>, <code>v3</code>, <code>guion_endgame_final</code>, <code>guion_endgame_final_final</code>. Eso no es una solución: es una bestialidad. No hay que hacerlo, pero es exactamente lo que uno hace de forma intuitiva cuando no conoce otra herramienta, y por eso conviene mirarlo de cerca antes de descartarlo.</p>
+<p>Pensá qué te dice el nombre <code>v1</code>. No te dice qué cambió, ni quién lo cambió, ni sobre qué versión se hizo el cambio. No te dice si el <code>v2</code> salió del <code>v1</code> o del <code>v3</code> de otra persona. Y sobre todo no resuelve el problema de coordinación: lo disfraza. Antes perdías cambios; ahora perdés la noción de cuál es el guión que va, con el agravante de que los números te dan una falsa sensación de orden. Si Rodolfo tiene el <code>v3</code> y Jorge el <code>v4</code>, ¿quién está más adelante? Nadie lo sabe, porque los nombres los puso una persona a mano y no siguen ninguna regla.</p>
+<p>Lo que querrías tener en ese escenario es bastante concreto: un historial de qué cambió cada uno y cuándo, la posibilidad de ver la diferencia entre dos versiones sin abrir los dos archivos al lado, y un mecanismo que evite que uno le pise el trabajo al otro cuando los cambios chocan. Eso es lo que hace Git, y funciona igual para el guión de Marvel que para el código de una aplicación.</p>
+<h2 id="google-drive-archivos-binarios-y-git-instalar-y-crear-repositorio">Google Drive, archivos binarios y Git: instalar y crear repositorio</h2>
+<h3 id="el-quilombo-de-coordinar-la-ultima-version">El quilombo de coordinar la última versión</h3>
+<p>Antes de ver una sola línea de Git conviene entender qué problema resuelve, porque si no la herramienta parece un capricho. Imaginate que tres personas tienen que escribir juntas el guión de Endgame. Si alguien hace un cambio, lo ideal sería que los demás tengan la última versión: vos deberías avisarles «che, la última versión ahora es la b1», y ellos, si no tienen esa b1, no pueden hacer cambios nuevos, así que se las tenés que pasar. Supongamos que después uno de ellos hace su propio cambio: debería crear la versión 2 y pasártela a vos y al tercero. Y vos, si querés tocar algo, tenés que tener esa versión 2 que te avisaron que era la última. Y así, indefinidamente.</p>
+<p>Ese ida y vuelta, con tres personas y un solo archivo, ya es un engorro. No es un problema teórico: es la clase de cosa que se vuelve insostenible apenas escala. Pensá en treinta y cinco programadores trabajando sobre cientos o miles de archivos, pasándose las versiones por mail, por WhatsApp, avisando cada dos por tres cuál es la última. Nadie puede sostener eso. Y ahí es donde alguien propone la solución obvia: «¿Y si usamos Google Drive?».</p>
+<h3 id="google-drive-por-que-no-alcanza">Google Drive: por qué no alcanza</h3>
+<p>Google Drive, en principio, resuelve exactamente el problema de la desincronización: es como si los tres estuvieran tocando el mismo archivo al mismo tiempo, así que nunca te quedás con una versión vieja sin enterarte. Para un documento compartido funciona bárbaro. El tema es que no podés programar una aplicación completa en Google Drive. Manejar los directorios es incómodo, abrirlo desde Visual Studio Code es incómodo, y hay un motivo más de fondo: Drive genera archivos especiales que no son amigables con la programación.</p>
+<p>Para entender por qué eso es un problema hay que mirar qué tipos de archivo existen. Porque de eso depende todo lo que viene después.</p>
+<h3 id="texto-plano-y-binarios">Texto plano y binarios</h3>
+<p>En la computación hay básicamente dos tipos de archivos. Uno son los <strong>archivos de texto plano</strong>: un archivo que podés abrir, por ejemplo, con el Bloc de notas y ver el texto perfectamente, tal cual está escrito. El otro son los <strong>archivos binarios</strong>: archivos con un formato especial que no se pueden abrir fácilmente con un Bloc de notas.</p>
+<p>La prueba es simple: agarrá una imagen y abrila con el Bloc de notas. Lo que aparece es un montón de simbolitos crípticos, ilegibles. Eso no es casualidad ni un error del Bloc de notas: es el formato privativo con el que la imagen tiene que estar guardada para que se muestre como imagen. Y no pasa solo con las imágenes. Un documento de Word, un Excel, un video, casi cualquier cosa que uses en la computadora es un archivo binario, y si lo abrís con el Bloc de notas vas a ver lo mismo: una cosa imposible de leer. Un Word que tiene texto adentro no se salva: se ve igual de ilegible, con símbolos distintos pero igual de incomprensibles.</p>
+<p>En cambio, si creás un archivo <code>guion.txt</code>, escribís «hola», lo guardás y lo abrís con el Bloc de notas, dice «hola». Eso es porque es un archivo de texto plano. Y en la programación se trabaja con archivos de texto plano en la enorme mayoría de las veces: el código que escribís es texto. Por eso Google Drive no sirve para esta tarea: no genera archivos de texto, genera archivos binarios, y encima te obliga a pelear con los directorios y con el editor.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si querés comprobarlo vos mismo, abrí cualquier imagen o cualquier <code>.docx</code> con el Bloc de notas y mirá el resultado. No rompe nada, pero te deja clarísimo por qué Git necesita otra cosa.</p>
+</blockquote>
+<p>Lo que estamos tratando de hacer es modificar un archivo de texto plano desde múltiples lugares distintos, y con Drive seguimos sin poder. La solución va a llegar, pero primero hay que ver el problema completo.</p>
+<h3 id="git-que-es-y-para-que-sirve-el-versionado">Git: qué es y para qué sirve el versionado</h3>
+<p>Para todos estos problemas, el creador de Linux hizo un sistema que justamente los resuelve. Esa tecnología se llama <strong>git</strong> y conviene imaginarla como lo que es: un programita. Git no es un lenguaje de programación. Es un programa con comandos, y vos le vas tirando comandos para que haga lo que querés.</p>
+<p>Lo primero que hacés con Git es crear lo que se conoce como <strong>repositorio</strong>: un lugar donde vas a hacer <strong>versionado</strong>. ¿Y por qué querrías versionar? Por varios motivos, y el primero es poder volver atrás. Cuando estás programando es muy común hacer algo, después hacer otra cosa, y que esa otra cosa haga que lo nuevo ande pero que lo viejo deje de andar. Muchas veces no te das cuenta en el momento: te enterás tres meses después de que en algún punto se rompió algo que antes funcionaba. Si estuviste sobrescribiendo siempre el mismo archivo, el día que querés volver atrás no tenés a dónde volver.</p>
+<p>Existe el Control Z, sí. Pero no se puede usar siempre: funciona mientras la computadora está prendida, porque cuando la apagás lo perdés. Entonces, si hiciste un cambio hace tres meses que arruinó una funcionalidad, te quedan dos opciones: volver a programar lo que rompiste, que es una pérdida de tiempo enorme, o volver a una versión anterior. Y para volver a una versión anterior necesitás tener versiones. Sin versionado no hay forma.</p>
+<p>Git te soluciona las tres cosas juntas: te permite guardar el progreso, compartir los cambios con tu equipo y versionar el código. Podés volver atrás, chequear en qué parte lo rompiste y arreglarlo en la última versión, o directamente volver a una versión anterior que funcionaba.</p>
+<h3 id="git-no-es-github">Git no es GitHub</h3>
+<p>Acá aparece siempre la misma confusión, así que vale la pena despejarla de entrada: Git y GitHub no son lo mismo. Es la misma relación que hay entre <em>porn</em> y <em>Pornhub</em>: podés darte cuenta perfectamente de que no son lo mismo. Con ese chiste no hay chance de volver a confundirlos.</p>
+<p>GitHub es un lugar donde podés guardar repositorios de Git, y no es el único: está GitLab y hay muchas otras alternativas. Git es la tecnología; las demás son empresas que te dan un lugar donde alojar los repositorios que hagas con esa tecnología. Y la tecnología es la misma en todas: el día que te olvides, acordate del chiste.</p>
+<p>Un detalle que importa: esto es agnóstico del lenguaje de programación que elijas. No importa si programás en Java, JavaScript o Python; incluso si sos diseñador gráfico y lo que hacés es CSS y HTML, Git también se usa. Es de las pocas cosas que todos usamos, y aparece en el 99% de los laburos. Es ineludible.</p>
+<h3 id="instalar-git-y-verificar-que-anda">Instalar Git y verificar que anda</h3>
+<p>Con el problema entendido, pasemos a las manos. Si estás en Linux, Git ya viene instalado por defecto. Si estás en Windows, primero lo tenés que instalar: buscás <code>install git windows</code> y te aparecen varias guías; descargás el instalador, doble clic, siguiente, siguiente, siguiente, siguiente, y ya está. Es bastante fácil, pero cada tanto trae problemitas.</p>
+<p>Uno de esos problemitas es el <strong>PATH</strong> o las variables de entorno. En algún momento de la instalación, el instalador puede preguntarte si querés agregar Git al PATH. Si el instalador está en español, ponele que sí, que sí lo querés agregar. Si le decís que sí, después vas a poder abrir una consola y llamar a Git desde cualquier carpeta. Si no lo agregás, la consola no lo va a encontrar y vas a pensar que instalaste mal.</p>
+<p>Para saber si está todo bien, escribís <code>git --version</code>. Si te devuelve algo, está bien. Y si no te convence, probá escribiendo <code>morcilla version</code>: la consola te va a decir que no existe, que no tiene idea de qué es morcilla. Esa es la diferencia entre un comando que el sistema reconoce y uno que no. Si <code>git --version</code> te tira error, fijate que algo instalaste mal.</p>
+<p>El lugar natural para correr estos comandos es la consola de Visual Studio Code: vas a <strong>Terminal &gt; New Terminal</strong>, escribís <code>git --version</code> ahí y te tira la versión. Si te dice <code>git --version</code> y responde, ya estás diez puntos para arrancar.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si <code>git --version</code> tira error después de instalar en Windows, casi siempre es el PATH: reinstalá y aceptá la opción de agregar Git a las variables de entorno.</p>
+</blockquote>
+<h3 id="crear-el-repositorio-con-git-init">Crear el repositorio con git init</h3>
+<p>Ya con Git funcionando, lo que querés es crear el repositorio. El comando es tan sencillo como <code>git init</code>, y lo corrés parado en la carpeta de tu proyecto. Eso crea una carpeta oculta adentro del proyecto, que es donde va a pasar toda la magia que Git va haciendo por vos. No vas a tener que tocar nada de lo que hay adentro de esa carpeta: se crea y se maneja sola.</p>
+<p>El detalle es que es una carpeta oculta, así que si estás en Windows probablemente no la veas. Para verla tenés que activar la opción de mostrar archivos ocultos y carpetas ocultas. Y de paso, un tip que conviene aplicar en el mismo momento: destildá la opción de ocultar las extensiones de archivo. Si las dejás ocultas no vas a ver el <code>.txt</code> al final del nombre, y a la hora de programar necesitás ver las extensiones. A la mayoría de la gente que no es técnica no le sirve verlas; a quien programa, sí.</p>
+<p>Y fijate la ventaja que ya tenés desde el primer comando: gracias a Git no necesitás más sesenta millones de archivos para hacer algo. Ahora todos trabajan sobre exactamente el mismo archivo. Pasaste de laburar con ochocientos archivos rebotando por WhatsApp y por mail, a un solo archivo que modificás en tu compu tranquilo desde Visual Studio Code. Recién arrancaste y ya simplificaste el problema.</p>
+<h3 id="la-politica-local-first">La política local first</h3>
+<p>Hay un concepto de Git que explica por qué todo esto funciona así y que conviene tener claro desde el principio, aunque no haga falta memorizar nada: Git tiene como política ser <strong>local first</strong>. ¿Qué significa? Que lo que más importa es la versión local. Vos podés modificar todo localmente, en tu máquina, sin depender de nadie, y cuando terminás lo mandás a otro lugar. Eso es lo que hace que no necesites estar conectado a Drive ni coordinar en tiempo real con tus compañeros para poder trabajar.</p>
+<p>Sobre esa base, Git organiza el trabajo en cuatro estadios por los que te vas a ir moviendo todo el tiempo. Los vas a aprender en la práctica y no hace falta memorizarlos ahora; alcanza con saber que existen y que son el marco donde ocurre todo lo demás: los archivos que modificás, el lugar donde los preparás, el registro de lo que quedó guardado y el momento en que lo compartís con el resto. Con Git instalado y el repositorio creado, ya estás listo para moverte entre esas estaciones.</p>
+<h2 id="las-cuatro-estaciones-workspace-staging-commit-y-push">Las cuatro estaciones: workspace, staging, commit y push</h2>
+<p>Hasta acá tenés claro que Git guarda versiones y que sirve para no pisarte con otros. Pero falta entender dónde vive cada cosa. El código no salta mágicamente de tu compu a internet: pasa por cuatro lugares distintos, y cada uno tiene un rol. Si no tenés claro ese recorrido, cualquier comando de Git te va a parecer magia negra. Antes de arrancar con los comandos, conviene que veas el mapa completo.</p>
+<p>Hay una idea que tenés que tener grabada a fuego antes de seguir: <strong>Git solamente maneja diferencias</strong>. Esto es re importante, y mucha gente que trabaja hace veinte años en la industria todavía no lo sabe, y por eso hace desastres en Git. Git no te tira el archivo viejo y te manda el archivo nuevo completo. Git va acumulando pequeñas diferencias incrementales de versión a versión. De esa forma puede ir al futuro y al pasado sin guardar copias enteras de todo.</p>
+<p>Pensá un ejemplo chiquito. Suponé que tenés un archivo y guardás la primera versión. Después agregás una línea nueva y creás otra versión. Git no agarra y sobreescribe el archivo completo con la versión nueva: lo único que va a decir es “en la línea 11 me agregaron esto”. Si además modificás una línea existente, te va a decir “en la línea 9 cambiaron este carácter: antes acá había un punto, ahora el punto sigue estando pero en el medio hay un 2”. Y si en el medio borrás otra línea, te va a decir “borraron el contenido de la línea 8”. Entonces Git agarra todas las diferencias y dice: de la versión 1 a la versión 2 cambiaron estas tres cosas, se agregó una línea, se borró otra y se actualizó otra. Cuando querés volver al pasado, Git hace como un control Z: no agrega la línea, no actualiza la otra y no borra la otra. Agarrando una versión base y acumulándole pequeños cambios es como te movés de versión en versión.</p>
+<p>Con eso claro, vamos a las cuatro estaciones: <strong>workspace</strong>, <strong>staging</strong>, <strong>repositorio local</strong> y <strong>repositorio remoto</strong>. ¿Qué es cada una?</p>
+<h3 id="workspace-y-staging">Workspace y staging</h3>
+<p>El <strong>workspace</strong> es la computadora tuya. Es lo que tenés guardado en tu compu, lo que ves con tus ojos en VS Code. Cuando hablábamos del archivo de Rodolfo y el archivo de Jorge, cada uno en su compu tenía uno diferente: eso es el workspace. Es el punto de partida, el lugar donde tocás el código.</p>
+<p>El <strong>staging area</strong> —así se le dice— es una zona intermedia que se activa cuando ejecutás el comando <code>git add</code>. Básicamente le decís: “che, Git, hice cambios acá, estate pendiente, andá preparándomelos”. Git te responde “sí, sí, yo te los voy guardando”. Generalmente <code>git add</code> y <code>git commit</code> se usan juntos; es raro usarlos por separado, pero ahora vas a ver por qué podés usarlos por separado. De hecho hay un comando que te permite hacer <code>git add</code> y <code>git commit</code> al mismo tiempo, y pasar del workspace directamente al commit.</p>
+<p>¿Y dónde se guardan estos archivos? En la carpetita oculta <code>.git</code>, que es donde sucede toda la magia. Ahí adentro hay una microbase de datos que vos no tenés que tocar. No necesitás saber qué pasa adentro; solo tenés que usar Git. Los archivos quedan en staging esperando el próximo paso. Los tres primeros estados —workspace, staging y repositorio local— están todos en tu computadora; el cuarto, el remoto, está en otra parte.</p>
+<h3 id="el-commit">El commit</h3>
+<p>El <strong>repositorio local</strong> es donde queda guardado el commit. Cuando juntás todos los cambios que querés, hacés un <strong>commit</strong>: agrupás todos esos cambios en una versión. Volviendo al ejemplo de las tres diferencias —borraste una línea, hiciste una nueva, modificaste otra—, con <code>git add</code> agrupás todo eso y con <code>git commit</code> lo guardás como una versión de los archivos. Ahí quedan esos cambios registrados en la carpetita <code>.git</code>.</p>
+<p>Un commit se hace con un mensajito que tiene que describir lo que cambió. Y este es otro de los típicos problemas de la computación: la gente pone “I don't know some shit”, “cambios varios”, cualquier cagada. Y después, cuando tenés que retroceder, cuando te mandaste una cagada y querés saber en qué punto la cagaste, y todos los commits dicen “cambios varios”, decís “¿quién fue el que hizo esto?”, porque no te sirve. La onda del mensaje es que signifique algo: “cambié tal partecita de la aplicación, cambié tal otra, cambié tal otra”. Así, cuando algo se deja de andar, decís “yo me acuerdo que cuando agregamos esta parte se dejó de andar” y te vas directamente a ese commit. Si todos dicen “cambios varios”, es casi como si no tuviese ningún mensaje y no sirve. Sean solidarios, pongan un buen mensaje.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El mensaje del commit es para vos del futuro y para el resto del equipo. Un commit con “cambios varios” es un commit sin mensaje: cuando necesites volver atrás, no te va a decir nada.</p>
+</blockquote>
+<h3 id="el-push-y-el-repositorio-remoto">El push y el repositorio remoto</h3>
+<p>El cuarto lugar es el <strong>repositorio remoto</strong>. Una vez que tenés la versión del archivo que querés, hacés <code>git push</code>, que es la parte más importante porque es la de compartir el código que hiciste. <code>git push</code> lo manda a un servidor remoto que no es tu computadora.</p>
+<p>¿Cuál es lo mágico de esto? Que si después de hacer <code>git push</code> la computadora se te prende fuego, o de repente te entran a robar a casa, vos ya hiciste push: no vas a estar preocupado por el tema del código porque ya sabés que está tranquilo. Tomalo como una copia de seguridad en la que te despreocupás de tu código. Me encanta la analogía del juego: cuando ya hiciste <code>git push</code>, es como haber guardado la partida. Si después te hacen mierda o gastás todos los ítems, no importa, porque ya guardaste. Si te matan, volvés al punto donde estabas, no arrancás desde cero. Eso es exactamente igual.</p>
+<p>Y acá viene la respuesta a la famosa <strong>nube</strong>: la nube, dicho para <em>Dummies</em>, es la computadora de otra persona. Eso es lo que hay detrás.</p>
+<h3 id="github-la-nube-que-guarda-tu-repositorio">GitHub: la nube que guarda tu repositorio</h3>
+<p><strong>GitHub</strong> es una empresa que te dice: “capo, vos hacete tu repositorio de Git, yo te lo guardo, me pongo la 10”. Eso es GitHub: la nube que te guarda tu repositorio de Git. Ese servicio se ofrece gratis, así que buenísimo. Hay varias empresas que ofrecen esto de guardarte en la nube tu proyecto: puede ser GitHub, GitLab, Bitbucket, SourceForge, y hasta AWS —la nube de Amazon— tiene uno que se llama CodeCommit. Hay cualquier cantidad de empresas que hacen este servicio.</p>
+<p>Y esto no es solo para código: puede ser el guión de una película, pueden ser estilos, archivitos de configuración. Un HTML cualquiera es un archivo de texto, y es muy importante esto. Los tres primeros estados están en tu computadora; el remoto ya llegó a un servidor externo. GitHub es la base de datos de cada punto de guardado.</p>
+<p>Imaginalo así: GitHub es la computadora de un amigo que tiene una fortaleza con un internet imposible de cortar, que no le van a poder entrar a robar nunca, que tiene sistemas para que no se le prenda fuego el data center. Vos tenés una copia de tus archivos en la compu de ese amigo, y con eso estás tranquilo de que nunca te va a faltar ese archivo. Siempre es una copia.</p>
+<h3 id="los-dos-beneficios">Los dos beneficios</h3>
+<p>Esto tiene dos beneficios principales; en realidad tiene muchos, pero los principales son dos. El primero: tenés un <strong>backup</strong>. Se rompe tu computadora y podés recuperarlo. El segundo: podés <strong>compartir el código</strong>. ¿Y con quién? Hasta con vos mismo.</p>
+<p>Esto no es hipotético, es un ejemplo de la vida real. Muchas veces trabajás con la computadora de escritorio, con gabinete, monitor y todas las cosas, pero cada tanto hacés un viaje o te vas para lo de tu familia en provincia, y te tenés que llevar la notebook. Para no estar copiando los archivos todos a mano —que sería volver al desastre inicial de Jorge y Rodolfo—, subís todo al remoto. En la notebook hacés un comandito, <code>git pull</code>, o <code>git clone</code> si nunca lo tuviste, y de repente todas las actualizaciones que hicieron todos los miembros del equipo —o vos mismo desde otra máquina— te llegan a tu computadora. Lo podés compartir hasta con vos mismo, y también con otras personas que quieran trabajar al mismo tiempo, colaborativamente, sobre el mismo archivo. Ese es el problema que nos soluciona: podemos compartir, comparar, revisar, backupear, versionar, ir para adelante y para atrás.</p>
+<h3 id="antes-de-los-comandos-no-es-sincronico">Antes de los comandos: no es sincrónico</h3>
+<p>Una aclaración importante antes de arrancar con los comanditos. Git no es sincrónico: no es automático. Git lo que hace es trabajar con versiones locales en el tiempo; son todas copias locales en distintas computadoras que van cambiando. Imaginalo como un genio que va diciendo: acá está esta copia, pero este aplicó estos cambios, pero este otro también, entonces ahora quiero combinarlos en un solo archivo. Combino esto, lo pongo acá, y así.</p>
+<p>Por eso, antes de hacer un <code>push</code>, siempre es una buena práctica hacer primero un <strong>pull</strong>. ¿Por qué? Porque puede ser que mandes cambios sobre algo que ya cambió mientras vos estabas trabajando. Si dos personas tocan el mismo archivo, Git es tan inteligente que compara la versión tuya con la que sube la otra persona. Si no colisionan —por ejemplo, vos agregaste una línea y la otra persona creó un archivo nuevo que se llama distinto, <code>luces.txt</code>, y escribió algo—, Git combina todo y no hay problema: agregaste una línea vos y creó un archivo nuevo el otro, no entran en conflicto. Si los dos agregaron algo al final del mismo archivo, Git lo compagina y lo ordena, y ya está. Pero si los dos tocaron exactamente lo mismo —vos le pusiste “chef” al nombre y la otra persona le puso “Logan” al mismo nombre—, ahí hay <strong>conflicto</strong>, y alguien lo va a mandar primero. Eso lo vas a ver en detalle más adelante. Por ahora quédense con que antes de pushear, pulleás.</p>
+<p>Ahora que ya sabés para qué sirve Git y qué queremos solucionar, arrancamos con los comanditos.</p>
+<h2 id="git-pull-status-add-commit-y-diff-el-flujo-diario">git pull, status, add, commit y diff: el flujo diario</h2>
+<p>El problema aparece ni bien trabajás con otra persona: alguien cambia un archivo en el repositorio remoto, hace <code>git push</code> y vos seguís con tu copia local intacta. No pasa nada automáticamente. Git no es Google Drive: nadie se mete en tu carpeta y te cambia el archivo mientras tomás un café. Si en el remoto el nombre de un personaje pasó de Steven a chef, vos vas a seguir viendo Steven hasta que hagas <code>git pull</code>. Esa copia tuya es vieja, aunque no lo parezca, porque ya la modificaron del otro lado.</p>
+<p>Ahora supongamos que, sin darte cuenta, editás ese archivo y le ponés Logan. Hacés <code>git push</code> y Git te frena: te dice que no puede mandar ese cambio porque estás modificando una versión vieja. Git sabe cuál fue la última versión que vos modificaste, y en esa versión el nombre era Steven, no chef. Entonces te pide que primero hagas <code>git pull</code> para traerte los últimos cambios, que veas que ahora el nombre es chef, y recién ahí decidas si querés cambiarlo. La lógica es evitar que pises el cambio del otro sin haberlo visto. Si Git no te avisara, Jorge podría haber puesto chef, vos podrías haber puesto Logan sin enterarte de que ese nombre ya había cambiado, y el cambio de Jorge se perdería. Esa es la parte que más cuesta entender de Git. Si entendés esto, el resto es bastante más simple.</p>
+<h3 id="que-version-es-la-correcta-y-cada-cuanto-hacer-pull">Qué versión es la correcta y cada cuánto hacer pull</h3>
+<p>No tenés que sincronizarte con tu equipo a mano preguntando “che, ¿cuál es la versión correcta?”. De eso se encarga Git. Cuando hacés <code>git pull</code>, Git te responde si está todo actualizado o si te trajo cambios. Si te dice que estás al día, ya estás bien: no necesitás coordinar nada por fuera. Esa es la gracia del flujo.</p>
+<p>¿Cada cuánto conviene hacer <code>git pull</code>? No hay una regla de oro. Lo que sí tiene sentido es hacerlo ni bien arrancás a trabajar, por si tus compañeros hicieron cambios mientras no estabas, y también antes de hacer un <code>git push</code>. Igual, si te olvidás, Git suele avisarte: te dice que estás tratando de actualizar una versión vieja y que primero te traigas la última con <code>git pull</code>. No es que te vaya a dejar pushear cualquier cosa sin chistar.</p>
+<h3 id="git-status-el-chequeo-que-nunca-sobra">git status: el chequeo que nunca sobra</h3>
+<p><code>git status</code> es como decirle “te quiero, mamá”: nunca está de más, nunca está de sobra. Lo hacés y Git te cuenta qué está pasando con tus archivos. Cuando aparecen <strong>untracked files</strong>, Git te está diciendo que hay cosas en tu <strong>workspace</strong>, es decir, en tu computadora, que no están versionadas en ninguna parte. No están en el staging ni en el commit: están solo ahí. Eso significa que si borrás el archivo o se rompe algo, no tenés una versión anterior a la que volver.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Un archivo <em>untracked</em> existe únicamente en tu máquina. Git todavía no lo conoce. Hasta que no lo agregues, no tenés ninguna red de contención.</p>
+</blockquote>
+<p><code>git status</code> también te muestra los archivos que ya estaban versionados y que modificaste. Ahí Git se da cuenta de que cambiaste algo y te lo marca. Por eso conviene mirarlo seguido: es la forma más barata de saber dónde estás parado antes de commitear cualquier cosa.</p>
+<h3 id="git-add-preparar-lo-que-va-al-commit">git add: preparar lo que va al commit</h3>
+<p>Si querés que esos cambios entren en la próxima versión, tenés que mandarlos al <strong>staging</strong>. Hay dos formas. La que usa casi todo el mundo es <code>git add .</code>: le dice a Git que agregue todo lo que está en el directorio donde estás parado, por ejemplo la carpeta <code>git course</code>. También podés agregar archivo por archivo, nombrando cada uno, pero para el día a día lo práctico es <code>git add .</code> y listo. Si el comando no dice nada, salió bien: en Git el silencio suele ser bueno.</p>
+<p>Después volvés a hacer <code>git status</code> y ves la diferencia. Ahora los archivos aparecen en verde, abajo de <strong>changes to be committed</strong>. Git te dice algo como “me creaste dos archivos nuevos: <code>endgame.txt</code> y <code>luces.txt</code>”. Esos cambios ya están preparados para entrar en un commit. Por eso <code>git add</code> y <code>git commit</code> se usan juntos: preparás y después versionás. Eso sí, cuidado con el nombre del comando: es <code>commit</code>, con doble m.</p>
+<h3 id="git-commit-guardar-la-partida">git commit: guardar la partida</h3>
+<p>Si hacés <code>git commit</code> a secas, Git te abre un editor de texto viejo llamado <strong>Vim</strong>, y salir de ahí puede ser un dolor de cabeza si no sabés cómo. Es una de las preguntas más buscadas en Stack Overflow. Para salir, apretás Escape, escribís dos puntos y después <code>wq</code> en minúscula si querés guardar y salir. La <code>w</code> viene de <em>write</em> y la <code>q</code> de <em>quit</em>. Si no querés guardar, usás <code>q</code> solo. Pero la forma que usa casi todo el mundo es mucho más práctica: <code>git commit -m &quot;mensaje&quot;</code>. La <code>m</code> viene de <em>message</em>.</p>
+<p>Ese mensaje importa. Si ponés “Agregué archivos”, cuando vuelvas para atrás en las versiones vas a saber que ahí agregaste <code>luces.txt</code> y <code>endgame.txt</code>. Si en cambio ponés algo como “agregué 222”, estás describiendo demasiado específicamente lo que hiciste y el mensaje sirve menos. Un buen mensaje sería “se agregaron líneas en el archivo del guion con números importantes”. La diferencia no es capricho: las versiones jamás cambian. La primera versión que creaste va a quedar así para siempre. Por eso el mensaje de commit siempre va a ser verdad para esa versión, a diferencia de un comentario en el código, que podés actualizar y olvidarte de corregir. Los mensajes de commit no tienen ese problema.</p>
+<p>También importa no meter varios cambios distintos en un mismo commit. Si todas las versiones tienen un montón de cosas mezcladas, el día que quieras volver atrás vas a tener que ir probando una por una, y eso es un bajón. Mejor commitear cambios concretos. ¿Cada cuánto? No hay una regla exacta, pero cada un par de horas es razonable. Tomalo como guardar la partida: “me guardo hasta acá el progreso”. Con eso ya tenés todo versionado y podés avanzar y retroceder.</p>
+<p>Si intentás hacer un commit sin haber hecho <code>git add</code>, Git te va a decir que no hay nada para versionar. No te deja crear una versión vacía. Primero preparás los cambios, después commiteás. Y cuando ya está todo commiteado, <code>git status</code> te dice <code>nothing to commit</code>: todos los cambios que hiciste están en el repositorio local. Siguen estando solo en tu computadora, pero ya tenés una versión de todo. Eso es muy importante, porque solo con el commit local ya tenés casi todos los beneficios de Git: podés avanzar y retroceder en las versiones. Si además hacés <code>git push</code>, mejor todavía, porque ya lo tenés en el <strong>remote</strong>, en la nube.</p>
+<h3 id="git-diff-ver-que-cambio-antes-de-versionar">git diff: ver qué cambió antes de versionar</h3>
+<p>Antes de commitear conviene mirar qué cambió. Para eso está <code>git diff</code>. Si modificaste una línea, <code>git diff</code> te muestra cuál era la línea anterior y cuál es la nueva. Por ejemplo, si en el archivo del guion de Endgame actualizaste una línea, Git te lo representa como si hubiera borrado la versión vieja y hubiera escrito la nueva. Si agregaste una línea nueva, te muestra la línea agregada, por ejemplo la que tiene el 22. Es una forma muy concreta de revisar antes de guardar la partida.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Es buena práctica guardar los archivos con un salto de línea al final. Si no lo hacés, <code>git diff</code> te puede marcar un errorcito por eso. En cuanto agregás el salto de línea, el aviso desaparece y el diff queda limpio.</p>
+</blockquote>
+<p>Después de mirar el diff y de hacer los cambios que faltaban, tenés que volver a hacer <code>git add .</code>. Si no lo hacés, el commit no va a incluir esos cambios. Recién ahí hacés <code>git commit -m &quot;se agregaron líneas en el archivo del guion con números importantes&quot;</code>. Git te va a mostrar un resumen: cuántos archivos cambiaron, cuántas inserciones y cuántos borrados. No le des demasiada bola a esos números, lo importante es que ya creaste una nueva versión. Si volvés a hacer <code>git status</code>, te va a decir que estás al día.</p>
+<h3 id="el-flujo-resumido-en-comandos">El flujo, resumido en comandos</h3>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git pull</code></td>
+<td>Traer los cambios del remoto y ver si estás al día.</td>
+</tr>
+<tr>
+<td><code>git status</code></td>
+<td>Ver qué archivos están modificados, cuáles son <em>untracked</em> y qué está preparado para commitear.</td>
+</tr>
+<tr>
+<td><code>git add .</code></td>
+<td>Mandar al staging todo lo que está en el directorio actual.</td>
+</tr>
+<tr>
+<td><code>git commit -m &quot;mensaje&quot;</code></td>
+<td>Crear una versión con los cambios preparados y un mensaje que la describa.</td>
+</tr>
+<tr>
+<td><code>git diff</code></td>
+<td>Ver exactamente qué líneas cambiaron antes de commitear.</td>
+</tr>
+</tbody>
+</table>
+<p>Con estos cinco comandos cubrís el flujo diario: te traés lo último, mirás en qué estado estás, preparás lo que va a entrar, lo versionás con un mensaje claro y, cuando corresponda, lo subís. La parte que más cuesta es entender que <code>git pull</code> no es automático y que Git te va a frenar si intentás pisar una versión vieja. Una vez que eso hace clic, el resto es práctica.</p>
+<h2 id="conectar-el-repositorio-local-con-github-remote-clone-y-autorizacion">Conectar el repositorio local con GitHub: remote, clone y autorización</h2>
+<p>Tenés un repositorio Git en tu computadora con commits, archivos y un historial que funciona perfecto. Hasta ahí, todo vive en tu disco. El problema aparece cuando querés que ese proyecto esté también en GitHub, cuando querés bajarte un repositorio que ya existe en la nube o cuando otra persona necesita trabajar sobre el mismo código. Git, por diseño, es <strong>local first</strong>: primero versionás en tu máquina y después decidís qué mandás afuera. Esa separación es la que permite trabajar sin conexión, hacer commits rápido y recién sincronizar cuando tiene sentido. Pero también es la fuente de la confusión más común: creer que porque hiciste <code>commit</code> los cambios ya están en todos lados. No están. Para que salgan de tu computadora hay que empujarlos a un repositorio remoto.</p>
+<p>Un <strong>remoto</strong> es un repositorio que vive en otro lado, normalmente en GitHub, y que actúa como punto de encuentro entre copias. Cuando conectás tu repositorio local con el remoto no estás fusionando dos carpetas mágicamente: tenés dos repositorios separados, uno en tu computadora y otro en la nube, y le decís a Git que representan el mismo proyecto. A partir de ahí, tu copia local puede mandar commits con <code>git push</code> y traer commits ajenos con <code>git pull</code>. La conexión se arma una vez y queda configurada en tu repositorio.</p>
+<h3 id="dos-repositorios-que-representan-lo-mismo">Dos repositorios que representan lo mismo</h3>
+<p>El primer camino es el que usás cuando ya tenés el proyecto armado en tu máquina. Creás un repositorio vacío en GitHub, copiás la URL que te da la plataforma y se la pasás a Git con <code>git remote add</code>, seguido de un nombre para ese remoto y la URL. Ese nombre es el alias con el que vas a referenciar a GitHub de ahora en más; <code>origin</code> es el nombre habitual, aunque lo importante es que después los comandos sepan a dónde apuntar. En ese momento tu repositorio local ya sabe que existe un remoto, pero todavía no le mandó nada.</p>
+<p>El primer <code>git push</code> necesita un dato extra: indicar la branch que estás subiendo. Por eso la primera vez se usa una variante un poco más larga que un <code>git push</code> pelado. No hace falta entender branches en este momento; alcanza con saber que Git necesita establecer esa relación inicial y que, una vez que la estableció, los siguientes pushes se hacen con <code>git push</code> a secas. Ese primer empujón es el que crea la branch en el remoto y deja todo listo para que las próximas subidas sean directas.</p>
+<p>Cuando volvés a GitHub y actualizás la página, los archivos que tenías en tu computadora aparecen en la nube. No aparece solamente una carpeta con archivos sueltos: aparece el proyecto con su historial. GitHub te muestra en qué versión se modificó cada archivo y te lista todos los commits que se hicieron. Podés ver el primero, con su mensaje tipo “agregué archivos”, y el segundo, con un mensaje como “se agregaron líneas en tal archivo”. Incluso podés hacer clic en un commit y comparar qué cambió de la versión vieja a la nueva. Esa es la gracia de tener el repositorio remoto: no es solo un lugar donde guardar archivos, es el historial completo del proyecto accesible desde cualquier lado.</p>
+<p>En este punto ya terminaste: el repositorio existe en GitHub, tu copia local está conectada y los cambios están en la nube. Esa es una forma válida de hacerlo. La otra es un poco más rápida si estás arrancando un proyecto desde cero o si querés evitar configurar el remoto a mano.</p>
+<h3 id="crear-el-repositorio-desde-github-y-clonarlo">Crear el repositorio desde GitHub y clonarlo</h3>
+<p>En vez de crear el repositorio local primero y conectarlo después, podés crear el repositorio directamente en GitHub con el botón <em>New repository</em>. Le ponés un nombre, elegís si querés que tenga un README y si querés que tenga un <code>.gitignore</code>. El README es el archivo de presentación: en el caso más simple trae el título del repositorio y nada más. El <code>.gitignore</code> sirve para que Git ignore ciertos archivos según el lenguaje en el que estés programando; si elegís el lenguaje, GitHub te genera una lista de archivos que no conviene versionar, como dependencias o archivos de configuración locales. Si no lo necesitás, lo sacás y listo. Después apretás <em>Create repository</em> y el repositorio ya existe en la nube, con el README inicial y el primer commit hecho automáticamente por GitHub.</p>
+<p>Ahora ese repositorio está en la nube, pero no en tu computadora. Para traerlo necesitás <strong>clonar</strong>. Clonar es copiar un repositorio completo a tu máquina, con todos sus archivos y todo su historial, no solo la última versión. Copiás la URL que te da GitHub, abrís una terminal y ejecutás <code>git clone</code> seguido de esa URL. En Windows podés abrir la terminal desde la carpeta donde querés clonar manteniendo Shift y haciendo clic derecho; te aparece la opción <em>Open PowerShell window here</em>. En Linux tenés <code>Ctrl + Alt + T</code> o el clic derecho con <em>Open Terminal</em>. En Mac, Git ya viene instalado por defecto, igual que en Linux, así que no tenés que instalarlo.</p>
+<p>Antes de clonar conviene verificar que Git esté bien instalado. Con <code>git version</code> tenés que ver un cartelito con la versión. Si eso funciona, <code>git clone</code> también va a funcionar. Pegás la URL, das Enter, esperás un poquito y Git te crea una carpeta nueva con el nombre del repositorio. Si vas al escritorio, vas a ver esa carpeta. Ahí adentro está todo: los archivos y el historial que GitHub tenía. Ya tenés una copia local del repositorio remoto.</p>
+<p>Para trabajar cómodo, abrís esa carpeta en Visual Studio Code. Podés hacerlo desde la terminal: entrás al directorio y escribís <code>code .</code>. Eso te abre el editor en esa carpeta. Si el repositorio recién creado solo tiene el README, vas a ver un único archivo. Ahora podés copiar tus archivos dentro de esa carpeta y empezar a versionar. Si corrés <code>git status</code>, Git te va a decir que hay archivos que no están siendo trackeados y te va a sugerir que uses <code>git add</code>. Le hacés caso: <code>git add .</code> agrega todo, y si volvés a correr <code>git status</code> vas a ver que los archivos ya están listos para ser comiteados. Después hacés <code>git commit -m &quot;subidos&quot;</code>. El <code>-m</code> es importantísimo; si lo omitís, Git te va a dar error porque necesita el mensaje en el mismo comando. Finalmente, <code>git push</code> manda esos commits a GitHub.</p>
+<p>La primera vez que hacés <code>git push</code> con HTTPS, GitHub te va a pedir autorización. Se abre una ventana del navegador o te muestra un cartel para que te registres. Si ya estás logueado en el navegador, te va a preguntar si autorizás la operación. Le das autorizar y el push se completa. Si no le das autorizar, GitHub te va a rechazar el envío porque no sabe si realmente sos la persona dueña de ese repositorio. Es una capa de seguridad, no un error de Git. Una vez que autorizaste, ya está: podés seguir trabajando y haciendo pushes.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si el <code>git commit</code> te da error, revisá que hayas puesto <code>-m</code> y el mensaje entre comillas. Es el error más común cuando recién arrancás: Git no abre un editor para que escribas el mensaje, simplemente te dice que falta.</p>
+</blockquote>
+<p>Cuando volvés a GitHub y actualizás, los archivos que copiaste aparecen en el repositorio. Podés ver cuándo se modificaron, quién lo hizo y todas las versiones. La primera versión la creó GitHub automáticamente al agregar el README; la segunda es la tuya, cuando subiste los archivos desde cero. Todo el historial queda disponible.</p>
+<h3 id="https-y-ssh-como-se-autoriza-cada-push">HTTPS y SSH: cómo se autoriza cada push</h3>
+<p>Con HTTPS, la autorización pasa por el navegador. GitHub te muestra una pantalla para que confirmes que sos vos y le des permiso a la operación. Es la forma más directa si no querés configurar nada raro: copiás la URL HTTPS, clonás, trabajás y cuando hacés push autorizás. Si ya estás logueado, el ida y vuelta es rápido. Si no, te va a pedir que inicies sesión. Esa autorización no es un trámite que se repite en cada archivo ni en cada commit; está asociada a la operación de push.</p>
+<p>La alternativa son las <strong>SSH keys</strong>. En vez de autenticarte con el navegador, generás una clave en tu computadora y se la asociás a tu cuenta de GitHub. A partir de ahí, Git puede autenticarse solo y no te aparece la ventana del navegador cada vez que querés subir cambios. La configuración tiene un paso a paso oficial, con imágenes, pensado para que no tengas problemas. No es difícil, pero es medio incómodo la primera vez. Hay que hacerlo una vez por computadora, o más específicamente por sistema operativo: si tenés una máquina con Windows y Linux, lo vas a tener que configurar en los dos; si tenés dos computadoras, en cada una. Después de eso no lo tocás más.</p>
+<p>Vale la pena configurar SSH porque te ahorra varios problemas. Si no lo hacés, cada vez que quieras hacer un push o una operación contra el remoto vas a tener que autorizar con el navegador, y eso a la larga es molesto. Igual, HTTPS es perfectamente válido y sirve para aprender. Si clonaste con HTTPS y después querés pasar a SSH, podés hacerlo; si clonaste con SSH, el flujo es el mismo <code>git clone</code> y no te aparece la autorización del navegador. A veces la configuración de SSH da algún problemita y hay que generar la clave un par de veces, pero no debería ser complicado. La documentación oficial está justamente para eso.</p>
+<h3 id="el-push-que-falta-por-que-el-otro-clon-no-ve-los-cambios">El push que falta: por qué el otro clon no ve los cambios</h3>
+<p>Para entender por qué el remoto es el centro de la sincronización, imaginá que tenés dos computadoras: una de escritorio y una notebook. Las dos tienen el mismo repositorio clonado desde GitHub. Al principio son iguales. En la de escritorio abrís un archivo, por ejemplo <code>endgame</code>, y en la línea 14 agregás <code>charizard</code>. Guardás. En la notebook no cambió nada porque son dos copias separadas. Hacés <code>git status</code> en la de escritorio, Git te dice que el archivo <code>endgame</code> se modificó. Hacés <code>git add .</code>, después <code>git commit -m &quot;agregué a charizard&quot;</code> y el commit queda guardado en la de escritorio.</p>
+<p>Ahora vas a la notebook y hacés <code>git pull</code>. Git te responde que estás actualizado, que no hay nada nuevo. Y vos decís: “¿Cómo? Si acabo de agregar <code>charizard</code> en la otra computadora”. La respuesta es que la notebook no está mirando la computadora de escritorio. La notebook le está preguntando a la nube si hay cambios. Y en la nube no hay nada nuevo, porque nunca hiciste <code>git push</code> desde la de escritorio. El commit con <code>charizard</code> existe, pero vive solamente en el disco de la de escritorio. La nube tiene una copia vieja. La notebook compara contra esa copia vieja y concluye, correctamente, que no hay nada para traer.</p>
+<p>Ese es el corazón de Git: los commits son locales hasta que los empujás. Podés hacer <code>git add</code> y <code>git commit</code> todas las veces que quieras, y el historial va a crecer en tu máquina, pero el remoto no se entera. <code>git pull</code> no entra en tu otra computadora a buscar cambios; le pide a la nube el último estado conocido. Si no hubo push, la nube no tiene nada nuevo. Por eso, cuando trabajás en equipo o entre varias máquinas, el push no es opcional: es lo que publica tu trabajo.</p>
+<p>La notebook puede tener una copia desactualizada aunque vos tengas commits nuevos en la de escritorio. No hay sincronización automática entre las dos. La nube es el punto de encuentro. Si querés que la notebook vea <code>charizard</code>, primero tenés que hacer <code>git push</code> desde la de escritorio. Recién ahí la nube tiene el commit, y cuando la notebook haga <code>git pull</code> lo va a bajar. Si hacés <code>git push</code> sin haber cambios, Git te va a decir que ya estás actualizado, que no hay nada para subir. Eso no es un error: simplemente significa que el remoto ya tiene todo lo que tenías para mandar.</p>
+<p>Este detalle explica muchos de los malentendidos del trabajo con repositorios remotos. No alcanza con guardar el archivo, no alcanza con hacer <code>git add</code>, no alcanza con hacer <code>git commit</code>. Para que otra persona, otra computadora o GitHub mismo vea los cambios, hace falta el <code>git push</code>. Y al revés: para traer lo que otra persona subió, hace falta <code>git pull</code>. El remoto es el intermediario. Si te acostumbrás a pensar en esos dos movimientos, el resto del flujo de Git se vuelve mucho más predecible.</p>
+<h2 id="conflictos-pull-antes-de-push-y-dos-versiones-que-chocan">Conflictos: pull antes de push y dos versiones que chocan</h2>
+<p>El problema no empieza cuando dos personas tocan el mismo archivo. Empieza cuando las dos versiones salen del mismo punto, cada una avanza por su lado y ninguna conoce el trabajo de la otra. Git no adivina qué querés hacer: te muestra que hay dos historias incompatibles y te obliga a decidir. Ese momento es el <strong>conflicto</strong>, y entender por qué se produce te ahorra un montón de sustos.</p>
+<h3 id="el-push-rechazado-git-te-frena-antes-de-pisar-a-otro">El push rechazado: Git te frena antes de pisar a otro</h3>
+<p>Imaginá dos computadoras, una de escritorio y una notebook, las dos con el mismo repositorio clonado. En la de escritorio renombrás a <code>logan</code> y le ponés <code>chef</code>. En la notebook hacés lo mismo con <code>logan</code>, pero le ponés <code>black widow</code>. Las dos personas hicieron <code>git add</code> y <code>git commit</code> en su máquina. Ninguna de las dos hizo <code>git push</code> todavía. En ese momento hay dos versiones separadas, cada una con su propio commit, y la nube no sabe nada de ninguna de las dos.</p>
+<p>La primera persona que pushea gana. Si la de escritorio hace <code>git push</code>, el remoto queda con el cambio a <code>chef</code>. La notebook intenta hacer su <code>git push</code> y GitHub le rechaza el cambio. El mensaje es bastante claro: las actualizaciones fueron rechazadas porque el remoto contiene trabajo que vos no tenés localmente. Dicho de otra forma, Git te está frenando: “pará, no podés mandar tu versión así nomás porque arriba hay un commit que tu repositorio no tiene”. Si te dejara pushear, estarías borrando o pisando el trabajo de la otra persona.</p>
+<p>Ese rechazo no es un capricho ni un error de GitHub. Es una protección. Git compara la historia de tu rama local con la historia del remoto y ve que la tuya no incluye el último commit. Para aceptar tu push tendría que descartar ese commit ajeno, y no lo hace. Por eso el mismo mensaje te sugiere que hagas un <code>git pull</code> <em>before pushing again</em>, antes de volver a pushear. La regla es simple y no tiene excepciones: antes de hacer un <code>git push</code>, hacés un <code>git pull</code>.</p>
+<p>Es como atarte los cordones antes de salir a caminar. No es un paso opcional ni una ceremonia: si no lo hacés, tarde o temprano te tropezás. Cuando hacés <code>git pull</code>, traés los commits que están en la nube y Git intenta combinarlos con los tuyos. Si los cambios son en archivos distintos, en líneas distintas o no se pisan, Git hace la mezcla solo y no te pregunta nada. Ese es el caso feliz. Por ejemplo, la notebook agrega una línea al archivo <code>game</code>, la de escritorio hace <code>git push</code> y después la notebook hace <code>git pull</code>: Git le dice que agregó una línea y el archivo queda actualizado. No hubo colisión porque cada cambio estaba en un lugar diferente.</p>
+<p>El caso feliz también funciona con varios cambios a la vez. Podés modificar <code>game</code>, crear un archivo nuevo como <code>rogelio.txt</code> y borrar <code>luces.txt</code>. <code>git status</code> te muestra que hay cambios sin trackear, que borraste un archivo y que agregaste otro. Después hacés <code>git add</code>, <code>git commit</code> y <code>git push</code>. En la otra computadora hacés <code>git pull</code> y Git te borra <code>luces.txt</code>, te agrega <code>rogelio.txt</code> y te aplica todas las modificaciones de <code>game</code>. Quedás actualizado sin conflictos. Ese es el escenario ideal: dos personas trabajaron, cada una en su cosa, y Git pudo ordenar todo sin intervención humana.</p>
+<h3 id="del-caso-feliz-al-choque-de-dos-versiones">Del caso feliz al choque de dos versiones</h3>
+<p>El conflicto aparece cuando las dos personas modifican exactamente la misma línea. Volvé al ejemplo de <code>logan</code>. Una persona lo cambia a <code>chef</code> y hace su commit. La otra lo cambia a <code>black widow</code> y hace su commit. Las dos partieron del mismo archivo, pero eligieron valores distintos para la misma línea. La primera pushea sin problema. La segunda hace <code>git push</code> y recibe el rechazo. Hasta ahí es el mismo mecanismo que ya viste: el remoto tiene un commit que la notebook no tiene.</p>
+<p>Entonces la segunda persona hace <code>git pull</code>, como corresponde. Y ahí aparece el cartel: <em>automatic merge failed</em>. Git intentó combinar las dos versiones, pero no pudo decidir. No es que Git sea malo ni que se haya roto: es que hay dos cambios incompatibles sobre la misma línea y Git no tiene información para saber cuál es el correcto. ¿Vos querés <code>chef</code> o querés <code>black widow</code>? Git no lo sabe. No conoce al jefe, no estuvo en la conversación y no entiende el guion de la película. Solo ve dos versiones que chocan.</p>
+<p>Eso es un conflicto: dos versiones del mismo archivo que no se pueden mezclar automáticamente porque tocan el mismo lugar. Git hace magia con un montón de cambios, pero cuando dos personas modificaron exactamente la misma línea al mismo tiempo, te pasa la pelota. El <code>pull</code> no termina limpio: queda un conflicto pendiente y el archivo no está listo hasta que lo resuelvas. Visual Studio Code te ayuda bastante en este punto porque te muestra el archivo marcado, te resalta las dos versiones y te ofrece opciones para elegir.</p>
+<p>También te da pistas sobre el origen. Los commits tienen identificadores y hay herramientas como <code>git blame</code> que te muestran qué commit y qué persona tocó cada línea. En el ejemplo, Git te dice que hubo un commit de Jorge que cambió lo mismo que vos. Vos podés ver el identificador del commit, el autor y el cambio. Esa información no resuelve el conflicto por sí sola, pero te dice con quién hablar. Si sos dos personas trabajando en el mismo repositorio, el conflicto es una conversación pendiente, no solo un problema técnico.</p>
+<h3 id="decidir-que-version-queda">Decidir qué versión queda</h3>
+<p>Una vez que el conflicto está planteado, tenés que elegir. Si ya sabés cuál es la versión correcta, decidís vos. Supongamos que hablaste con Jorge por teléfono y él te dijo que mandó <code>black widow</code>, pero en realidad va <code>chef</code>. Entonces te quedás con tu versión. Si la correcta es la de Jorge, aceptás el cambio que vino del remoto. En Visual Studio Code eso es <em>Accept Incoming Change</em>: en vez de quedarte con tu línea, te quedás con la que llegó desde la nube.</p>
+<p>Si la correcta es la tuya, hacés lo contrario: te quedás con tu línea y descartás la del otro. Puede ser que vos hayas hablado con el jefe y él te haya confirmado que va tu versión. En ese caso no aceptás el cambio entrante, sino que mantenés tu edición. Guardás el archivo y seguís con el mismo circuito de siempre. La decisión es tuya, pero tiene que estar fundada: no se trata de quién llegó primero ni de quién tiene el commit más lindo, sino de qué contenido es el correcto.</p>
+<p>Hay un tercer caso: los dos tienen razón. Supongamos que Jorge creyó que era <code>black widow</code>, vos creíste que era <code>Jeff</code>, y cuando hablás con Jeff te dice que en realidad van los dos. Entonces no hay que descartar ninguna de las dos versiones. En VS Code podés usar <em>Accept Both Changes</em>, aceptar los cambios de los dos. Quedan las dos líneas: queda <code>chef</code> y queda <code>black widow</code>. Guardás el archivo y volvés a hacer <code>git add</code>, <code>git commit</code> y <code>git push</code>, esta vez con la mezcla de las dos versiones.</p>
+<p>Si no sabés cuál es la correcta, no adivines. Contactate con la otra persona. Preguntale qué quiso hacer, por qué cambió esa línea y qué información tiene. A lo mejor Jorge habló con el jefe y te puede decir cuál va. A lo mejor los dos estaban equivocados y hay que poner otra cosa. El conflicto existe justamente para que esa conversación ocurra antes de que una versión pise a la otra.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Podés decidir mal a propósito. Si sos egoísta y te cagás en el cambio del otro, podés quedarte con tus cambios y pisar los ajenos. Git ya hizo su trabajo: te avisó que otra persona había escrito algo distinto en la misma línea. La decisión final la toma una persona. Contra boludos, Git no tiene soporte. En último término es una herramienta y la usan personas; si alguien decide ignorar el aviso, la mala decisión es humana, no de Git.</p>
+</blockquote>
+<h3 id="guardar-add-commit-y-push-cerrar-el-conflicto">Guardar, add, commit y push: cerrar el conflicto</h3>
+<p>Resolver el conflicto no termina cuando elegís la línea correcta. Primero guardás el archivo. Después tenés que decirle a Git que la mezcla está lista. <code>git status</code> te va a mostrar que el archivo quedó modificado por la resolución. Entonces hacés <code>git add</code>, después <code>git commit</code> y por último <code>git push</code>. Recién ahí el conflicto queda cerrado y la versión resuelta llega a la nube.</p>
+<p>El circuito es el mismo sin importar qué opción elegiste. Si aceptaste el cambio entrante, guardás, hacés <code>git add</code>, <code>git commit</code> y <code>git push</code>. Si te quedaste con tu versión, exactamente lo mismo. Si aceptaste los dos cambios, también: guardás, <code>git add</code>, <code>git commit</code> y <code>git push</code>. Git no distingue entre “resolución valiente” y “resolución conservadora”; solo necesita que le confirmes que el archivo ya está como querés y que commitees esa versión para continuar.</p>
+<p>Hasta que no hacés ese commit, el conflicto sigue abierto. El <code>pull</code> no terminó de forma limpia y el repositorio está en medio de una mezcla. Por eso no alcanza con editar el archivo y seguir trabajando como si nada. La secuencia completa es la que cierra el estado: guardar, agregar, commitear y pushear. Después de eso, el remoto tiene una historia que incluye el cambio de la otra persona y tu resolución. La próxima vez que la otra persona haga <code>git pull</code>, va a recibir la versión final.</p>
+<p>La lección que queda es siempre la misma: hacé <code>git pull</code> antes de <code>git push</code>. En la mayoría de los días no va a pasar nada, porque los cambios están en archivos o líneas distintas y Git los mezcla solo. Pero cuando dos versiones chocan, el <code>pull</code> es lo que te permite ver el conflicto a tiempo, antes de mandar nada. Git te protege del desastre silencioso y te obliga a coordinar. El flujo no tiene tantas variantes: <code>git add</code>, <code>git status</code>, <code>git commit</code>, <code>git push</code>, <code>git pull</code>, y <code>git clone</code> una vez cada mil años. Lo importante es respetar el orden y no saltearse el <code>pull</code> cuando el remoto ya cambió.</p>
+<h2 id="branches-ambientes-y-pull-requests-para-trabajar-en-equipo">Branches, ambientes y pull requests para trabajar en equipo</h2>
+<p>Hasta acá trabajaste sobre una sola línea de tiempo. Cada cambio que commiteaste y pusheaste fue directo a <code>master</code>, y ahí quedó. Mientras sos una sola persona haciéndolo, eso funciona. El problema aparece cuando el repositorio tiene que sostener cosas que no pueden romperse: lo que ve el usuario final, lo que está en pruebas, lo que todavía se está discutiendo. Si todo vive en la misma rama, cualquier experimento que salga mal deja el proyecto entero roto. Las <strong>branches</strong> existen para separar esos mundos, y los <strong>pull requests</strong> existen para volver a unirlos con control.</p>
+<h3 id="los-ambientes-produccion-qa-y-desarrollo">Los ambientes: producción, QA y desarrollo</h3>
+<p>El primer motivo para tener branches es tener versiones del código con distintos niveles de testeado. Hay una rama de <strong>producción</strong>, donde solo entra lo que está altamente probado. Si algo no está recontratesteado, en producción no va. Producción es el momento en que el cambio le llega a un usuario final: cuando a vos te aparece en WhatsApp el cartel de &quot;hay una nueva actualización&quot; y le das actualizar, eso que se instaló es un cambio que llegó a producción. Antes de llegar ahí pasó por otros lugares.</p>
+<p>Pensá en WhatsApp, que es de Facebook. Antes de que ese cambio te toque el teléfono, el código estuvo en ramas donde los programadores de la empresa estaban probando cosas, algunas rotas, yendo y viniendo. Cuando los programadores terminaron, lo probó <strong>QA</strong> —el área de calidad— y recién cuando QA dijo que estaba todo bien se mandó a producción. Cada uno de esos pasos es una rama distinta del mismo repositorio: mismas carpetas, mismo historial compartido, distinto estado del código.</p>
+<p>Hay un juego que tiene una <strong>staging branch</strong> y te deja ver lo que se va a meter antes de que se meta en el juego. Es el mismo concepto: una rama intermedia entre lo que están tocando los que programan y lo que termina viendo todo el mundo. Y hay empresas que van más lejos y no tienen una sola rama de producción: tienen <strong>Alpha Testing</strong> y <strong>Beta Testing</strong>. Los usuarios más manija, los que quieren probar la aplicación cuanto antes, entran al Alpha, que está muy poco testeado. Cuando ya está bastante probado se pasa a Beta, que está más testeado, y de ahí a la versión de producción masiva para todo el mundo.</p>
+<p>La lógica es siempre la misma: cuanto más cerca está una rama del usuario final, más filtro tiene que haber pasado el código que entra. Una rama es, en el fondo, una copia de la historia que se bifurca en un punto y sigue por su cuenta, sin arrastrar a la otra.</p>
+<h3 id="la-branch-por-defecto-master-o-main">La branch por defecto: master o main</h3>
+<p>Antes de crear nada, hay un dato que conviene tener claro: siempre estuviste en una branch. Si corrés <code>git status</code>, te lo dice. La rama por defecto se llama <code>master</code>, o <code>main</code> en los repositorios más nuevos, y es la principal. Si no especificás nada, todos tus commits van ahí.</p>
+<p>Eso significa que hasta ahora mandaste cambios directo a <code>master</code>. En un proyecto de una persona no es grave; en un equipo es exactamente lo que no se hace, y más adelante vas a ver cómo se bloquea. Por ahora alcanza con saber que esa rama principal es la referencia contra la que se compara todo lo demás.</p>
+<h3 id="crear-una-branch-y-moverse-entre-ramas">Crear una branch y moverse entre ramas</h3>
+<p>Crear una rama es una sola línea: <code>git branch</code> seguido del nombre que le querés poner. Eso toma la versión existente de <code>master</code> y hace una bifurcación de la historia desde ese punto exacto. No copia archivos a ningún lado raro ni duplica el repositorio: marca un punto de partida nuevo.</p>
+<p>Para ver las ramas que tenés, corrés <code>git branch</code> a secas y te lista las locales. Si querés ver también las remotas, el listado las muestra aparte, bajo el rótulo <code>remotes</code>. Ahí vas a notar algo: la rama nueva que acabás de crear no aparece entre las remotas, porque todavía no la subiste. Está solo en tu computadora. Si hacés <code>git push</code> en ese momento, git te va a decir que está todo actualizado, porque efectivamente no hiciste ningún cambio de contenido.</p>
+<p>Para pasar a la rama nueva se usa <code>git checkout</code> con el nombre de la rama. Después de eso, git te confirma el cambio y todo lo que hagas —archivos nuevos, modificaciones, commits— queda registrado en esa rama y no en <code>master</code>. Podés verificarlo con <code>git status</code> en cualquier momento.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El checkout no es un viaje de ida y vuelta automático. Una vez que te movés a una rama, ahí te quedás: si apagás la computadora y la volvés a prender, seguís parado en esa rama. Solo volvés a <code>master</code> cuando hacés <code>git checkout master</code> explícitamente. Es un error común pensar que al cerrar la terminal se resetea.</p>
+</blockquote>
+<p>Con la rama nueva activa podés trabajar tranquilo. En el ejemplo del guión de Endgame, la rama se llama <code>final alternativo</code> y ahí se escribe la escena donde Black Widow le gana a Thanos. Guardás el archivo y commiteás con <code>git commit -m &quot;final alternativo&quot;</code>, como cualquier otro cambio.</p>
+<h3 id="pushear-una-branch-nueva">Pushear una branch nueva</h3>
+<p>Cuando hacés <code>git push</code> por primera vez desde una rama que todavía no existe en GitHub, pasa algo que sorprende: git no sube nada y te devuelve un mensaje con un comando especial, más largo que el <code>git push</code> de siempre. No hay que pensar qué hacer con eso. Git te está dando el comando exacto, preparado, con el flag extra que necesita para vincular la rama local con una remota. Lo copiás, lo pegás y listo.</p>
+<p>Ese comando especial se usa <strong>una sola vez por rama</strong>. La próxima vez que quieras pushear cambios de esa misma rama, alcanza con el <code>git push</code> normal de siempre. Ni siquiera tenés que acordarte del momento en que lo necesitás: si te olvidás, git te lo vuelve a avisar con el mismo mensaje.</p>
+<p>Una vez que el push salió, la rama llegó a la nube. Y acá hay una regla simple para sacarte la duda de si algo está subido o no: si está en GitHub, está; si no aparece en GitHub, no está. Entrás al repositorio en la página web, refrescás y vas a ver el selector de ramas con <code>master</code> y con <code>final alternativo</code>. Las dos existen, cada una con su propia historia.</p>
+<h3 id="volver-a-master-que-pasa-con-los-archivos">Volver a master: qué pasa con los archivos</h3>
+<p>Acá está la parte que más cuesta internalizar al principio, y la que mejor explica qué es realmente una rama. Estando en <code>final alternativo</code>, creás un archivo nuevo —<code>black widow new weapon.txt</code>, la gema del infinito que Black Widow le compra a un tal Johnny que vive en California—, lo agregás con <code>git add</code>, lo commiteás y lo pusheás. Todo sube sin problema.</p>
+<p>Ahora volvés a <code>master</code> con <code>git checkout master</code> y mirás la carpeta del proyecto. El archivo nuevo desapareció. El otro archivo, el que habías modificado en la rama, volvió a su versión anterior: ya no dice que Black Widow le gana a Thanos. Si lo tenías abierto en el editor, te va a aparecer como borrado, porque en <code>master</code> ese archivo nunca existió con ese contenido. Ese final era alternativo de la historia; no era el final de verdad.</p>
+<p>La confusión típica es pensar que al volver a <code>master</code> estás viendo lo que hay en GitHub. No es así. Git es <strong>local first</strong>: <code>git checkout master</code> te lleva a la última versión de <code>master</code> que existe en tu computadora, no a la de la nube. Si querés quedar igual que el remoto, primero hacés <code>git pull</code>. La regla es simple y conviene repetirla: antes de cambiar de rama o de empezar a trabajar, con todos los cambios commiteados y pusheados, hacés <code>git pull</code>.</p>
+<p>Y el camino de vuelta funciona igual: <code>git checkout final alternativo</code> y reaparece el archivo nuevo, junto con la modificación. Los dos estados conviven en el mismo repositorio, en paralelo, y el checkout decide cuál ves en el disco.</p>
+<p>Esto también contesta una pregunta razonable: si los cambios que hiciste en la rama y los que hay en <code>master</code> van a terminar chocando igual, ¿para qué separarlos? Por un lado, porque sin rama no hay pull request, y el pull request es la instancia donde se revisa. Por otro, porque tenés que hacer que los cambios que vas a integrar sean compatibles con los que ya se metieron, y eso se hace en un lugar acotado, no sobre la rama principal donde ya está todo funcionando.</p>
+<h3 id="cuando-git-no-deja-cambiar-de-rama">Cuando Git no deja cambiar de rama</h3>
+<p>Hay un caso en el que el checkout falla. Si creás un archivo nuevo y tratás de cambiar de rama sin haberlo commiteado, git puede negarse: te dice que tenés cambios sin versionar y que no te deja moverte. Tiene sentido, porque el archivo no pertenece a ninguna rama todavía y no sabe qué hacer con él.</p>
+<p>La solución es versionar antes de moverse: <code>git add</code> y <code>git commit -m</code> con un mensaje que describa el cambio. El push no es necesario en ese momento; alcanza con commitear para que el archivo quede registrado en la rama en la que estás parado. Después de eso, el <code>git checkout</code> a <code>master</code> funciona sin drama.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No conviene resolver esto borrando el archivo ni forzando el cambio de rama. Si lo borrás, perdés el trabajo; si forzás, podés terminar con cambios huérfanos que después no sabés de dónde salieron. Commiteá primero y movete después.</p>
+</blockquote>
+<h3 id="una-branch-por-funcionalidad-el-flujo-de-trabajo-real">Una branch por funcionalidad: el flujo de trabajo real</h3>
+<p>Este es el uso que le vas a dar todos los días en un trabajo de sistemas. En la rama <code>master</code> está la aplicación completa, funcionando. Cuando tenés que agregar una funcionalidad nueva, no la escribís ahí: te creás una branch para esa funcionalidad y programás todo ahí adentro.</p>
+<p>Supongamos que Twitch no tiene chat y te toca implementarlo. Creás una rama que se llame <code>chat</code> y hacés toda la programación del chat, con la cantidad de commits que haga falta, sin tocar <code>master</code>. La aplicación principal sigue funcionando igual mientras vos trabajás.</p>
+<p>Cuando terminás, querés que esa funcionalidad llegue a los usuarios finales. Y los usuarios finales ven <code>master</code>, no ven tu rama. Si el chat se queda en la rama <code>chat</code>, es como si no existiera para el mundo. Ahí es donde aparece el <strong>merge</strong>: la operación de unir dos ramas, que en el dibujo de la historia se ve como una rama que sale y una línea que las vuelve a juntar.</p>
+<p>En un equipo bien armado, además, el push directo a <code>master</code> está bloqueado. Nadie puede subir cambios a la rama principal a mano. Todo lo que entra a <code>master</code> entra por el camino que vas a ver ahora, que es el pull request.</p>
+<h3 id="armar-un-pull-request">Armar un pull request</h3>
+<p>GitHub detecta que tenés una rama con commits que no están en <code>master</code> y te ofrece el botón de <strong>compare and pull request</strong>. Ahí elegís qué rama querés unir con qué rama: en el ejemplo, los cambios de <code>final alternativo</code> hacia <code>master</code>, con la flechita apuntando al destino. Podés combinar las ramas que quieras, pero lo habitual es traer una rama de trabajo hacia la principal.</p>
+<p>Le ponés un título —algo como &quot;Final alternativo, este será el final definitivo que terminamos eligiendo&quot;— y creás el pull request. A partir de ese momento GitHub te muestra que una persona, que en este caso sos vos mismo, propuso un cambio sobre <code>master</code>.</p>
+<p>La pantalla de <strong>files changed</strong> es la parte más útil. Ahí ves exactamente qué se modifica si el pull request se acepta: el archivo nuevo que antes no existía, con sus líneas en verde; las líneas que se remueven del archivo viejo; la línea que se agrega con el final alternativo. Todo el diff completo, archivo por archivo.</p>
+<h3 id="para-que-sirve-un-pull-request">Para qué sirve un pull request</h3>
+<p>El primer motivo es verte a vos mismo. Más de una vez pasa que cambiaste algo provisoriamente, seguiste trabajando y te olvidaste de que estaba ahí. Cuando abrís el pull request y ves todas las diferencias que estás por introducir, te das cuenta de que dejaste cosas al pedo, cosas mal, cosas de prueba. Revisar antes de mergear es mucho más barato que arreglar después.</p>
+<p>El segundo motivo, y el más importante en equipo, es la <strong>revisión por pares</strong> o <strong>peer review</strong>. El pull request es público, así que un compañero de trabajo puede mirar el código que estás tratando de meter. Ahí aparecen cosas que git no puede ver: malas prácticas, código desprolijo, un estándar que no se está respetando, algo que ya se había programado antes y que convendría reutilizar en lugar de reinventar la rueda, o un problema que ya resuelve una <strong>library</strong> y que vos estás resolviendo a mano.</p>
+<p>El compañero puede dejar comentarios sobre cualquier línea. Si el final alternativo no explica bien cómo le gana Black Widow a Thanos, te escribe &quot;¿podrías poner más detalles?&quot; o &quot;¿podrías decirme la dirección exacta?&quot;, y agrega el comentario. Al creador del pull request le llegan las notificaciones: en el pull request que estás tratando de <strong>mergear</strong> te pusieron comentarios, revisalos.</p>
+<p>GitHub también permite bloquear el merge hasta que alguien apruebe. Se configura, y a partir de ahí el botón de mergear queda deshabilitado hasta que un compañero revise los cambios y ponga &quot;aprobar&quot;. Eso está bueno porque te garantiza que el código que entró no solo lo programó una persona, sino que lo controló otra. Es una de las mejores prácticas que tiene el trabajo en equipo con git, y es la razón por la que vale la pena toda la ceremonia de ramas y pull requests.</p>
+<h3 id="conflictos-lo-que-github-detecta-y-lo-que-no">Conflictos: lo que GitHub detecta y lo que no</h3>
+<p>GitHub avisa cuando hay un conflicto, pero conviene entender qué significa exactamente eso. Un conflicto es que dos personas tocaron lo mismo al mismo tiempo: las dos versiones modificaron las mismas líneas y git no puede decidir cuál vale. Frente a eso, GitHub te dice &quot;hay un conflicto&quot; y te marca los archivos.</p>
+<p>Lo que GitHub <strong>no</strong> hace es revisar si el código está bien escrito. No es un mago: solo controla diferencias entre dos versiones. Si programaste algo con malas prácticas pero no choca con nada, el merge pasa sin que nadie te diga nada. Por eso el pull request con revisión humana sigue siendo necesario: el conflicto automático detecta colisiones, no errores de criterio.</p>
+<p>Hay una forma de anticiparse a los conflictos, y es la misma lógica del <code>git pull</code> que ya usás todos los días. Si tratás de mergear sin tener los cambios que ya se metieron en la rama destino, te vas a comer conflictos. Antes de mergear tenés que traerte esos cambios a tu rama, resolver ahí lo que choque, y recién después el pull request queda limpio.</p>
+<h3 id="simular-el-conflicto-para-entenderlo">Simular el conflicto para entenderlo</h3>
+<p>Para verlo funcionar alcanza con provocarlo a propósito. En <code>master</code> escribís que Tony no encontró el guante; commiteás y pusheás. En la rama <code>final alternativo</code> escribís lo contrario, que Tony encontró el guante; commiteás y pusheás. El push de la rama sale sin problema, porque es una rama separada: el problema no está en subir, está en unir.</p>
+<p>Cuando volvés al pull request, GitHub te marca &quot;This branch has conflicts that must be resolved&quot; y lista los archivos que están en conflicto. Una rama dice una cosa, la otra dice otra, y las dos tocan la misma línea. Ahí el merge queda frenado hasta que resuelvas cuál de las dos versiones vale, o escribas una tercera que contemple las dos.</p>
+<p>Fijate lo que pasó: el conflicto no apareció al pushear, apareció al intentar unir. Por eso el momento de traerse los cambios de la rama destino es antes del merge y no después. Ese es el paso siguiente: resolver el conflicto dentro de la rama, con los cambios de <code>master</code> ya incorporados, y recién entonces mergear el pull request.</p>
+<h2 id="resolver-el-conflicto-en-la-branch-y-mergear-el-pull-request">Resolver el conflicto en la branch y mergear el pull request</h2>
+<p>Tenés la branch <code>final alternativo</code> con un montón de cambios propios y en <code>master</code> alguien metió literalmente otra cosa en la misma línea. De todos los cambios que hiciste, probablemente uno solo sea incompatible; el resto convive sin problema. La primera pregunta es quién resuelve: <strong>el responsable es el creador de la branch</strong>, no quien tocó <code>master</code>. Vos sos el que sabe qué quisiste hacer, así que te toca a vos acomodar las piezas antes de pedir que te aprueben nada.</p>
+<h3 id="traer-master-a-la-branch">Traer master a la branch</h3>
+<p>La forma de resolverlo es pararte —esto es realmente importante— en <code>final alternativo</code> y correr <code>git pull origin master</code>. Lo que hace ese comando es traer todos los cambios que están en <code>master</code> en la nube y unirlos a tu branch. Así te anticipás: ves si algo de lo que hiciste choca con lo que hicieron los demás, en lugar de enterarte recién cuando el pull request ya está abierto y con el equipo esperando.</p>
+<p>Fijate la diferencia entre los dos tipos de cambio. Si agregaste una línea al final, o sumaste archivos nuevos que nadie más tocó, el pull los une sin decir nada: no hay incompatibilidad. El conflicto aparece solo cuando los dos tocaron lo mismo, y ahí el dueño de la branch tiene que revisar. Es exactamente el mismo mecanismo de dos versiones que chocan que ya viste, pero con una vuelta de tuerca: ahora el choque se resuelve del lado de la branch, antes de llegar a <code>master</code>.</p>
+<p>Pensalo como un tren. Antes de engancharle los últimos dos vagones nuevos a la formación, primero le acoplás los vagones que ya venían viajando, los previos, y recién después le ponés el tuyo. Así comprobás si hay conflicto entre todos los cambios que sucedieron, como si fueran contemporáneos, y no solo entre los últimos. Si el enganche funciona, el tren queda armado y sigue viaje.</p>
+<h3 id="resolver-el-choque-y-volver-a-pushear">Resolver el choque y volver a pushear</h3>
+<p>Cuando el pull te marca el conflicto, abrís el archivo y decidís. Siguiendo el ejemplo: si la decisión final fue que Tony no encontró el guante, entonces aceptás la versión que está entrando, la <em>incoming</em>, la que viene de la nube. Le das <em>accept</em>, guardás y listo. Si en cambio tu versión es la que debe quedar, aceptás la tuya; lo que no podés hacer es dejar el archivo con los marcadores de conflicto adentro, porque eso no es código, es basura.</p>
+<p>Con el archivo resuelto, hacés el commit que describe la resolución —algo del estilo &quot;añadí / corregí la acción de Tony&quot;— y ahí sí <code>git push</code> a la branch. Notá el orden: primero traés, después resolvés, después commiteás y recién al final pusheás. Si pusheás antes de resolver, subís un estado roto y el pull request queda mostrando un conflicto que vos ya sabías que existía.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El <code>git pull origin master</code> va parado en tu branch, nunca en <code>master</code>. Si lo corrés estando en <code>master</code>, te traés los cambios a <code>master</code> y no resolvés nada de lo que te importa: el conflicto sigue del otro lado, esperando.</p>
+</blockquote>
+<h3 id="la-revision-en-github">La revisión en GitHub</h3>
+<p>Volvés a GitHub y el conflicto ya no está. De hecho aparece el tilde que dice &quot;no hay ningún conflicto&quot;. Ese es el semáforo verde para avanzar.</p>
+<p>Y ese es el punto donde el pull request muestra todo su valor: es una herramienta de control de cambios antes de que lleguen a <code>master</code>. Un compañero puede revisar las diferencias, ver qué archivos se agregaron y cuáles se modificaron, dejarte comentarios, aprobarte el pull request o exigirte ciertos cambios que, si no ejecutás, no te dejan mergear. También podés configurar que se corran automáticamente algunos tests que prueben ciertas cositas del código y verifiquen que esté todo correcto. Incluso se puede abrir una conversación dentro del pull request para discutir cómo solucionar algo, y esa conversación queda guardada y registrada como parte de la historia del cambio.</p>
+<h3 id="mergear-y-borrar-la-branch">Mergear y borrar la branch</h3>
+<p>Cuando la decisión está tomada, lo revisaron, te lo aprobaron y no hay conflictos, <code>final alternativo</code> está apto para ser mergeado. Ponés <em>merge pull request</em>, después <em>confirm merge</em>, y GitHub te avisa que el pull request fue exitosamente mergeado y cerrado. En el mismo movimiento te pregunta si querés borrar la branch <code>final alternativo</code>. Generalmente uno borra la branch una vez que terminó la tarea, así que dale <em>delete</em>.</p>
+<p>Ahora hay que actualizar tu copia local. Hacés <code>git checkout master</code> y <code>git pull</code>, y fijate cómo baja todo: los cambios de la branch y también el archivo nuevo que generó el pull request. Es el momento de comprobar que <code>master</code> local quedó igual que la nube.</p>
+<p>Surge un detalle. Vos tenés la branch <code>final alternativo</code> todavía en tu computadora, aunque en la nube ya no exista. Para la nube, en este momento la única branch que existe es <code>master</code>, y si alguien se clona el repositorio, la única branch que va a ver es <code>master</code>. Esa es la parte importante: la branch local que quedó huérfana existe solo en tu máquina, no la vas a usar para nada más, y no afecta a nadie. Igual, si querés limpiar, <code>git branch -D final alternativo</code> y no existe más.</p>
+<p>Un detalle de comportamiento que conviene conocer: si después de borrarla hacés <code>git checkout final alternativo</code>, Git no te tira el error de antes. Ahora, si el nombre no existe, directamente te crea una branch nueva con ese nombre. Cambió el comportamiento respecto de versiones anteriores, así que no te sorprendas si te encontrás parado en una branch recién inventada con el mismo nombre que la que borraste.</p>
+<h3 id="el-repaso-de-comandos-clave">El repaso de comandos clave</h3>
+<p>Con esto tenés prácticamente todo lo que se usa de Git en el día a día. La parte de branches y pull requests es la más difícil de la herramienta, y lo que queda después son cositas raras que aparecen muy de vez en cuando: volver algún commit atrás, algún caso particular. El resto es rutina.</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git branch nombre-branch</code></td>
+<td>Crea una branch nueva tomando como base el último commit de la branch en la que estás parado</td>
+</tr>
+<tr>
+<td><code>git checkout nombre-branch</code></td>
+<td>Te moves a esa branch</td>
+</tr>
+<tr>
+<td><code>git add .</code></td>
+<td>Añade todos los cambios al staging</td>
+</tr>
+<tr>
+<td><code>git commit -m &quot;mensaje&quot;</code></td>
+<td>Confirma los cambios en el repositorio local con un mensaje</td>
+</tr>
+<tr>
+<td><code>git push</code></td>
+<td>Manda los cambios del repositorio local a la nube</td>
+</tr>
+<tr>
+<td><code>git status</code></td>
+<td>Muestra qué cosas cambiaron</td>
+</tr>
+<tr>
+<td><code>git diff</code></td>
+<td>Revisa las diferencias, aunque esto también se puede hacer desde la interfaz de Git</td>
+</tr>
+<tr>
+<td><code>git pull</code></td>
+<td>Trae todos los cambios y branches de la nube</td>
+</tr>
+<tr>
+<td><code>git clone</code></td>
+<td>Trae el repositorio externo la primera vez</td>
+</tr>
+</tbody>
+</table>
+<p>Si tuvieras que quedarte con los más importantes, son <code>checkout</code>, <code>pull</code> y <code>clone</code>.</p>
+<p>Hay dos atajos que ahorran tiempo y se usan mucho. El primero es <code>git commit -am &quot;mensaje&quot;</code>, que equivale a un <code>git add .</code> más un <code>git commit -m &quot;mensaje&quot;</code>: add y commit en un solo paso, más ágil. El segundo es <code>git checkout -b nombre-branch</code>, que crea una branch nueva y te deja parado en ella, todo junto. Este último es realmente útil y se usa a full.</p>
+<h3 id="lo-que-se-configura-una-sola-vez">Lo que se configura una sola vez</h3>
+<p>Hay cosas que hacés una vez en la vida y después te olvidás. Instalar <strong>Git Bash</strong> si estás en Windows —es el que se usó en todo este recorrido y funciona muy bien—, configurar las <strong>SSH keys</strong> en la PC, crear la cuenta de GitHub y crear el repositorio del proyecto desde la página de GitHub, que es súper fácil con el botón de nuevo repositorio.</p>
+<p>Lo único que repetís por proyecto es crear el repositorio remoto con su nombre y clonarlo: ahí ya tenés un repositorio nuevo andando, y todo lo demás sigue configurado de antes.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si creás el repositorio por la forma fácil, tildá la opción de que incluya el archivo <code>README</code>. Si no lo hacés, tenés que tirar un par de comandos más para dejar el repositorio conectado. Si después no lo querés, lo borrás en otro commit y listo.</p>
+</blockquote>
+<p>Sobre <code>git init</code>: sirve para crear el repositorio primero en tu máquina. Está perfectamente bien y es válido, pero es una forma que se usa muy rara vez. Generalmente se hace primero el remoto en GitHub, se lo clona y se trabaja localmente sobre esa copia, porque es un poco más fácil: te ahorrás crear el repositorio local, crear el remoto y después correr los comandos para conectarlos. Ninguna de las dos formas tiene ventaja sobre la otra; elegí la que te resulte cómoda. Y antes de generar un pull request, acordate de hacer <code>git pull origin rama</code> con la branch a la que querés introducir los cambios: por ejemplo, <code>git pull origin master</code> si lo que querés es meter los cambios de tu branch dentro de <code>master</code>.</p>
+<p>Con estos nueve o diez comandos, más los dos atajos, tenés el 99% de lo que se usa de Git en un trabajo real. No hace falta más.</p>
+<h2 id="practicar-git-bisect-y-comandos-avanzados-que-conviene-conocer">Practicar, git bisect y comandos avanzados que conviene conocer</h2>
+<p>Hay una diferencia enorme entre entender qué hace Git y saber usarlo. La primera vez que te sentás frente a la terminal, con un repositorio real, los comandos que parecían claros se vuelven una sucesión de dudas: ¿este archivo está en staging?, ¿este commit ya se subió?, ¿por qué el pull me trae un conflicto? Eso no se resuelve leyendo otra vez la teoría. Se resuelve practicando.</p>
+<p>No hay otra forma: tenés que agarrar un repositorio de prueba, ejecutar los comandos, equivocarte, volver atrás y repetir. Si querés salir sabiendo usar Git, practicá. Tomate el tiempo, armá tu propio proyecto, versioná archivos, creá branches, hacé commits, volvé atrás. Cuanto más lo hacés, menos mágico te parece.</p>
+<p>Antes de practicar, asegurate de tener las bases en orden: Git instalado, la configuración inicial hecha, la cuenta creada y el repositorio bien armado. Esa parte suele costar un poco más de lo que parece, pero una vez que está resuelta, lo demás es repetición. Si aparece una situación que no estaba prevista, anotala y consultala; en el espacio del equipo o en una comunidad como Discord suele haber gente con experiencia que puede darte una mano.</p>
+<p>Ponete un objetivo concreto: nunca arrancar un proyecto de software sin versionarlo en Git. Aunque sea un proyecto chico, aunque sea un ejercicio, aunque sea algo que vas a tirar a la basura. Versionarlo te obliga a usar el flujo, a pensar en commits, a acostumbrarte a que la historia existe. Y tené una hoja de referencia a mano, una cheat sheet con los comandos, para no depender de la memoria.</p>
+<p>También conviene que sepas esto: Git es básico. Cuando arranques tu primer trabajo, te lo van a pedir. No te van a exigir que seas experto en un lenguaje, pero no te van a contratar sin que sepas qué es Git y cómo se usa. Es como saber Word, Excel y PowerPoint: si no manejás eso, quedás afuera. Git está en ese nivel de herramienta elemental.</p>
+<h3 id="la-busqueda-binaria-encontrar-rapido-en-una-lista-ordenada">La búsqueda binaria: encontrar rápido en una lista ordenada</h3>
+<p>El problema aparece cuando algo se rompió y no sabés cuándo. Tenés una aplicación que funcionaba, un montón de commits encima y, de golpe, una funcionalidad dejó de andar. Volver para atrás commit por commit es lentísimo. Para entender cómo se resuelve eso, primero hay que entender la búsqueda binaria.</p>
+<p>Imaginate una lista de 17 elementos y querés encontrar el número 7. Si buscás de izquierda a derecha, revisás el primero, el segundo, el tercero, y así hasta llegar al 7. En el ejemplo, hiciste 16 revisiones. Funciona, pero es una búsqueda lineal: cuanto más grande la lista, más tardás.</p>
+<p>Si la lista está ordenada, hay una forma mucho más inteligente. Vas directo al medio. Supongamos que el valor del medio es 85 y el número que buscás es mayor que 85. Entonces descartás toda la mitad inferior: no hace falta revisarla, porque si la lista está ordenada, ningún número menor que 85 puede ser el que buscás. Te quedás con la mitad superior y repetís: vas al medio de esa nueva mitad, comparás y volvés a descartar la mitad que no sirve. En una lista ordenada de diez elementos, con 85 en el medio, podés encontrar lo que buscás en tres accesos.</p>
+<p>Eso es la búsqueda binaria. La clave es que la lista esté ordenada y que en cada paso descartes la mitad de lo que queda. Con millones de elementos, sigue siendo rapidísima: en pocos pasos encontrás lo que buscás, en vez de revisar todo. No es quick sort, es búsqueda binaria: no estás ordenando nada, estás buscando.</p>
+<p>¿Qué tiene que ver con Git? El historial de commits también tiene un orden. Los commits se suceden en el tiempo y podés preguntar, para cualquier punto de la historia, si la funcionalidad anda o no. Eso permite aplicar exactamente la misma idea: ir al medio, comprobar, descartar la mitad que ya sabés que está bien o mal, y repetir.</p>
+<h3 id="git-bisect-el-comando-que-encuentra-el-commit-que-rompio-todo">git bisect: el comando que encuentra el commit que rompió todo</h3>
+<p>Pensá en una aplicación con chat, como Twitch. En enero agregás el chat y funciona. En abril alguien mete cambios que lo rompen, pero nadie lo nota. Recién en julio alguien descubre que el chat no anda. Lo primero que pensás es volver al commit anterior, pero no: el problema no está en el último cambio, está en algún lugar de los meses anteriores. Volvés atrás y sigue roto, volvés más atrás y también. Hay cientos o miles de commits en el medio.</p>
+<p>Ahí aparece <code>git bisect</code>. Es un comando avanzado que hace una búsqueda binaria sobre la historia del repositorio para encontrar el commit que introdujo un bug. La descripción del comando es directa: usa búsqueda binaria para encontrar el commit que introdujo un error. Git se para en la mitad de la historia y te muestra ese punto. Vos le indicás si en ese commit la funcionalidad anda o no anda. Si anda, el problema está en la mitad más nueva; si no anda, está en la mitad más vieja. Git descarta la mitad que no sirve y se para en la mitad de lo que queda.</p>
+<p>Repetís ese proceso unas pocas veces. En vez de revisar 5000 commits, puede que hayas revisado 3 o 4. En 3 o 4 pasos llegás al commit exacto que rompió la funcionalidad. Es espectacular, y lo mejor es que lo hace Git automáticamente: vos solo tenés que decirle si el punto que te muestra anda o no.</p>
+<p>Después de encontrar ese commit, tenés otra ventaja: podés ver todos los cambios que se hicieron en ese commit. Si el commit tocó dos archivos, mirás esos dos archivos y nada más. Encontrar el error en dos archivos es muchísimo más fácil que revisar el código completo de la aplicación. Ahí está el valor de <code>git bisect</code>: no solo te dice cuándo se rompió, también te deja mirar el cambio exacto que introdujo el problema.</p>
+<p>Eso sí: es un comando avanzado. Se estima que el 99% de la gente que usa Git no sabe que existe, y no lo vas a usar todos los días. Pero cuando tenés un bug enterrado en la historia, te salva. Acordate de que existe y, si te toca, lo googleás y lo usás.</p>
+<h3 id="cherry-pick-un-commit-suelto-no-la-branch-entera">Cherry-pick: un commit suelto, no la branch entera</h3>
+<p>Otro comando avanzado es <code>git cherry-pick</code>. La situación típica es esta: en otra branch hay un commit con un cambio que necesitás en la tuya, pero no querés mergear la branch entera porque trae un montón de cosas que no te interesan. <code>git cherry-pick</code> te permite traer ese commit específico y aplicarlo en tu branch.</p>
+<p>La definición corta es: cherry picking es la acción de tomar un commit de una branch. En vez de hacer un merge de toda la branch, hacés como un merge de un solo commit en tu branch. Es una herramienta muy avanzada, rara vez usada, y mucha gente que usa Git ni siquiera sabe que existe. No te preocupes si no la entendés del todo: alcanza con que sepas que está y para qué sirve.</p>
+<h3 id="git-reset-y-git-stash-arrepentirse-sin-ensuciar-la-historia">git reset y git stash: arrepentirse sin ensuciar la historia</h3>
+<p><code>git reset</code> sirve para descartar cambios que hiciste. Si te arrepentiste, si probaste algo y no lo querés, podés volver atrás y descartar esos cambios. Es útil, pero hay que usarlo con cuidado.</p>
+<blockquote>
+<p><strong>Ojo.</strong> <code>git reset</code> descarta cambios. Si no estás seguro de lo que estás tirando, no lo ejecutes. Una vez que descartaste, esos cambios no vuelven solos.</p>
+</blockquote>
+<p><code>git stash</code> resuelve otro problema muy común. Estás escribiendo cambios, necesitás cambiar de branch, pero no querés commitear porque todavía no está listo. No podés cambiar de branch con cambios sin commitear, y tampoco querés hacer un commit de algo a medio hacer. Ahí entra <code>git stash</code>: guarda esos cambios en tu computadora, localmente, sin mandarlos a la nube. Te quedás con la branch limpia, cambiás de branch, hacés lo que necesitás y después recuperás lo que habías guardado.</p>
+<p>Es un comando que se usa muy poco, en casos muy particulares. Generalmente, cuando lo necesitás, lo googleás porque no te acordás de la sintaxis. Y está bien: lo importante es acordarte de que existe. No hace falta memorizar cada detalle de estos comandos avanzados. La mayoría de la gente que usa Git no sabe usarlos y vive igual.</p>
+<h3 id="git-rebase-y-la-discusion-filosofica">git rebase y la discusión filosófica</h3>
+<p><code>git rebase</code> es otro comando que conviene conocer, aunque no lo vayas a usar el primer día. Hay equipos altamente <em>hardcore</em> que trabajan con rebase: no usan branches, van uniendo todo directamente a master y no hacen pull requests. Es una forma de trabajar que genera discusión.</p>
+<p>Hay gente que defiende los pull requests porque ordenan el trabajo, permiten revisar y dejan registro. Hay gente que prefiere rebase porque dice que los pull requests generan muchas diferencias, aumentan la chance de conflicto y hacen que la gente tarde más en unir las cosas. Es una discusión filosófica sobre cómo se escribe código, y no hay una verdad clara. Cada equipo tiene su librito.</p>
+<p>En general, la mayoría se inclina por trabajar con branches y pull requests, que es el flujo más extendido. Pero vas a encontrar equipos con otra escuela, que te dicen que hagas rebase y listo. No es que uno esté definitivamente bien y el otro definitivamente mal. Para esta instancia, alcanza con que sepas que <code>git rebase</code> existe y que hay equipos que lo usan.</p>
+<h3 id="hooks-automatizar-lo-que-todos-olvidan">Hooks: automatizar lo que todos olvidan</h3>
+<p>Los <strong>hooks</strong> de Git son acciones que se disparan cuando ejecutás un comando. Se llaman igual que los hooks de React, pero acá son otra cosa: son acciones que Git corre en determinados momentos. Sirven para automatizar tareas que, si dependen de la memoria de cada persona, tarde o temprano se olvidan.</p>
+<p>El ejemplo más claro es el formateo del código. Un code formatter, como Prettier, agarra tu archivo y lo acomoda con un formato consistente: indentación, espacios, saltos de línea. En el editor, podés formatear con Shift+Alt+F. Escribís un archivo con un <code>console.log</code> mal indentado, apretás Shift+Alt+F y el formateador lo deja prolijo.</p>
+<p>El problema es que nadie se acuerda de apretar Shift+Alt+F antes de cada commit. Estás apurado, estás cambiando cosas, y el formato queda como quedó. Entonces el equipo empieza a decir “acordate de formatear antes de hacer <code>git add</code>”, y se lo tenés que repetir a cada persona. Es un hincha pelotas.</p>
+<p>Con un hook de Git podés configurar que, cuando hacés <code>git add</code>, se ejecute automáticamente el formateador. Así el código se formatea solo, sin que nadie tenga que acordarse. También podés configurar hooks para que corran los tests del código, o para cualquier otra acción que se te ocurra. El límite es la imaginación: cualquier comando ejecutable en la computadora se puede disparar con un hook. Si querés que suene una canción de Dragon Ball después de un comando, también se puede.</p>
+<h3 id="bloquear-pushes-directos-a-master">Bloquear pushes directos a master</h3>
+<p>Otra cosa que se puede configurar, esta vez del lado de GitHub, es bloquear los pushes directos a master. La idea es que la única forma de meter código nuevo en master sea a través de una branch y un pull request. Así evitás que un programador distraído mande cambios a producción sin darse cuenta.</p>
+<p>Es una configuración de GitHub, no de Git. Git te deja hacer el push si tenés permisos, pero GitHub puede rechazarlo según las reglas del repositorio. En equipos grandes es una práctica común: master queda protegida y todo cambio pasa por revisión. Para un proyecto personal quizás no lo necesites, pero conviene saber que existe.</p>
+<h3 id="github-pages-publicar-una-web-con-el-repositorio">GitHub Pages: publicar una web con el repositorio</h3>
+<p>GitHub también tiene <strong>GitHub Pages</strong>, que sirve para publicar una página web usando un repositorio. Si tenés el código de tu página en GitHub, con un par de configuraciones podés tenerla publicada gratis, sin contratar hosting ni nada parecido.</p>
+<p>No es una función de Git: es una función de GitHub. Git sigue siendo el sistema de control de versiones; GitHub es la plataforma que, además de alojar repositorios, te ofrece Pages, pull requests, issues y otras cosas. Si mañana usás GitLab, Git va a seguir funcionando igual, aunque algunas herramientas cambien de nombre. Por ejemplo, lo que en GitHub se llama pull request, en GitLab se puede llamar merge request, pero la idea es la misma.</p>
+<h3 id="issues-bugs-y-pedidos-de-funcionalidad">Issues: bugs y pedidos de funcionalidad</h3>
+<p>En tus propios repositorios de GitHub podés usar <strong>issues</strong> para llevar registro de problemas y pedidos. Si encontrás un bug, lo reportás; si alguien que vio tu proyecto encuentra un error, te lo puede reportar ahí. También podés recibir pedidos de funcionalidad nueva: “está buenísimo lo que hiciste, estaría bueno que también se pueda hacer tal cosa”.</p>
+<p>Los issues quedan documentados y el programador los puede revisar cuando quiera. No son obligatorios para aprender Git, pero son parte del ecosistema de GitHub y te sirven para ordenar el trabajo. Con esto ya tenés un panorama de lo que existe más allá del flujo diario: practicá lo básico, acordate de que <code>git bisect</code>, <code>cherry-pick</code>, <code>stash</code>, <code>rebase</code> y los hooks existen, y no te preocupes si no los dominás todavía. Se aprenden cuando los necesitás.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Por qué copiar archivos y renombrarlos como v1, v2, v3 no escala cuando hay varias personas y muchos archivos.</li>
+<li>La diferencia entre archivos de texto plano y binarios, y por qué Git versiona principalmente diferencias en texto.</li>
+<li>El flujo workspace → staging → repositorio local → repositorio remoto, con git add, git commit, git push y git pull.</li>
+<li>Que Git no es GitHub: Git es la herramienta de versionado y GitHub/GitLab son servicios que guardan repositorios remotos.</li>
+<li>Que Git es local first: un commit queda en tu computadora hasta que hacés push, y un pull recién trae lo que está en la nube.</li>
+<li>Cómo resolver conflictos cuando dos personas tocan lo mismo, usando accept incoming/current/both y luego add, commit y push.</li>
+<li>Para qué sirven las branches y los pull requests: aislar funcionalidades, revisar cambios, discutir diferencias y mergear con control.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué problema aparece si tres personas editan el guión de Endgame y se pasan el archivo por mail o WhatsApp?</li>
+<li>¿Por qué crear nombres como endgame_v1, endgame_v2 no es una buena solución para versionar?</li>
+<li>¿Cuál es la diferencia entre un archivo de texto plano y un archivo binario?</li>
+<li>¿Por qué Google Drive no resulta adecuado para programar según la explicación de la clase?</li>
+<li>¿Qué significa que Git sea local first y cómo se relaciona con git push y git pull?</li>
+<li>¿Qué es el staging area y qué comando se usa para pasar cambios del workspace al staging?</li>
+<li>¿Qué hace git commit -m y por qué importa que el mensaje describa bien el cambio?</li>
+<li>¿Git y GitHub son lo mismo? Explicá la relación usando la analogía de la clase.</li>
+<li>¿Qué ocurre si intentás hacer git push sin haber hecho git pull y el remoto tiene cambios que no tenés?</li>
+<li>¿Para qué sirve una branch y qué es un pull request?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="03-3-aprender-git.html"><small>← clase 03</small>Si no dominás Git, tenés que aprenderlo y aprenderlo bien</a>
+      
+      
+        <a href="05-5-sustitucion-vs-herencia.html"><small>clase 05 →</small>Herencia vs. sustitución: cuándo conviene cada una</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

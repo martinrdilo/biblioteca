@@ -1,0 +1,362 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arquitectura RAG: búsqueda semántica, embeddings y AI Engineer · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>14 · Módulo AI</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 04 de 09</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>14 · Módulo AI</b>
+      clase 04 de 09
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#arquitectura-rag-busqueda-semantica-y-tokens" data-toc-target="arquitectura-rag-busqueda-semantica-y-tokens">
+          Arquitectura RAG, búsqueda semántica y tokens
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#busqueda-semantica" data-toc-target="busqueda-semantica">
+          Búsqueda semántica
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#tokens" data-toc-target="tokens">
+          Tokens
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#corpus-text-splitter-y-por-que-separar-el-texto" data-toc-target="corpus-text-splitter-y-por-que-separar-el-texto">
+          Corpus, text splitter y por qué separar el texto
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-text-splitter-y-la-razon-de-separar" data-toc-target="el-text-splitter-y-la-razon-de-separar">
+          El text splitter y la razón de separar
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#tokenizar-embeber-y-chunk-overlap" data-toc-target="tokenizar-embeber-y-chunk-overlap">
+          Tokenizar, embeber y chunk overlap
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#chunk-size-y-overlap" data-toc-target="chunk-size-y-overlap">
+          Chunk size y overlap
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#demo-de-rag-chunk-size-overlap-y-top-3" data-toc-target="demo-de-rag-chunk-size-overlap-y-top-3">
+          Demo de RAG: chunk size, overlap y top 3
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#la-rag-completa-consulta-vectores-y-llm" data-toc-target="la-rag-completa-consulta-vectores-y-llm">
+          La RAG completa: consulta, vectores y LLM
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-embedding-de-la-consulta" data-toc-target="el-embedding-de-la-consulta">
+          El embedding de la consulta
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#un-vector-no-es-una-fila" data-toc-target="un-vector-no-es-una-fila">
+          Un vector no es una fila
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#consultas-en-cualquier-idioma" data-toc-target="consultas-en-cualquier-idioma">
+          Consultas en cualquier idioma
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#elegir-base-vectorial-y-no-mezclar-modelos" data-toc-target="elegir-base-vectorial-y-no-mezclar-modelos">
+          Elegir base vectorial y no mezclar modelos
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#mismo-modelo-de-embedding-base-vectorial-y-arquitectura-local" data-toc-target="mismo-modelo-de-embedding-base-vectorial-y-arquitectura-local">
+          Mismo modelo de embedding, base vectorial y arquitectura local
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-busqueda-semantica-se-hace-con-un-solo-modelo" data-toc-target="la-busqueda-semantica-se-hace-con-un-solo-modelo">
+          La búsqueda semántica se hace con un solo modelo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cambiar-el-llm-final-si-siempre" data-toc-target="cambiar-el-llm-final-si-siempre">
+          Cambiar el LLM final: sí, siempre
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#arquitectura-local-wen-y-nomic" data-toc-target="arquitectura-local-wen-y-nomic">
+          Arquitectura local: WEN y NOMIC
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#ai-engineer-full-stack-y-vibe-coding" data-toc-target="ai-engineer-full-stack-y-vibe-coding">
+          AI Engineer, full stack y vibe coding
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 14 · Módulo AI · 21 min de lectura</p>
+      <h1>Arquitectura RAG: búsqueda semántica, embeddings y AI Engineer</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Entenderás qué es la búsqueda semántica y por qué se apoya en tokens, embeddings y bases vectoriales. Verás cómo se separa un texto en chunks con text splitter, chunk size y overlap para que la búsqueda traiga información específica. Podrás explicar la arquitectura RAG completa: retrieval de chunks, envío al LLM y generación de una respuesta basada en esos chunks. También verás por qué el mismo modelo de embedding debe usarse para indexar y consultar, y qué discute el mercado sobre el rol de AI Engineer.</p>
+<hr />
+<h2 id="arquitectura-rag-busqueda-semantica-y-tokens">Arquitectura RAG, búsqueda semántica y tokens</h2>
+<p>Si vas a aplicar a posiciones de AI Engineer, RAG aparece en casi todas las entrevistas. No te van a hacer escribir código ni resolver una técnica compleja, pero sí esperan que sepas explicar cómo funciona. De las 30 o 40 entrevistas que di para AI Engineer, RAG fue tema recurrente. Y ahora aparecen posiciones nuevas que directamente se llaman n8n Developer, donde también cae. Antes de meterte en la arquitectura RAG hay que entender un par de cosas muy ligadas a la primera clase. La primera arista es la <strong>búsqueda semántica</strong>.</p>
+<h3 id="busqueda-semantica">Búsqueda semántica</h3>
+<p>La búsqueda semántica es una búsqueda que hacés en una base de datos, pero no en una base común: en una base de vectores. La diferencia está en que busca por significado y no por coincidencia exacta de palabras. Si tenés un texto que dice &quot;Pepito&quot; y buscás &quot;Papito&quot;, te lo encuentra igual, porque lo que quisiste decir es muy similar.</p>
+<p>Es lo mismo que pasa en Google. Ponés cualquier búsqueda y te aparece &quot;quizás quisiste decir&quot; tal cosa: escribís &quot;gueto&quot; creyendo que era &quot;gato&quot; y te lo corrige. En una base de datos tradicional eso no matchea, porque necesita que las palabras coincidan idénticamente. La búsqueda semántica, en cambio, encuentra similitud en cuanto al significado.</p>
+<p>Antes, hacer esto era territorio de pocas empresas. Google, con su traductor y su motor de búsqueda, era de los únicos que podía manejar todo lo que es NLP y Machine Learning. Hoy cualquiera puede montar su propia búsqueda semántica con un modelo de inteligencia artificial y unas pocas líneas de código.</p>
+<h3 id="tokens">Tokens</h3>
+<p>Para entender la búsqueda semántica y los vectores, primero hay que saber qué es un <strong>token</strong>. Un token puede ser una palabra, un símbolo o una letra: es la unidad mínima con la que trabajan los grandes modelos de lenguaje. ¿Cómo comprenden ChatGPT, Gemini o Claude las palabras? Tokenizando. Por ejemplo, &quot;satisfacción&quot; no entra como un bloque entero: puede partirse en &quot;Satis&quot;, &quot;faction&quot;, &quot;Sion&quot; y &quot;a&quot;, y cada una de esas partes puede ser un token porque aparecen mucho en el idioma. Los tokens están creados para todos los idiomas.</p>
+<p>Ahora, cuando un token se <strong>embebe</strong> —se le genera un <em>embedding</em>—, se ubica en un espacio multidimensional. Ese paso es la base de la arquitectura RAG y lo vas a ver en detalle más adelante. Por ahora quedate con la idea: un token es una unidad de texto, y todo lo que un LLM lee está hecho de tokens.</p>
+<h2 id="corpus-text-splitter-y-por-que-separar-el-texto">Corpus, text splitter y por qué separar el texto</h2>
+<p>Cuando querés que un modelo responda con precisión sobre tus documentos, el problema no es el idioma completo: es el recorte de texto con el que vas a trabajar. Ese conjunto es el <strong>corpus</strong>. A veces se habla del corpus del lenguaje —todo el español, todo el inglés—, pero en un proyecto RAG el corpus suele ser mucho más chico: tus PDFs, tus planillas de Excel, la documentación de tu empresa. La búsqueda semántica no trabaja sobre “todo lo que existe”, sino sobre ese corpus que preparaste.</p>
+<p>Para poder buscar, ese corpus se <strong>tokeniza</strong>. Tokenizar es dividir el texto en unidades: cada palabra puede ser un <strong>token</strong>, pero también una sílaba, una letra o una combinación con carga semántica. Un mismo texto siempre se tokeniza de la misma forma, y eso es clave para que después puedas comparar una consulta contra los documentos. En el fondo, “pariente” podría pensarse como la suma semántica de “mamá” y “papá”: dos tokens que, juntos, apuntan a un significado. Hoy no tenés que reconstruir lo que hizo Google hace diez años: modelos como Gemini o ChatGPT te proveen la tokenización y, más adelante, el <strong>embedding</strong> de cada parte.</p>
+<p>La <strong>búsqueda semántica</strong> aparece cuando comparás significados, no coincidencias exactas. Imaginá un espacio mínimo con dos palabras: “gato” y “mesa”. Si buscás “perro”, el algoritmo —normalmente la función del coseno— busca el token más cercano. “Mesa” comparte con “perro” algo grueso, como tener cuatro patas; “gato” está más cerca por ser un animal. Por eso la búsqueda puede devolver “gato” aunque la palabra “perro” no esté en el corpus. Ese es uno de los pros: encontrar en grandes cantidades de texto la información precisa, o el contexto que necesita un modelo de lenguaje. Los motores tipo Google funcionan así, con textos tokenizados y una base de vectores.</p>
+<h3 id="el-text-splitter-y-la-razon-de-separar">El text splitter y la razón de separar</h3>
+<p>Ahora, si tenés un texto grande, ¿cómo lo separás? ¿Por párrafos, por cantidad de letras, por tokens, cada cierta cantidad de espacios, a punto, a punto y coma? Depende del material. Si es un cuento, los párrafos suelen tener sentido; si es un PDF, quizás convenga cortar por cantidad de letras o tokens. La herramienta que hace esto es el <strong>TextSplitter</strong>: primero hacés un <strong>text split</strong> del texto —o de un xls, o sea un Excel— y después tokenizás cada parte. Esa separación no es caprichosa: buscás que cada fragmento tenga significado por sí mismo, para generar embeddings de cada lado y poder comparar la consulta contra partes concretas.</p>
+<p>¿Y por qué no tokenizar todo el texto completo y listo? Porque si tokenizás un libro entero, cuando hagas una búsqueda semántica vas a recibir el libro entero como resultado. Y eso no sirve. La búsqueda semántica existe para traerte la información específica, no el bloque completo.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si tokenizás todo el texto de una vez, la búsqueda va a devolver ese mismo texto completo. Con un libro de 600 páginas, preguntar por un pasaje y recibir las 600 páginas otra vez no es recuperar información: es copiar el problema. Separar en partes es lo que permite que la búsqueda encuentre el fragmento justo.</p>
+</blockquote>
+<p>Para cerrar, una aclaración que suele quedar colgada: la tokenización es una parte del modelo de embedding. El modelo de embedding tokeniza —divide en palabras, letras y demás— y después convierte cada unidad en un vector. Por eso el orden importa: primero separás con el text splitter, después tokenizás cada parte y recién ahí generás los embeddings que vas a guardar en la base vectorial.</p>
+<h2 id="tokenizar-embeber-y-chunk-overlap">Tokenizar, embeber y chunk overlap</h2>
+<p>La primera confusión que aparece cuando se arma un RAG es creer que tokenizar y embeber son lo mismo. No lo son. <strong>Tokenizar</strong> es segmentar el texto: partirlo en palabras, en caracteres, en signos de puntuación, según la regla del modelo. <strong>Embeber</strong> es tomar esas piezas y convertirlas en números dentro de un vector. Si la palabra es &quot;gato&quot;, el embedding podría ser [1, 2, 5]. Tokenizar produce la lista de piezas; embeber produce la representación numérica de esas piezas.</p>
+<p>Hay un proceso que suena parecido y conviene separar: la <strong>lematización</strong>. Lematizar es reducir una palabra a su raíz o a su significado elemental —&quot;corriendo&quot; a &quot;correr&quot;— y se usa cuando se entrenan modelos de machine learning. En un RAG nosotros no entrenamos modelos: usamos un modelo de embeddings que ya existe, y el proceso es menos riguroso: tokenizamos el texto y lo embebemos. La lematización queda del lado de quienes entrenan los grandes modelos de lenguaje, como Gemini o lo que hace Google internamente. Para el flujo que armamos acá, alcanza con tokenizar y embeber.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Tokenizar no es convertir una palabra en un vector. Esa conversión es el embedding. Si mezclás los dos pasos, terminás discutiendo sobre lematización cuando el problema era otro.</p>
+</blockquote>
+<p>El cuarto paso de la arquitectura es exactamente eso: se tokeniza el texto del chunk y se lo embebe, y queda un vector con significado. Cuando el usuario escribe una consulta, se repite el mismo proceso sobre su pregunta: se tokeniza y se embebe. Lo que sigue es una búsqueda de vectores: el vector de la consulta se compara contra todos los vectores generados a partir de los chunks del documento. El vector más cercano —el que está a menor distancia en ese espacio— es el que se recupera. Así se produce, en última instancia, la búsqueda semántica.</p>
+<h3 id="chunk-size-y-overlap">Chunk size y overlap</h3>
+<p>Cuando configurás el text splitter en LangChain aparecen dos parámetros que van juntos: <strong>chunk size</strong> y <strong>chunk overlap</strong>. El primero es cuánto texto entra en cada pedazo; el segundo, cuánto de ese texto se repite entre un chunk y el siguiente. La pregunta natural es cuánto overlap conviene. La respuesta honesta es que es mágico: no hay un número que puedas calcular a priori.</p>
+<p>La razón por la que existe el overlap está en cómo estás cortando. Si separás por párrafos —usando el carácter doble salto de línea, <code>\n\n</code>—, ya tenés separación semántica: cada párrafo explica algo y se sostiene solo, y no necesitás overlap. Pero si en cambio separás por cantidad de letras, por ejemplo 500, el corte cae donde caiga. Imaginá que a las 500 letras justo se corta una frase al medio: el primer chunk se queda con la mitad de la idea y el segundo con la otra mitad, y en la búsqueda semántica ninguna de las dos partes se entiende. Ahí entra el overlap: el segundo chunk arranca unas letras antes del corte, pisa un poco el final del anterior, y así el modelo tiene el contexto de lo que venía leyendo. Podés hacer un overlap de 20 letras, de 30, de 200; la idea es la misma, que los chunks se choquen y compartan el borde.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El overlap no es un resumen ni una copia: es la misma porción de texto repetida a propósito en dos chunks consecutivos para no perder el hilo en el corte. Si separás por párrafos, no lo necesitás. Si separás por caracteres, sí.</p>
+</blockquote>
+<h2 id="demo-de-rag-chunk-size-overlap-y-top-3">Demo de RAG: chunk size, overlap y top 3</h2>
+<p>¿Cómo se ve un RAG funcionando de punta a punta cuando lo armás con unas pocas líneas de código? La forma más rápida de entenderlo es correr una demo mínima: tres documentos que hablan de Python y Machine Learning, un modelo de embedding y una búsqueda semántica. El contenido de los documentos da igual —podrían ser recetas de cocina o la documentación interna de una empresa—; lo que importa es el recorrido y poder mirar cada etapa por separado.</p>
+<p>El primer paso es elegir el modelo que va a embeber el texto. En la demo es <code>text-embedding-3-small</code>. El sufijo <em>small</em> no es decorativo: es la variante liviana, la que gasta pocos recursos y tarda menos, a cambio de generar vectores un poco menos precisos que los de una variante más grande. Para entender el mecanismo alcanza y sobra; si después el volumen crece y las consultas necesitan más fineza, se sube de modelo y se mide.</p>
+<p>Con los documentos cargados y el modelo elegido, el splitter los parte. El <strong>chunk size</strong> es de 500 caracteres: cada pedazo del texto tiene ese largo. El <strong>overlap</strong> es de 50: esos 50 caracteres se repiten entre un chunk y el siguiente, para que una idea no quede cortada justo en el borde y se pierda. Con eso, los tres documentos quedan reducidos a 21 segmentos. Cada uno de esos 21 pedazos pasa por el modelo de embedding y queda convertido en un vector dentro del vector store. Ahí termina la indexación y arranca la <strong>Semantic Search</strong>.</p>
+<p>Ahora la consulta: &quot;¿qué es Python?&quot;. El <em>similarity search</em> del vector store va a buscar los tres pedazos que más se parecen semánticamente —los <strong>top 3</strong>— y los va a puntuar. El primero que trae es <em>Python is a high level, interpreted programming…</em>; el segundo, el que habla de que el sistema de módulos de Python permite organizar y reutilizar código; el tercero, el de orientación a objetos. Esos tres chunks son los que viajan al modelo de lenguaje.</p>
+<blockquote>
+<p><strong>Ojo.</strong> En los documentos hay muchos otros pedazos que también dicen &quot;Python&quot;: el de variables, el de control flow, el de funciones. Una búsqueda por palabra clave los habría devuelto cualquiera de ellos. La búsqueda semántica los descarta porque no responden la pregunta, más allá de compartir el término. Esa es toda la diferencia entre buscar por texto y buscar por significado.</p>
+</blockquote>
+<p>Y esa es la parte de RAG, <em>Retrieval Augmented Generation</em>: primero el <strong>retrieval</strong>, la búsqueda semántica que arma el contexto; después la <strong>generation</strong>, donde esos pedazos se le pasan al LLM y el modelo responde como si le hubieras entregado el texto completo. No lo hizo: leyó tres fragmentos. La consecuencia práctica es enorme, porque el modelo puede responder sobre texto que no existe en internet ni en su entrenamiento, que es únicamente tuyo.</p>
+<p>Un último detalle que vale la pena mirar: si la pregunta se hace en español, &quot;qué es Python&quot;, el embedding de la consulta se calcula igual —se tokeniza esa frase, se embebe y sale un arreglo vectorial nuevo— y ese vector debería quedar muy cerca del que generó el chunk en inglés. La cercanía se mide por similitud, típicamente con el algoritmo de coseno, y de eso depende que el top 3 traiga lo correcto aunque el idioma de la pregunta y el del documento no coincidan.</p>
+<h2 id="la-rag-completa-consulta-vectores-y-llm">La RAG completa: consulta, vectores y LLM</h2>
+<p>Escribís &quot;¿qué es Python?&quot; en una aplicación armada sobre tus propios PDFs y recibís una respuesta en español que además te dice de qué documento salió. Entre esas dos puntas hay una secuencia fija de pasos, y a ese recorrido entero se le llama <strong>arquitectura RAG</strong>. No es una matriz vectorial ni una base de datos: es el ensamblado de todas las piezas. Generás los <em>embeddings</em> de los chunks del texto, generás el <em>embedding</em> de la consulta, hacés la búsqueda semántica sobre esos vectores, recuperás los chunks que quedaron más cerca y se los enviás a un modelo grande de lenguaje —puede ser ChatGPT, Claude o Gemini— para que devuelva una respuesta teniendo en cuenta únicamente esa información. La búsqueda semántica sola no es RAG, y el LLM solo tampoco: RAG es el recorrido completo.</p>
+<h3 id="el-embedding-de-la-consulta">El embedding de la consulta</h3>
+<p>Los vectores del PDF ya están calculados y guardados. Falta el otro lado de la comparación. Para poder buscar vector contra vector, la consulta también se vectoriza: &quot;¿qué es Python?&quot; pasa por el mismo tokenizador y el mismo modelo de embedding, y sale un punto más en el espacio. Ese punto —pensalo naranja— queda flotando entre los puntos negros, que son los chunks del documento. La <strong>similitud del coseno</strong> mide qué tan cerca está de cada uno y devuelve los más próximos; si el chunk de Python quedó a una distancia corta y otro chunk de otra cosa quedó lejos, el ranking sale solo.</p>
+<p>Un detalle que se confunde seguido: no hay un embedding por PDF, hay un embedding por cada chunk. Si partiste el PDF en cuarenta pedazos con el text splitter, tenés cuarenta vectores, y cada uno compite por separado en la búsqueda. Esos chunks recuperados son los que viajan al modelo como <em>human message</em>, en lenguaje natural, y el modelo responde y cita el documento de origen.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El LLM nunca ve los vectores ni la base de datos. Lo único que le llega es el texto de los chunks ya encontrados. Si la búsqueda semántica trae el chunk equivocado, el modelo va a responder mal por más potente que sea.</p>
+</blockquote>
+<h3 id="un-vector-no-es-una-fila">Un vector no es una fila</h3>
+<p>Cuando alguien dice &quot;vector&quot; suele imaginar el arreglo de una sola fila de Java, y de ahí viene el malentendido de creer que dos chunks son dos vectores y que todo junto es una matriz de dos. Acá es al revés: el vector <em>es</em> la matriz. Cada vector se arma con el corpus del lenguaje —la cantidad de palabras que existen en inglés más todos los símbolos, alrededor de 50.000—, así que cada vector que se genera es de 50.000 por 50.000. En procesamiento de lenguaje natural y en machine learning se les dice vectores, pero son arreglos multidimensionales, no una línea de números.</p>
+<h3 id="consultas-en-cualquier-idioma">Consultas en cualquier idioma</h3>
+<p>La pregunta obvia es si hay que traducir. No: el modelo no traduce al inglés ni hace ningún paso intermedio de traducción, simplemente genera tokens en ese espacio multidimensional, y lo que se compara es el significado, no el idioma. Da igual si preguntás en inglés, en español o en chino. En una demo con gente de Japón, los embeddings del corpus estaban en inglés y ellos consultaban en japonés: la arquitectura encontraba los chunks correctos igual. Por eso también responde en español cuando la fuente está en inglés: semánticamente entiende que la pregunta estaba en español y le parece más adecuado contestar así, aunque el chunk que usa como evidencia esté en otro idioma.</p>
+<h3 id="elegir-base-vectorial-y-no-mezclar-modelos">Elegir base vectorial y no mezclar modelos</h3>
+<p>Para guardar los vectores tenés varias opciones. Pinecone y ChromaDB son las más conocidas, y si necesitás las dos bondades a la vez —la búsqueda vectorial y la búsqueda común, la de toda la vida, por campos— conviene mirar Qdrant, que te permite tener ambas cosas en el mismo lugar.</p>
+<p>Lo que no se negocia es la consistencia del modelo de embedding. Si generás el embedding del PDF con Llama y después el de la consulta con el modelo de OpenAI, la comparación no significa nada: te va a dar cualquier cosa. Los dos lados de la comparación tienen que salir del mismo modelo, porque cada modelo tiene su propio espacio vectorial y sus propias dimensiones. Una vez que ambos embeddings están hechos con el mismo modelo, podés elegir libremente el LLM que genera la respuesta.</p>
+<h2 id="mismo-modelo-de-embedding-base-vectorial-y-arquitectura-local">Mismo modelo de embedding, base vectorial y arquitectura local</h2>
+<p>Ya tenés el pipeline armado: chunks, embeddings, búsqueda semántica y un LLM que responde. La pregunta que aparece enseguida es qué se puede cambiar y qué no. La respuesta corta: la mitad de atrás —la búsqueda— está atada a un único modelo de embedding; la mitad de adelante —la generación— es libre. Entender dónde está esa frontera te evita romper el índice entero sin darte cuenta.</p>
+<h3 id="la-busqueda-semantica-se-hace-con-un-solo-modelo">La búsqueda semántica se hace con un solo modelo</h3>
+<p>El embedding de la consulta y el embedding de los chunks del PDF tienen que salir del mismo modelo. No es una cuestión de estilo: es la condición para que la comparación signifique algo. Cada chunk se convierte en una matriz, una fila, un punto, y esa matriz es igual a un chunk: en el espacio multidimensional, esa posición <em>es</em> el chunk. Cuando buscás, comparás la consulta contra esos puntos con similitud del coseno. Si los dos vectores viven en el mismo espacio, la distancia mide parecido semántico. Si no, no mide nada.</p>
+<p>El caso concreto: venís haciendo embeddings con OpenAI desde hace un año, todo indexado en tu base de datos de vectores. Un día decidís pasarte a Gemini porque te pareció más barato. Ahora la consulta se embebe en el espacio de Gemini y los chunks siguen en el de OpenAI. La función del coseno sigue corriendo, no tira error, pero como las matrices están ubicadas en lugares diferentes, la similaridad se vuelve desastrosa y te trae cualquier cosa. No falla ruidosamente: falla en silencio, que es peor. Por eso toda la parte de búsqueda semántica va con un solo modelo, y si cambiás de modelo de embedding tenés que volver a embeber el corpus completo.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Ningún framework te salva de esto. Podés tener el mejor orquestador, pero los embeddings tienen que ser sí o sí con el mismo modelo. Lo que sí podés mezclar es lo de después.</p>
+</blockquote>
+<h3 id="cambiar-el-llm-final-si-siempre">Cambiar el LLM final: sí, siempre</h3>
+<p>Cuando terminaste la búsqueda semántica y tenés los chunks recuperados, ya no hay matrices: tenés texto en lenguaje natural. Ese texto se lo pasás al modelo que quieras. Arrancaste con ChatGPT, querés responder con Gemini, querés probar un modelo local: no hay que ajustar nada del índice, porque la parte de embeddings ya quedó atrás.</p>
+<p>LangChain es la herramienta que te permite armar esa mezcla sin dolor: cambiás el modelo de generación —incluso corriendo modelos locales— y el resto del pipeline queda igual. Lo que el framework no unifica es la parte de embeddings, por lo que acabamos de ver.</p>
+<h3 id="arquitectura-local-wen-y-nomic">Arquitectura local: WEN y NOMIC</h3>
+<p>Un caso típico es levantar toda la arquitectura en local: WEN como LLM y NOMIC para los embeddings. Esa combinación funciona, y lo único que hay que mirar es quién hace la tokenización. Si todo el embedding lo hace NOMIC, está bien: el LLM que redacta la respuesta puede ser distinto, porque para cuando le llega el texto ya es lenguaje natural.</p>
+<p>Lo que sí podés cambiar es el modelo de embedding en sí. Podés usar el de Gemini, por ejemplo: es barato y encima te da un montón gratis. La base vectorial, en cualquiera de estos esquemas, es solo el lugar donde viven esas matrices; lo que importa es que todo lo que metas ahí haya salido del mismo modelo.</p>
+<p>Para profundizar, LangChain Academy tiene material para empezar, y es también el punto de entrada a lo que viene después: agentes.</p>
+<h2 id="ai-engineer-full-stack-y-vibe-coding">AI Engineer, full stack y vibe coding</h2>
+<p>¿Un AI Engineer puede reemplazar a un equipo entero? Sí, y hay datos que lo respaldan: en Anthropic, alrededor del 55% del código se escribe con su propia herramienta, Claude Code. La discusión no es si se puede, sino en qué condiciones y con qué criterio.</p>
+<p>El caso concreto: un perfil <strong>full stack</strong>, alguien que se mueve por todo el stack, reemplazó a un equipo de cuatro en la migración de una aplicación completa. Salió bien porque conocía el dominio y sabía cómo hacer las cosas; el trabajo terminó en producción para Disney. No es magia de la herramienta, es criterio humano aplicado a la herramienta.</p>
+<p>Ahí aparece el problema. Hay mucho refactor hecho por devs juniors o semi-seniors que le dan rosca a la IA sin entender realmente qué está pasando. Por eso muchas empresas ponen una regla explícita: los juniors no usan Claude Code, solo los seniors. La restricción no es caprichosa; protege la calidad de lo que llega a producción.</p>
+<p>La razón de fondo: para usar bien la herramienta primero tenés que saber hacer las cosas sin ella. Eso revaloriza al programador pre-AI, al que aprendió a resolver problemas a mano, porque está en condiciones de supervisar lo que la IA produce.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El <strong>vibe coding</strong> —programar con Cursor dejando que la IA escriba casi todo— funciona, pero si nunca aprendiste a hacerlo, ¿qué vas a supervisar? No podés validar lo que no entendés.</p>
+</blockquote>
+<p>Lo bueno: la barrera de entrada bajó muchísimo y hoy cualquiera puede arrancar. Lo malo: esa misma facilidad produce gente que llega a producción sin los fundamentos. El equilibrio pasa por aprovechar la velocidad de la IA sin renunciar al criterio de quien sabe lo que hace.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Explicar la búsqueda semántica como búsqueda por significado en un espacio vectorial, con similitud de coseno, no por coincidencia exacta de palabras.</li>
+<li>Distinguir token de embedding: tokenizar es segmentar palabras, letras o símbolos; embeber es convertir eso en un vector numérico.</li>
+<li>Usar text splitter para dividir documentos en chunks, definir chunk size y chunk overlap para no perder contexto entre pedazos.</li>
+<li>Describir RAG como retrieval de chunks + envío de esos chunks a un LLM + generación de una respuesta basada en esa información.</li>
+<li>Justificar por qué el mismo modelo de embedding debe usarse para indexar y consultar; el LLM final sí puede ser otro.</li>
+<li>Reconocer que una consulta en español puede recuperar chunks en inglés porque el embedding captura significado, y mencionar Qdrant o arquitecturas locales con WEN/NOMIC.</li>
+<li>Discutir la horizontalización del rol: AI Engineer/Gen AI Engineer, full stack, vibe coding y la necesidad de saber supervisar el código generado por IA.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué es la búsqueda semántica y en qué se diferencia de una búsqueda con coincidencia exacta?</li>
+<li>¿Qué es un token y qué ejemplos da la clase?</li>
+<li>¿Cuál es la diferencia entre tokenizar y hacer un embedding?</li>
+<li>¿Para qué se usa un text splitter y por qué no conviene embeber un PDF entero como un solo bloque?</li>
+<li>¿Qué son chunk size y chunk overlap?</li>
+<li>¿Por qué debe usarse el mismo modelo de embedding para indexar documentos y para embeber la consulta?</li>
+<li>¿Qué pasos componen una arquitectura RAG?</li>
+<li>¿Qué se le envía al LLM en la etapa final de RAG y qué puede hacer el LLM con eso?</li>
+<li>¿Qué recomendación se da sobre bases vectoriales como Qdrant y sobre usar un LLM distinto al modelo de embedding?</li>
+<li>¿Qué discute la clase sobre AI Engineer, full stack, vibe coding y el uso de IA por seniors o juniors?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="03-3-taller-ai-n8n-agents-mcp.html"><small>← clase 03</small>n8n desde cero: workflows, agentes, VPS y costos</a>
+      
+      
+        <a href="05-5-taller-ai-agentes.html"><small>clase 05 →</small>Agentes de inteligencia artificial: del chatbot al agente basado en LLM</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

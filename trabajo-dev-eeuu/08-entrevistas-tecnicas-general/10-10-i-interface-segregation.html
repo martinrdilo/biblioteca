@@ -1,0 +1,313 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interfaces y contratos: no rompas lo que otros consumen · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>08 · Entrevistas técnicas: general</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 10 de 25</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>08 · Entrevistas técnicas: general</b>
+      clase 10 de 25
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#interfaces-un-contrato-no-importa-que-haces-por-dentro" data-toc-target="interfaces-un-contrato-no-importa-que-haces-por-dentro">
+          Interfaces: un contrato, no importa qué hacés por dentro
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-mismo-contrato-con-otra-implementacion-adentro" data-toc-target="el-mismo-contrato-con-otra-implementacion-adentro">
+          El mismo contrato con otra implementación adentro
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-contrato-en-programacion" data-toc-target="el-contrato-en-programacion">
+          El contrato en programación
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#no-rompas-el-contrato-versiona-el-endpoint-y-cuida-a-los-consumidores" data-toc-target="no-rompas-el-contrato-versiona-el-endpoint-y-cuida-a-los-consumidores">
+          No rompas el contrato: versioná el endpoint y cuidá a los consumidores
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-cambios-rompen-un-contrato" data-toc-target="que-cambios-rompen-un-contrato">
+          Qué cambios rompen un contrato
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#versiona-antes-de-deprecar" data-toc-target="versiona-antes-de-deprecar">
+          Versioná antes de deprecar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-excepcion-cambios-aditivos" data-toc-target="la-excepcion-cambios-aditivos">
+          La excepción: cambios aditivos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-mismo-contrato-vive-en-tus-clases" data-toc-target="el-mismo-contrato-vive-en-tus-clases">
+          El mismo contrato vive en tus clases
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#acoplate-a-interfaces-no-a-la-clase-empleado" data-toc-target="acoplate-a-interfaces-no-a-la-clase-empleado">
+          Acoplate a interfaces, no a la clase empleado
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#segregacion-de-interfaces-versionado-de-funciones-y-deprecacion" data-toc-target="segregacion-de-interfaces-versionado-de-funciones-y-deprecacion">
+          Segregación de interfaces, versionado de funciones y deprecación
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#las-funciones-tambien-se-versionan" data-toc-target="las-funciones-tambien-se-versionan">
+          Las funciones también se versionan
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#deprecar-es-planificar-no-romper" data-toc-target="deprecar-es-planificar-no-romper">
+          Deprecar es planificar, no romper
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 08 · Entrevistas técnicas: general · 16 min de lectura</p>
+      <h1>Interfaces y contratos: no rompas lo que otros consumen</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a entender una interfaz como contrato: qué se pide y qué se devuelve, sin importar la implementación interna.
+Vas a aplicar esa idea a APIs, microservicios, clases y funciones, y a distinguir cambios que rompen el contrato de cambios aditivos.
+Vas a ver por qué se versionan endpoints y métodos, cómo deprecar sin romper consumidores y por qué conviene acoplarse a interfaces.
+Vas a incorporar interface segregation: no exigir métodos o campos que el consumidor o implementador no necesita.</p>
+<hr />
+<h2 id="interfaces-un-contrato-no-importa-que-haces-por-dentro">Interfaces: un contrato, no importa qué hacés por dentro</h2>
+<p>¿Cómo hacés para cambiar todo lo que hay adentro de un sistema —quién ejecuta el trabajo, dónde se guardan los datos, qué tecnología lo resuelve— sin romperle la vida a todos los que lo están usando? La respuesta está en un concepto que en los libros aparece como <strong>interfaz</strong>, pero que se entiende mucho mejor con la palabra <strong>contrato</strong>: un acuerdo en el que vos pedís ciertas cosas siempre de la misma manera y del otro lado te las resuelven siempre de la misma manera. Lo que pasa puertas adentro no importa; lo que importa es que el contrato se respete. El concepto aplica a clases, a microservicios, a APIs, a queries de SQL y a casi todo lo que tenga un consumidor de un lado y un proveedor del otro.</p>
+<p>Pensalo con un ejemplo cotidiano. Pedrito es contador y con él armás un acuerdo muy simple: vos le decís &quot;haceme los balances, acá tenés mis gastos e ingresos&quot; y él te devuelve el balance en un Excel, por mail. Pedrito recién arranca con su estudio, así que se sienta, busca, compara, arma todos los papeles y cuando termina te manda el mail con el archivo. Fijate que el contrato tiene dos mitades: la forma en que vos le pedís las cosas y la forma en que él te devuelve la respuesta. Las dos están fijadas, y ninguna de las dos dice nada sobre cómo hace Pedrito para llegar al número.</p>
+<h3 id="el-mismo-contrato-con-otra-implementacion-adentro">El mismo contrato con otra implementación adentro</h3>
+<p>Pasa el tiempo, a Pedrito le va bien, tiene muchos clientes y decide que ya no va a hacer los balances él. Ahora se los encarga a un asistente. Vos le seguís pidiendo igual que antes —&quot;haceme los balances, acá tenés mis gastos e ingresos&quot;— y el asistente te manda el Excel por mail, exactamente igual que como lo mandaba Pedrito. Por dentro cambió todo: hay otra persona haciendo el trabajo, con otra cabeza y otro método. Para vos no cambió nada, porque no tuviste que pedir las cosas de otra forma ni recibiste la respuesta de otra forma. El contrato se mantuvo aunque las cosas detrás del mostrador cambiaron.</p>
+<p>Y eso puede pasar infinitas veces. Mañana Pedrito tiene diez asistentes y cualquiera de ellos, elegido al azar, resuelve tu solicitud y te manda el mail. Pasado mañana el estudio cambia de sistema de facturación, o de oficina, o de horario de atención. Mientras vos sigas diciendo lo mismo y recibas lo mismo, el contrato está intacto y a vos no te afecta nada.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El contrato se rompe cuando alguna de las dos mitades cambia sin que el consumidor se entere. Si Pedrito te dice &quot;desde ahora me tenés que traer unos documentos extra y llamarme a los diez días para recordarme tal cosa&quot;, te está cambiando la solicitud, y ahora el que tiene que trabajar distinto sos vos. Ahí ya no hay interfaz estable: hay un acuerdo nuevo.</p>
+</blockquote>
+<p>El mismo razonamiento vale para herramientas que usás todos los días sin pensar en ellas. SQL te dice: hacé las consultas así y yo te respondo así, y para filtrar usás <code>where</code>. Sería gravísimo que un día SQL decidiera que en lugar de <code>where</code> ahora se escribe <code>when</code>, porque todas las queries escritas con <code>where</code> se romperían de golpe. Lo que sí puede hacer cada motor de SQL es mejorar internamente con qué eficiencia resuelve ese <code>where</code>: puede cambiar el plan de ejecución, los índices, el algoritmo. Lo que no puede es cambiar la palabra, porque la palabra es el contrato.</p>
+<h3 id="el-contrato-en-programacion">El contrato en programación</h3>
+<p>Llevemos esto a código. Tenés un método que es un <code>GET</code> a <code>users</code> y que te responde un objeto de tipo usuario con un <code>user_id</code> y un <code>name</code>. Ahí ya hay un contrato, aunque no lo veas escrito en ningún lado: del lado de allá está la API, del lado de acá estás vos como consumidor, y el acuerdo dice que vos pedís de esa manera y que la API te responde un objeto con esos campos y esa forma.</p>
+<p>Ese contrato es lo que te permite que el resto cambie sin que se te mueva el piso. Esa API puede haber arrancado como un monolito y hoy ser un microservicio; puede tener un gateway adelante, un load balancer repartiendo pedidos; puede guardar los datos en DynamoDB y mañana en Mongo. Nada de eso te importa, porque vos seguís pidiendo lo mismo y recibiendo lo mismo. Mientras el contrato se respete, todo lo de adentro es un detalle de implementación del que no necesitás saber nada.</p>
+<p>Por eso la discusión importante nunca es cómo está hecho por dentro, sino qué promete hacia afuera. Cuando esa promesa cambia —otro <code>path</code>, otro campo, otro tipo de dato en la respuesta— no estás refactorizando: estás rompiendo el contrato, y todos los que lo consumían se enteran de la peor manera.</p>
+<h2 id="no-rompas-el-contrato-versiona-el-endpoint-y-cuida-a-los-consumidores">No rompas el contrato: versioná el endpoint y cuidá a los consumidores</h2>
+<p>Supongamos que un endpoint devuelve un usuario con su ID y su nombre, y un día decidís responder solamente el nombre, sin el ID. Del otro lado hay una aplicación que venía usando ese ID para algo, y ahora se rompe. Acabás de cambiar el contrato, y eso es gravísimo. No importa que por dentro hayas refactorizado o mejorado la consulta: lo que ve el consumidor es la interfaz, y si esa interfaz cambia de forma incompatible, el consumidor se rompe.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Renombrar un atributo (de <code>userId</code> a <code>id</code>), quitarlo, cambiarle el tipo o cambiar su significado son cambios que rompen el contrato. No cambies el contrato de un endpoint existente: grabátelo a fuego.</p>
+</blockquote>
+<h3 id="que-cambios-rompen-un-contrato">Qué cambios rompen un contrato</h3>
+<p>Cualquier modificación de lo que entregás que obligue al consumidor a adaptarse es un cambio incompatible. Quitar un campo, renombrarlo, cambiarle el tipo, cambiar la semántica de un valor —por ejemplo, que los IDs ahora sean otra cosa distinta— rompe a quien lo consumía. El consumidor no ve tu clase ni tu base de datos: ve el contrato, y si el contrato se rompe, su aplicación se rompe.</p>
+<p>La escala es lo que lo vuelve crítico. Si esa API la usan cien personas y la modificás, rompés la aplicación de cien personas. Y si estás en microservicios, esos cien consumidores pueden ser cien microservicios tuyos: cambiás el contrato de uno y potencialmente rompés cien, algo catastrófico. Por eso hay que tener muy presente la importancia de las interfaces.</p>
+<h3 id="versiona-antes-de-deprecar">Versioná antes de deprecar</h3>
+<p>Si no queda otra y el contrato tiene que cambiar, la forma de hacerlo sin romper a nadie es crear un contrato nuevo. Por eso en muchas APIs vas a ver <code>/v1/users</code> y <code>/v2/users</code>. Quien usaba el viejo endpoint sigue usando <code>/v1/users</code>; el nuevo contrato, con toda la información adicional, vive en <code>/v2/users</code>. El v1 no se borra ni se modifica: ambos conviven. La salida siempre es un endpoint nuevo: v2, v3, v4, lo que haga falta.</p>
+<p>Con el v2 en producción, recién ahí podés <strong>deprecar</strong> el v1. Deprecar no es borrar de un día para el otro: es avisar, durante meses o incluso años, que ese endpoint va a dejar de existir en determinado momento. Le das tiempo a los consumidores para que migren del v1 al v2. Si borrás o modificás el v1 directamente, producís el efecto catastrófico que querías evitar. Y la convivencia no es gratis: cada versión viva es código que hay que sostener, así que conviene deprecar con un horizonte claro.</p>
+<h3 id="la-excepcion-cambios-aditivos">La excepción: cambios aditivos</h3>
+<p>Hay una sola excepción a la regla y son los <strong>cambios aditivos</strong>: agregás cosas, pero no quitas ni modificás nada de lo que ya entregabas. Si además del ID y el nombre ahora también mandás un campo extra, no rompés a nadie. Ninguna API se rompe porque recibe más información que antes; el consumidor que no usa ese campo simplemente lo ignora. Por eso, si solo agregás atributos, podés conservar el v1 y no necesitás crear un v2.</p>
+<p>Algunos dirían que hasta eso está mal, pero en la práctica no afecta. La distinción está en qué le pasa al consumidor: sumarle atributos que quizás no va a usar no le afecta en nada; renombrarle uno o dejar de entregárselo, sí, y eso es extremadamente grave.</p>
+<h3 id="el-mismo-contrato-vive-en-tus-clases">El mismo contrato vive en tus clases</h3>
+<p>Una clase también expone un contrato: la lista de métodos y atributos que sus consumidores pueden usar. Pensá en una clase Empleado con <code>calcularSueldo()</code> y <code>calcularBono()</code>, y en consumidores que instancian Empleado y llaman a esos métodos. Si un día borrás <code>calcularSueldo()</code>, rompiste el contrato: cada lugar del código donde aparezca <code>.calcularSueldo()</code> deja de funcionar. Es un contrato con vos mismo, dentro del código, pero un contrato al fin.</p>
+<p>Cuando muchos lugares usan ese método, puede tener sentido cambiarlo, pero antes revisá qué puntos quedan afectados y, en lo posible, evitá el cambio para generar la menor cantidad de efectos secundarios. Al cambiar un contrato generás efectos que quizás ni siquiera conocés. Y acá se ve el valor de los principios: si respetaste el principio de única responsabilidad y el open/close, son pocos los casos en los que un cambio de contrato te deja afectado, porque la idea justamente es que tocar una cosa afecte solo a esa cosa y no a todos sus consumidores.</p>
+<h2 id="acoplate-a-interfaces-no-a-la-clase-empleado">Acoplate a interfaces, no a la clase empleado</h2>
+<p>Tenés una clase <code>Empleado</code> que sabe calcular sueldo, calcular bono y devolver el rol. El consumidor necesita resolver solo un par de esas cosas. ¿Tiene sentido darle la clase entera? No. Si se acopla a la clase concreta, queda atado a todo lo que esa clase haga y expuesto a operaciones que no necesita. La alternativa es acoplarlo a un contrato, a una <strong>interfaz</strong>, y que la clase implemente lo que ese contrato pide.</p>
+<p>Una interfaz no se puede instanciar: es una abstracción. Las clases la <strong>implementan</strong>, y eso significa respetarla, darle el código que resuelve cada operación firmada. Pensá en la interfaz <strong>SB</strong> (sueldo y bono) con sus métodos <code>calcularBono</code> y <code>calcularSueldo</code>. La clase <code>Empleado</code> implementa SB, y el consumidor consume la interfaz SB, no la clase. Si desde ahí intenta hacer <code>.rol</code>, no va a poder, porque solo ve lo que el contrato declara.</p>
+<p>Esa restricción es una ventaja. Si te armás también una interfaz <strong>R</strong> (rol) con su método, y una clase <code>Empleado</code> que implemente ambas, cada consumidor recibe la interfaz que necesita y nada más. La lógica de <code>calcularSueldo</code> no está en la interfaz: está en la clase, que es la que resuelve. Una implementación es justamente ese código; la interfaz solo declara qué se puede pedir, cómo y qué se devuelve.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si pretendés que <code>Empleado</code> implemente una interfaz que pide el atributo <code>nombre</code> y ni la clase ni su superclase lo tienen, el compilador te lo rechaza. No es capricho: la clase no puede cumplir ese contrato.</p>
+</blockquote>
+<p>¿Para qué tomarte el trabajo? Por un lado, para no exponer de más. Si el consumidor solo necesita calcular sueldo y bono, ¿por qué darle también acceso al rol? Por el otro, y acá está la mayor magia, porque mañana la clase puede cambiar. Si aparece una <strong>Empleado versión 2</strong> que reemplaza a la anterior y respeta las mismas interfaces, el consumidor sigue funcionando sin tocar una línea. Es el mismo principio del contador que deja de resolver las cosas solo y ahora tiene asistentes: le pedís lo mismo de la misma manera y responde igual, aunque internamente cambie quién lo hace. La clave es que la clase nueva implemente las interfaces que los consumidores esperan.</p>
+<p>Mientras se respete el contrato —qué se puede pedir, con qué forma y qué devuelve— está todo bien. El problema aparece cuando lo cambiás. Si para calcular el sueldo ahora te piden un parámetro que antes no se pasaba, o si antes devolvías el sueldo junto con otras cosas y ahora no, cambiaste el contrato. Con consumidores acoplados a la clase, cualquier cambio interno te obliga a tocarlos; con consumidores acoplados a la interfaz, no. No tiene sentido que cambien los consumidores si lo único que se movió fue cómo se calcula internamente: lo que cambió es la clase, y la clase es lo único que debería verse afectado. Es el mismo criterio de <strong>Single Responsibility</strong> y <strong>Open/Closed</strong>: si por cambiar una cosa tenés que cambiar otra, algo está mal.</p>
+<p>Al final, una interfaz es una <strong>abstracción</strong>, igual que una API. Del otro lado no sabés si hay un monolito, microservicios, un <em>load balancer</em> o un <em>provider</em>. Sabés que preguntás de una manera y te responden de una manera. Con las clases y sus interfaces pasa exactamente lo mismo: no importa de qué tipo va a ser lo que te responda la petición, importa que lo preguntás así y te contesta así.</p>
+<h2 id="segregacion-de-interfaces-versionado-de-funciones-y-deprecacion">Segregación de interfaces, versionado de funciones y deprecación</h2>
+<p>Empezá por el problema. Tenés una interfaz con <code>calcularBono()</code> declarado y de golpe aparece otra clase que también necesita implementar esa interfaz, pero no tiene ningún bono que calcular. ¿Qué hacés? La salida fácil es implementar el método igual, vacío o tirando un error. Eso es un <strong>code smell</strong> cantado: la interfaz te está pidiendo algo que la clase no necesita, y encima rompiste el eSCOV, porque esa clase ya no puede sustituir a la original sin comportamientos raros. Si te preguntan si está bien, la respuesta es que está mal.</p>
+<p>Ahí está el <strong>principio de segregación de interfaces</strong>, que como concepto es bastante corto: no le exijas a una clase que implemente cosas que no va a usar solo porque tu interfaz las declara. Si <code>calcularBono()</code> no aplica, no lo pongas en la interfaz y listo. El matiz que importa: siempre y cuando no lo estés utilizando. Si el método sí se usa y la clase realmente lo necesita, es otro cantar, y ahí la interfaz está bien como está.</p>
+<p>Que el principio parezca obvio no significa que se entienda. Se cae solo cuando tenés claro qué es un contrato y a qué conceptos aplica, que es a todos: clases, interfaces, funciones, APIs. Y ahí el sentido común es el mismo. No tiene sentido exigirle a una API que te devuelva campos que después no usás, porque el día que cambies de API vas a tener que rellenar esos campos con cualquier cosa para cumplir el contrato, cuando en realidad nunca te sirvieron. El contrato se respeta, pero también se diseña con lo justo.</p>
+<h3 id="las-funciones-tambien-se-versionan">Las funciones también se versionan</h3>
+<p>Pensá en <code>calcularSueldo()</code>. Antes no recibía nada, y ahora necesitás pasarle, por ejemplo, los años de antigüedad del empleado. Cambió lo que la función te pide para ejecutarse, así que cambió el contrato y corresponde una versión nueva. Conviene tener presente el paralelismo: los argumentos son el <em>request</em> y el valor de retorno es el <em>response</em>. Si tocás cualquiera de los dos, estás cambiando el contrato, aunque el nombre de la función sea el mismo. Lo mismo pasa con una API: un <em>post</em> que antes no pedía casi nada y ahora pide muchos campos, o un <em>get</em> que antes no necesitaba parámetros y ahora te obliga a agregar uno más en la URL. Eso es un cambio de contrato.</p>
+<p>Sobre cómo nombrar las versiones hay dos escuelas. Una te dice que dejes <code>v1</code> en la firma vieja y marques claramente que está deprecada, es decir, que en el futuro se va a borrar y que el nombre limpio le queda a la última versión. La otra te dice que pongas <code>v1</code> y <code>v2</code> y que siempre uses la última. Cualquiera de las dos sirve mientras el consumidor viejo siga funcionando.</p>
+<h3 id="deprecar-es-planificar-no-romper">Deprecar es planificar, no romper</h3>
+<p>Cuando cambiás el contrato y ya hay gente consumiendo la versión anterior, lo que hacés es <strong>deprecar</strong>: dejás constancia de que ese método o endpoint va a desaparecer y lo anotás como deuda técnica. Todos los lugares que lo consumen hay que readaptarlos para que usen la <code>v2</code>, y eso se ataca en otro momento, con prioridades claras. Lo que no se hace es cambiar así nomás y descubrir después que rompiste todo: “uy, no me di cuenta, ahora me pongo a arreglarlo”. Eso es poco profesional.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si no versionás, el costo de tu cambio no lo pagás vos en el momento de escribirlo: lo paga el equipo entero cuando tiene que salir a arreglar 800 errores para que las cosas vuelvan a andar. Y si encima hay funcionalidad importante esperando, terminás priorizando el incendio por sobre el trabajo que realmente suma.</p>
+</blockquote>
+<p>La deprecación se estima como cualquier otra tarea. En una semana cargada se anota en la deuda técnica y se resuelve más adelante, pero nunca debería ser el parche de urgencia para destrabar un release. Versionar es justamente lo que te evita llegar a esa situación.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Explicar una interfaz como acuerdo de request/response: pedir siempre igual y recibir siempre igual, aunque cambie la implementación.</li>
+<li>Reconocer que una API, un microservicio, una clase o una función también tienen contrato.</li>
+<li>Identificar cambios que rompen el contrato: quitar o renombrar atributos, cambiar parámetros o modificar lo que se devuelve.</li>
+<li>Aceptar solo cambios aditivos como excepción: agregar información sin quitar ni modificar la existente.</li>
+<li>Justificar el versionado de endpoints y métodos para no romper consumidores, y deprecar con aviso y deuda técnica.</li>
+<li>Explicar por qué conviene depender de una interfaz y no de una clase concreta, y qué permite cambiar la clase sin tocar consumidores.</li>
+<li>Aplicar interface segregation: no exigir métodos, campos ni datos que no se usan.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué es una interfaz según la clase?</li>
+<li>En el ejemplo del contador, ¿qué partes forman el contrato?</li>
+<li>¿Qué puede cambiar internamente sin romper el contrato?</li>
+<li>¿Qué cambio en la respuesta de una API rompe el contrato?</li>
+<li>¿Cuál es la excepción aceptada para modificar un contrato?</li>
+<li>¿Por qué se crean endpoints v2 en vez de modificar directamente el v1?</li>
+<li>¿Qué significa que una clase implemente una interfaz?</li>
+<li>¿Por qué conviene que un consumidor se acople a una interfaz y no a una clase concreta?</li>
+<li>¿Qué dice interface segregation sobre métodos o datos que no se usan?</li>
+<li>¿Qué se debe hacer si cambia el contrato de una función o método y cómo se relaciona con la deuda técnica?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="09-9-l-liskov-substitution.html"><small>← clase 09</small>Liskov substitution: reemplazar la clase padre sin romper el programa</a>
+      
+      
+        <a href="11-11-d-dependency-inversion.html"><small>clase 11 →</small>Dependency Inversion y dependency injection: de Carrito acoplado a CreditCard a una interfaz inyectada</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

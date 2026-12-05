@@ -1,0 +1,550 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>n8n desde cero: workflows, agentes, VPS y costos · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>14 · Módulo AI</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 03 de 09</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>14 · Módulo AI</b>
+      clase 03 de 09
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#que-es-n8n-y-las-tres-formas-de-usarlo-cloud-local-y-vps" data-toc-target="que-es-n8n-y-las-tres-formas-de-usarlo-cloud-local-y-vps">
+          Qué es n8n y las tres formas de usarlo: cloud, local y VPS
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cloud" data-toc-target="cloud">
+          Cloud
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#local" data-toc-target="local">
+          Local
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#vps" data-toc-target="vps">
+          VPS
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#por-que-no-recomiendo-cloud" data-toc-target="por-que-no-recomiendo-cloud">
+          Por qué no recomiendo cloud
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#que-se-lleven-la-idea-vps-local-y-buenas-practicas" data-toc-target="que-se-lleven-la-idea-vps-local-y-buenas-practicas">
+          Que se lleven la idea: VPS, local y buenas prácticas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-es-un-vps" data-toc-target="que-es-un-vps">
+          Qué es un VPS
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-problema-de-los-workers" data-toc-target="el-problema-de-los-workers">
+          El problema de los workers
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#docker-compose-timezone-y-por-que-n8n-y-no-codigo" data-toc-target="docker-compose-timezone-y-por-que-n8n-y-no-codigo">
+          Docker Compose, timezone y por qué n8n y no código
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#levantar-n8n-con-docker-compose" data-toc-target="levantar-n8n-con-docker-compose">
+          Levantar n8n con Docker Compose
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#por-que-n8n-y-no-codigo" data-toc-target="por-que-n8n-y-no-codigo">
+          Por qué n8n y no código
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#workflow-y-agente-no-son-lo-mismo" data-toc-target="workflow-y-agente-no-son-lo-mismo">
+          Workflow y agente no son lo mismo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-primera-pantalla-y-las-cuentas" data-toc-target="la-primera-pantalla-y-las-cuentas">
+          La primera pantalla y las cuentas
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#el-primer-workflow-whatsapp-data-mockeada-y-filtros" data-toc-target="el-primer-workflow-whatsapp-data-mockeada-y-filtros">
+          El primer workflow: WhatsApp, data mockeada y filtros
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#data-mockeada" data-toc-target="data-mockeada">
+          Data mockeada
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#filtrar-audios" data-toc-target="filtrar-audios">
+          Filtrar audios
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#de-la-transcripcion-al-resumen" data-toc-target="de-la-transcripcion-al-resumen">
+          De la transcripción al resumen
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-trigger-webhook-el-otro-que-conviene-tener-a-mano" data-toc-target="el-trigger-webhook-el-otro-que-conviene-tener-a-mano">
+          El trigger Webhook, el otro que conviene tener a mano
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#activar-el-workflow-integrarte-por-http-y-mapear-datos" data-toc-target="activar-el-workflow-integrarte-por-http-y-mapear-datos">
+          Activar el workflow, integrarte por HTTP y mapear datos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#activar-de-verdad-el-toggle-y-las-api-keys" data-toc-target="activar-de-verdad-el-toggle-y-las-api-keys">
+          Activar de verdad: el toggle y las API keys
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#http-y-webhook-exponer-el-workflow-como-endpoint" data-toc-target="http-y-webhook-exponer-el-workflow-como-endpoint">
+          HTTP y webhook: exponer el workflow como endpoint
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#integrar-lo-que-no-esta-en-la-lista" data-toc-target="integrar-lo-que-no-esta-en-la-lista">
+          Integrar lo que no está en la lista
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#un-agente-que-valida-a-otro-agente" data-toc-target="un-agente-que-valida-a-otro-agente">
+          Un agente que valida a otro agente
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#ai-agent-modelo-memoria-y-trigger" data-toc-target="ai-agent-modelo-memoria-y-trigger">
+          AI Agent: modelo, memoria y trigger
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#mapear-datos-etl-dentro-del-workflow" data-toc-target="mapear-datos-etl-dentro-del-workflow">
+          Mapear datos: ETL dentro del workflow
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#la-inteligencia-artificial-te-arma-el-workflow-sola-con-mcp" data-toc-target="la-inteligencia-artificial-te-arma-el-workflow-sola-con-mcp">
+          La inteligencia artificial te arma el workflow sola con MCP
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-es-un-mcp-server" data-toc-target="que-es-un-mcp-server">
+          Qué es un MCP server
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#instalar-el-mcp-de-n8n-en-claude-desktop" data-toc-target="instalar-el-mcp-de-n8n-en-claude-desktop">
+          Instalar el MCP de n8n en Claude Desktop
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#pedirle-el-workflow-a-la-ia" data-toc-target="pedirle-el-workflow-a-la-ia">
+          Pedirle el workflow a la IA
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#del-mcp-al-json-costos-y-fallbacks" data-toc-target="del-mcp-al-json-costos-y-fallbacks">
+          Del MCP al JSON: costos y fallbacks
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-documentacion-del-mcp-no-envejece" data-toc-target="la-documentacion-del-mcp-no-envejece">
+          La documentación del MCP no envejece
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#fallback-que-pasa-cuando-el-flujo-se-rompe" data-toc-target="fallback-que-pasa-cuando-el-flujo-se-rompe">
+          Fallback: qué pasa cuando el flujo se rompe
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cada-servicio-se-cobra" data-toc-target="cada-servicio-se-cobra">
+          Cada servicio se cobra
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#estimar-el-costo-antes-de-que-llegue-la-factura" data-toc-target="estimar-el-costo-antes-de-que-llegue-la-factura">
+          Estimar el costo antes de que llegue la factura
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#circuit-breaker-tokens-y-la-billetera" data-toc-target="circuit-breaker-tokens-y-la-billetera">
+          Circuit breaker, tokens y la billetera
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#fallbacks-que-falle-pero-barato" data-toc-target="fallbacks-que-falle-pero-barato">
+          Fallbacks: que falle, pero barato
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#tokens-contexto-y-billetera" data-toc-target="tokens-contexto-y-billetera">
+          Tokens, contexto y billetera
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#circuit-breaker-y-llm-ops" data-toc-target="circuit-breaker-y-llm-ops">
+          Circuit breaker y LLM Ops
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#como-se-paga-cada-api" data-toc-target="como-se-paga-cada-api">
+          Cómo se paga cada API
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#elegir-el-modelo-segun-la-tarea" data-toc-target="elegir-el-modelo-segun-la-tarea">
+          Elegir el modelo según la tarea
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#no-todos-los-bots-son-n8n" data-toc-target="no-todos-los-bots-son-n8n">
+          No todos los bots son n8n
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#manychat-eleven-labs-y-videos-automatizados" data-toc-target="manychat-eleven-labs-y-videos-automatizados">
+          ManyChat, Eleven Labs y videos automatizados
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#voces-imagenes-y-videos-generados-con-ia" data-toc-target="voces-imagenes-y-videos-generados-con-ia">
+          Voces, imágenes y videos generados con IA
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 14 · Módulo AI · 35 min de lectura</p>
+      <h1>n8n desde cero: workflows, agentes, VPS y costos</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a entender qué es n8n, cuándo conviene usarlo en cloud, local o VPS y por qué se volvió una herramienta pedida.
+Vas a ver cómo se arma un workflow con triggers, filtros, webhooks, transcripción y resumen, y cómo se diferencia de un agente.
+Vas a aprender a usar data mockeada, nodos de código o HTTP Request y MCP para generar flujos con inteligencia artificial.
+También vas a llevarte prácticas de producción: workers, timezone, fallbacks, circuit breaker y control de costos por API.</p>
+<hr />
+<h2 id="que-es-n8n-y-las-tres-formas-de-usarlo-cloud-local-y-vps">Qué es n8n y las tres formas de usarlo: cloud, local y VPS</h2>
+<p><strong>n8n</strong> es una plataforma de automatización de flujos de trabajo, y al día de hoy es la más solicitada: no solo por empresas que quieren automatizar procesos o empezar a involucrarse con agentes de inteligencia artificial, sino también por freelancers que venden <em>workflows</em>, es decir, flujos que resuelven un proceso que la empresa necesita. Si te interesa ese mundo y sos del tipo de gente que puede hablar con un cliente, llegar a un acuerdo, cobrar y tenés esa picardía, esto te sirve mucho. También suma al currículum y a LinkedIn: muchas de las ofertas que llegan lo hacen estrictamente porque la palabra n8n aparece en algún lado del perfil. &quot;Necesitamos a alguien de n8n&quot;, dicen.</p>
+<p>Ahora, antes de arrastrar el primer nodo aparece la pregunta que define todo lo demás: ¿dónde lo corrés? n8n se puede usar de tres formas —cloud, local y VPS— y cada una te da un nivel distinto de control, de costo y de responsabilidad. Elegir mal no rompe nada el primer día, pero te complica el mes tres.</p>
+<h3 id="cloud">Cloud</h3>
+<p>Es el sistema que ellos mismos tienen en la nube: usás lo que te ofrecen y quedás dependiente de que algunas cosas no se puedan cambiar, como las variables de entorno. Estás atado a lo que venga en el plan que elijas, porque hay un <em>pricing</em> y hay que pagar. En mi experiencia el plan <em>starter</em> es más que suficiente, pero depende del caso: una empresa con más de 50 workflows necesita algo bastante más grande, y ahí ya hay que hablar con la gente de n8n y se vuelve un quilombo. Lo feo de esta parte es simple: hay que pagar, y nadie quiere pagar; incluso algunas empresas tampoco quieren.</p>
+<h3 id="local">Local</h3>
+<p>Es la mejor forma de empezar con todo lo que es <em>development</em>. Corrés n8n en tu máquina —esto es medio <em>open source</em>—, podés cambiar las variables de entorno internas, toquetear, romper, probar e instalar librerías, porque ejecutás nodos de código. Esos nodos permiten correr código tal cual: JavaScript o Python (Python todavía está más <em>beta</em>). Si necesitás, no sé, Axios o algo así, lo instalás y listo. Todo eso se prueba localmente.</p>
+<h3 id="vps">VPS</h3>
+<p>Es la forma recomendada, por lo menos para producción. n8n autoalojado en un hosting es barato: entre 7 y 10 dólares por mes. Funciona como un cloud, pero lo hosteás vos o los mismos del hosting, y podés ir comprando recursos si necesitás escalar. Además tenés acceso a las <em>environment variables</em> que definen cosas como la cantidad de <em>workers</em>, si querés que el workflow esté autenticado —por ahí un workflow necesita autenticación para que no lo use cualquier persona, o directamente debe ser interno— y todo lo relativo a seguridad y a mantener encerradas las variables de entorno.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Cloud</th>
+<th>Local</th>
+<th>VPS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Costo</td>
+<td>Plan pago (el <em>starter</em> suele alcanzar)</td>
+<td>Lo que tengas en tu máquina</td>
+<td>~7 a 10 USD por mes</td>
+</tr>
+<tr>
+<td>Control</td>
+<td>Bajo: sin variables de entorno ni cambios a la imagen</td>
+<td>Alto</td>
+<td>Alto</td>
+</tr>
+<tr>
+<td>Para qué</td>
+<td>Un cliente que quiere dos o tres workflows</td>
+<td>Desarrollo y pruebas</td>
+<td>Producción</td>
+</tr>
+</tbody>
+</table>
+<h3 id="por-que-no-recomiendo-cloud">Por qué no recomiendo cloud</h3>
+<p>La pregunta obvia es si la integración no funciona mejor directamente en n8n Cloud, igual que .NET en Azure o Next en Vercel. En ese sentido sí: ese <em>deployment</em> debe ser bastante mejor y más personalizable que deployarlo en Hostinger, que tiene su cosita pero no es lo mismo. Aun así no lo recomiendo, porque todo lo que tiene que ver con las variables de entorno que uno puede cambiar de manera programática, y las cosas que se le pueden hacer a la imagen de Docker, no se pueden hacer en cloud. En local, mientras desarrollás, sí. En un VPS, cuando lo metés en un contenedor y lo levantás en una <em>virtual machine</em>, también.</p>
+<p>Pensá el caso típico: una empresa quiere un workflow, o dos, o cinco, y te dice &quot;dame tu cuenta&quot;. Vas a tener que pagar 20 dólares por mes que salen de tu bolsillo, aparte de lo que le cobrás por el workflow. Escalarlo es a puro pago: si necesitás más recursos, pagás. No podés tener, por ejemplo, <em>load balancers</em>. Si n8n se cae, a vos se te cae y nos vimos. Y no podés elegir la base de datos —SQLite, MySQL, PostgreSQL—, cosa que en local o en VPS sí. Nosotros lo que nos compete: si querés, ya podés entrar a n8n, hacerte una cuenta y tenés 15 días para usarlo.</p>
+<h2 id="que-se-lleven-la-idea-vps-local-y-buenas-practicas">Que se lleven la idea: VPS, local y buenas prácticas</h2>
+<p>Levantar n8n en tu máquina lleva cinco minutos. La pregunta que aparece enseguida es otra: dónde vive eso cuando deja de ser una prueba y empieza a tener gente que depende de que funcione. La idea de esta sección no es que salgas sabiendo configurar cada rincón de n8n —mostrar cada parte llevaría muchísimo tiempo y tampoco tiene sentido— sino que te lleves el mapa: cómo arrancar y qué buenas prácticas conviene respetar cuando pasás a un entorno productivo.</p>
+<p>Vale la pena entender el contexto laboral, porque explica por qué te toca decidir esto a vos. Los AI engineers son pocos: las empresas contratan al software developer de siempre y suman uno solo de estos, más o menos como pasó con el DevOps, donde uno levanta toda la estructura y veinte desarrollan arriba de ella. En una empresa de 90 personas puede haber un único AI engineer, y mucha de esa gente no tiene idea de estas cosas. Entonces te van a decir &quot;levantalo local, levantalo en producción, levantalo acá, allá, como vos quieras&quot;. Ahí necesitás saber cuáles son las formas, con sus ventajas y sus desventajas.</p>
+<p><strong>Local</strong> tiene una ventaja que no es menor: podés romper todo. Es el lugar donde probás tu propia imagen de n8n, la levantás con librerías externas, con nodos custom, con nodos de la comunidad que quizás no existen hechos oficialmente. También es mucho menos restrictivo que el cloud: no te limita la cantidad de workflows —podés meter los que quieras y colaborar con la gente que quieras— y, si no pagás, tiene restricciones, pero bastante más laxas. El cloud, en cambio, es más restrictivo y más caro. El VPS aparece cuando querés tenerlo directamente en producción y poder tocar las variables de entorno que necesitás.</p>
+<h3 id="que-es-un-vps">Qué es un VPS</h3>
+<p>Un <strong>VPS</strong> es una máquina virtual: una porcioncita de una máquina o de un servidor alojado en algún lugar del mundo que elegís vos, con sus recursos asignados y una consola para entrar a hacer lo que quieras. Algunos proveedores incluso te dan entorno gráfico, una <em>Graphic UI</em>; Hostinger, por ejemplo, ofrece este tipo de máquinas.</p>
+<p>Es exactamente el equivalente a un EC2 de AWS, que en Azure se llama Virtual Machine. Y cae en la categoría de <strong>IaaS</strong>, Infrastructure as a Service: te dan infraestructura —la máquina con sus recursos— y no una plataforma. La diferencia importa. Con un IaaS tenés que instalarle todo vos. Con un <strong>PaaS</strong>, Platform as a Service, que es el paso siguiente, le tirás directamente el código y se autodeploya mágicamente, como pasa con Heroku. En el medio hay herramientas como Doctoy, que agarran una imagen de Docker, la deployan y te pasan tu propia IP.</p>
+<p>La idea, entonces, es armar una imagen custom de n8n y desplegarla en un VPS con una de estas herramientas: accedés a la consola y todo se levanta por consola, tranquilo.</p>
+<h3 id="el-problema-de-los-workers">El problema de los workers</h3>
+<p>Hay una cosa que suele pasar cuando deployás en un VPS, y conviene marcarla en rojo porque probablemente te pase: por defecto trabaja un solo worker, y eso no es eficiente. Un worker es una instancia de Node.js. Un trigger —un evento— dispara tu workflow, y otro worker es el encargado de ejecutarlo. Si tenés uno solo y tres o cuatro flujos corriendo al mismo tiempo, ese único worker se va encolando los pedidos: no los pierde, pero se acumulan. En un caso real se llegó a tener cien workflows ejecutándose a la vez.</p>
+<p>La solución es editar las variables de entorno del <strong>queue mode</strong> para levantar más workers. El worker principal orquesta y va delegando a los demás las distintas ejecuciones en paralelo, y la cola se maneja con Redis. Si tenés 15 o 16 CPUs y 60 GB de memoria RAM y un solo worker, sinceramente no tiene mucho sentido: el hardware está ahí, pero nadie lo está usando.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Un worker no es un workflow. Un mismo worker puede ejecutar varias tareas al mismo tiempo —esa parte es media caja negra— y podés correr dos o tres flujos en él: van a correr, solo que van a tardar más. La regla práctica que sí sirve es que cuantos más workers, mejor se divide el trabajo.</p>
+</blockquote>
+<p>El resumen que te llevás: local para romper, probar y experimentar con imágenes y nodos custom; VPS para producción, con las variables de entorno ajustadas, el queue mode configurado y los workers dimensionados según la máquina que pagaste. Eso es lo que separa un workflow de prueba de algo que aguanta gente usándolo.</p>
+<h2 id="docker-compose-timezone-y-por-que-n8n-y-no-codigo">Docker Compose, timezone y por qué n8n y no código</h2>
+<p>Levantar n8n a mano, instalando dependencias y configurando cada cosa, es el tipo de tarea que no querés repetir cada vez que armás un entorno. La pregunta es cómo tenerlo corriendo con las variables necesarias sin pelearte con la instalación. La respuesta es <strong>Docker Compose</strong>: un archivo que describe el servicio y un <code>docker compose up</code> que lo pone en marcha.</p>
+<h3 id="levantar-n8n-con-docker-compose">Levantar n8n con Docker Compose</h3>
+<p>No hace falta que escribas el Dockerfile ni el compose a mano. Muchos ya usan Cursor o Claude Code; la herramienta que sea, la idea es la misma: le pedís que te arme el Dockerfile y el Docker Compose, tirás un <code>docker compose up</code> y tenés n8n corriendo con las variables necesarias. Esas variables definen, entre otras cosas, dónde querés que corra y cómo se expone. El compose mínimo tiene el servicio de n8n, el puerto por el que entrás al editor y un volumen para que los workflows sobrevivan a un reinicio del contenedor.</p>
+<p>Entre todas las variables hay una que no es opcional: la <strong>Generic Time Zone</strong>. Debería quedar en UTC-3. El motivo lo vas a entender cuando empieces a trabajar con triggers programados y con fechas: si la zona está mal, todo lo que dependa de la hora queda corrido. Por eso conviene dejarla bien desde el arranque, en lugar de descubrir el problema con el workflow ya andando. El compose completo lo genera la herramienta; lo que importa es que el bloque de entorno incluya esto:</p>
+<pre><code class="language-yaml">environment:
+  - GENERIC_TIMEZONE=UTC-3
+</code></pre>
+<h3 id="por-que-n8n-y-no-codigo">Por qué n8n y no código</h3>
+<p>La pregunta que siempre aparece es por qué usar n8n en lugar de escribirlo en código. ¿Por qué no darle esto al backend, o a QA, a alguien que no sabe programar? Porque esa es justamente la gracia. Para trabajar en n8n te alcanza con entender tres cosas: qué es una <strong>API</strong>, cómo se usa <strong>HTTP</strong> y cómo se lee <strong>JSON</strong>. Dicho de otro modo, entender la entrada y la salida de cualquier API: no necesitás saber cómo está implementada por dentro, solo qué le mandás y qué te devuelve. Con eso ya podés armar workflows.</p>
+<p>Y ese núcleo no lo tocás nunca. Podés sumar JavaScript o Python si querés, pero no es obligatorio: podés integrar y armar un workflow entero sin saber programar, siempre que no te metas de lleno en la programación. Esa es la diferencia con hacerlo a mano, donde cada integración nueva es código que alguien tiene que escribir y mantener.</p>
+<p>Si lo comparás con armar agentes en <strong>LangGraph</strong>, que tiene un sistema muy de grafo y mucho código, n8n te deja hacer agentes casi de manera visual. Hay otras soluciones que hacen lo mismo: <strong>Zapier</strong> —que uso en mi empresa— y <strong>Make</strong>, que es más barata. La diferencia es que n8n incorporó agentes de IA antes que todas esas. Entonces, si necesitás un agente de inteligencia artificial, lo hacés en n8n, casi visual.</p>
+<blockquote>
+<p><strong>Ojo.</strong> n8n no hace todo. Si querés manejar un PDF de mil hojas, probablemente necesites una API y un agente de verdad, con librerías de Python. Para otro tipo de cosas, n8n va.</p>
+</blockquote>
+<h3 id="workflow-y-agente-no-son-lo-mismo">Workflow y agente no son lo mismo</h3>
+<p>Conviene distinguir dos cosas que n8n te deja construir. Un <strong>workflow</strong> sigue una serie de pasos estructurados: vos definís el camino y el workflow lo ejecuta. Un <strong>agente</strong>, en cambio, toma decisiones: elige qué hacer en cada momento. Esa es la diferencia de fondo, y explica por qué n8n sirve tanto para automatizaciones previsibles como para cosas más abiertas.</p>
+<h3 id="la-primera-pantalla-y-las-cuentas">La primera pantalla y las cuentas</h3>
+<p>Con el contenedor arriba, entrás al editor y lo primero que ves es un setup que te pide la cuenta con la que vas a administrar todo. Esa es una cuenta de <strong>admin</strong>. Cuando lo tenés deployado localmente, podés crear distintas cuentas y dárselas a otras personas para que cada una tenga sus propios workflows, y la cantidad de workflows es ilimitada. Si lo usás para vos solo, podés ir con local, aunque conviene un VPS.</p>
+<p>Ahora, hay cosas que no vas a poder usar si no pagás. Las <strong>variables</strong> —una especie de variables de entorno que podés usar en cualquier nodo de código— no están disponibles en la versión gratuita, ni siquiera teniendo n8n local. Es una limitación a tener en cuenta antes de diseñar un workflow que dependa de ellas.</p>
+<h2 id="el-primer-workflow-whatsapp-data-mockeada-y-filtros">El primer workflow: WhatsApp, data mockeada y filtros</h2>
+<p>Un <strong>workflow</strong> en n8n es programático: sigue pasos, uno detrás del otro, y cada nodo recibe algo y devuelve algo. El primero que conviene armar es el más simple y a la vez el más útil: recibir un mensaje de WhatsApp, quedarte solo con los audios y transcribirlos. Antes de tocar nada, la pregunta es de dónde sale ese mensaje y cómo se conecta tu número.</p>
+<p>El nodo se llama <strong>WhatsApp Trigger</strong>, con la operación <em>Receive Message</em>: se dispara cuando llega un mensaje al número cuyas credenciales le diste, que puede ser el tuyo o el de la empresa con la que trabajás. El detalle importante es que juega con la WhatsApp app, no con WhatsApp Business: son cosas distintas, aunque WhatsApp Business Cloud tome prestadas varias de sus funcionalidades. Si tuvieras que escanear un código QR para lanzar tu número, el camino sería otro, y no es ese. Todas estas automatizaciones van por la WhatsApp API, siempre. Lo que necesitás es el <em>client</em> y el <em>client secret</em>, y pegarlos en la credencial del nodo.</p>
+<h3 id="data-mockeada">Data mockeada</h3>
+<p>Ahora aparece el problema práctico: te piden armar el flujo pero todavía no tenés las credenciales, o no querés probar contra producción porque un error ahí te cuesta caro. La solución es mockear la data. En el <em>output</em> del nodo le decís qué datos van a salir, con el formato que tendría un mensaje real, y trabajás igual de local. Es una de las funciones más subestimadas de la herramienta.</p>
+<p>Pensalo con un caso concreto: en Zapier lo uso para los lanzamientos y los webinars, donde registrarse dispara una cadena de acciones. Para saber si el flujo anda bien necesitaría que alguien se registre de verdad, pero si el flujo falla me perdí a esa persona y quizás nunca la atendimos. Entonces, en lugar de esperar pasivamente, lo testeo con data mockeada: simulo que llegó un registro con la forma esperada y veo si todo se ejecutó correctamente. Esto además trae sistemas de alarmas: podés configurar un correo cuando la ejecución termina bien o mal, con el detalle de dónde falló y qué falló, o disparar un webhook hacia tu propia API para verlo en un dashboard.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Mockear no es adivinar. El output tiene que respetar la estructura real del payload; si inventás campos que la API nunca manda, el flujo funciona en el test y se rompe el primer día en producción.</p>
+</blockquote>
+<h3 id="filtrar-audios">Filtrar audios</h3>
+<p>Supongamos que al trigger le llegan dos cosas: un mensaje de texto y un audio. Lo único que te interesa es el campo <code>type</code>. Creás un nodo de filtro, lo llamás &quot;filtrar audio&quot; y le pasás la condición: que <code>type</code> sea igual al string <code>audio</code>. La condición se arma arrastrando el campo desde el panel, y ahí abajo ves el JavaScript que genera. No hace falta saber JavaScript: literalmente agarrás <code>type</code>, lo arrastrás y listo. Ejecutás el paso y el nodo devuelve solo el mensaje de audio; el de texto queda descartado.</p>
+<p>Con el audio filtrado lo pasás por un agente de OpenAI, con la operación <strong>Transcribe a Recording</strong>, y obtenés la transcripción. Este es un caso real, no un ejemplo de laboratorio: a mí no me gusta escuchar audios largos, y de ahí salió el flujo. Mientras dejes la computadora prendida con el workflow corriendo, te transcribe los audios apenas llegan y podés mandarlos a otro chat. Funciona local, sí, pero dejarlo corriendo en tu máquina no es profesional: para eso está un VPS, como cualquier servicio que tenga que estar disponible sin depender de que tu equipo esté encendido.</p>
+<h3 id="de-la-transcripcion-al-resumen">De la transcripción al resumen</h3>
+<p>Transcribir es la mitad del trabajo. La otra mitad es que la transcripción no te obligue a leer veinte minutos de texto. Ahí entra el nodo <strong>Message a Model</strong>: le pasás la transcripción y un prompt del estilo <code>from the following transcription Make a summary</code>. Cuando ejecutás, la inteligencia artificial devuelve el resumen. Y como todo esto es entrada y salida, podés ir más lejos: pedirle los <em>action items</em> y cargarlos en Jira o en Trello, o guardar las notas en Notion. También podés hacer un <em>search</em> previo en la base para ver si ya existe algo parecido antes de crear un bloque nuevo.</p>
+<p>El caso que mejor lo muestra es el de una agencia de marketing con la que trabajo. El cliente le manda un audio a la agencia, la agencia lo recibe y lo reenvía a Telegram por algún motivo interno, desde ahí se transcribe y de la transcripción se arma un resumen. Lo que le llega al dueño de la agencia es ese resumen corto, y el dueño contesta sobre eso. Así gestiona muchos clientes al mismo tiempo sin escuchar una sola nota de voz. Con el mismo esquema podés pedir algo más filoso todavía: &quot;agarrá un audio de veinte minutos, hacéme un resumen de lo que dijo y pasámelo en un texto de no más de cuatro líneas&quot;.</p>
+<p>Vale aclarar algo que sorprende a quien viene de programar: acá no hay código. Es entrada y salida. Lo único que tenés que entender es que estás consumiendo una API o exponiendo un webhook, y que tenés que poner las credenciales para autenticarte en cada plataforma. Como mucho vas a necesitar un poco de Docker para levantar todo, pero eso no es programación.</p>
+<h3 id="el-trigger-webhook-el-otro-que-conviene-tener-a-mano">El trigger Webhook, el otro que conviene tener a mano</h3>
+<p>El trigger de WhatsApp no es el único punto de entrada, y hay uno que suele ser todavía más flexible: <strong>Webhook</strong>. Te da una URL de test y a esa URL le podés mandar lo que sea, desde un frontend o desde los webhooks de GitHub, y procesarlo. El caso real: cuando alguien del equipo abre una <em>pull request</em>, el webhook dispara un workflow en el que la inteligencia artificial la revisa, verifica si está bien comentada, corrige errores de ortografía y deja comentarios usando la API de Azure DevOps. Dicho rápido: entrás por un webhook y salís por una API.</p>
+<p>También podés exponer tu IP hacia afuera con ngrok y hacer lo mismo, aunque no es lo más profesional. La lógica es la misma: una URL que recibe un evento, un flujo que lo procesa y una respuesta de vuelta, ya sea con <strong>Respond to Webhook</strong> para pegarla en un dashboard o con una llamada a la plataforma que corresponda.</p>
+<h2 id="activar-el-workflow-integrarte-por-http-y-mapear-datos">Activar el workflow, integrarte por HTTP y mapear datos</h2>
+<h3 id="activar-de-verdad-el-toggle-y-las-api-keys">Activar de verdad: el toggle y las API keys</h3>
+<p>Guardás el workflow y todavía no pasa nada: falta el paso de activación, un toggle en la esquina superior. Hasta que no lo prendés, cada mensaje que llega a WhatsApp no dispara la cadena. Y hay una condición previa: el workflow tiene que estar configurado. Si te olvidaste de cargar la API key de algún nodo, n8n no te deja activarlo y te marca el problema. Una vez activo, queda corriendo en segundo plano, y cada mensaje entrante ejecuta todo otra vez y el resultado va a donde vos quieras: responder por WhatsApp o disparar un <strong>Send Email</strong>, por ejemplo.</p>
+<h3 id="http-y-webhook-exponer-el-workflow-como-endpoint">HTTP y webhook: exponer el workflow como endpoint</h3>
+<p>La pregunta natural es si el disparador puede ser un HTTP en lugar de WhatsApp, es decir, reemplazar el backend por un endpoint que ejecute todo esto. Sí: ponés un nodo <strong>Webhook</strong> al principio y n8n te da una URL. Todo lo que le pegue a esa URL dispara el workflow, con el payload que le manden como data de entrada. Es la forma de que un front lo consuma: el front hace el POST, el webhook lo recibe, la data entra al workflow y de ahí sigue la ruta que armes. El trigger también puede ser, por ejemplo, un mensaje de Kafka: si a alguien se le ocurrió el nodo, existe.</p>
+<h3 id="integrar-lo-que-no-esta-en-la-lista">Integrar lo que no está en la lista</h3>
+<p>¿Y si querés conectarte con algo que no figura entre los nodos nativos? Tenés dos caminos. El primero es un <strong>nodo de código</strong>: escribís JavaScript ahí adentro, <code>const axios = require('axios')</code>, tu fetch, lo que necesites. El segundo, mucho más fácil y sin saber código, es el nodo <strong>HTTP Request</strong>: le pasás la URL a la que querés pegarle, los headers, el body y las opciones. Con eso resolvés cualquier API.</p>
+<p>Esto sirve, por ejemplo, para hacerle queries a una base de datos. Podés usar el agente para que decida cómo armar la query, y darle una herramienta para GraphQL: las queries de GraphQL devuelven data de JavaScript, así que entra directo al workflow. Una query de SQL o de Mongo también podés hacer. n8n además trae nodos propios de bases de datos y almacenamiento vectorial —MongoDB, Mongo Atlas, Pinecone—, que conectás y listo; eso te habilita las búsquedas semánticas que hace el agente de inteligencia artificial.</p>
+<p>Y si el nodo todavía no existe, revisá los <strong>community nodes</strong>: son packages de NPM que instala la comunidad. Si alguien necesitó conectarse con Kafka, seguramente lo armó y está ahí para instalar.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El nodo de código no trae axios ni ninguna librería externa instalada. No hay un <code>npm install</code> corriendo por vos: las dependencias las agregás en tu imagen custom de Docker. En las <em>external dependencies</em> pasás axios y la versión que quieras, o armás un <code>package.json</code> y en el Dockerfile lo copiás adentro de la imagen. Es medio feo comparado con un package.json, pero funciona.</p>
+</blockquote>
+<h3 id="un-agente-que-valida-a-otro-agente">Un agente que valida a otro agente</h3>
+<p>Un caso que aparece seguido: ¿se puede usar un agente para controlar a otro, de forma adversarial? La respuesta es sí, y se resuelve con sub-workflows. Armás el workflow con tu agente principal y, aparte, un sub-workflow que ejecuta una evaluación sobre la salida de ese mismo agente y la devuelve. También podés montar un grupo de trabajo donde cada rol cumple una función y el output de un rol lo chequea otro.</p>
+<h3 id="ai-agent-modelo-memoria-y-trigger">AI Agent: modelo, memoria y trigger</h3>
+<p>El nodo <strong>AI Agent</strong> no trae modelo propio: vos le pasás el que quieras. Le podés conectar memoria —una <strong>Simple Memory</strong>, que guarda en RAM, o Postgres o Redis si querés memoria a largo plazo— y, si vas a armar un chat, lo conectás con un <strong>Chat Trigger</strong>, que es el que recibe los mensajes.</p>
+<h3 id="mapear-datos-etl-dentro-del-workflow">Mapear datos: ETL dentro del workflow</h3>
+<p>Cuando la data llega —por webhook, por base, por donde sea— no tiene la forma que necesitás. Es el clásico ETL: entra una estructura y vos la readaptás a la que querés. No hace falta desestructurarla y meter un nodo de código: con los nodos de transformación concatenás dos campos en uno, borrás los que no vas a usar, o convertís <code>name</code> en un objeto. Si preferís programar, el <strong>nodo de código</strong> itera sobre cada uno de los ítems, así que adentro podés hacer lo que quieras: es un entorno de Node.js completo, y con la imagen custom hasta podés instalar librerías externas.</p>
+<h2 id="la-inteligencia-artificial-te-arma-el-workflow-sola-con-mcp">La inteligencia artificial te arma el workflow sola con MCP</h2>
+<p>¿Y si no hay una plantilla para lo que querés? No hace falta conectar nodos a mano: podés conectar la IA a n8n mediante MCP y pedirle que arme el workflow. El <strong>MCP</strong> (Model Context Protocol) es un protocolo que le permite a un modelo de inteligencia artificial hablar con una API. La gracia es que no dependés de una plantilla: si no existe, se la pedís a la IA. El flujo es simple: instalás el MCP de n8n en Claude, le das instrucciones y un pedido concreto, y Claude genera el JSON. Después lo importás en n8n. La IA no “toca” tu editor: produce el archivo y vos lo cargás.</p>
+<h3 id="que-es-un-mcp-server">Qué es un MCP server</h3>
+<p>Un <strong>MCP server</strong> es un wrapper de una API para que la consuma un modelo de inteligencia artificial. No es una API pensada para que la llames desde tu código: es una API para que la llame otra IA. En criollo, es una forma cómoda de consumir una API hablándole al modelo, pero el consumidor es el modelo, no vos. Cuando el modelo ve el MCP server, ya sabe qué herramientas tiene disponibles y cómo usarlas. Por ejemplo, con el MCP de Playwright puede abrir un Chrome y empezar a hacer clics e indagar. Playwright es como Selenium o Cypress: una herramienta de QA que simula un browser para probar una interfaz. La lógica se repite: hoy casi todo servicio tiene su MCP; si buscás “Google MCP”, probablemente lo encuentres. Lo que hacés con n8n es instalar su MCP en Claude y dejar que Claude arme el workflow por vos.</p>
+<h3 id="instalar-el-mcp-de-n8n-en-claude-desktop">Instalar el MCP de n8n en Claude Desktop</h3>
+<p>Primero buscás “n8n MCP” en Google y seguís la documentación. Descargás Claude Desktop para Windows o macOS, lo instalás como cualquier aplicación y lo abrís. En Claude Desktop vas a configuración, entrás a “desarrollador” y elegís “editar configuración”. Eso te abre un archivo; lo abrís con tu editor y pegás el bloque que indica la documentación. Reiniciás Claude y ahora aparece el MCP de n8n. Creás un proyecto, por ejemplo “n8n MCP”, y ahí podés agregar instrucciones, un archivo o lo que necesites. Esos prompts suelen ser largos y usan <strong>Chain of Thought</strong>: le dicen al modelo cómo pensar, qué pasos seguir y qué debe hacer. No hace falta que el prompt sea corto: al contrario, cuanto más detallado, mejor. Los copiás y los pegás en las instrucciones. También podés instalar el MCP con Docker; es una alternativa habitual en empresas. En Claude Code el camino es el mismo: “MCP integration”, “add custom MCP”, elegís el mismo server, guardás y reiniciás.</p>
+<h3 id="pedirle-el-workflow-a-la-ia">Pedirle el workflow a la IA</h3>
+<p>Con el MCP configurado, le pedís el workflow en lenguaje natural. Por ejemplo: “Quiero crear un workflow de n8n que reciba mensajes de WhatsApp. Y si es un audio, que lo transcriba con OpenAI”. Claude empieza a usar las tools del MCP y consulta la documentación para saber qué nodos y parámetros corresponden. El resultado es un JSON con el workflow armado. La limitación de Claude Desktop es que te entrega ese JSON en el chat, no te lo escribe directo en el editor de n8n. Vos lo copiás y lo importás.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El MCP no reemplaza la importación: Claude Desktop te da el JSON en mano. Si esperás que el workflow aparezca solo dentro de n8n, te vas a quedar esperando. Copiá el JSON y importalo.</p>
+</blockquote>
+<h2 id="del-mcp-al-json-costos-y-fallbacks">Del MCP al JSON: costos y fallbacks</h2>
+<p>El MCP de n8n puede armar un flujo completo, pero ese flujo no sirve de nada si no aterriza en n8n. La pregunta es cómo pasa de la conversación al workflow real y qué límites tiene ese pasaje. La respuesta corta: en general, el MCP devuelve un <strong>JSON</strong> que importás. El n8n MCP tiene sus pasos de instalación; una vez instalado, le pedís el flujo y te devuelve el archivo. En n8n hacés clic en los tres puntitos del menú, elegís <em>Import from file</em>, importás ese JSON y ya tenés todo el flujo andando.</p>
+<p>Claude Code va escribiendo el archivito JSON; si preferís Cursor, es indiferente. Lo que importa es el concepto: existe un n8n MCP que te devuelve el JSON importable. Ahora, si el JSON es muy largo, probablemente Claude Code no lo termine de escribir. Se te queda enroscado porque no le dan los OPUS tokens. Para flujos grandes, usar el MCP server de n8n evita ese cuello de botella: el flujo se arma contra la instancia y no dependés de que el modelo escriba un archivo enorme de una sola vez.</p>
+<p>Si usaste Lovable, el concepto es parecido: le tirás lo que necesitás y por detrás crea toda la infraestructura, los módulos, las conexiones y una propuesta de solución. Seguro que no va a ser la definitiva, pero ese <em>scaffolding</em> es más fácil de corregir que una planilla en blanco donde tenés que arrancar desde cero. Con el MCP pasa algo similar: no partís de la nada, partís de un flujo propuesto que después ajustás.</p>
+<h3 id="la-documentacion-del-mcp-no-envejece">La documentación del MCP no envejece</h3>
+<p>No solo le das instrucciones a la IA: le das una documentación completa basada en el MCP. El modelo va a buscar qué hacen los nodos, los lista, entiende cómo se conectan entre ellos y cuáles son las configuraciones. De esa forma puede crear el flujo hecho y derecho. No necesitás que el modelo entrenado de Claude esté al día de hoy con todos los nodos: al ir a buscar en el MCP, entiende y queda siempre actualizado. No importa si usás un modelo de 2024; gracias al MCP va a estar al tanto de lo que existe hoy.</p>
+<h3 id="fallback-que-pasa-cuando-el-flujo-se-rompe">Fallback: qué pasa cuando el flujo se rompe</h3>
+<p>Cuando un flujo se cae o se rompe, podés tener un <strong>fallback</strong>: derivar a otro flujo o disparar directamente un aviso o una alerta. No es un detalle menor si el workflow toca APIs externas, porque las cosas se rompen: una API cambia, un servicio devuelve error, un mensaje no llega. El fallback es la red que evita que el usuario se quede sin respuesta y que vos te enteres tarde. Pensalo antes de publicar, no después del primer incidente.</p>
+<h3 id="cada-servicio-se-cobra">Cada servicio se cobra</h3>
+<p>Está todo hermoso, pero cada cosa se paga. Integrás Whisper en un flujo, integrás la WhatsApp API, usás la API de OpenAI para exponer ChatGPT: cada procesamiento de flujo te cobran. No es como tener ChatGPT y preguntarle todo lo que querés por 20 dólares al mes. Estas cosas se hacen a través de APIs, y las APIs generalmente te cobran por <em>request</em>, salvo que tengas algún contrato medio raro. Una tarde de Lovable puede salir como 200 dólares; acá seguramente gastarías menos, pero los consumos de las APIs se pagan igual.</p>
+<h3 id="estimar-el-costo-antes-de-que-llegue-la-factura">Estimar el costo antes de que llegue la factura</h3>
+<p>Para estimar el costo de un workflow, no adivines: medí. Normalmente, por tokens, esto ya está inventado y ya está medido: se sabe cuánto podés llegar a gastar por correr un flujo. Podés hacer simulaciones. Si entra esta cantidad de información, ¿cuántos tokens va a gastar? Y en base a eso determinás cuánto te puede salir en el peor de los casos. Ese es el <em>way to go</em>: anticipar el peor escenario antes de que la factura te sorprenda.</p>
+<h2 id="circuit-breaker-tokens-y-la-billetera">Circuit breaker, tokens y la billetera</h2>
+<p>Un workflow que integra inteligencia artificial en el medio tiene dos formas de arruinarte el día: se traba y no termina, o termina y te deja una factura que no querés pagar. Las dos se atacan con las mismas herramientas: <strong>fallbacks</strong>, límites y una idea clara de cuánto cuesta cada llamada. La lógica no es que el workflow nunca falle, sino que falle barato y que puedas reintentar sin que la billetera sufra.</p>
+<h3 id="fallbacks-que-falle-pero-barato">Fallbacks: que falle, pero barato</h3>
+<p>La primera línea de defensa son los <strong>fallbacks</strong> a modelos más ligeros. Si el modelo principal falla una vez, reintentás; lo que no hacés es reintentar con Claude Opus 4.1, que cobra 60 dólares por millón de <strong>tokens</strong>. Reintentás con GPT-5 mini, que cobra 2 dólares por millón. La idea es que se trabe 10 o 20 minutos, que reintente, pero que no te coma la billetera. Me pasó: viene la boleta de 2000 dólares de Claude y no está buena pagarla. Con las APIs de inteligencia artificial el consumo monetario suele ser bastante más alto que con una API tradicional, así que el fallback no es un lujo: es control de gasto.</p>
+<h3 id="tokens-contexto-y-billetera">Tokens, contexto y billetera</h3>
+<p>Cuando el workflow es muy largo aparece la pregunta de qué pasa cuando se terminan los tokens. Hay que separar dos cosas: la ventana de contexto del modelo y la billetera. Si el workflow es necesario y tenés la API abierta con la tarjeta asociada, el dinero no se te acaba; lo que sí puede pasar es que llegues al millón de tokens y el modelo empiece a olvidarse de los tokens anteriores. La tarea sigue y se termina cumpliendo, pero conviene tratar esas situaciones: resumir la conversación y continuar, por ejemplo.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Que el modelo llegue al millón de tokens no significa que la tarea se corte ni que se termine el dinero. El modelo pierde contexto; la factura es otro tema.</p>
+</blockquote>
+<h3 id="circuit-breaker-y-llm-ops">Circuit breaker y LLM Ops</h3>
+<p>El <strong>circuit breaker</strong> es el patrón que ordena todo esto: cortes de <strong>timeout</strong>, cortes de <strong>retries</strong> y <strong>fallbacks</strong>. Si el modelo que estás usando falla, te cambiás a otro modelo; si el modelo no está disponible, te cambiás a un modelo local que tenés corriendo en tu máquina y que siempre va a estar disponible. Todo eso se llama <strong>LLM Ops</strong>, que es como DevOps pero para los LLMs. Da para un taller entero.</p>
+<h3 id="como-se-paga-cada-api">Cómo se paga cada API</h3>
+<p>Cada API es distinta: algunas cobran por uso y otras no, y cada empresa maneja su facturación como quiere. Lo habitual es cargar una tarjeta de crédito. Integrás OpenAI, tenés la WhatsApp API que pagás todos los meses; le asociás una tarjeta y, conforme vas usando, te va cobrando. Generalmente funciona así.</p>
+<p>Cuando el gasto es gigantesco, porque vas a usar millones de requests, aparece otra instancia. En los planes ves <strong>starter</strong>, <strong>pro</strong> y <strong>enterprise</strong>; el enterprise te lleva a un botón de &quot;contactate con una persona&quot;. Ahí te preguntan cuánto vas a necesitar: mínimo 5 millones de requests. Y hay una negociación: capaz te dicen &quot;pagame un fijo de 5000 dólares y te doy hasta 5 millones de requests; el excedente lo pagás con la tarjeta&quot;. Eso es para cosas gigantescas: si trabajás en una empresa, el acuerdo lo hace la empresa y vos solo ponés la API key, el bearer token o el OAuth. Lo que sí te toca es estimar el consumo.</p>
+<p>Para una empresa externa es como cualquier API: necesitás tus credenciales, tu client, tu secret, los que te hacés cuando creás la cuenta. Si usás IMDB, la de películas, te cobra y te da una API y un secret; todo eso lo tenés que poner, como si estuvieras programando. Para contabilizar los tokens, la misma API te devuelve metadata cuando le pegás a OpenAI: ahí ves los tokens que gastaste. O te guiás por la página de OpenAI o la de Whisper, que te va diciendo cuánto token gastaste y cómo va la facturación hasta el momento.</p>
+<h3 id="elegir-el-modelo-segun-la-tarea">Elegir el modelo según la tarea</h3>
+<p>La elección del modelo depende de lo que quieras hacer, no hay una API que se recomiende para todos los flujos. Para analizar código, Claude es lo mejor. Para analizar archivos gigantescos, PDF de 500 o 600 páginas, vas a usar Gemini. Para un resumen, usás un mini o un nano que cobra 15 centavos por millón de tokens; no tiene sentido pagar más por una tarea simple. En mi caso uso uno re barato: en estos 5 o 6 meses me han llegado muchísimos audios de 2, 3, 5 minutos todos los días, y recién me viene consumiendo 4 dólares.</p>
+<h3 id="no-todos-los-bots-son-n8n">No todos los bots son n8n</h3>
+<p>No todos los bots de WhatsApp o Telegram que conocés están hechos con estas tecnologías. La mayoría te piden que los hagas en n8n, pero no es la única forma: tengo un amigo especialista en chatbots de WhatsApp que hace todo con una plataforma que se llama <strong>Botpress</strong>, que te soluciona todo out of the box. También podés hacerlo programáticamente con la WhatsApp API y programación normal, sin n8n. Es caso a caso: n8n puede ser una forma habitual, pero no el 100%.</p>
+<p>Si tenés documentación, la arquitectura para que un chatbot responda con tu información personal aunque el modelo no esté entrenado con ella es <strong>RAG</strong>. Y si te interesa la WhatsApp API y las automatizaciones, hay un montón de herramientas de marketing que lo permiten: <strong>ManyChat</strong>, <strong>FunnelChat</strong>, <strong>WhatsApp Z</strong>. Todas resuelven lo mismo, salvo que necesites algo ultra específico.</p>
+<h2 id="manychat-eleven-labs-y-videos-automatizados">ManyChat, Eleven Labs y videos automatizados</h2>
+<p>Antes de ponerte a armar todo desde cero en n8n, conviene preguntarte si lo que querés hacer ya viene resuelto. La mayoría de las automatizaciones de WhatsApp que la gente necesita —etiquetar conversaciones, generar plantillas, gestionar los mensajes aprobados— ya están cubiertas por <strong>ManyChat</strong>, que además trae los follow ups armados: si le escribiste a un cliente y no te contestó en 24 horas, el flujo le manda un &quot;hey, estás ahí&quot; para retomar la conversación.</p>
+<p>ManyChat también permite interrelacionar flujos entre plataformas. Podés condicionar el arranque de una conversación de WhatsApp a que la persona primero te siga en Instagram: si te siguió, se inicia; si no, no. Ese tipo de reglas cruzadas, que en código te obligan a escribir integraciones a mano, acá son configuración.</p>
+<p><strong>FinalChat</strong> cubre otro caso puntual: darle la bienvenida uno a uno a cada persona que se suma a un grupo de WhatsApp. Son herramientas acotadas, pero resuelven bien su nicho. Ahora, si querés control total sobre cada paso del flujo, la opción más customizable sigue siendo n8n.</p>
+<h3 id="voces-imagenes-y-videos-generados-con-ia">Voces, imágenes y videos generados con IA</h3>
+<p>La otra pregunta típica es si n8n se lleva bien con <strong>Eleven Labs</strong>. Sí, completamente, y sobre todo para generar voces. De hecho, la combinación que se volvió furor es encadenar varias herramientas en un mismo workflow: te conectás a YouTube, usás <strong>OpenAI</strong> para que escriba el guion, <strong>Eleven Labs</strong> para ponerle la voz, <strong>Image</strong> para generar imágenes y <strong>Veo3</strong> para generar el video. El resultado es un video con una persona hablando que se sube solo a YouTube, con plantillas ya armadas que circulan hechas.</p>
+<blockquote>
+<p><strong>Ojo.</strong> YouTube está cortando los canales que monetizan este tipo de contenido. La monetización de IA tiene los días contados, aunque en su momento fue un negocio redondo: gente que armaba el workflow, pagaba las APIs y se llevaba miles de dólares sin producir nada propio.</p>
+</blockquote>
+<p>La regla para decidir es simple: si tu caso es el estándar de WhatsApp —etiquetas, plantillas, follow up, reglas entre redes— ManyChat o FinalChat te ahorran el trabajo. Si necesitás encadenar generación de texto, voz, imagen y video, o cualquier lógica que no encaje en un flujo predefinido, n8n es el camino.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>La diferencia entre n8n cloud, local y VPS: cloud es más restrictivo y pago; local sirve para desarrollo y romper todo; VPS es lo recomendado para producción.</li>
+<li>Qué es un VPS/EC2/IaaS y por qué te da consola y control, a diferencia de un PaaS.</li>
+<li>Cómo se arma un workflow: trigger, nodos que transforman la salida en entrada del siguiente, filtros, data mockeada y activación.</li>
+<li>La diferencia entre workflow y agente: el workflow sigue pasos estructurados; el agente toma decisiones.</li>
+<li>Cómo integrarte con lo que no está en n8n: nodo de código con dependencias o HTTP Request; también existen community nodes.</li>
+<li>Qué es un MCP server y cómo el MCP de n8n permite que Claude o Cursor generen un workflow y devuelvan un JSON importable.</li>
+<li>Prácticas de producción y costo: más workers, timezone UTC-3, fallbacks, circuit breaker, timeouts y medir tokens por API.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Cuáles son las tres formas de usar n8n que menciona el docente y para qué sirve cada una?</li>
+<li>¿Por qué el docente no recomienda n8n Cloud para todos los casos? Mencioná dos restricciones.</li>
+<li>¿Qué es un VPS y con qué servicio de AWS lo compara el docente?</li>
+<li>¿Qué problema ocurre si deployás n8n en un VPS con un solo worker y cómo se relaciona con las colas y Redis?</li>
+<li>¿Cómo se define un workflow y cómo se diferencia de un agente en la clase?</li>
+<li>¿Para qué se usa la data mockeada en un trigger y qué permite probar sin credenciales?</li>
+<li>¿Qué dos alternativas menciona la clase para integrarte con un servicio que no está como nodo en n8n?</li>
+<li>¿Qué es un MCP server y qué ventaja tiene el MCP de n8n al generar workflows?</li>
+<li>¿Qué prácticas recomienda el docente para evitar que un flujo con IA se quede enroscado y genere gastos altos?</li>
+<li>¿Qué criterio da el docente para elegir una API según la tarea: analizar código, resumir o procesar PDFs gigantes?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="02-2-taller-ai-conceptos-basicos.html"><small>← clase 02</small>De la IA clásica al AI engineer: LLMs, operación y seguridad</a>
+      
+      
+        <a href="04-4-taller-ai-rag.html"><small>clase 04 →</small>Arquitectura RAG: búsqueda semántica, embeddings y AI Engineer</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

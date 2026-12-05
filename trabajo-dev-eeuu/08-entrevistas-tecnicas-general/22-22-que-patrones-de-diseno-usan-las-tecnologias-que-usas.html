@@ -1,0 +1,582 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qué patrones de diseño usa la tecnología que usás todos los días · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>08 · Entrevistas técnicas: general</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 22 de 25</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>08 · Entrevistas técnicas: general</b>
+      clase 22 de 25
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#patrones-de-diseno-en-react-observer-decorator-y-categorias" data-toc-target="patrones-de-diseno-en-react-observer-decorator-y-categorias">
+          Patrones de diseño en React: observer, decorator y categorías
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#tres-categorias-para-ordenar-la-respuesta" data-toc-target="tres-categorias-para-ordenar-la-respuesta">
+          Tres categorías para ordenar la respuesta
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#los-patrones-que-mas-aparecen" data-toc-target="los-patrones-que-mas-aparecen">
+          Los patrones que más aparecen
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#un-caso-concreto-en-react" data-toc-target="un-caso-concreto-en-react">
+          Un caso concreto en React
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#decorator-y-open-closed-envolver-sin-modificar" data-toc-target="decorator-y-open-closed-envolver-sin-modificar">
+          Decorator y Open/Closed: envolver sin modificar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#open-closed-abierto-a-extension-cerrado-a-modificacion" data-toc-target="open-closed-abierto-a-extension-cerrado-a-modificacion">
+          Open/Closed: abierto a extensión, cerrado a modificación
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#envolver-antes-o-despues" data-toc-target="envolver-antes-o-despues">
+          Envolver antes o después
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-formulario-dentro-de-la-pagina" data-toc-target="el-formulario-dentro-de-la-pagina">
+          El formulario dentro de la página
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-pista-del-arroba" data-toc-target="la-pista-del-arroba">
+          La pista del arroba
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#virtual-dom-eventos-y-middlewares-observer-y-chain-of-responsibility" data-toc-target="virtual-dom-eventos-y-middlewares-observer-y-chain-of-responsibility">
+          Virtual DOM, eventos y middlewares: observer y chain of responsibility
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#virtual-dom-comparar-para-no-redibujar-todo" data-toc-target="virtual-dom-comparar-para-no-redibujar-todo">
+          Virtual DOM: comparar para no redibujar todo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#eventos-publicar-sin-acoplarte-a-cada-interesado" data-toc-target="eventos-publicar-sin-acoplarte-a-cada-interesado">
+          Eventos: publicar sin acoplarte a cada interesado
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-es-de-javascript-y-que-es-de-react" data-toc-target="que-es-de-javascript-y-que-es-de-react">
+          Qué es de JavaScript y qué es de React
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#middlewares-cajas-que-se-pasan-el-problema" data-toc-target="middlewares-cajas-que-se-pasan-el-problema">
+          Middlewares: cajas que se pasan el problema
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#un-error-de-request-sin-middleware-y-con-middleware" data-toc-target="un-error-de-request-sin-middleware-y-con-middleware">
+          Un error de request, sin middleware y con middleware
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#middleware-mvc-y-el-resto-del-frontend" data-toc-target="middleware-mvc-y-el-resto-del-frontend">
+          Middleware, MVC y el resto del frontend
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#decorator-funcional-funciones-de-orden-superior" data-toc-target="decorator-funcional-funciones-de-orden-superior">
+          Decorator funcional: funciones de orden superior
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#una-funcion-decoradora-que-recibe-una-funcion" data-toc-target="una-funcion-decoradora-que-recibe-una-funcion">
+          Una función decoradora que recibe una función
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#no-tocar-la-funcion-que-ya-funciona" data-toc-target="no-tocar-la-funcion-que-ya-funciona">
+          No tocar la función que ya funciona
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-formulario-decorador" data-toc-target="el-formulario-decorador">
+          El formulario decorador
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#hooks-de-react-y-lifecycle-observer-en-accion" data-toc-target="hooks-de-react-y-lifecycle-observer-en-accion">
+          Hooks de React y lifecycle: observer en acción
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-array-de-dependencias-como-lista-de-observados" data-toc-target="el-array-de-dependencias-como-lista-de-observados">
+          El array de dependencias como lista de observados
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#useeffect-usememo-y-usecallback-el-mismo-patron-distinto-efecto" data-toc-target="useeffect-usememo-y-usecallback-el-mismo-patron-distinto-efecto">
+          useEffect, useMemo y useCallback: el mismo patrón, distinto efecto
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#lifecycle-methods-observer-en-los-class-components" data-toc-target="lifecycle-methods-observer-en-los-class-components">
+          Lifecycle methods: observer en los class components
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-concepto-viaja-entre-tecnologias" data-toc-target="el-concepto-viaja-entre-tecnologias">
+          El concepto viaja entre tecnologías
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#interrupciones-espera-activa-y-autenticacion-como-decorator" data-toc-target="interrupciones-espera-activa-y-autenticacion-como-decorator">
+          Interrupciones, espera activa y autenticación como decorator
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#autenticacion-envolver-en-vez-de-modificar" data-toc-target="autenticacion-envolver-en-vez-de-modificar">
+          Autenticación: envolver en vez de modificar
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#decorators-a-lo-loco-en-nestjs-controller-validadores-guards-e-interceptors" data-toc-target="decorators-a-lo-loco-en-nestjs-controller-validadores-guards-e-interceptors">
+          Decorators a lo loco en NestJS: controller, validadores, guards e interceptors
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#un-endpoint-tres-decorators" data-toc-target="un-endpoint-tres-decorators">
+          Un endpoint, tres decorators
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#middlewares-el-chain-of-responsibility-del-backend" data-toc-target="middlewares-el-chain-of-responsibility-del-backend">
+          Middlewares: el chain of responsibility del backend
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#json-validators-validar-sin-repetir-logica" data-toc-target="json-validators-validar-sin-repetir-logica">
+          JSON validators: validar sin repetir lógica
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#guards-envolver-el-endpoint-con-autenticacion" data-toc-target="guards-envolver-el-endpoint-con-autenticacion">
+          Guards: envolver el endpoint con autenticación
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#interceptors-interceptar-antes-de-responder" data-toc-target="interceptors-interceptar-antes-de-responder">
+          Interceptors: interceptar antes de responder
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-mapa-completo" data-toc-target="el-mapa-completo">
+          El mapa completo
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#colas-de-mensajeria-repository-y-mvc-en-el-backend" data-toc-target="colas-de-mensajeria-repository-y-mvc-en-el-backend">
+          Colas de mensajería, repository y MVC en el backend
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#escuchadores-de-eventos-y-desacoplamiento" data-toc-target="escuchadores-de-eventos-y-desacoplamiento">
+          Escuchadores de eventos y desacoplamiento
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#publisher-y-subscriber-el-concepto-observable" data-toc-target="publisher-y-subscriber-el-concepto-observable">
+          Publisher y subscriber: el concepto observable
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-orm-y-el-repository-pattern" data-toc-target="el-orm-y-el-repository-pattern">
+          El ORM y el repository pattern
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#model-view-controller-el-patron-de-arquitectura" data-toc-target="model-view-controller-el-patron-de-arquitectura">
+          Model view controller: el patrón de arquitectura
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cuando-la-base-de-datos-avisa" data-toc-target="cuando-la-base-de-datos-avisa">
+          Cuando la base de datos avisa
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#adapter-singleton-factory-e-iterator-cerrar-con-mas-patrones" data-toc-target="adapter-singleton-factory-e-iterator-cerrar-con-mas-patrones">
+          Adapter, singleton, factory e iterator: cerrar con más patrones
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#adapter-traducir-de-un-tipo-a-otro" data-toc-target="adapter-traducir-de-un-tipo-a-otro">
+          Adapter: traducir de un tipo a otro
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#singleton-una-sola-conexion-compartida" data-toc-target="singleton-una-sola-conexion-compartida">
+          Singleton: una sola conexión compartida
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#factory-proxy-y-lo-que-aparece-en-swagger" data-toc-target="factory-proxy-y-lo-que-aparece-en-swagger">
+          Factory, proxy y lo que aparece en Swagger
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-iterator-no-tener-el-millon-en-memoria" data-toc-target="el-iterator-no-tener-el-millon-en-memoria">
+          El iterator: no tener el millón en memoria
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#como-lo-trata-cada-lenguaje" data-toc-target="como-lo-trata-cada-lenguaje">
+          Cómo lo trata cada lenguaje
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 08 · Entrevistas técnicas: general · 56 min de lectura</p>
+      <h1>Qué patrones de diseño usa la tecnología que usás todos los días</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a poder responder qué patrones de diseño usa la tecnología con la que trabajás, diferenciando los del lenguaje, los del framework y los de arquitectura.
+Vas a reconocer observer, decorator, chain of responsibility, adapter, repository y otros patrones en React y NestJS sin que estén etiquetados.
+Vas a justificar por qué aparecen: virtual DOM, hooks, middlewares, decorators, validadores, guards, colas, ORM.
+Vas a entender que la pregunta de entrevista busca conectar conceptos, no recitar definiciones.</p>
+<hr />
+<h2 id="patrones-de-diseno-en-react-observer-decorator-y-categorias">Patrones de diseño en React: observer, decorator y categorías</h2>
+<p>“¿Qué patrones de diseño utiliza la tecnología con la que trabajás todos los días?” La pregunta aparece una y otra vez en entrevistas y suele producir un silencio incómodo. No es que la persona no sepa programar: muchas veces usa los patrones sin ponerles nombre, o los confunde con otras ideas. También es común escuchar respuestas como inversión de dependencias o inyección de dependencias, que son conceptos valiosos pero no entran en el catálogo clásico de patrones de diseño. La respuesta buena no es recitar todos los patrones del libro, sino mostrar que sabés ubicar los que usás y dar un ejemplo concreto en tu stack.</p>
+<p>Para eso conviene tener un mapa. Los patrones de diseño se agrupan en tres categorías: <strong>creacionales</strong>, <strong>estructurales</strong> y <strong>de comportamiento</strong>. No es una taxonomía decorativa: te ayuda a ordenar la respuesta y a explicar por qué un patrón aparece en un lugar y no en otro. Si en una entrevista te preguntan por React, podés empezar por decir que hay patrones de las tres categorías, aunque no todos se usan con la misma frecuencia. La clave es no quedarte en el nombre: conectá cada patrón con una situación real de tu código.</p>
+<h3 id="tres-categorias-para-ordenar-la-respuesta">Tres categorías para ordenar la respuesta</h3>
+<p>Los <strong>creacionales</strong> son los que te asisten en la creación de objetos o estructuras. Una <strong>factory</strong> te sirve para crear objetos sin exponer la lógica de construcción; un <strong>prototype</strong> aparece cuando necesitás hacer una copia de otro objeto existente; un <strong>singleton</strong> se usa cuando querés una clase con una sola instancia. Hay patrones creacionales muy usados y otros que casi no se ven. En JavaScript, por ejemplo, <strong>prototype</strong> tiene además un peso propio porque el lenguaje está construido sobre prototipos. Si te toca hablar de React, no forces un factory donde no lo hay: mejor mencioná el patrón solo si podés señalar dónde aparece.</p>
+<p>Los <strong>estructurales</strong> tienen que ver con cambiar la estructura de lo que estás usando. La palabra lo dice, pero el punto es que modifican internamente cómo se compone algo. Un <strong>adapter</strong> puede cambiar los nombres de los atributos para que dos piezas encajen, sin cambiar el comportamiento de fondo. Un <strong>decorator</strong> agrega funcionalidad envolviendo lo que ya existe, sin que el interior se vea afectado de manera directa. Un <strong>facade</strong> provee una fachada de clases o métodos más simples, aunque no tenga toda la funcionalidad completa por detrás. También entran <strong>bridge</strong> y <strong>proxy</strong>. En todos los casos, la idea es recibir algo de un lado y del otro hacer una adaptación, un injerto o una conexión entre dos piezas. Suena abstracto dicho así, pero cuando ves el código concreto se entiende.</p>
+<p>Los <strong>de comportamiento</strong> son los más clásicos y los que más aparecen en las conversaciones: <strong>strategy</strong>, <strong>template method</strong>, <strong>observer</strong> y <strong>chain of responsibility</strong>. Acá también hay patrones que se usan todo el tiempo y otros que son más raros. <strong>Template method</strong> no se ve seguido; <strong>memento</strong> tampoco; <strong>command</strong> puede pasar más desapercibido. En cambio, <strong>strategy</strong>, <strong>chain of responsibility</strong> y <strong>iterator</strong> son habituales, y en algunos lenguajes el iterator ya viene por defecto. <strong>Publisher subscriber</strong> se suele mencionar aparte, pero entra en la órbita de <strong>observer</strong>: hay un sujeto que notifica y suscriptores que reaccionan. Si en la entrevista nombrás observer, no te quedes ahí: contá dónde lo viste.</p>
+<h3 id="los-patrones-que-mas-aparecen">Los patrones que más aparecen</h3>
+<p>Si tuvieras que armarte una lista corta para una entrevista, esta sirve: en comportamiento, <strong>observer</strong>, <strong>strategy</strong>, <strong>iterator</strong> y <strong>chain of responsibility</strong>; en estructurales, <strong>adapter</strong>, <strong>composite</strong> y <strong>decorator</strong>; en creacionales, <strong>factory</strong> y, sobre todo, <strong>singleton</strong>. En JavaScript también aparece <strong>prototype</strong>. No hace falta memorizar el catálogo entero. De hecho, hay patrones que casi no se usan en el día a día y nombrarlos sin contexto juega en contra. Lo que se valora es que puedas decir: “En React uso una composición que se parece a decorator”, “en un backend uso una factory para construir clientes”, o “el observer aparece cuando un componente reacciona a cambios de estado”. Cada frase así vale más que una lista recitada.</p>
+<p>También hay que cuidarse de las falsas respuestas. El <strong>module pattern</strong> es una técnica muy común para organizar código, pero no figura en el catálogo clásico de patrones de diseño categorizados como creacionales, estructurales o de comportamiento; si querés mencionarlo, aclaralo como patrón de arquitectura o de organización de módulos. Lo mismo pasa con <strong>inyección de dependencias</strong>: es una técnica valiosa, pero no es un patrón del catálogo. La entrevista no se trata de acertar una trivia, sino de mostrar criterio para distinguir niveles.</p>
+<h3 id="un-caso-concreto-en-react">Un caso concreto en React</h3>
+<p>Pensá en una página de React. Tenés un componente grande, la página, que contiene un formulario y, aparte, un botón de submit. Ese botón no está solo: está envuelto por el componente de la página, que a su vez puede estar envuelto por otro componente más grande. Ahí tenés una estructura de composición que se parece mucho a <strong>decorator</strong>. En un trabajo se usaba mucho esta práctica: se agarraba un botón y se lo envolvía con otro componente. El decorator agarra una funcionalidad y la envuelve con más funcionalidad. En React, un componente puede envolver a otro y agregarle funcionalidad sin modificar el componente interno. No hace falta que escribas la palabra “decorator” en el código: el patrón aparece en la forma en que componés.</p>
+<p>Ese mismo ejemplo te sirve para hablar de <strong>observer</strong> sin inventar. En React, cuando un componente reacciona a cambios de estado o a eventos, hay una lógica de notificación y reacción que se puede explicar con observer. La respuesta gana si la conectás con el botón de submit: el usuario dispara un evento, el componente reacciona, y la interfaz se actualiza. No es necesario que el entrevistador vea la implementación completa; alcanza con que muestres que reconocés la estructura detrás de la herramienta. En la práctica, muchos patrones están enmascarados en el framework y los usás aunque no los estés programando a mano. La diferencia entre alguien que sabe y alguien que repite nombres está en poder señalar ese lugar.</p>
+<h2 id="decorator-y-open-closed-envolver-sin-modificar">Decorator y Open/Closed: envolver sin modificar</h2>
+<p>Tenés un botón que ya funciona: le pusiste los colorcitos, los estilos y el HTML, y en todos lados anda bien. Es un botón visual, sin funcionalidad propia. De golpe, en un formulario necesitás que ese botón además traiga el comportamiento de una library de formularios, en este caso <em>formic</em>, que es bastante densa. La tentación es abrir el botón original y agregarle ahí la lógica nueva. El problema es que ese botón no vive solo: está reutilizado en tres partes distintas, y si lo modificás para una, podés romper las otras dos sin darte cuenta.</p>
+<p>Ahí entra el <strong>decorator</strong>. La idea es no tocar el código original, sino envolverlo con otro código que le agregue funcionalidad. En el ejemplo tenías un button visual y un <em>formic button</em>: el primero era el botón con estilos y HTML; el segundo era ese mismo botón más el comportamiento añadido. No había que reescribir el botón visual: se lo envolvía con una capa nueva. Eso es un decorator.</p>
+<h3 id="open-closed-abierto-a-extension-cerrado-a-modificacion">Open/Closed: abierto a extensión, cerrado a modificación</h3>
+<p>El decorator se entiende mejor al lado del principio <strong>Open/Closed</strong>, una de las letras de SOLID. La frase que lo resume es: el código debe ser abierto a extensiones y cerrado a modificaciones. ¿Qué significa en la práctica? Que un código que está funcionando no lo cambiás si está andando bien, porque quizás lo tenés reutilizado en tres partes diferentes. Si en una de esas tres partes necesitás más funcionalidad y en las otras dos no, no conviene meter mano en el original: en la parte que necesita más, hacés un decorator del código original; en las otras dos, seguís usando el código original tal cual.</p>
+<p>Ese es el punto central. Modificar el original para agregar algo que solo un consumidor necesita es riesgoso: podés romper la funcionalidad en los lugares donde ya andaba. El decorator te deja extender sin tocar, y cada lugar decide si usa el original o la versión envuelta. Por eso el principio habla de abierto a extensión y cerrado a modificación: extendés por afuera, no modificás por dentro.</p>
+<p>Fijate que el principio no dice que no puedas agregar funcionalidad. Dice que no modifiques lo que ya está cerrado. La extensión es válida; lo que no es válido es cambiar el original cada vez que aparece una necesidad nueva. Si hacés eso, el código se vuelve frágil: cada cambio puede afectar a consumidores que no tienen nada que ver.</p>
+<h3 id="envolver-antes-o-despues">Envolver antes o después</h3>
+<p>El decorator agrega funcionalidad antes o después del código original, y el original sigue funcionando correctamente. No tenés que meterte en los métodos del objeto ni cambiar su lógica interna. Solamente lo rodeás con una capa que hace algo más.</p>
+<p>Un ejemplo claro es medir el tiempo que tarda en ejecutarse una función. Poniendo un inicio antes, el código original en el medio y un fin después, ya envolviste la función y podés medir cuánto tarda. No modificaste la función: le agregaste dos bordes. Otro ejemplo es un logger: una función que cada vez que creás un objeto diga “se creó el objeto X”. Vas loggeando eso sin tocar los métodos del objeto. Otra vez: agregás funcionalidad sin tocar el código original. Para eso se suele utilizar el decorator: la función original no necesita saber que está siendo decorada, y el decorator la envuelve sin reescribirla.</p>
+<h3 id="el-formulario-dentro-de-la-pagina">El formulario dentro de la página</h3>
+<p>El mismo patrón aparece cuando agarrás un formulario y lo metés dentro de una página más grande. Al hacer eso no estás modificando la funcionalidad del formulario, pero la estás ampliando, porque desde la página grande podés hacer más cosas que solamente el formulario. Quizás tenés dos formularios y cada uno lo envolves en una página distinta; el formulario sigue siendo el mismo, pero el contexto que lo rodea cambia. Si el formulario estuviera suelto, tendrías un formulario suelto; al ponerlo dentro de una página, tenés un formulario dentro de un contexto que amplía lo que podés hacer.</p>
+<p>Hay un caso todavía más claro: un formulario que sí o sí requiere el contexto de un componente que está arriba. Ese formulario no se puede instanciar solo; tiene que ser instanciado dentro de una página que le provea el contexto, y a partir de ese contexto puede realizar su funcionalidad correctamente. Eso juega con algo parecido al template method y también a un decorator. Sin saberlo, ya estabas usando el patrón.</p>
+<h3 id="la-pista-del-arroba">La pista del arroba</h3>
+<p>En todos los lenguajes de programación se puso de moda una anotación que es el arroba. Generalmente, cuando hay un arroba en lo que estás utilizando, hay un decorator. En backend se ve más claro, pero en frontend también aparece. Si vas a código React, siempre hay alguna cláusula o alguna cosa que en el fondo te muestra que estás usando un decorator. No hace falta encontrar un caso puntual: todo el tiempo estás decorando componentes sencillos con componentes más complejos. Un componente sencillo puede recibir por inyección un componente más complejo y demás. La anotación es una marca; el patrón está detrás. Cuando la veas, preguntate qué está envolviendo a qué.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si para agregar comportamiento terminás editando el componente original, ya no es decorator: es modificación. El decorator envuelve, no reescribe. Si el original está reutilizado, esa diferencia es la que evita romper lo que ya funcionaba.</p>
+</blockquote>
+<p>La idea que te tenés que llevar es simple: el decorator te permite agregar funcionalidad antes o después del código original, sin tocar el código original. Eso es lo que hace que Open/Closed tenga sentido en el día a día: extendés lo que necesitás, donde lo necesitás, y dejás intacto lo que ya anda bien.</p>
+<h2 id="virtual-dom-eventos-y-middlewares-observer-y-chain-of-responsibility">Virtual DOM, eventos y middlewares: observer y chain of responsibility</h2>
+<p>El problema aparece ni bien la interfaz deja de ser una foto quieta. Si tenés una página con muchos componentes y cambia una sola parte, no querés volver a dibujar todo para mostrar esa diferencia. Durante mucho tiempo, en páginas como Gmail, para ver si había llegado un mail nuevo tenías que apretar actualizar; el DOM se actualizaba completo y recién ahí veías el mensaje. Con Ajax y después con React, la posibilidad es otra: mantener la mayor parte de la pantalla quieta y renderear solo lo que cambió.</p>
+<h3 id="virtual-dom-comparar-para-no-redibujar-todo">Virtual DOM: comparar para no redibujar todo</h3>
+<p>El <strong>virtual DOM</strong> es la herramienta que permite hacer eso. React mantiene una representación de la interfaz, la compara con la anterior y, cuando encuentra una diferencia, actualiza únicamente esa parte. Si lo que cambió está abajo, no se vuelve a renderear todo lo de arriba. Esa comparación es la que evita el trabajo innecesario: se detecta la diferencia y se dibuja solo esa diferencia.</p>
+<p>La lectura más útil de ese mecanismo es la de un <strong>observer</strong>. Hay algo que observa los cambios, detecta qué diferencia hay y reacciona renderizando solo esa diferencia. No se trata de que todo el árbol se redibuje por las dudas: se compara, se aísla el cambio y se actualiza lo mínimo. Esa idea de observar y reaccionar es la que conecta al virtual DOM con el patrón observer, más allá de los detalles finos de implementación que puedas encontrar en el código de React.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No confundas el virtual DOM con los eventos del DOM. El virtual DOM es una herramienta de React; los eventos son parte de JavaScript y del DOM. Esa distinción parece menor, pero es la que te permite explicar qué aporta React y qué ya venía en el lenguaje.</p>
+</blockquote>
+<h3 id="eventos-publicar-sin-acoplarte-a-cada-interesado">Eventos: publicar sin acoplarte a cada interesado</h3>
+<p>El segundo problema aparece cuando la interfaz crece. Imaginate un árbol de componentes con muchos niveles, formularios, botones y partes que dependen de lo que pasa en otra rama. Si el componente 1 cambia algo y el componente 2 tiene que enterarse, podés acoplarlos: que el 1 le avise al 2. El problema es que, si después el componente 3 también se interesa por ese cambio, tenés que acoplar el 1 con el 3; si aparece un cuarto, otra conexión. A medida que crece el árbol, esa red de avisos directos se vuelve inmanejable.</p>
+<p>JavaScript permite resolverlo de otra manera: disparar un evento, como si fuera un mensaje de Kafka, y que los componentes interesados se suscriban y lo procesen. El componente que produce el cambio publica algo como “se envió el formulario” y no necesita conocer a nadie. Los componentes que estaban escuchando ese evento reaccionan. Así se desacopla el que emite del que consume: el emisor solo publica; los interesados se registran y actúan.</p>
+<p>Ese esquema es el que hace tolerable una estructura compleja. Si un formulario dispara un evento y tres partes distintas de la pantalla necesitan actualizarse, no hay que cablear el formulario con las tres. El formulario publica y las tres escuchan. Si aparece otra parte interesada, se suscribe; el productor del evento no cambia. Esa es la ganancia concreta: menos acoplamiento y más libertad para mover piezas.</p>
+<p>Ahora bien, esos eventos son una funcionalidad de JavaScript, no una invención de React. JavaScript trabaja con el DOM original y con sus eventos; React los usa, pero la base está en el lenguaje. Por eso conviene separar: si estás hablando de eventos del DOM, estás hablando de JavaScript; si estás hablando de virtual DOM, estás hablando de React.</p>
+<h3 id="que-es-de-javascript-y-que-es-de-react">Qué es de JavaScript y qué es de React</h3>
+<p>La distinción importa porque en una entrevista no alcanza con recitar una lista de patrones. Podés decir “React usa observer, decorator y chain of responsibility”, pero si te preguntan por qué, tenés que poder señalarlo en el código. El virtual DOM es de React. Envolver un componente con otro componente para agregarle funcionalidad es de React. Los eventos del DOM son de JavaScript. <code>prototype</code> es de JavaScript. Adaptar lo que manda el backend puede ser JavaScript, aunque el adapter aparezca muchas veces en el ecosistema de React.</p>
+<p>Hay una diferencia importante entre patrones que están en el lenguaje y patrones que están en la librería o el framework. El lenguaje te da eventos, prototipos, funciones de orden superior. React te da componentes, virtual DOM y una forma de componer la interfaz. Cuando mezclás las dos capas sin distinguirlas, terminás nombrando patrones de memoria, pero no podés justificar qué problema resuelve cada uno ni dónde vive.</p>
+<blockquote>
+<p><strong>Ojo.</strong> “React usa observer” no es una respuesta completa. La respuesta completa explica qué se observa, qué se compara y qué se actualiza. Lo mismo pasa con chain of responsibility: no basta con nombrarlo; hay que mostrar quién pasa la responsabilidad a quién y en qué caso.</p>
+</blockquote>
+<h3 id="middlewares-cajas-que-se-pasan-el-problema">Middlewares: cajas que se pasan el problema</h3>
+<p>Un <strong>middleware</strong> se entiende rápido con una imagen. Tenés una cajita que recibe un pedido, una solicitud, algo que hay que resolver. Si la cajita 1 no puede resolverlo, se lo pasa a la cajita 2. Si la cajita 2 tampoco puede, se lo pasa a la cajita 3. Si la cajita 3 no puede, ahí sí aparece el error. La idea es simple: cada caja intenta resolver el problema y, si no puede, delega en la siguiente.</p>
+<p>Ese mecanismo existe desde hace mucho en el backend; en el frontend no se usó tanto durante un tiempo, pero con la complejidad que fue tomando React también aparece. El patrón que está detrás es <strong>chain of responsibility</strong>: pasar la responsabilidad hasta el componente que pueda resolver el problema. No se trata de que una única pieza sepa hacer todo, sino de encadenar piezas especializadas y dejar que el pedido avance hasta que alguien lo atienda.</p>
+<h3 id="un-error-de-request-sin-middleware-y-con-middleware">Un error de request, sin middleware y con middleware</h3>
+<p>Pensá en un formulario que manda un request al backend. El backend responde con un error. El componente que hizo el request no estaba esperando esa falla: no tiene un manejador para ese caso. Si no hay ningún middleware, el error no se atiende, la página explota y no se muestra nada. No es una solución prolija; es la interfaz rompiéndose por un error que podría haberse manejado.</p>
+<p>Con una cadena de middlewares, el problema se puede derivar. Si el request falló y el componente no manejó el error, el error pasa al middleware siguiente. Podés tener, por ejemplo, un middleware <strong>logger</strong> que imprima el error en consola. De hecho, si abrís la consola de casi cualquier página web, vas a encontrar errores; en una aplicación React no por eso se cae toda la pantalla. Muchas veces el error se loguea y la página sigue funcionando porque alguien lo atrapó en la cadena.</p>
+<p>El logger no tiene por qué ser el final. Puede loguear y pasarle la responsabilidad al middleware siguiente. Ese siguiente puede ser un <strong>retry</strong>: reintentar el request automáticamente. La cadena puede mantener un estado y decidir que, después de tres reintentos, se lanza el error, o que simplemente se deja de intentar. Ahí tenés las dos piezas conviviendo: el logger registra lo que pasó y el retry intenta resolverlo antes de rendirse.</p>
+<p>Eso es chain of responsibility aplicado al frontend. Cada middleware tiene una responsabilidad acotada; si puede resolver, resuelve; si no, pasa el pedido. La página no se entera de toda la cadena, solo del resultado final. Y el componente que hizo el request no necesita saber si hay un logger, un retry o los dos: publica su petición y la cadena se encarga.</p>
+<p>En React, la posibilidad de usar middlewares existe y la caja de herramientas está; lo que no viene resuelto es el middleware concreto. Vos tenés que decidir cuáles querés usar o crear los tuyos. React te facilita el armado, pero la lógica de qué hacer con el error, cuándo loguear y cuándo reintentar es tuya. Esa es la parte que conviene tener clara cuando decís “acá hay un chain of responsibility”.</p>
+<h3 id="middleware-mvc-y-el-resto-del-frontend">Middleware, MVC y el resto del frontend</h3>
+<p>También hay quienes afirman que React usa <strong>MVC</strong> como patrón de arquitectura. Es una discusión distinta de la de los patrones de diseño: MVC no es un patrón de diseño, es una arquitectura. En el controller está el comportamiento; en la view, cómo se dibuja la interfaz; en el model, qué datos estás manejando. Se puede mencionar en una entrevista, pero conviene aclarar que estás hablando de arquitectura y no de un patrón de diseño, y sobre todo tener claro por qué lo decís.</p>
+<p>Lo mismo pasa con los conceptos que viste acá: no son exclusivos de React. Angular también tiene componentes dentro de componentes que absorben funcionalidad, y también maneja una idea similar de middlewares. MVC como arquitectura aparece en frameworks y librerías de frontend en general. La diferencia está en cómo lo implementa cada herramienta, no en la existencia del problema.</p>
+<p>La conclusión práctica es que React y JavaScript esconden patrones en el día a día. El virtual DOM se apoya en una lógica de observer: observar cambios y actualizar solo la diferencia. Los eventos permiten publicar y suscribirse sin acoplar cada componente con cada interesado. Los middlewares arman una cadena de responsabilidad donde cada pieza intenta resolver y, si no puede, delega. Si podés explicar esos tres mecanismos con un ejemplo concreto, no estás recitando nombres: estás mostrando que entendés por qué están ahí.</p>
+<h2 id="decorator-funcional-funciones-de-orden-superior">Decorator funcional: funciones de orden superior</h2>
+<p>¿Un decorator necesita objetos? No. El <strong>decorator funcional</strong> toma una función base y la envuelve con otra función que agrega comportamiento, sin tocar el código original. La función que envuelve es una <strong>función de orden superior</strong>, porque recibe una función como argumento o devuelve una función como resultado. En JavaScript y en React aparecen todo el tiempo, aunque no las llames así.</p>
+<p><code>map</code> es el caso más conocido. Recibe una función y la aplica a cada elemento de una colección; no modifica el array original ni el código de la función que le pasás. Si tenés una función que transforma un componente y la usás con <code>map</code>, esa función sigue siendo la misma. Podés crear otra función de orden superior, <code>map shari</code>, que además de aplicar algo a cada componente lo imprime en consola y manda un request al backend diciendo si imprimió tal componente. La función original sigue funcionando: la nueva la utiliza, no la reemplaza. Eso ya es decorator: comportamiento extra alrededor de una función que ya existía.</p>
+<h3 id="una-funcion-decoradora-que-recibe-una-funcion">Una función decoradora que recibe una función</h3>
+<p>Imaginá una función <code>decoradora</code> que recibe por argumento una función y sus argumentos. Hace <code>print hola</code>, ejecuta la función que le pasaste con esos argumentos y después hace <code>print chau</code>. La usás así: <code>decoradora(sumar, 2, 4)</code>. <code>args</code> puede ser cualquier cosa que la función original espere. No estás cambiando <code>sumar</code>; estás envolviendo su ejecución. Ese es el decorator.</p>
+<p>El problema de esa forma es que cada vez tenés que pasar la función y los argumentos juntos. Para el uso diario es más cómodo que <code>decoradora</code> reciba solo la función y devuelva otra función. Entonces hacés <code>const sumarDecorado = decoradora(sumar)</code>. <code>sumarDecorado</code> es una función nueva que recibe los argumentos, imprime <code>hola</code>, ejecuta <code>sumar</code> con esos argumentos e imprime <code>chau</code>. Ahora llamás <code>sumarDecorado(2, 4)</code> en lugar de <code>sumar(2, 4)</code>. Eso es <strong>aplicación parcial</strong>: fijás la función que querés decorar y obtenés una función lista para recibir el resto.</p>
+<p>La ventaja es que el mismo decorador sirve para cualquier función. Si tenés <code>restar</code>, hacés <code>const restarDecorado = decoradora(restar)</code> y listo. El decorador no sabe si suma o resta; solo envuelve. Podrías decorar un request que probás, reintentás, logueás y revisás qué hace. El ejemplo con suma y resta es mínimo, pero el concepto es el mismo.</p>
+<h3 id="no-tocar-la-funcion-que-ya-funciona">No tocar la función que ya funciona</h3>
+<p>Supongamos que <code>sumar</code> y <code>restar</code> se usan en 50 lugares del proyecto y funcionan bien. En un solo lugar necesitás que además de restar se imprima <code>hola</code> y <code>chau</code>. Si tocás el código original de <code>restar</code>, el cambio se filtra a los otros 49 lugares, donde probablemente no querés esos prints, y además podés romper una funcionalidad que ya estaba probada. La forma prolija es dejar <code>restar</code> como está y usar <code>restarDecorado</code> solo en ese lugar específico.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El decorator no evita que cambies el comportamiento: evita que lo cambies en la función base. El comportamiento nuevo vive en el borde, en la función que envuelve. Si modificás la original, el cambio se propaga a todos sus usos.</p>
+</blockquote>
+<p>Fijate que en ningún momento usaste objetos. Es una función adentro de otra función, o una función que devuelve otra función. En React, un componente es una función; un componente que recibe otro componente por parámetro también es una función de orden superior. Por eso el decorator funcional encaja tan bien con componentes: el componente base es una función y el decorador es otra función que lo envuelve.</p>
+<h3 id="el-formulario-decorador">El formulario decorador</h3>
+<p>El mismo razonamiento aplica a la UI. Pensá en un formulario que todos los formularios comparten: el botón de submit al final, que envía el payload al backend. Ese formulario puede ser la función decoradora. Recibe por argumento unos botones o el contenido interno. En una parte de la app recibe unos botones y en otra parte recibe otros, pero el formulario decorador es el mismo. Lo que cambia es el hijo; el envoltorio queda igual. El formulario decorador no decide qué botones mostrar: eso lo decide la función hija.</p>
+<p>Con las páginas pasa lo mismo. Tenés una página 1 y una página 2. Una sirve para registrar un usuario y la otra para cargar un nuevo producto en el e-commerce. Las dos comparten header, footer y navbar; lo que cambia es el cuerpo. Envolvés cada cuerpo con el decorador de página. Tenés muchos cuerpos y un solo decorador que les pone el header y el footer. La estructura común no se duplica en cada página: se escribe una vez en el decorador. Si abrís la documentación de React, vas a ver ese patrón: el header y el footer se mantienen, el cuerpo cambia según la página. Eso es decorar el cuerpo: la página base no se modifica, se envuelve.</p>
+<p>El decorator funcional es eso: una función base, una función que la envuelve y un comportamiento extra que queda en el borde. <code>map</code>, <code>map shari</code>, <code>sumarDecorado</code>, <code>restarDecorado</code> y el formulario decorador son la misma idea con distinta ropa. No necesitás objetos para aplicar el patrón; necesitás funciones que reciban o devuelvan funciones.</p>
+<h2 id="hooks-de-react-y-lifecycle-observer-en-accion">Hooks de React y lifecycle: observer en acción</h2>
+<p>Pensá en cómo hace React para saber que tiene que volver a ejecutar cierta lógica cuando cambia un dato. No lo adivina: se lo decís vos. Y esa forma de decírselo —el array de dependencias— es, ni más ni menos, un observer.</p>
+<h3 id="el-array-de-dependencias-como-lista-de-observados">El array de dependencias como lista de observados</h3>
+<p>Cuando escribís un <code>useEffect</code>, le pasás un <strong>array de dependencias</strong>: un array de variables que tiene que revisar. Si tenés <code>edad</code>, <code>persona</code> o los elementos del carrito, los ponés ahí y lo que lográs es tener un pedacito de código que, cuando alguna de esas variables cambie, dispara la lógica que escribiste, sea actualizar un estado, sincronizar algo o cualquier efecto que necesites. Es exactamente la definición del patrón: hay un sujeto que observa ciertas variables y, cuando alguna cambia, notifica y dispara una acción. Tenés un observador de esas tres variables que, ante un cambio en cualquiera de ellas, reacciona y ejecuta lo que corresponda.</p>
+<p>Para dimensionar el valor del patrón, pensá en la alternativa sin patrones de diseño. Sin observer, tendrías que preguntar todo el tiempo: “¿cambiaron estas variables?”, cada segundo o menos. “¿Cambiaron?” No. “¿Cambiaron?” No. Y recién cuando te diga que sí, disparás el cambio. Eso es una bestialidad, súper poco eficiente: gastás ciclos preguntando por algo que casi siempre va a estar igual. El observer invierte la lógica: en lugar de que vos preguntes, el sujeto te avisa cuando hay un cambio. Es la diferencia entre llamar por teléfono cada cinco minutos para ver si llegó el pedido, o que el local te avise cuando está listo.</p>
+<h3 id="useeffect-usememo-y-usecallback-el-mismo-patron-distinto-efecto">useEffect, useMemo y useCallback: el mismo patrón, distinto efecto</h3>
+<p>React no tiene un solo hook que sigue esta idea; tiene varios, y todos comparten la misma mecánica de observar un array de dependencias y disparar algo cuando cambia. El <code>useEffect</code> dispara un efecto, una lógica: cuando alguna de las variables observadas cambia, corre esa lógica. El <code>useMemo</code> dispara un cálculo sobre las variables observadas: cuando alguna cambia, vuelve a calcular algo, que puede ser ir a buscar datos al backend, hacer una cuenta o combinar un par de valores. El <code>useCallback</code> es muy parecido, pero lo que regenera es una función: si cambia alguna de las variables observadas, vuelve a generar esa función. En los tres casos el patrón es el mismo; lo que cambia es qué se dispara cuando el observado se mueve.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No te quedes con los nombres de React. Lo que importa es el concepto: hay una lógica que revisa un conjunto de variables y, si cambian, dispara algo. En Angular puede llamarse de otra manera —quizás ni se llame <code>useEffect</code>—, pero la idea de “cuando cambie esto, hacé aquello” está siempre. Cualquier hook, en el fondo, ejecuta una acción cuando alguna propiedad del array de dependencias cambió.</p>
+</blockquote>
+<h3 id="lifecycle-methods-observer-en-los-class-components">Lifecycle methods: observer en los class components</h3>
+<p>Antes de los hooks, con los <strong>class components</strong>, la misma idea aparecía en los <strong>lifecycle methods</strong>. <code>componentDidMount</code> disparaba lógica cuando el componente terminaba de montarse; el método de desmontaje disparaba otra lógica cuando el componente se iba. Eso también es observer: cuando pasa algo sobre el ciclo de vida del componente, se ejecuta una acción que ya dejaste escrita. Sin el patrón, tendrías que estar revisando todo el tiempo si el componente cambió, si se montó, si se desmontó; y eso no tendría sentido. El patrón te da el aviso en el momento justo. Si alguna vez te preguntan si estos lifecycle methods son un chain of responsibility, la respuesta es que no: son observer, la misma lógica de “cuando pasa esto, hacé aquello”.</p>
+<p>La equivalencia con Angular es directa y vale la pena tenerla a mano si venís de ese framework. Todo lo que son efectos secundarios tiene su contraparte en <code>ngOnChanges</code>, <code>ngOnInit</code>, <code>ngAfterViewInit</code> y demás. Y están los <strong>observables</strong>, que te permiten suscribirte a un flujo y reaccionar cuando emite. Para <em>memoization</em>, Angular ofrece los <strong>Pure Pipes</strong>, que cumplen un rol parecido al <code>useMemo</code> de React. Son nombres distintos para el mismo concepto: observar algo y reaccionar cuando cambia.</p>
+<h3 id="el-concepto-viaja-entre-tecnologias">El concepto viaja entre tecnologías</h3>
+<p>Insisto en algo que es el corazón de todo esto: la tecnología no es lo importante. Si mañana todo el mundo usa Svelte, Vue, Astro o cualquier otra cosa, el concepto sigue siendo el mismo. Astro, por lo que se ve, apunta al <em>server side</em>, pero eso no cambia la discusión. Si entendés qué hace el observer, lo vas a reconocer en React, en Angular y en la herramienta que venga. Lo que quiero que te lleves no es una receta de “si te preguntan esto, contestá aquello”, sino la capacidad de mirar la herramienta que usás y darte cuenta de qué patrón está aplicando por debajo.</p>
+<p>Eso es justamente lo que se juega en una entrevista. Cuando te preguntan por patrones de diseño, el objetivo es saber si los conocés y si entendés qué está usando el framework con el que trabajás. No hace falta que te aprendas una lista de problemas por patrón. Alcanza con que, cuando digas “acá conviene un chain of responsibility porque con los middleware…”, des la explicación que muestra que entendés. Lo que el entrevistador quiere ver es el razonamiento, no una definición memorizada. Si ven que lo entendés, no te van a seguir pinchando: ya está, el objetivo era saber si lo sabías. Y si no sabés contestar, puede aparecer una ayuda: “Dejá de lado React, pensá genéricamente: ¿cuándo usarías un chain of responsibility?”. Ahí respondés con lo que sabés —“cuando tengo A, B y C”— y, si iluminás, conectás con los middleware. Pero eso es tema de otra parte: acá lo que importa es que veas el observer en acción en cada hook y en cada lifecycle method, sin importar el framework con el que trabajes.</p>
+<h2 id="interrupciones-espera-activa-y-autenticacion-como-decorator">Interrupciones, espera activa y autenticación como decorator</h2>
+<p>Cuando un programa necesita un dato que no está en memoria —un archivo en disco, una respuesta de la base de datos, un paquete que llega por red o una tecla que el usuario todavía no apretó— aparece el problema de cómo esperar. La forma ingenua es preguntar una y otra vez si el dato ya está listo. Eso es <strong>espera activa</strong>: un ciclo que no produce nada mientras insiste. Si querés verlo en su forma más cruda, escribí <code>while 1</code> y mirá cómo el ventilador del CPU empieza a girar cada vez más rápido; el procesador queda al 100% ejecutando millones de chequeos que no hacen nada útil. La espera activa es mega ineficiente y, en un sistema real, te revienta la máquina.</p>
+<p>El ejemplo clásico es cargar una película desde el disco rígido a la memoria RAM. Antes de que existieran los mecanismos de interrupción, la computadora tenía que estar todo el tiempo preguntando &quot;¿ya está cargada la película? No. ¿Ya está cargada la película? No&quot;. Así infinitamente. No había forma de que el CPU se enterara del final de la operación si no era preguntando. El costo es enorme: el CPU gasta ciclos en averiguar el estado de una operación en lugar de hacer otro trabajo, y si la operación de entrada/salida tarda, el procesador queda atrapado en ese ida y vuelta. Cuanto más lenta es la operación —un disco, una base de datos, una red—, más tiempo pasa girando en falso.</p>
+<p>Para evitar eso se crearon las <strong>interrupciones</strong>. Cada hardware de la computadora tiene una computadorita adentro: el disco rígido tiene su controlador de disco. Cuando ese controlador termina de buscar el dato, no espera a que el CPU le pregunte: manda una notificación, dice &quot;ya está, terminé&quot;. El CPU recibe el aviso y sabe que tiene que volver a atender ese pedido que había quedado en espera. Así deja de chequear permanentemente y puede dedicarse a otra cosa mientras tanto. La función <code>select</code> es una de las formas de manejar esto: monitorea varios <strong>file descriptors</strong> —los identificadores con los que el sistema operativo referencia archivos, sockets y dispositivos— y espera a que alguno esté listo para la operación de entrada/salida. En vez de que el programa pregunte por cada uno en un bucle, <code>select</code> espera hasta que hay algo para atender.</p>
+<p>Esta misma lógica es la que aparece detrás de los observables y del patrón <strong>observer</strong>. En observer, un sujeto mantiene una lista de observadores y, cuando cambia su estado, los notifica. Vos no estás preguntando &quot;¿cambió? ¿cambió? ¿cambió?&quot;; registrás tu interés y el sujeto te llama cuando corresponde. La inversión es la misma que con las interrupciones: en lugar de que el consumidor haga polling, el productor del evento avisa. El observer no elimina la espera, la organiza: el sujeto notifica solo cuando hay un cambio real, y el observador reacciona en ese momento. Por eso entender las interrupciones ayuda a entender por qué el observer es más que una fórmula: es una forma de evitar la espera activa a nivel de diseño. Es un concepto de sistemas operativos, bastante bajo nivel, y no te lo van a pedir en una entrevista común salvo que sea muy hardcore, pero te da el modelo mental de qué pasa por detrás.</p>
+<h3 id="autenticacion-envolver-en-vez-de-modificar">Autenticación: envolver en vez de modificar</h3>
+<p>Ahora pasemos a la autenticación. Suponé que tenés una pantalla que solo debe ver un usuario logueado y, además, con ciertos permisos. El primer impulso es meter la lógica adentro del componente: un <code>v-if</code> que muestre una cosa u otra, o un <code>before</code> en el router que chequee si el usuario está logueado, lo redirija si no, después revise permisos y recién ahí deje cargar los datos. Funciona, pero tiene un problema: el componente queda acoplado a la autenticación. Cada vez que agregás una regla nueva, modificás el componente. Y si querés reutilizar esa misma protección en otra pantalla, repetís el código o copiás el <code>v-if</code> en todos lados.</p>
+<p>La alternativa es ver la autenticación como un <strong>decorator</strong>. Tenés el componente que muestra la pantalla; no lo tocás. Alrededor armás un <strong>wrapper</strong> de autenticación que recibe ese componente y decide si lo renderiza o no. El wrapper chequea si el usuario está logueado; si no, lo redirige al login; si sí, evalúa los permisos; si tiene permiso, renderiza el componente envuelto; si no, no lo deja pasar. El componente sigue sabiendo solo de su pantalla. El wrapper agrega la responsabilidad de autenticación sin modificar el interior. Es el mismo decorator de siempre: una capa que envuelve, comparte la interfaz y suma comportamiento. El componente envuelto sigue exponiendo la misma interfaz y se renderiza igual; la diferencia es que ahora hay una capa que puede cortar antes.</p>
+<p>¿Y por qué no chain of responsibility? Porque en una cadena de responsabilidad tenés varios handlers y la solicitud va pasando de uno a otro hasta que alguno la maneja. Acá no hay una cadena de objetos que se pasan la pelota: hay una capa de autenticación que decide si el componente se muestra. Podés descomponerla en dos wrappers —primero autenticación, después permisos— y entonces se parece más a una cadena, pero la idea central sigue siendo decorator: envolvés el componente para agregarle una verificación. No lo modificás por dentro. Eso es lo que protege el principio de Open/Closed: para sumar un chequeo, agregás un wrapper; no abrís el componente.</p>
+<p>Fijate que las dos cosas se conectan entre sí. La espera activa y las interrupciones te muestran que no conviene preguntar en loop: conviene registrar interés y esperar la notificación. El observer lleva esa idea al software. La autenticación como wrapper te muestra que no conviene meter una responsabilidad transversal dentro del componente: conviene envolverlo. En los dos casos, la solución pasa por agregar una capa o un mecanismo externo en lugar de meter la lógica en el lugar equivocado. Cuando te toque leer código o resolver un ejercicio, preguntate si estás esperando algo que puede avisarte, o si estás agregando una responsabilidad que podría vivir en un decorator. Ahí es donde las definiciones dejan de ser memorización y se vuelven herramientas.</p>
+<h2 id="decorators-a-lo-loco-en-nestjs-controller-validadores-guards-e-interceptors">Decorators a lo loco en NestJS: controller, validadores, guards e interceptors</h2>
+<p>Si te preguntan qué patrones de diseño usás en el backend y contestás &quot;todos menos decorator&quot;, hay una buena chance de que estés usando decorators en cada archivo sin darte cuenta. En el backend es todavía más claro dónde están los patrones que en el frontend. Abrí la documentación de NestJS —o la de cualquier framework de backend, porque el ejemplo se repite— y mirá el primer ejemplo de controller. Lo primero que aparece es un arroba controller. Eso es un decorator. No es un detalle de sintaxis ni azúcar para que el código se vea lindo: es el patrón decorator aplicado a una clase. Y está ahí, en la primera página que leés cuando arrancás con el framework.</p>
+<p><code>@Controller()</code> es un decorator que viene de la library de NestJS. Aunque no lo veas, adentro hay código. Que no lo veas no significa que no exista: existe y está haciendo su trabajo. Lo que hace es tomar una clase y decorarla, envolverla, para que el framework sepa qué hacer con ella. Es el mismo movimiento que hacés en el frontend cuando envolvés un componente con lógica de autenticación: la pieza de abajo sigue funcionando igual, y la de arriba le agrega un comportamiento. La clase original no se modifica; se decora.</p>
+<p>Para convencerte de que la clase sola funciona, hacé la prueba. Sacale el decorator, escribí <code>const miClase = new CatsController()</code>, llamá a <code>miClase.findAll()</code> y ejecutalo. Si no ves nada en pantalla, es porque el método retorna algo: imprimilo y listo. Esa clase sola anda. El problema es qué hacés con ella. Suelta no te sirve para nada: es una clasecita con una función adentro. No es un endpoint, no es un controller, no responde a ningún request HTTP. Podés tenerla en un archivo, instanciarla y llamarla, pero el mundo exterior no puede hablarle.</p>
+<p>Para que esa clase se convierta en un controller necesita una lógica extra. Necesita que, cuando alguien haga un request HTTP, el framework sepa que tiene que llamarla y devolver una respuesta. Esa lógica extra es la que tendrías que escribir a mano si no existiera el decorator: el ruteo, la lectura del pedido, la conexión con la respuesta. El decorator te la da escrita y la aplica sobre tu clase. Ahí está el patrón en estado puro: la clase ya funciona por su cuenta, y el decorator le agrega el comportamiento de controller sin modificar su código. La clase no sabe que es un controller; se lo dice el decorator, y el framework lo lee.</p>
+<h3 id="un-endpoint-tres-decorators">Un endpoint, tres decorators</h3>
+<p><code>@Controller('cats')</code> recibe un argumento: el prefijo de la ruta. Le dice a Nest que cuando llegue un request HTTP a <code>/cats</code>, tiene que llamar a esta clase. Después, <code>@Get()</code> le dice: cuando el pedido a <code>/cats</code> sea un GET, dispará este método en particular. Si no especificás una ruta en el decorator del método, el endpoint queda en <code>/cats</code> y entra por el primer get que encuentre; si querés una ruta más específica, se la pasás y se dispara esa lógica. El decorator de la clase define el &quot;dónde&quot;, y el decorator del método define el &quot;cómo&quot; y el &quot;cuándo&quot;.</p>
+<p>Y hay más. <code>@Res()</code> te permite tomar la respuesta que va a devolver el endpoint; <code>@Req()</code> te pasa el objeto request completo, así accedés a todo lo que contiene. Lo que hace ese decorator es inyectar el objeto request en la variable que le indicás. Contá: en un solo endpoint tenés tres decorators — uno para el controller, uno para el método GET y uno para capturar el request o la respuesta. Tres decorators para hacer un endpoint. Y ni hablar si además usás un service, un repository o un client.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Que no veas el código del decorator no significa que no exista. Existe, está en la library, y es lo que convierte a tu clase en un controller. Si no lo ponés, el framework no tiene forma de saber que esa clase responde a una ruta.</p>
+</blockquote>
+<p>Y eso es solo el controller. Si vas a services, el service necesita otro decorator: <code>@Injectable()</code>, que le dice al framework que se puede inyectar en el controller. El service, a su vez, puede tener un repository, que también tiene que ser inyectable, y así hacia abajo, hasta llegar al client. Si lo hacés con Clean Architecture, hay todavía más capas y más decorators. No hace falta que entiendas todas las capas ahora; lo que importa es ver que los decorators están en todos lados y que cada pieza que querés conectar necesita su decorator para ser inyectable.</p>
+<p>Por eso da gracia cuando preguntás &quot;¿qué patrones de diseño usás en el backend?&quot; y te contestan &quot;todos menos decorator&quot;. Están usando decorators por todas partes. El decorator debería ser el primero que se te venga a la cabeza, porque lo usás a discreción en todo el código. Una vez que lo ves, no podés dejar de verlo: cada arroba que ponés arriba de una clase, de un método o de una propiedad es una pieza de comportamiento que estás envolviendo.</p>
+<h3 id="middlewares-el-chain-of-responsibility-del-backend">Middlewares: el chain of responsibility del backend</h3>
+<p>Además de decorators, la misma documentación de NestJS habla de middleware. Ahí aparece otro patrón: chain of responsibility. Los middlewares del backend son exactamente el mismo concepto que los del frontend. Tenés middleware para el backend, para el frontend y para mobile. El concepto de middleware no es de React: es un concepto transversal. Y cuando encadenás middlewares, cada uno procesa el request y lo pasa al siguiente, estás usando chain of responsibility. No importa si el request viene de un navegador, de una app mobile o de otro servicio: la cadena funciona igual.</p>
+<p>Vale la pena separar los tantos: no todo lo que aparece en el backend es decorator. Los middlewares y los interceptors son chain of responsibility; los validators y las guards se aplican con decorators. Pero muchas veces se combinan. Un endpoint puede estar decorado por un controller, por un método y por una guard, y además pasar por una cadena de middlewares antes de llegar. Los patrones no compiten: se apilan.</p>
+<h3 id="json-validators-validar-sin-repetir-logica">JSON validators: validar sin repetir lógica</h3>
+<p>Ahora piensen en un problema concreto: recibís un objeto con un atributo <code>password</code> que no puede venir vacío. Sin decorators, tendrías que escribir la lógica en cada request: &quot;si no vino el email, lanzá un error; si no vino el password, lanzá un error&quot;. Eso se repite en todos los endpoints y en todos los objetos, y es exactamente el tipo de duplicación que el decorator viene a eliminar. Cada vez que agregás un campo nuevo, tenés que tocar la validación en todos lados.</p>
+<p>Los <strong>JSON validators</strong> resuelven eso. &quot;JSON validator&quot; es un nombre entre muchos; no importa tanto cómo lo llames. Lo que hacen es, mediante decorators, chequear que el objeto que recibís tenga las propiedades que tiene que tener. Le ponés <code>@IsNotEmpty()</code> al atributo <code>password</code> y adentro hay lógica que dice: &quot;chequeo si en el objeto que me estás enviando está password; si no está, doy un error&quot;. Es un decorator que valida.</p>
+<p>Hay una infinidad de validaciones: is not empty, required, si es un número o un string, si es string, si es número, si es mayor a tal valor, si es un array, si es un email. La library te chequea longitud, si es una fecha, mínimos, máximos. Todo eso ya viene programado. También podés validar si un usuario, que es de tipo usuario, tiene por dentro otras cosas, o si un mail cumple con la expresión regular que hay que controlar. Es lo más habitual del mundo revisar si un objeto tiene una propiedad o no la tiene, si tiene más o menos valor, o si un array tiene cierta longitud.</p>
+<p>Todos los lenguajes de programación tienen un JSON validator. No es exclusivo de Nest, y el frontend también lo tiene. Quizás no te das cuenta y decís &quot;le pongo arroba is not empty y listo&quot;, pero por detrás estás usando un decorator. No es mágico: es literalmente eso. Estás decorando la propiedad con una validación que ya está escrita, y esa validación se ejecuta sin que vos escribas el chequeo en cada endpoint. Ese es el ahorro: escribís la regla una vez, en la propiedad, y se aplica en todos los requests que reciben ese objeto.</p>
+<h3 id="guards-envolver-el-endpoint-con-autenticacion">Guards: envolver el endpoint con autenticación</h3>
+<p>Otro problema típico: querés que un endpoint responda solo si el usuario está autenticado. No querés repetir la lógica de autenticación en cada método, ni copiarla en cada controller. Para eso están las <strong>guards</strong>.</p>
+<p>Las guards son básicamente algo inyectable que envuelve o inyecta la funcionalidad de autenticar. Es la misma operación que hacíamos con el componente: si tenés los permisos, te renderiza el componente; si no, no. Acá es igual: si el usuario está autenticado, el endpoint responde; si no, no. Aplicarle una guard a un endpoint es literalmente lo mismo que envolver un componente con autenticación.</p>
+<p><code>@UseGuards()</code> es otro decorator. Fijate lo que pasa: el endpoint que antes solo tenía el decorator <code>@Controller</code> ahora usa <code>@UseGuards()</code> y recibe la guard. Es el decorator del decorator. Primero lo envolviste con la funcionalidad del controller; ahora lo envolvés con la funcionalidad del autenticador. Son decorators y más decorators. La guard no reemplaza al controller: lo envuelve. El controller sigue haciendo lo suyo, pero ahora hay una capa previa que decide si la ejecución ocurre. Y si mañana querés agregar otra capa, la agregás envolviendo de nuevo, sin tocar lo que ya funcionaba.</p>
+<h3 id="interceptors-interceptar-antes-de-responder">Interceptors: interceptar antes de responder</h3>
+<p>Los <strong>interceptors</strong> se pueden tomar como una especie de chain of responsibility. Son una lógica que intercepta todos los requests antes de darle la respuesta al que los pidió, y hace algo en el medio. Lo veo como una especie de middleware: el request pasa por ahí, se procesa algo, y recién después sigue su curso hacia el endpoint o hacia la respuesta.</p>
+<p>No hay mucho más análisis para hacerle. Es básicamente eso, y se implementa con un injectable, que a su vez es un decorator. Otra vez el mismo patrón sosteniendo la estructura. Lo importante no es memorizar el nombre de cada pieza, sino reconocer que todas son variantes del mismo gesto: envolver algo que ya funciona para agregarle comportamiento.</p>
+<h3 id="el-mapa-completo">El mapa completo</h3>
+<p>Si juntás todo lo que viste en un solo endpoint, tenés <code>@Controller</code> para declarar la clase como controller, <code>@Get</code> para mapear el método a una ruta y un verbo, <code>@Req</code> o <code>@Res</code> para inyectar el request o la respuesta, <code>@Injectable</code> en los services y repositories, los validators para chequear el cuerpo de la petición, <code>@UseGuards</code> para envolver con autenticación y los interceptors para procesar el request antes de responder. Todos son decorators. Algunos, además, se combinan con chain of responsibility, como los middlewares y los propios interceptors. No importa si usás NestJS, Spring o cualquier otro framework: el nombre cambia, el patrón es el mismo.</p>
+<p>Esa es la conclusión que importa: en el backend los patrones no están escondidos en un diagrama, están en la primera línea de cada archivo. Los usás a discreción, todo el tiempo, aunque no los nombres. Y cuando alguien te pregunte qué patrones usás, el decorator tiene que salir instantáneamente.</p>
+<h2 id="colas-de-mensajeria-repository-y-mvc-en-el-backend">Colas de mensajería, repository y MVC en el backend</h2>
+<p>Todo lo que veníamos viendo ocurre dentro del ciclo de vida de un request: algo entra por HTTP, atraviesa controllers, validadores, guards e interceptors, y sale una respuesta. Ese modelo tiene un límite bastante claro: siempre hay alguien del otro lado preguntando. ¿Qué pasa cuando algo tiene que ocurrir sin que nadie pregunte, o cuando hay varios interesados distintos en el mismo hecho y no querés que el que lo produce sepa quiénes son? Ahí entran las colas de mensajería y, detrás, dos patrones más que aparecen en cualquier backend serio: repository y MVC.</p>
+<h3 id="escuchadores-de-eventos-y-desacoplamiento">Escuchadores de eventos y desacoplamiento</h3>
+<p>Imaginate un sistema partido en microservicios. El microservicio 1 tiene la responsabilidad de crear usuarios: recibe el pedido, valida, guarda el usuario en su base de datos y, además, publica en una cola de mensajería un mensaje que dice &quot;se creó un usuario&quot;. Del otro lado de la cola hay escuchadores de ese tipo de mensaje: el microservicio 3 y el microservicio 5 están suscriptos y cada uno hace lo suyo cuando el mensaje llega —mandar el mail de bienvenida, indexar el usuario para búsquedas, armar la recomendación inicial, lo que sea—.</p>
+<p>Lo interesante aparece cuando mañana el microservicio 4 también necesita enterarse de que se creó un usuario. Le alcanza con suscribirse a ese mensaje en la cola. El microservicio 1 no cambia absolutamente nada de su funcionalidad: sigue haciendo lo único que tiene que hacer, que es crear un usuario y publicarlo en la cola. Después lo escuchará quien lo quiera escuchar. Eso es lo que se gana con este esquema: el que produce el hecho no conoce a los consumidores, no los referencia, no los espera, no depende de que estén arriba. Está súper desacoplado de los demás microservicios.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Este desacoplamiento no es gratis: una vez que publicaste el mensaje, perdés el control sobre quién lo procesa y cuándo. Estás delegando la reacción. Si mañana algo falla en un consumidor, el productor no se entera por el camino del request.</p>
+</blockquote>
+<p>Ahora, el error más común es creer que esto es sinónimo de microservicios. No lo es. Podés tener un monolito y, con las herramientas de Nest, auto-mandarte un mensaje: publicás el evento &quot;se creó un usuario&quot; y tenés endpoints HTTP, pero también tenés endpoints que en vez de recibir requests HTTP reciben mensajes de la cola. Es el mismo monolito escuchándose a sí mismo.</p>
+<p>Pensá el monolito como una casa. Dejaste en una cajita un mensaje que dice &quot;está la comida hecha&quot;. En la casa hay tres personas; a dos no les va a interesar, porque son endpoints HTTP y están en otra cosa. Pero hay un endpoint que sí está escuchando: si le informan que la comida ya está preparada, va a querer accionar al respecto. Ahí se dispara la funcionalidad. Nadie tuvo que llamarlo ni preguntarle nada: se enteró porque estaba suscripto.</p>
+<p>Lo mismo vale para el frontend, que también puede funcionar como un monolito. Tenés tres secciones interesadas en escuchar un evento, el usuario envía un formulario y vos publicás el evento. No hubo tres llamadas: hubo una publicación a una computadora que se comunicó consigo misma porque estaba escuchando ese mensaje. La reactividad y el asincronismo no son propiedades de la arquitectura de microservicios; son propiedades de cómo comunicás las partes, y las podés aplicar dentro de un mismo proceso. (Los micro frontend son otro tema, que no viene al caso acá.)</p>
+<h3 id="publisher-y-subscriber-el-concepto-observable">Publisher y subscriber: el concepto observable</h3>
+<p>En todo lo anterior ya está el concepto <strong>observable</strong>: la idea de <em>publisher</em> y <em>subscriber</em>. Alguien publica un evento —el publisher— y hay escuchadores de ese evento —los subscribers— que quedan pendientes para ejecutar código cuando el evento ocurre. Fijate que no hay invocación directa: el publisher no llama a una función del subscriber, no tiene su referencia, no sabe que existe. Solo publica y sigue. El framework se encarga de resolver quién estaba escuchando.</p>
+<p>Contá los patrones que ya aparecieron en Nest hasta acá: tenés el <strong>observer</strong>, con publisher y subscriber; tenés el <strong>decorator</strong>, en los decoradores de controller y en los validadores; tenés el <strong>chain of responsibility</strong>, en los middlewares y en la cadena de guards e interceptors. Tres patrones de diseño en un solo framework, y todavía quedan más.</p>
+<h3 id="el-orm-y-el-repository-pattern">El ORM y el repository pattern</h3>
+<p>Todos los frameworks tienen un ORM. El ORM es el <em>Object Relational Model</em>, y la gracia es que te resuelve el problema de comunicarte con la base de datos: convertir objetos de tu código a filas de la base y viceversa, para que vos no escribas ese ida y vuelta a mano. En Nest ya viene TypeORM adentro; en Spring será Hibernate, en .NET será Entity Framework, en Python será SQLAlchemy o el ORM de Django. Cambia el nombre, no cambia el concepto: hay una capa de código que traés y que se hace cargo de hablar con la base.</p>
+<p>Ese ORM, por detrás, aplica el <strong>repository pattern</strong>. La idea es separar lo que querés hacer de cómo se guardan los datos. Para eso tenés que separar muy bien la lógica de negocio de los datos, porque los datos, en el ideal, tienen que ser lo más tontos posible. Tiene que haber una capa que guarde datos y traiga datos, y nada más: no procesa, no calcula, no valida, no mezcla. Solo guarda y trae información.</p>
+<p>¿Qué te da esa separación? Que si mañana, en vez de traer la información de una base SQL, la traés de Mongo o de otro lado, o directamente cambiás el ORM, no te importa. Si hiciste las cosas bien, tu lógica de negocio sigue sirviendo tal cual: todas tus validaciones, tus cálculos, tus mezclas de información siguen en pie. Lo único que cambiás es el ORM, que es justamente la pieza que se encarga de guardar y recuperar la información de la base. Si en cambio mezclaste la lógica de negocio con las consultas, cambiar la base te obliga a reescribir la mitad del sistema. Nest te empuja hacia esta separación y hasta su propia documentación menciona el patrón. Si querés profundizar, el taller de Clean Architecture lo trabaja de lleno.</p>
+<p>Para mí esto está muy bueno, porque Nest tiene muchas cosas que te llevan a usar buenas prácticas: muchos patrones de diseño, mucho SOLID, mucha Clean Architecture que te va guiando hacia una solución prolija. Después, con Nest podés programar súper mal y hacer un desastre. Pero la intención del framework es que no lo hagas. Acá ya tenemos un cuarto patrón de diseño.</p>
+<h3 id="model-view-controller-el-patron-de-arquitectura">Model view controller: el patrón de arquitectura</h3>
+<p>Tomá un endpoint <code>post user</code>. Muy burdamente, ahí hay tres capas. La capa de <strong>model</strong> es básicamente todo lo que tiene el usuario: el usuario en cuestión. La capa de <strong>view</strong> es cómo se ve la respuesta ante el dato que estás dando; es la más difícil de ver cuando hablás de una API, pero está: si ante un <code>post user</code> respondés con el <code>ID user 123</code>, ese <code>ID user 123</code> es el view. Y el model es el modelo del usuario con sus campos: un nombre, digamos Shari, una edad, digamos 4.</p>
+<p>La capa de <strong>controller</strong> es la que tenés que mirar con cuidado, porque no es el controller de Nest. El controller de Nest es algo más acotado, es la clase que maneja una ruta. En este patrón de arquitectura, lo que se entiende por controller es toda la lógica de negocio y la lógica de comunicación: me llega esto por HTTP, me llega por un request, me llega por una cola de mensajería, no importa por dónde me llega; lo importante es que me llega, y yo aplico la lógica de negocio para terminar dándote esta respuesta sobre este modelo.</p>
+<p>Así se relacionan los tres conceptos, y por eso casi todos los frameworks conocidos —Spring, .NET, Nest y compañía— usan Model View Controller: es lo más habitual que vas a encontrar. Aclaración importante: MVC es un patrón de arquitectura, no un patrón de diseño. No viene mal tenerlo claro cuando discutís decisiones de estructura, porque la pregunta que responde no es cómo resuelvo una colaboración entre objetos, sino cómo divido el sistema en capas y quién habla con quién.</p>
+<h3 id="cuando-la-base-de-datos-avisa">Cuando la base de datos avisa</h3>
+<p>Hay otra forma de reactividad que vale la pena mirar antes de cerrar, y que está buena. En Nest existe un concepto que se llama <strong>hooks</strong>, que no tiene nada que ver con los hooks de React. Comparte la idea de fondo —pasó algo, dispará un comportamiento—, pero no es lo mismo. Con estos hooks nos suscribimos a eventos.</p>
+<p>Pensalo así: toda la vida la comunicación entre el backend y la base de datos fue en un sentido. El backend le manda un request a la base de datos y la base de datos contesta. La base de datos nunca te manda información proactivamente: no se despertó con ganas de contarte algo. Le decís &quot;guardame este usuario&quot; o &quot;dame este usuario&quot;, pero en los dos casos la acción la inicia el backend.</p>
+<p>Con hooks, en cambio, podés invertir eso. Imaginá la tabla usuarios con un campo de estado: un usuario puede estar <code>pending</code> o <code>created</code>. Mientras está <code>pending</code>, todavía no terminó de validarse, porque muchas veces se revisa que el usuario no sea falso, que pase un KYC —el <em>know your customer</em> de los bancos, para comprobar que sea una persona de verdad—. Cuando el usuario pasa a <code>created</code>, querés que se le mande un mail: &quot;Pepito, bienvenido a Facebook, te inscribiste, quedaste anotado en la newsletter&quot;. Antes eso no podía pasar.</p>
+<p>Ahora tenés dos maneras de resolverlo, las dos asincrónicas. Una es publicar el mensaje desde la lógica de creación: termino de crear el usuario y mando &quot;se creó usuario&quot;. La otra es tener un escuchador de los registros de la base de datos que, cuando un usuario pasa de <code>pending</code> a <code>created</code>, dispare el código. Es decir, tenés un endpoint que —mal nombrado o no— valida al usuario y lo pasa de <code>pending</code> a <code>created</code>, y el disparo del evento ocurre producto de que cambió la base de datos, no producto de que el que modificó las cosas haya disparado el evento.</p>
+<p>Son dos formas de abordar la misma cuestión, y la segunda es especialmente interesante porque, metafóricamente, es la base de datos avisándote que hubo un cambio, en vez de vos teniendo que estar pendiente todo el tiempo preguntando si algo cambió. Suena medio mágico, pero está buenísimo. Todo esto está desarrollado en el taller de programación reactiva, si querés seguirlo en profundidad.</p>
+<h2 id="adapter-singleton-factory-e-iterator-cerrar-con-mas-patrones">Adapter, singleton, factory e iterator: cerrar con más patrones</h2>
+<p>¿Qué patrones de diseño usás todos los días? La pregunta de entrevista parece fácil y generalmente se contesta mal. El motivo es que uno los busca como estructuras explícitas —una clase llamada Adapter, una clase llamada Singleton— cuando en realidad están metidos adentro del framework y del lenguaje. En cuanto analizás qué hace cada patrón, te das cuenta de que estás usando muchos más de los que creés, y que en un backend cualquiera se juntan prácticamente todos.</p>
+<h3 id="adapter-traducir-de-un-tipo-a-otro">Adapter: traducir de un tipo a otro</h3>
+<p>Un método que recibe algo que no tiene una interfaz definida —un ID numérico— y devuelve un user entity funciona como <strong>adapter</strong>: agarra un tipo de dato y lo traduce a otro. Los DTOs son exactamente lo mismo: transformás lo que llega a la forma que necesita tu dominio, y con eso ya contás al menos cuatro patrones aplicados en el framework. Y esto no es exclusivo de una herramienta: todos los frameworks usan estas cosas.</p>
+<p>El ORM también es un adapter, filosóficamente hablando: agarra la estructura de la base de datos y la convierte en un objeto Modelo, con transformaciones incluidas. Un JSON validator va a un JSON; un class transformer agarra el JSON inicial y lo convierte en otra cosa: le saca atributos, le agrega nuevos, le calcula otros —algo que era un string con un número te lo puede devolver como número—. Todo eso es adapter. Incluso fakear datos para testing entra en ese grupo de cosas más finas.</p>
+<h3 id="singleton-una-sola-conexion-compartida">Singleton: una sola conexión compartida</h3>
+<p>Cuando te conectás a la base de datos, generalmente tenés una sola conexión. Eso es un <strong>singleton</strong>: todos los servicios del microservicio que necesitan la base usan la única conexión que se comparte entre todos. No se abre una conexión nueva cada vez que un servicio quiere hablar con la base; se crea una y se reparte.</p>
+<h3 id="factory-proxy-y-lo-que-aparece-en-swagger">Factory, proxy y lo que aparece en Swagger</h3>
+<p><strong>Factory</strong> aparece en la creación de objetos con cosas ya predefinidas. En lugar de que cada punto del código arme el objeto a mano y repita los mismos valores por defecto, hay una fábrica que se encarga de construirlo siempre igual.</p>
+<p>También hay <strong>proxy</strong>: un intermediario que se mete entre vos y el objeto real. Y si mirás Swagger, la documentación de la API, te encontrás con que está armada con decorators y demás cuestiones. Todo eso está funcionando en el mismo proyecto que estás levantando todos los días.</p>
+<h3 id="el-iterator-no-tener-el-millon-en-memoria">El iterator: no tener el millón en memoria</h3>
+<p>Guardar un array con un millón de elementos es, en general, una mala práctica: un millón de elementos en memoria pesa muchísimo. Existe un patrón de diseño muy útil para eso, el <strong>iterator</strong>, que no es del framework sino del lenguaje: lo trae Python, lo trae JavaScript y prácticamente lo traen todos hoy.</p>
+<p>Funciona como si fuera una lista donde tenés el inicio y un puntero al siguiente elemento, pero sin accederlo todavía. Tenés que llamar a <em>next</em> para que acceda: cuando hacés <em>next</em>, saca de memoria el elemento uno y pone el elemento dos; cuando volvés a hacer <em>next</em>, saca el dos y pone el tres. Lo bueno es que requiere mucha menos memoria, porque en memoria solo tenés el elemento que estás viendo. Lo negativo es que muchas veces la lista está toda guardada en el disco rígido y cada acceso es lento, elemento por elemento. Y si en vez de acceder al disco tenés que hacer alguna matemática elemento por elemento, eso también puede ser más lento que acceder directamente a un array con las cosas ya precalculadas.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si estás manejando un millón de elementos en el backend, seguramente estás haciendo algo mal: hay un problema de base previo a los patrones de diseño.</p>
+</blockquote>
+<p>Dicho eso, casi nunca usás el millón de elementos al mismo tiempo. Lo que hacés es revisarlos de a uno para hacer algo con cada uno: un <em>map</em>, un <em>filter</em>, un <em>reduce</em>. No te interesa tener el millón en memoria, te interesa tener el que estás usando ahora, y para eso el iterator es una opción ideal. Salvo que necesites acceder muy rápido: ahí quizás no lo sea.</p>
+<h3 id="como-lo-trata-cada-lenguaje">Cómo lo trata cada lenguaje</h3>
+<p>En Python el iterator viene por defecto: casi todo lo que hacés genera un iterator y no una lista completa. Si querés la lista completa tenés que hacer <code>list()</code> —el list paréntesis—, que convierte el iterator en una lista de toda la vida. En JavaScript es al revés: por defecto todo es una lista, y si querés un iterator tenés que armar una lógica específica para tenerlo.</p>
+<p>Lo que te tenés que llevar es la cantidad absurda de patrones de diseño que tienen aplicados las cosas que usás todos los días. Quizás decís «este framework no tiene ninguno» y de repente estás usando todos sin saberlo. Cuando te ponés a pensar un poquito y analizás qué hace cada patrón, empezás a ver muchos más de los que creés que estás usando.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Diferenciar patrones de diseño de patrones de arquitectura, y qué aporta cada categoría: creacional, estructural y de comportamiento.</li>
+<li>Explicar por qué React usa observer en virtual DOM y hooks, y decorator al envolver componentes con más funcionalidad.</li>
+<li>Reconocer chain of responsibility en middlewares de frontend y backend, y en interceptores/guards.</li>
+<li>Mostrar que los decorators están por todos lados en NestJS: @Controller, @Get, @Injectable, validadores, guards.</li>
+<li>Justificar el uso de publisher/subscriber y colas de mensajería para desacoplar servicios o partes de un monolito.</li>
+<li>Relacionar ORM con repository pattern y separar lógica de negocio de acceso a datos.</li>
+<li>Identificar adapter en transformación de DTOs/entidades, singleton en conexión a base de datos, factory y iterator.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Cuáles son las tres categorías de patrones de diseño que presenta la clase y qué ejemplo se da de cada una?</li>
+<li>¿Qué relación tiene decorator con Open/Closed y qué ejemplos se mencionan en React y en backend?</li>
+<li>¿Cómo se explica un decorator funcional usando map, sumar/restar y funciones que devuelven funciones?</li>
+<li>¿Por qué el virtual DOM de React se asocia con observer y qué problema evita frente a recargar todo el DOM?</li>
+<li>¿Cómo se vinculan useEffect, useMemo, useCallback y el array de dependencias con observer?</li>
+<li>¿Qué es un middleware y por qué se lo relaciona con chain of responsibility en frontend y backend?</li>
+<li>¿Qué decorators de NestJS se mencionan para controller, método HTTP, inyección, validación, guards e interceptors?</li>
+<li>¿Cómo desacoplan las colas de mensajería con publisher/subscriber y por qué se dice que también aplica a un monolito?</li>
+<li>¿Qué problema resuelve repository pattern junto al ORM y qué separación busca entre lógica de negocio y datos?</li>
+<li>¿Qué hace un adapter y qué otros patrones se mencionan al cierre, como singleton, factory, proxy e iterator?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="21-21-app-anda-lenta-parte-2.html"><small>← clase 21</small>Por qué una aplicación anda lenta: bases de datos, infraestructura y trade-offs</a>
+      
+      
+        <a href="23-23-refactoring.html"><small>clase 23 →</small>Refactoring con metodología y foco en el negocio</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

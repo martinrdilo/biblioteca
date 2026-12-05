@@ -1,0 +1,326 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kafka, escalabilidad y feedback: cómo defender decisiones de arquitectura · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>09 · Entrevistas teórico-técnicas</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 06 de 06</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>09 · Entrevistas teórico-técnicas</b>
+      clase 06 de 06
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#kafka-escalabilidad-y-resiliencia-ante-trafico-irregular" data-toc-target="kafka-escalabilidad-y-resiliencia-ante-trafico-irregular">
+          Kafka, escalabilidad y resiliencia ante tráfico irregular
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#kafka-y-por-que-no-un-request-http" data-toc-target="kafka-y-por-que-no-un-request-http">
+          Kafka y por qué no un request HTTP
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#separar-polling-y-emails" data-toc-target="separar-polling-y-emails">
+          Separar polling y emails
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#alertas-cuando-algo-falla" data-toc-target="alertas-cuando-algo-falla">
+          Alertas cuando algo falla
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#escalar-con-lambda-y-dynamodb" data-toc-target="escalar-con-lambda-y-dynamodb">
+          Escalar con Lambda y DynamoDB
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#docker-kubernetes-y-eks" data-toc-target="docker-kubernetes-y-eks">
+          Docker, Kubernetes y EKS
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#logging-errores-asincronos-y-feedback-de-la-entrevista" data-toc-target="logging-errores-asincronos-y-feedback-de-la-entrevista">
+          Logging, errores asíncronos y feedback de la entrevista
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#fallos-silenciosos-en-flujos-asincronos" data-toc-target="fallos-silenciosos-en-flujos-asincronos">
+          Fallos silenciosos en flujos asíncronos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#logging-el-paso-a-paso-de-la-ejecucion" data-toc-target="logging-el-paso-a-paso-de-la-ejecucion">
+          Logging: el paso a paso de la ejecución
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#pedir-feedback-al-cerrar-la-entrevista" data-toc-target="pedir-feedback-al-cerrar-la-entrevista">
+          Pedir feedback al cerrar la entrevista
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#errores-recuperables-observabilidad-y-feedback-que-no-se-cuestiona" data-toc-target="errores-recuperables-observabilidad-y-feedback-que-no-se-cuestiona">
+          Errores recuperables, observabilidad y feedback que no se cuestiona
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#errores-recuperables-e-irrecuperables" data-toc-target="errores-recuperables-e-irrecuperables">
+          Errores recuperables e irrecuperables
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#observabilidad-en-todas-las-piezas" data-toc-target="observabilidad-en-todas-las-piezas">
+          Observabilidad en todas las piezas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-feedback-no-se-cuestiona" data-toc-target="el-feedback-no-se-cuestiona">
+          El feedback no se cuestiona
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 09 · Entrevistas teórico-técnicas · 17 min de lectura</p>
+      <h1>Kafka, escalabilidad y feedback: cómo defender decisiones de arquitectura</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a entender por qué conviene usar colas asíncronas como Kafka y separar tareas de polling/emails del monolito.
+Vas a ver cómo responder ante tráfico irregular con Lambda, DynamoDB y Kubernetes/EKS con autoscaling.
+Vas a distinguir errores recuperables de irrecuperables y anticipar validaciones antes de llamar a proveedores externos.
+Vas a incorporar logging, observabilidad y alertas para fallos que el usuario no ve.
+Vas a aprender a pedir feedback en entrevistas técnicas, agradecerlo y usarlo para mejorar sin ponerte a la defensiva.</p>
+<hr />
+<h2 id="kafka-escalabilidad-y-resiliencia-ante-trafico-irregular">Kafka, escalabilidad y resiliencia ante tráfico irregular</h2>
+<p>El problema aparece cuando el tráfico deja de ser parejo. Un NFT lo promociona alguien famoso y en minutos entran miles de compras; después pasan meses sin movimiento. Un backend con recursos fijos, en EC2 o en un servidor tradicional, no está preparado para ese pico: si llegan millones de requests al mismo tiempo, se queda sin CPU, empieza a perder pedidos, a responder lento o a fallar. La pregunta es cómo hacer que el sistema siga avanzando cuando la demanda es despareja, sin sobredimensionar todo el año para un pico de una tarde.</p>
+<p>La primera decisión es separar lo síncrono de lo asíncrono. Todo lo que necesita una respuesta inmediata al usuario —procesar el request del frontend y devolverle el estado— queda en el backend. Todo lo que puede resolverse después —traer novedades cada X minutos, mandar un email, confirmar una entrega— va a un flujo asíncrono. Esa separación no es un lujo: si el envío de emails o la sincronización con un proveedor externo vive dentro del mismo request que el usuario está esperando, cualquier demora o falla de esos servicios se traslada directo a la experiencia de compra.</p>
+<p>Un ejemplo concreto es el flujo de compra. Podés mandar un primer email confirmando que el cobro salió bien y, más tarde, un segundo email con el NFT. Muchas veces es lo que pasa en la vida real: primero te llega “te pudimos cobrar exitosamente” y después “acá está lo que compraste”. Si el segundo paso falla, el usuario igual tiene el comprobante de pago y puede ir a atención al cliente a reclamar. Esa es la ventaja de separar: el pago no queda rehén de la entrega.</p>
+<h3 id="kafka-y-por-que-no-un-request-http">Kafka y por qué no un request HTTP</h3>
+<p>Si el cron job tiene que avisarle a otro servicio que mande un email, podrías hacer un request HTTP y listo. El problema es que ese request puede fallar. Y si falla, tenés que implementar en el cron la lógica de reintento, el control de errores y la visibilidad de lo que quedó pendiente. Para una tarea que en realidad es asíncrona, eso es complejidad que no querés cargar.</p>
+<p>Las colas de mensajería como <strong>Kafka</strong> resuelven esa parte. Se aseguran de que el mensaje llegue al servicio destino <strong>al menos una vez</strong>. Si el servicio está caído o responde con error, la cola reintenta automáticamente hasta que pueda procesarlo. Si después de varios intentos no lo logra, el mensaje queda en la cola como no procesado: es fácil ver la cola de pendientes y, en última instancia, reintentar el envío a mano. Eso mejora mucho la reproducibilidad y la posibilidad de rehacer la transacción.</p>
+<p>Con HTTP la cosa es más frágil. Si el request falla, la única forma de enterarte es un logging que dispare una alerta del tipo “este email no se pudo enviar porque falló tal cosa”, y después tenés que reintentar a mano cuando aparece el error. Con una cola, el reintento ya está resuelto por la plataforma.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si elegís HTTP para una tarea que puede ser asíncrona, estás aceptando implementar a mano los reintentos, el control de fallas y la visibilidad de los mensajes pendientes. Con una cola eso ya viene resuelto.</p>
+</blockquote>
+<h3 id="separar-polling-y-emails">Separar polling y emails</h3>
+<p>¿Separar la tarea de polling en otro servicio es demasiado? Depende del volumen, pero para tareas genéricas suele convenir. El cron job que cada X tiempo trae novedades y el servicio que manda emails son candidatos naturales a vivir fuera del monolito. En la práctica, un servicio aparte se encarga del polling: cada X minutos consulta al proveedor y, cuando recibe una novedad, publica un mensaje en Kafka. Otro servicio, muy básico, solo escucha y manda el email al usuario diciéndole que ya tiene el NFT. Si el servicio de mailing está caído, Kafka reintenta el mensaje hasta que responda que pudo procesarlo.</p>
+<p>También podría estar todo dentro del monolito. Nest te da la facilidad de tener un cron job adentro del mismo servicio que atiende los requests HTTP. No está mal. La decisión es de diseño: separar te deja aislar fallas y escalar cada parte por su lado; juntar te simplifica el despliegue. Si el polling es algo que se necesita en muchos lugares, yo lo sacaría del monolito. Si es una sola tarea chica, podés dejarlo adentro.</p>
+<p>Las <strong>Lambda</strong> también se pueden programar con CloudWatch: cada X tiempo se dispara una Lambda que trae novedades. O podés usar un servicio de cron job que reintente cada X minutos, horas o días. La idea de fondo es la misma: que la tarea de traer información no compita con los requests que el usuario está esperando.</p>
+<h3 id="alertas-cuando-algo-falla">Alertas cuando algo falla</h3>
+<p>Hay errores de los que podrías no enterarte nunca. Por eso conviene configurar notificaciones de Slack para el equipo: “por algún motivo no me pude traer las novedades porque está fallando el proveedor”, o “esta solicitud se reintentó 10 veces y en ninguna se pudo procesar bien”. Si el servicio de mailing está dando problemas, mandás un mensaje de Slack y alguien lo mira.</p>
+<p>También podés usar alertas de logging con umbral. Por ejemplo, después de 10 errores seguidos que dispare una alerta. Esa alerta puede salir por email, por mensaje de texto, por WhatsApp, por Slack o por donde el equipo las lea. Lo importante es que el fallo no muera en un log que nadie revisa.</p>
+<h3 id="escalar-con-lambda-y-dynamodb">Escalar con Lambda y DynamoDB</h3>
+<p>Para tráfico irregular, <strong>Lambda</strong> es una muy buena opción. Escala automáticamente con la demanda: atiende picos altos y también valles sin que tengas que reservar capacidad. Si en vez de una cola o de un backend fijo usás una función Lambda, no te preocupás por la cantidad de instancias: la plataforma las maneja por vos. Un backend en EC2 con recursos asignados, en cambio, se queda corto cuando le entran millones de requests al mismo tiempo.</p>
+<p>Con la base de datos pasa lo mismo. <strong>DynamoDB</strong> es NoSQL y escala automáticamente: si recibe muchas requests, tiene una configuración de <strong>auto-scaling</strong> que se dispara rápido. Entonces, si combinás un microservicio tradicional con una Lambda y una DynamoDB, los dos problemas —el cómputo y el guardado de millones de cosas— quedan resueltos casi automáticamente. Si podés hacer esos dos cambios, el pico de tráfico deja de ser una amenaza estructural.</p>
+<p>Ahora, si no podés cambiar a Lambda y DynamoDB, hay otras opciones. La respuesta no es una sola: podés evaluar alternativas y explicar los pros y contras de cada una.</p>
+<h3 id="docker-kubernetes-y-eks">Docker, Kubernetes y EKS</h3>
+<p>Si la aplicación está dockerizada, podés correr un cluster de <strong>Kubernetes</strong> con las configuraciones de auto-scaling bien puestas. En vez de tener un solo container corriendo, tenés 100 o los que hagan falta según la demanda. Configurás el escalado según el uso de CPU o el uso de red, y los <strong>pods</strong> —los conjuntos de containers que maneja Kubernetes— suben o bajan según ese criterio.</p>
+<p>Hay una solución todavía más fácil de implementar: <strong>EKS</strong>, que es básicamente un Kubernetes autogestionado directamente por AWS. Es caro en procesamiento, pero muy fácil de configurar. Seguís teniendo tu backend, pero con Kubernetes gestionado y con poco tiempo necesario para dejarlo andando. Cuando el tráfico sube, escalás; cuando baja, reducís. Podés aplicar eso a distintas instancias del monolito y responder a muchos usuarios al mismo tiempo.</p>
+<p>La combinación de asincronía, alertas y auto-scaling es lo que hace que un pico de demanda no se convierta en una caída. No alcanza con una sola pieza: necesitás que el flujo pesado no bloquee al usuario, que los fallos se vean y que la infraestructura acompañe el volumen.</p>
+<h2 id="logging-errores-asincronos-y-feedback-de-la-entrevista">Logging, errores asíncronos y feedback de la entrevista</h2>
+<p>En una entrevista de diseño, una de las primeras cosas que tenés que mostrar es que sabés separar lo que se valida en el momento de lo que falla después. Un email con formato inválido se chequea con <strong>class-validator</strong> —<code>esto tiene que ser un email</code>— y una tarjeta rechazada o fondos insuficientes se pueden devolver por el frontend porque el proveedor responde al instante. Eso está bien y se dice sin vueltas. Hay validaciones que quedan de tu lado y otras que solo puede resolver el proveedor; que el error venga de ahí también está bien. El problema son los otros errores: los que no aparecen en la respuesta inmediata y, si no los buscás, no los ves ni vos ni el usuario.</p>
+<h3 id="fallos-silenciosos-en-flujos-asincronos">Fallos silenciosos en flujos asíncronos</h3>
+<p>Pensá en una transacción en la blockchain. Un <strong>cron job</strong> manda un mensaje a <strong>Kafka</strong> y el servicio de mails está escuchando el <strong>topic</strong>. Cuando intenta procesar ese mensaje, puede fallar por un mal formato o por cualquier otra razón. Ahí necesitás <strong>error handling</strong>, pero también necesitás visibilidad. Si el mail quedó sin procesar, el usuario no lo ve y vos tampoco: no hay una respuesta instantánea que te avise. En los errores sincrónicos es fácil detectar que algo falla en el frontend porque la respuesta llega en el momento; en los asíncronos, el fallo puede quedar enterrado.</p>
+<p>Para eso hay dos caminos complementarios. Uno es mandar una notificación directa a <strong>Slack</strong> cuando falla algo asíncrono. El otro es configurar alertas en el <strong>logging</strong>. La notificación te saca del piloto automático; la alerta deja una señal dentro del sistema.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Un error asíncrono que no genera alerta es un error que no existe para el usuario ni para tu equipo. Si el mail no salió y nadie lo monitorea, te enterás cuando el cliente reclama.</p>
+</blockquote>
+<h3 id="logging-el-paso-a-paso-de-la-ejecucion">Logging: el paso a paso de la ejecución</h3>
+<p><strong>Logging</strong> es el registro de qué llegó, qué se intentó procesar, si salió bien o mal y con qué error. Dicho simple: el paso a paso de la ejecución. Cuando querés reproducir un error y entender qué falló, esos datos son los que te permiten reconstruir el caso.</p>
+<p>En general, los errores no se guardan en una base de datos propia: se mandan a un proveedor externo que te da un <strong>SDK</strong>. Con <strong>Datadog</strong>, por ejemplo, instalás una librería en el backend o en cada microservicio y llamás a <code>librería.logerror</code> con la información del fallo. El SDK se encarga de enviarla automáticamente al proveedor de logging. Después podés hacer una <em>query</em> sobre esa data no estructurada para ver qué error se repitió, en qué momento y por qué falló. También podés configurar alertas desde el mismo proveedor.</p>
+<p>Si el servicio de mails no pudo procesar, se encarga el cron; si no, se encargará otro. Depende de dónde haya fallado. Por eso el logging es lo más importante para reproducir: te dice si el servicio estaba caído —el mejor de los casos— o si el error fue otro. Si no estaba caído, reintentás a mano y ves el error exacto. Si el problema es más complejo, te enterás por Slack. Y como tenés el mensaje de Kafka, tenés la información necesaria para reenviar el mail.</p>
+<h3 id="pedir-feedback-al-cerrar-la-entrevista">Pedir feedback al cerrar la entrevista</h3>
+<p>Al terminar, pedí feedback técnico. No como trámite, sino con una formulación que le quite presión al entrevistador: “No me digas si pasé o no, entiendo que te compromete y que después pueden avanzar con otro candidato. Lo que sí me sirve es que me digas qué reforzar, qué punto podría haber mencionado mejor.” Esa pregunta conviene hacerla siempre en toda entrevista técnica, porque te da información concreta para la próxima y muestra que sabés recibir correcciones.</p>
+<p>En este caso, el entrevistador devolvió una validación del diseño: le pareció bien haber separado los servicios para que los reintentos y la traída de novedades no bloqueen al monolito que responde los <em>requests</em>. Dijo que era muy parecido a lo que hacen en su empresa: guardan las transacciones pendientes en una base y reintentan cada tanto, pero esos reintentos no pueden bloquear la aplicación que está atendiendo pedidos nuevos. También coincidió en que cada integración con algo externo es un punto de falla: el procesador de tarjetas puede estar caído, dar un error inesperado o estar mal documentado; el procesador de NFTs en la blockchain puede fallar; el servicio de mails también. Podés tener toda tu infraestructura andando bien y, aun así, el proveedor externo te rompe el proceso.</p>
+<p>Ese feedback también sirve para detectar qué te faltó decir. A veces la devolución no es un sí o un no, sino una lista de temas que conviene anticipar: <em>retries</em>, observabilidad y la diferencia entre errores recuperables e irrecuperables. Anotarlos es parte del ejercicio: la entrevista no termina cuando entregás el diseño, sino cuando entendés qué harías distinto la próxima vez.</p>
+<h2 id="errores-recuperables-observabilidad-y-feedback-que-no-se-cuestiona">Errores recuperables, observabilidad y feedback que no se cuestiona</h2>
+<h3 id="errores-recuperables-e-irrecuperables">Errores recuperables e irrecuperables</h3>
+<p>Cuando algo falla, el primer reflejo es reintentar. Pero no todos los errores admiten esa salida, y confundirlos es un problema de diseño, no de resiliencia. Pensá en un pago con tarjeta: no podés guardarte los datos de la tarjeta para reintentar por tu cuenta. Primero, porque es data muy sensible y no deberías tener acceso a esa información ni poder almacenarla para probar después por tu cuenta; justamente para eso existe un proveedor. Y segundo, porque no se puede hacer ningún intento de reintento de pago sin el consentimiento del usuario. Tampoco sabés si el problema es que no tiene fondos suficientes. Todo eso es un <strong>error irrecuperable</strong>: no hay reintento posible, hay que devolverle al usuario un estado claro y terminal.</p>
+<p>Un <strong>error recuperable</strong>, en cambio, es el proveedor de la blockchain caído. Ahí sí tenés que tener alguna forma de reintentar en el futuro, porque le prometiste al usuario que va a tener su NFT y el sistema tiene que cumplirlo aunque el proveedor esté momentáneamente abajo. La distinción entre esos dos mundos —lo que se reintenta y lo que no— es exactamente lo que se espera ver en un diagrama de arquitectura: no alcanza con decir &quot;si falla, reintento&quot;, hay que decir en qué casos.</p>
+<h3 id="observabilidad-en-todas-las-piezas">Observabilidad en todas las piezas</h3>
+<p>Escalar no es solo agregar containers. Si lo que está exigido es el CPU, desplegás más instancias del container en Kubernetes y listo. Pero el problema puede no estar en el backend: puede estar en la base de datos, y por eso conviene mencionar la posibilidad de moverla a algo mucho más escalable como Dynamo, de modo que si llegan muchos <em>requests</em> al mismo tiempo escale sin drama. Escalar una base SQL no es tan simple como una NoSQL tipo Dynamo. El mayor cuello de botella de las aplicaciones suele ser la base de datos, no el backend, así que dejar afuera esa pieza del análisis es un hueco importante.</p>
+<p>Ahora, si esa base se cae o el backend se satura, ¿cómo te enterás? Ahí entra la <strong>observabilidad</strong>, y la clave es pensarla en todas partes: logs y monitores en cada pieza del sistema. Vale preguntarse si tiene sentido un monitor para la base de datos, si estamos monitoreando las connections, si hay una alerta cuando el CPU se va al carajo o cuando la tasa de errores sube. Un <strong>monitor</strong> es simplemente un software que está revisando esas condiciones y te manda una alerta cuando algo se rompe. Bien usado, te muestra qué partes del sistema se usan mucho y cuáles no, dónde hay más errores y menos errores, y hasta te ayuda a reproducir un error que tuviste en el pasado.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Slack es una de las formas de canalizar esas alertas, pero se inunda muy rápido. Si todo va al mismo canal sin jerarquía, terminás con ruido en lugar de información. Conviene algo un poco más complejo, que muestre qué partes del sistema tienen mejor confiabilidad y en qué conviene enfocarse.</p>
+</blockquote>
+<h3 id="el-feedback-no-se-cuestiona">El feedback no se cuestiona</h3>
+<p>Esta es la parte más importante de todas, y es una habilidad blanda que sí o sí tenés que tener: el <strong>feedback</strong> no se cuestiona, es ley sagrada. Si en una entrevista te ponés a discutir —&quot;no, pero cómo, si yo lo pensé, es que vos no me entendiste&quot;— y te empezás a pelear con el entrevistador, eso es una <em>red flag</em> enorme. Significa que no podés tomar feedback.</p>
+<p>El feedback siempre se agradece, porque el entrevistador se está exponiendo al darlo: no tiene ninguna obligación de hacerlo. Puede decir la verdad y punto, que por política de la empresa no se da feedback, y sin embargo decidió dártelo. Se agradece, se analiza, y si hay algo para mejorar, se mejora. Si considerás que el análisis estuvo mal y no tiene nada que ver con lo que pasó, tampoco hay problema: igual agradecés y después lo conversás con un compañero, un amigo o un colega. Lo que nunca hacés es ponerte a la defensiva a justificar que en realidad no te equivocaste.</p>
+<p>Acá no hay que salvar el ego de nadie, porque no te están atacando. Alguien con más de 200 entrevistas encima puede olvidarse de mencionar el <em>login</em> en un diagrama; se toma como feedback, se aprende, y la próxima vez que dibuje una arquitectura lo menciona. La alternativa —&quot;si me hubieses dicho que querías login, lo ponía&quot;— es pelear en lugar de mejorar, y encima tiene costo: ese entrevistador probablemente no vuelva a dar feedback a nadie, porque la gente se pone a la defensiva.</p>
+<p>¿Se pide feedback a cualquier entrevistador? Sí, sin duda, siempre. Los que mejor feedback dan son los técnicos. En una entrevista de recursos humanos puede estar bien pedirlo, pero no aporta tanto: esas entrevistas se pasan casi siempre, y si quedás afuera suele ser por inglés, por años de experiencia en algo puntual o porque la expectativa salarial está por encima de lo que pueden pagar. En las técnicas, en cambio, el feedback aporta muchísimo valor.</p>
+<p>Y hay una forma de pedirlo que funciona mejor. Poné el foco en esto: &quot;Te lo pregunto porque yo siempre estoy mejorando y quiero saber qué puedo mejorar&quot;. Aclará explícitamente que no le estás pidiendo que te diga si pasaste a la próxima instancia, porque si no se puede leer como que querés arrancarle el resultado ahora. Esa aclaración habla re bien de vos: la mayoría no pide feedback, y hacerlo muestra que estás en constante aprendizaje. Que en definitiva es de lo que se trata.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Enviar un email de cobro exitoso y otro con la entrega del NFT; el comprobante de pago sirve para reclamar si falla la entrega.</li>
+<li>Preferir colas como Kafka para tareas asíncronas: reintentan al menos una vez y dejan visibles los mensajes que no se pudieron procesar.</li>
+<li>Separar el cron de polling y el envío de emails del monolito evita bloquear los requests; puede resolverse con cron, Lambda/CloudWatch o servicios aparte.</li>
+<li>Configurar alertas, Slack y logging para fallos asíncronos que el usuario no percibe y para reproducir qué pasó.</li>
+<li>Escalar con Lambda, DynamoDB o Kubernetes/EKS con autoscaling según CPU o red; la base de datos suele ser un cuello de botella importante.</li>
+<li>Anticipar validaciones de tarjeta y email, y clasificar errores: recuperables como reintentar el mint; irrecuperables como un pago rechazado.</li>
+<li>Pedir feedback en entrevistas técnicas, agradecerlo siempre y no discutirlo; sirve para aprender aunque no estés de acuerdo.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué dos emails se mencionan al comprar un NFT y para qué sirve el comprobante de pago?</li>
+<li>¿Por qué se prefiere Kafka a un request HTTP dentro del cron job?</li>
+<li>¿Qué garantía ofrece una cola de mensajería sobre la entrega del mensaje?</li>
+<li>¿Qué ventaja tiene separar el cron de polling y el envío de emails del monolito?</li>
+<li>¿Con qué servicios de AWS se puede programar una ejecución periódica tipo cron?</li>
+<li>¿Qué solución se propone para tráfico irregular usando Lambda y DynamoDB?</li>
+<li>¿Qué criterios se mencionan para configurar autoscaling en Kubernetes/EKS?</li>
+<li>¿Qué validaciones se pueden hacer antes de enviar una tarjeta de crédito al proveedor?</li>
+<li>¿Qué diferencia hay entre un error recuperable y uno irrecuperable según el ejemplo del pago y el mint?</li>
+<li>¿Qué rol cumple el logging/observabilidad y por qué Slack por sí solo no alcanza?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="05-5-entrevista-de-9000-usd-parte-1.html"><small>← clase 05</small>Entrevista de arquitectura para mintiar un NFT con proveedores externos</a>
+      
+      
+        <a href="../10-entrevistas-de-algoritmia/01-1-introduccion-a-la-complejidad-temporal.html"><small>clase 01 →</small>Complejidad algorítmica y notación Big O</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

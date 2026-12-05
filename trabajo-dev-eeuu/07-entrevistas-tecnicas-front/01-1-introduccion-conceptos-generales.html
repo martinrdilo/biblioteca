@@ -1,0 +1,645 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frontend de punta a punta: semántica, arquitectura, renderizado y criterio profesional · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>07 · Entrevistas técnicas: front</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 01 de 06</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>07 · Entrevistas técnicas: front</b>
+      clase 01 de 06
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#overview-de-frontend-semantica-y-contenedores-html" data-toc-target="overview-de-frontend-semantica-y-contenedores-html">
+          Overview de frontend, semántica y contenedores HTML
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#semantica-el-div-no-es-la-respuesta-a-todo" data-toc-target="semantica-el-div-no-es-la-respuesta-a-todo">
+          Semántica: el `&lt;div&gt;` no es la respuesta a todo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#contenedores-agrupar-no-es-lo-mismo-que-no-decir-nada" data-toc-target="contenedores-agrupar-no-es-lo-mismo-que-no-decir-nada">
+          Contenedores: agrupar no es lo mismo que no decir nada
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#formularios-seo-css-y-arquitectura-de-estilos" data-toc-target="formularios-seo-css-y-arquitectura-de-estilos">
+          Formularios, SEO, CSS y arquitectura de estilos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#formularios" data-toc-target="formularios">
+          Formularios
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#seo-tab-navigation-y-anchors" data-toc-target="seo-tab-navigation-y-anchors">
+          SEO, tab navigation y anchors
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#css-flex-grid-y-el-criterio-de-uso" data-toc-target="css-flex-grid-y-el-criterio-de-uso">
+          CSS: Flex, Grid y el criterio de uso
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#selectores-y-variables" data-toc-target="selectores-y-variables">
+          Selectores y variables
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#bem-y-arquitectura-de-css" data-toc-target="bem-y-arquitectura-de-css">
+          BEM y arquitectura de CSS
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#css-in-js" data-toc-target="css-in-js">
+          CSS-in-JS
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#css-in-js-react-y-typescript" data-toc-target="css-in-js-react-y-typescript">
+          CSS-in-JS, React y TypeScript
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#css-in-js-css-modules-y-sass" data-toc-target="css-in-js-css-modules-y-sass">
+          CSS-in-JS, CSS Modules y Sass
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#react-por-que-y-para-que" data-toc-target="react-por-que-y-para-que">
+          React: por qué y para qué
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#hooks" data-toc-target="hooks">
+          Hooks
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#redux" data-toc-target="redux">
+          Redux
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#typescript" data-toc-target="typescript">
+          TypeScript
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#uniones-y-type-utils" data-toc-target="uniones-y-type-utils">
+          Uniones y Type Utils
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#typescript-avanzado-y-manejo-de-estado" data-toc-target="typescript-avanzado-y-manejo-de-estado">
+          TypeScript avanzado y manejo de estado
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#uniones-y-tipos-utilitarios" data-toc-target="uniones-y-tipos-utilitarios">
+          Uniones y tipos utilitarios
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#las-capas-del-estado" data-toc-target="las-capas-del-estado">
+          Las capas del estado
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#localstorage-y-sessionstorage" data-toc-target="localstorage-y-sessionstorage">
+          localStorage y sessionStorage
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cookies" data-toc-target="cookies">
+          Cookies
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#estado-del-servidor-y-actualizaciones-optimistas" data-toc-target="estado-del-servidor-y-actualizaciones-optimistas">
+          Estado del servidor y actualizaciones optimistas
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#server-side-rendering-testing-y-accesibilidad" data-toc-target="server-side-rendering-testing-y-accesibilidad">
+          Server-side rendering, testing y accesibilidad
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#las-tres-formas-de-renderizar" data-toc-target="las-tres-formas-de-renderizar">
+          Las tres formas de renderizar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#isomorfismo-el-mismo-codigo-en-dos-lados" data-toc-target="isomorfismo-el-mismo-codigo-en-dos-lados">
+          Isomorfismo: el mismo código en dos lados
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cdns-y-cache" data-toc-target="cdns-y-cache">
+          CDNs y cache
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#testing-unitario-con-react-testing-library" data-toc-target="testing-unitario-con-react-testing-library">
+          Testing: unitario con React Testing Library
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#end-to-end-testing" data-toc-target="end-to-end-testing">
+          End-to-end testing
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#accesibilidad-el-punto-de-partida" data-toc-target="accesibilidad-el-punto-de-partida">
+          Accesibilidad: el punto de partida
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#accesibilidad-y-troubleshooting-de-frontend" data-toc-target="accesibilidad-y-troubleshooting-de-frontend">
+          Accesibilidad y troubleshooting de frontend
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#tipos-de-problemas-de-accesibilidad" data-toc-target="tipos-de-problemas-de-accesibilidad">
+          Tipos de problemas de accesibilidad
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#semantica-y-alt-text" data-toc-target="semantica-y-alt-text">
+          Semántica y alt text
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#como-atacar-problemas-de-frontend" data-toc-target="como-atacar-problemas-de-frontend">
+          Cómo atacar problemas de frontend
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#z-index-csr-ssr-y-bem" data-toc-target="z-index-csr-ssr-y-bem">
+          Z-index, CSR/SSR y BEM
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#z-index-decidir-que-queda-adelante" data-toc-target="z-index-decidir-que-queda-adelante">
+          Z-index: decidir qué queda adelante
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#client-side-rendering-bajar-la-aplicacion-completa" data-toc-target="client-side-rendering-bajar-la-aplicacion-completa">
+          Client-side rendering: bajar la aplicación completa
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#server-side-rendering-mandar-solo-lo-que-se-ve" data-toc-target="server-side-rendering-mandar-solo-lo-que-se-ve">
+          Server-side rendering: mandar solo lo que se ve
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#spa-y-ssr-quien-dibuja-la-aplicacion" data-toc-target="spa-y-ssr-quien-dibuja-la-aplicacion">
+          SPA y SSR: quién dibuja la aplicación
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#server-components-islas-y-mixes" data-toc-target="server-components-islas-y-mixes">
+          Server components, islas y mixes
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#bem-nombrar-clases-de-css" data-toc-target="bem-nombrar-clases-de-css">
+          BEM: nombrar clases de CSS
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#hydration-acoplamiento-y-cuando-usar-cada-renderizado" data-toc-target="hydration-acoplamiento-y-cuando-usar-cada-renderizado">
+          Hydration, acoplamiento y cuándo usar cada renderizado
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#donde-queda-el-servidor-de-renderizado" data-toc-target="donde-queda-el-servidor-de-renderizado">
+          Dónde queda el servidor de renderizado
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-acoplamiento-entre-backend-y-frontend" data-toc-target="el-acoplamiento-entre-backend-y-frontend">
+          El acoplamiento entre backend y frontend
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#troubleshooting-el-costo-real-del-ssr" data-toc-target="troubleshooting-el-costo-real-del-ssr">
+          Troubleshooting: el costo real del SSR
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#infinite-scroll-se-puede-hacer-con-ssr" data-toc-target="infinite-scroll-se-puede-hacer-con-ssr">
+          Infinite scroll: ¿se puede hacer con SSR?
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#como-elegir-entre-ssr-ssg-y-csr" data-toc-target="como-elegir-entre-ssr-ssg-y-csr">
+          Cómo elegir entre SSR, SSG y CSR
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#seguridad-entrevistas-y-criterio-tecnico" data-toc-target="seguridad-entrevistas-y-criterio-tecnico">
+          Seguridad, entrevistas y criterio técnico
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#seguridad-en-frontend" data-toc-target="seguridad-en-frontend">
+          Seguridad en frontend
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#entrevistas-tecnicas" data-toc-target="entrevistas-tecnicas">
+          Entrevistas técnicas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#criterio-tecnico" data-toc-target="criterio-tecnico">
+          Criterio técnico
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#no-hay-que-tener-miedo-a-mostrar-ignorancia" data-toc-target="no-hay-que-tener-miedo-a-mostrar-ignorancia">
+          No hay que tener miedo a mostrar ignorancia
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 07 · Entrevistas técnicas: front · 54 min de lectura</p>
+      <h1>Frontend de punta a punta: semántica, arquitectura, renderizado y criterio profesional</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a construir un mapa mental del frontend: HTML semántico, CSS y su arquitectura, React, TypeScript, manejo de estado, Next.js y testing.
+Vas a entender las decisiones de renderizado (CSR, SSR, SSG), hidratación, CDNs y SEO para elegir según el negocio.
+Vas a reconocer problemas de accesibilidad, troubleshooting de performance, estado y z-index, y cómo encararlos.
+Vas a prepararte para hablar de estos temas en entrevistas mostrando criterio, incluso cuando no conocés una herramienta.</p>
+<hr />
+<h2 id="overview-de-frontend-semantica-y-contenedores-html">Overview de frontend, semántica y contenedores HTML</h2>
+<p>Frontend es un campo que no para de crecer: frameworks, herramientas de build, capas de estilado, lenguajes que compilan a JavaScript. La sensación de que hay que saberlo todo antes de empezar es paralizante. Lo que ordena el panorama no es estudiar cada tecnología a fondo, sino armar un mapa: un checklist mental donde ubicás cada tema y decidís cuál ya conocés, cuál te suena de lejos y cuál te falta. Ese mapa es la diferencia entre usar una herramienta porque la viste en un tutorial y elegir una tecnología con criterio.</p>
+<p>Los grandes temas que recorren el frontend moderno son estos:</p>
+<ul>
+<li><strong>HTML y semántica.</strong> No se puede hablar de desarrollo web sin HTML. Parece trivial, pero adentro tiene bastante: qué elemento usar para cada cosa y por qué.</li>
+<li><strong>CSS y estilado.</strong> Qué herramientas existen para estilar, qué metodologías hay para organizar los estilos y cómo evitar que el CSS termine siendo un caos.</li>
+<li><strong>React.</strong> Cómo funciona y, sobre todo, qué ganás y qué perdés cuando elegís un framework. Muchos de sus conceptos se trasladan a otros frameworks; otros son específicos de React.</li>
+<li><strong>TypeScript.</strong> Qué cambia entre JavaScript y TypeScript, y por qué saber TypeScript —aunque después decidas no usarlo— te posiciona distinto frente a alguien que se queda con lo básico.</li>
+<li><strong>Manejo de estado.</strong> El tema más abarcativo de todos: estado en JavaScript, en cookies, en local storage y también estado en el servidor.</li>
+<li><strong>Next.js y server-side rendering.</strong> Next.js es un super framework sobre React que se encarga del renderizado del lado del servidor. Qué es SSR, qué alternativas existen y cuándo conviene usarlo y cuándo no.</li>
+<li><strong>Testing automatizado.</strong> En su variante unitaria y también a nivel de integración.</li>
+<li><strong>Accesibilidad.</strong> Personas que necesitan percibir la página de otra forma: usuarias y usuarios ciegos, con baja visión. Qué tipos de problemas aparecen y qué consideraciones hay que tener.</li>
+<li><strong>Troubleshooting.</strong> Un arsenal de herramientas para cuando algo falla: ¿el problema está en el frontend o en el backend?, ¿en React o en la integración con el browser?</li>
+</ul>
+<p>Vale la pena detenerse en una idea que atraviesa todo lo anterior: aprender un framework es barato una vez que entendés los fundamentos. Los frameworks tienen diferencias, sí, pero esas diferencias son de implementación. Cuando tenés claro el sustrato del frontend, pasar de uno a otro te lleva una o dos semanas, a lo sumo un mes de practicarlo y verlo en acción. Lo que no se aprende en dos semanas es el criterio: saber cuándo un framework suma y cuándo te mete una capa de complejidad que no necesitabas.</p>
+<p>Ese criterio es también lo que se evalúa en una entrevista, y ahí conviene ser honesto: las preguntas clásicas no existen. Cada empresa evalúa lo que quiere, a su manera. Lo importante es poder defenderte —sobre qué hablar, qué aprender, qué cosas si no las sabés te delatan como alguien sin experiencia— y, al final del día, poder tomar decisiones tecnológicas. El troubleshooting apunta exactamente a eso: tenés un problema en el frontend, ¿qué está fallando?, ¿qué podés evaluar?, ¿dónde hay que arreglarlo?</p>
+<h3 id="semantica-el-div-no-es-la-respuesta-a-todo">Semántica: el <code>&lt;div&gt;</code> no es la respuesta a todo</h3>
+<p>Si ya desarrollaste algo de frontend, lo más probable es que hayas visto divs por todas partes. Pero HTML tiene muchos más elementos: hay botones, inputs, secciones, artículos, headings. La pregunta real es cuándo se usa cada uno y por qué. Y esa pregunta incomoda porque, a simple vista, da lo mismo: si estirás un div con CSS puede quedar idéntico a un botón, y visualmente la página se ve exactamente igual.</p>
+<p>La semántica es probablemente el concepto más importante de HTML justamente porque no se ve. Juega su rol en otras capas: en cómo el navegador interpreta el elemento, en cómo lo anuncia un lector de pantalla, en si se puede llegar con el teclado, en si el elemento trae comportamiento nativo asociado. Elegir el elemento correcto es decirle algo a la página; elegir un div genérico es no decir nada.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Un <code>div</code> con <code>onClick</code> que parece un botón no se comporta como un botón: no recibe foco con Tab, no responde a Enter y un lector de pantalla no lo anuncia como accionable. Que se vea igual no significa que sea igual.</p>
+</blockquote>
+<h3 id="contenedores-agrupar-no-es-lo-mismo-que-no-decir-nada">Contenedores: agrupar no es lo mismo que no decir nada</h3>
+<p>Un <strong>contenedor</strong> es un elemento de HTML que agrupa otros elementos. Los candidatos de siempre son <code>article</code>, <code>section</code> y <code>div</code>. Entender que existen no alcanza: la pregunta es cuál es la diferencia entre ellos, cuándo se usa cada uno y en qué importa si usás uno u otro.</p>
+<p>La diferencia no es estética, es de significado. Un <code>article</code> es una pieza autocontenida, que tiene sentido por sí sola; una <code>section</code> agrupa contenido bajo un mismo tema, y por eso normalmente lleva su propio heading; un <code>div</code> es la caja sin significado, el último recurso cuando no hay nada semántico que declarar y solo necesitás un contenedor para el layout. Si todo el documento es un mosaico de divs, la página no dice nada sobre su propia estructura, y todo lo que dependía de esa estructura —accesibilidad, posicionamiento, lectura por partes— queda librado a la interpretación de quien la consuma.</p>
+<h2 id="formularios-seo-css-y-arquitectura-de-estilos">Formularios, SEO, CSS y arquitectura de estilos</h2>
+<h3 id="formularios">Formularios</h3>
+<p>Cuando llenás un formulario en una web y apretás el botón, pasa algo: se envía. Esa acción de <strong>submit</strong> es la regla más importante dentro de los formularios HTML. Un form puede tener campos de texto (<strong>inputs</strong>), botones que disparan una acción, <strong>checkboxes</strong> para decidir si una opción está prendida o apagada, y <strong>radio buttons</strong> para elegir una entre varias. Todos esos son elementos de formulario, y cada uno tiene su propio comportamiento. Entender qué elemento usar en cada caso evita reimplementar a mano cosas que el navegador ya te da.</p>
+<h3 id="seo-tab-navigation-y-anchors">SEO, tab navigation y anchors</h3>
+<p>¿Cómo decide Google que tu página merece estar más arriba que otra? El <strong>SEO</strong> no es específicamente de HTML, pero se ataca desde ahí. Cuando un buscador quiere rankear tu página, evalúa si el contenido está y si está dispuesto bien. Entre dos páginas con visitas y caudal de gente similares, va a priorizar la que tenga una semántica adecuada, la que tenga los <strong>heads</strong> donde corresponde. En eso consiste el SEO: son los criterios y las heurísticas que usa el buscador para decidir si una página vale más que otra al mostrarla.</p>
+<p>La <strong>tab navigation</strong> aparece cuando dejás el mouse de lado. Podés manejar una página picando botones, pero la navegación por tabs te permite recorrerla con el teclado. Si no la tenés en cuenta, lastimás la accesibilidad: hay usuarios que no usan mouse y necesitan que el foco avance de forma lógica por los elementos interactivos.</p>
+<p>Los <strong>anchors</strong> son otra posibilidad que da HTML: dentro de una misma página tenés distintos puntos donde pararte. Si la página tiene buena semántica, podés establecer anchors que te permiten navegar dentro de ella de forma más eficiente. También podés compartir un link que lleve a otra persona directamente a la parte que querés mostrarle, en vez de mandarla arriba de todo.</p>
+<h3 id="css-flex-grid-y-el-criterio-de-uso">CSS: Flex, Grid y el criterio de uso</h3>
+<p>CSS es un mundo enorme y no se cubre por completo acá: se presume un mínimo de conocimiento, porque si no sería un curso en sí mismo. Pero hay cosas que alguien que recién arranca en frontend no tiene del todo claras, como <strong>Flex</strong>, <strong>Grid</strong> y otros trucos: cuándo usarlos y cuándo no.</p>
+<p>Cuando empecé con frontend usaba todo Flex. Decía: «¿Para qué quiero otra cosa? ¿Para qué quiero block? Hago todo con Flex y funciona perfecto». Y sí, podés hacer todo con Flex, pero no es lo más óptimo. Te estás limitando en otras circunstancias y a veces hacés las cosas más complejas de lo que podrían ser. Tener en el repertorio Flex, Grid y el resto habla de cuánta experiencia y profundidad tenés manejando frontend y CSS.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Que puedas hacer todo con Flex no significa que sea la mejor herramienta para cada layout. Grid, block y otros modos de display existen por algo.</p>
+</blockquote>
+<p>Algo parecido pasa con las <strong>animaciones y transiciones</strong>. Muy poca gente las tiene claras: me atrevería a decir que el 80% de los desarrolladores frontend no sabe lo básico como para hacer un par de animaciones o transiciones. No hablo de ser un crack, sino de entender cuándo usar una animación o una transición y cómo hacerlas. El cómo a veces se busca en internet, pero entender los problemas de usar uno u otro destaca a alguien con experiencia en trabajos complejos de frontend.</p>
+<h3 id="selectores-y-variables">Selectores y variables</h3>
+<p>¿Cómo le decís a CSS qué parte del HTML estilizar? Con los <strong>selectores</strong>, que son gran parte del lenguaje. Los más sencillos son IDs, clases y elementos. Después hay selectores más complejos que arman relaciones: si tengo esta clase adentro de esta otra, y a la vez está en foco, y combinaciones más locas. Conocerlos bien ahorra un montón de trabajo, y muchos challenges de frontend pasan por entender cuándo aplica cada uno.</p>
+<p>Las <strong>variables de CSS</strong> son otro patrón que acerca CSS a un lenguaje de programación. Hoy es difícil decir qué es y qué no es un lenguaje de programación, pero CSS permite manejar variables y hacer cálculos sobre ellas. Eso da mantenibilidad: si ponés todos los colores a mano en una hoja de CSS y después querés cambiarlos, tenés que tocar cada lugar. Con variables, cambiás la definición una vez y se propaga.</p>
+<h3 id="bem-y-arquitectura-de-css">BEM y arquitectura de CSS</h3>
+<p>¿Cómo organizás todo el CSS de la página cuando el archivo se te va de las manos? Una de las primeras respuestas es <strong>BEM</strong>, que es una nomenclatura para escribir las clases. No importa si tenés todo en una sola style sheet o en varias: lo importante es que las clases no se pisen.</p>
+<p>El problema común es que querés escribir una clase y de repente esa clase ya está nombrada en otro lado; terminás afectando algo en otra parte de la página que no tiene nada que ver. BEM trata de eliminar ese problema con una convención de nombres que hace explícita la relación entre bloque, elemento y modificador.</p>
+<blockquote>
+<p><strong>Ojo.</strong> BEM es una convención de nombres, no una librería. Si no la aplicás en todo el proyecto, perdés la mayor parte del beneficio.</p>
+</blockquote>
+<h3 id="css-in-js">CSS-in-JS</h3>
+<p>Una vez que abstraés del CSS puro, tenés distintas maneras de emplearlo. <strong>CSS-in-JS</strong> es una idea creativa: en vez de tener el CSS en una hoja aparte, se agrega dentro de JavaScript. Quien conoce cómo funciona la web piensa enseguida: «Eso es altamente imperformante, porque agregar un style inline en JavaScript es un antipatrón grande». Pero CSS-in-JS no lo agrega como style inline: crea una hoja de estilo aparte en compilación, y a veces en ejecución.</p>
+<p>Eso permite hacer cosas que con CSS normal son muy difíciles, como estilos muy variables y cambiantes. El costo es performance para algunos tipos de aplicaciones. Ahí hay una decisión arquitectural: mantener el CSS en una sola hoja, en varias, o usar CSS-in-JS. No hay una respuesta única; depende del tipo de aplicación y de qué problema estés resolviendo.</p>
+<blockquote>
+<p><strong>Ojo.</strong> CSS-in-JS no es lo mismo que un style inline. Si lo confundís, vas a descartarlo por performance sin entender el costo real.</p>
+</blockquote>
+<h2 id="css-in-js-react-y-typescript">CSS-in-JS, React y TypeScript</h2>
+<p>Cuando en una entrevista te preguntan si conocés CSS-in-JS, un &quot;sí&quot; seco no dice nada. Lo que dice algo es el porqué: &quot;trabajé en una aplicación con muchos estilos dinámicos en base a ciertos parámetros, las combinatorias eran complejas y, aunque tenía un costo de <em>runtime</em>, nos resolvía el problema sin mayores vueltas&quot;. Ahí el otro sabe que hablás de algo que entendés. Y si la respuesta es &quot;no&quot;, pasa lo mismo: sirve decir que lo escuchaste, que sabés qué problemas resuelve y por qué no lo usaste. Con cualquiera de las dos respuestas, lo que se muestra es criterio. Esta sección va justamente sobre esas herramientas: las alternativas para organizar CSS, el lugar que ocupa React y qué agrega TypeScript.</p>
+<h3 id="css-in-js-css-modules-y-sass">CSS-in-JS, CSS Modules y Sass</h3>
+<p><strong>CSS-in-JS</strong> es literalmente eso: escribir CSS dentro de JavaScript y dejar que JavaScript genere las hojas de estilo de forma dinámica. Su terreno natural son los estilos que dependen de parámetros, donde las combinaciones posibles son muchas y escribirlas a mano en una hoja estática sería impracticable. El costo es que ese cálculo ocurre en <em>runtime</em>, y conviene tenerlo claro porque es exactamente el tipo de trade-off que hay que poder explicar cuando decís que lo conocés.</p>
+<p><strong>CSS Modules</strong> es otra alternativa, pero a nivel arquitectural: no cambia el lenguaje, cambia cómo organizás y aislás los estilos. Resuelve los mismos problemas que resolvía BEM, sobre todo el de que los estilos de una parte de la aplicación no pisen los de otra. Si ya tenés el problema del choque de nombres identificado, CSS Modules y BEM son dos respuestas al mismo inconveniente, con estrategias distintas.</p>
+<p><strong>Sass</strong>, en cambio, no es una arquitectura sino un <strong>preprocesador</strong>. Te permite hacer cosas que CSS no deja hacer, como un <code>for</code> loop dentro de los estilos, y eso a veces simplifica muchísimo problemas complejos. Vale notar que CSS viene evolucionando rápido e incorporando funcionalidades a buen ritmo, y en muchos casos las incorpora porque ya habían funcionado en Sass.</p>
+<h3 id="react-por-que-y-para-que">React: por qué y para qué</h3>
+<p>React es hoy muy fuerte en el mercado, y es la razón por la que mucha gente se lo pone a aprender: porque es lo que más se busca. Eso no necesariamente va a ser así siempre, y por eso lo importante es no casarse con un framework. Si querés aprender React a fondo, dale; si preferís Svelte o Vue porque te gustan más, andá con eso. Lo que sí es importante es entender los conocimientos circundantes: por qué una herramienta tiene algo mejor que otra, qué resuelve y qué problemas arrastra. Cuando te pasás a otro framework, la sintaxis cuesta un poco, pero la semántica de lo que pasa de fondo suele ser equiparable entre varios.</p>
+<p><strong>Virtual DOM</strong> es el concepto que hay que entender primero. El DOM es toda la estructura del HTML y lo que está en la página, del lado del browser. El Virtual DOM es eso mismo pero en JavaScript: una copia sobre la que vos alterás, y después React decide por sí mismo si hace falta alterar el DOM real o no. La ganancia está ahí: te evita aplicar cambios de más sobre el DOM verdadero.</p>
+<p><strong>JSX</strong> es la base de React. Técnicamente se puede usar React sin JSX, pero no tiene ningún sentido práctico. Es una especie de HTML que metés dentro del JavaScript y que te hace la vida más fácil cuando escribís componentes y mezclás marcado con lógica.</p>
+<h3 id="hooks">Hooks</h3>
+<p>Los <strong>hooks</strong> son las herramientas con las que trabajás el día a día: <code>useState</code>, <code>useEffect</code>, <code>useContext</code> y <code>useRef</code> cubren alrededor del 90% de lo que vas a hacer en React. Vale la pena entenderlos a fondo, porque prácticamente todo lo demás es JSX, uno de esos cuatro hooks, o un hook propio que por atrás tiene uno de esos cuatro. No hay mucha más vuelta que esa; hay un poco más, pero con esas bases te manejás bastante bien en React a secas.</p>
+<p>Las clases quedaron atrás. Hace unos años eran más relevantes, pero hoy cada proyecto que las usó está migrado a hooks, y si preguntás, la respuesta es siempre la misma: &quot;clases fue hace años&quot;. No hace falta cubrirlas para trabajar hoy.</p>
+<h3 id="redux">Redux</h3>
+<p><strong>Redux</strong> era hace unos años el <em>state manager</em> por defecto y de facto de React: si hacías una aplicación, se le ponía Redux, ni se pensaba. Hoy no es tan así. Si te encontrás con una aplicación que lo usa no es un problema, y una vez que entendés de dónde viene el patrón tampoco es tan complicado. Pero sí le agrega mucha complejidad a un ingeniero que entiende React y no conoce Redux.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Que Redux haya dejado de ser el default no significa que puedas ignorarlo: significa que tenés que poder argumentar por qué hoy no lo elegirías y qué pondrías en su lugar.</p>
+</blockquote>
+<h3 id="typescript">TypeScript</h3>
+<p><strong>TypeScript</strong> es un <em>superset</em> de JavaScript. La precisión importa: no le agrega funcionalidad, le agrega tipado. Todo lo que podías hacer en JavaScript lo vas a poder seguir haciendo; la diferencia es que ahora lo vas a tener que tipar. Depende a quién le preguntes, eso puede resultar tedioso, porque estás agregando declaraciones a cosas que antes funcionaban solas. Del otro lado te evitás muchos errores y te evitás tener muchas cosas en la cabeza a la vez. En TypeScript tenés que declarar la estructura de los objetos que manejás, porque si no, no funciona.</p>
+<p>El punto donde más se nota es en las funciones. JavaScript no tiene tipado, pero tiene un pseudo tipado en forma de anotaciones que, con muchas de las librerías que se exportan, funciona bastante bien para objetos. Para funciones no funciona igual de bien: son <code>function</code> y no sabés qué reciben ni qué devuelven. Tenés que saberlo vos y arreglártelas; JavaScript no te va a molestar por eso. TypeScript tiene un tipado mucho más potente y más estricto, justamente para evitarte ese lío.</p>
+<h3 id="uniones-y-type-utils">Uniones y Type Utils</h3>
+<p>Las <strong>uniones</strong> son una de las cosas más potentes del sistema de tipos. Si venís de Java, C# o C, estás acostumbrado a un modelo donde una clase puede heredar y puede implementar varias interfaces, pero no puede ser más de una clase a la vez. En TypeScript, los tipos que manejás pueden ser unidos: podés decir que algo es de este tipo o de este otro, con una potencia que va más allá de lo que dan las interfaces.</p>
+<p>Esa potencia se extiende a los <strong>Type Utils</strong>, que son un mundo enorme. La idea básica es poder decir &quot;quiero agarrar este tipo pero sin el ID, y que además tenga estos otros atributos de este lado&quot;. Seamos honestos: cuando empezás a pensar en esos términos, en la mayoría de los casos estás haciendo sobreingeniería. Pero hay algunos pocos casos en los que es genuinamente útil, y saber que existe te permite mantener una conversación con alguien que ya está metido de lleno en ese tema.</p>
+<h2 id="typescript-avanzado-y-manejo-de-estado">TypeScript avanzado y manejo de estado</h2>
+<p>Cuando trabajás con TypeScript, tarde o temprano aparece la discusión: alguien dice que no sirve para nada, que no resuelve casos complejos. La realidad es que sí puede resolverlos, y muy bien. El problema es que el tipado avanzado tiene una fama de difícil que no se corresponde con el uso diario. Las bases son sencillas; lo que sigue es para entender hasta dónde se puede llegar, no para enroscarte.</p>
+<h3 id="uniones-y-tipos-utilitarios">Uniones y tipos utilitarios</h3>
+<p>El caso más común es un estado que puede tomar formas distintas. Una petición puede estar cargando, haber fallado o haber traído datos. Si lo modelás con un objeto de campos opcionales, el tipo permite combinaciones inválidas: <code>loading: true</code> y <code>error: '...'</code> al mismo tiempo. La herramienta base para evitarlo es la <strong>unión de tipos</strong>.</p>
+<pre><code class="language-ts">type Estado = 'idle' | 'cargando' | 'exito' | 'error';
+</code></pre>
+<p>Eso ya es más preciso, pero no alcanza cuando cada variante lleva datos distintos. Ahí entra la <strong>unión discriminada</strong>: cada variante tiene una propiedad literal que funciona como discriminante.</p>
+<pre><code class="language-ts">type Pedido =
+  | { estado: 'cargando' }
+  | { estado: 'exito'; data: Usuario }
+  | { estado: 'error'; mensaje: string };
+</code></pre>
+<p>Con un <code>switch</code> sobre <code>estado</code>, TypeScript estrecha el tipo y te deja acceder a <code>data</code> solo en el caso <code>'exito'</code>, y a <code>mensaje</code> solo en <code>'error'</code>. Es la base para modelar máquinas de estado sin que el compilador te deje pasar estados imposibles.</p>
+<p>Los <strong>Type Utils</strong> (tipos utilitarios) permiten derivar variantes de un tipo sin repetir campos. <code>Partial&lt;T&gt;</code> vuelve opcionales todas las propiedades; <code>Required&lt;T&gt;</code> hace lo contrario; <code>Pick&lt;T, K&gt;</code> elige un subconjunto; <code>Omit&lt;T, K&gt;</code> excluye claves; <code>Record&lt;K, V&gt;</code> construye un objeto con claves <code>K</code> y valores <code>V</code>; <code>ReturnType&lt;typeof fn&gt;</code> y <code>Parameters&lt;typeof fn&gt;</code> extraen el retorno y los parámetros de una función. A eso se suman los <strong>genéricos</strong>, que permiten que una función o un tipo conserven la relación entre entrada y salida.</p>
+<pre><code class="language-ts">type Usuario = { id: string; nombre: string; email: string };
+
+type UsuarioPublico = Omit&lt;Usuario, 'email'&gt;;
+type FormularioUsuario = Partial&lt;Usuario&gt;;
+type UsuariosPorId = Record&lt;string, Usuario&gt;;
+</code></pre>
+<p>También existen los tipos condicionales, los mapeados y los template literal types. Con eso TypeScript puede hacer cosas muy locas: su sistema de tipos es Turing complete, y se puede tipar si un número es primo o no. Es divertido, y hay proyectos con challenges para eso, pero no te enrosques. No es necesario para el 90% del trabajo. Las bases —uniones, genéricos, tipos utilitarios— son las que vas a usar todos los días.</p>
+<h3 id="las-capas-del-estado">Las capas del estado</h3>
+<p>El <strong>manejo de estado</strong> es cualquier cosa que cambie o que tenga que persistir una vez que estás dentro de la web: el valor de un input, las interacciones, en qué página estabas. No es un problema exclusivo de React; es un problema del frontend.</p>
+<p>La capa más directa es <strong>JavaScript</strong>. Todo estado de React termina siendo una variable en el runtime del browser: un <code>useState</code> es una variable en memoria. Para alguien que viene de backend, es la variable que mantenés mientras corre el proceso.</p>
+<p>También hay <strong>estado en HTML</strong>, lo cual suena raro pero es común. Cuando un botón agrega una clase a un <code>div</code>, el HTML está guardando de forma derivada el valor de esa variable. Lo mismo pasa con el <code>checked</code> de un checkbox, el <code>open</code> de un <code>details</code> o la clase <code>active</code> de una tab. En React no se usa tanto, pero en frontend vanilla es una práctica cotidiana.</p>
+<h3 id="localstorage-y-sessionstorage">localStorage y sessionStorage</h3>
+<p>Cuando necesitás que el estado sobreviva a un refresh, aparecen los storages. <code>localStorage</code> y <code>sessionStorage</code> se parecen, pero no son iguales: <code>localStorage</code> es compartido por todas las pestañas del mismo origen y persiste después de cerrar el navegador; <code>sessionStorage</code> vive en una pestaña y se borra cuando la cerrás. Ninguno de los dos es seguro: cualquiera con acceso al navegador puede leerlos, así que no guardes tokens ni datos sensibles.</p>
+<p>Un caso típico de <code>localStorage</code> es el nombre visible del usuario o una preferencia de tema que querés mantener entre pestañas. Un caso típico de <code>sessionStorage</code> es el ordenamiento de una lista: si tenés varias pestañas abiertas con ordenamientos distintos, cada una mantiene el suyo y no se pisan.</p>
+<h3 id="cookies">Cookies</h3>
+<p>Existe la preconcepción de que las cookies no son seguras, y es al revés: bien usadas, son el mecanismo más seguro de guardado en el frontend. La clave está en las propiedades. <code>HttpOnly</code> hace que JavaScript no pueda leer la cookie; <code>Secure</code> la envía solo por HTTPS; <code>SameSite</code> controla cuándo se manda en requests cross-site y ayuda contra CSRF; <code>Domain</code>, <code>Path</code>, <code>Expires</code> y <code>Max-Age</code> acotan alcance y vida. Una cookie mal configurada puede ser un problema, pero una cookie con <code>HttpOnly</code> y <code>Secure</code> es más segura que <code>localStorage</code> para un token de sesión. De hecho, a veces el frontend ni siquiera puede leerla: la setea el servidor y la leen los backends.</p>
+<h3 id="estado-del-servidor-y-actualizaciones-optimistas">Estado del servidor y actualizaciones optimistas</h3>
+<p>El servidor también es una capa de estado del frontend. Cuando das un like, ese like viaja al servidor, se guarda en la base de datos y después se lee. Pero la UI no espera: querés ver el pulgar azul ni bien lo picás. Eso es una <strong>actualización optimista</strong>: asumís que la acción va a salir bien, actualizás el estado local y, si el servidor falla, revertís.</p>
+<p>Facebook lo hace: podés desconectar internet, dar un like y el like aparece igual. No hay red, pero la UI ya lo mostró. Para un like está bien porque no es una acción crítica. Para una transferencia bancaria no: no podés decirle al usuario “quedate tranquilo, ya se va a hacer” si el servidor todavía no confirmó. Ahí conviene esperar la respuesta y mostrar un estado de carga. La decisión no es técnica: depende del negocio. El 90% del frontend no es complicado; lo que complica es entender qué tolera el negocio y qué solución corresponde.</p>
+<h2 id="server-side-rendering-testing-y-accesibilidad">Server-side rendering, testing y accesibilidad</h2>
+<p>Cuando una aplicación entera se renderiza en el cliente, todo el JavaScript que arma el HTML depende de la máquina del usuario. Eso significa que la velocidad percibida queda atada a las condiciones del cliente: un celular de baja gama, con poco procesamiento, va a tardar en renderizar una página compleja no solo por el tiempo de <em>networking</em>, sino por el tiempo de cómputo en el propio dispositivo. Ahí es donde aparecen frameworks como Next.js, que proponen una concesión intermedia: queremos algo más dinámico que las páginas estáticas de los 90, pero más rápido que una <em>single page application</em>. La respuesta es hacer <strong>server-side rendering</strong>: correr en el backend todo lo que se hubiera corrido en el frontend y mandarle al cliente un HTML ya armado, como si fuera una página estática. Para el cliente, el resultado es transparente.</p>
+<h3 id="las-tres-formas-de-renderizar">Las tres formas de renderizar</h3>
+<p>Conviene fijar las siglas antes de seguir. <strong>SSG</strong> es <em>static-side generation</em>, la lógica de las páginas de los 90: el HTML se genera de antemano y se sirve tal cual. <strong>SSR</strong> es <em>server-side rendering</em>, lo que hace Next.js: el HTML se arma en el servidor en el momento del pedido. <strong>CSR</strong> es <em>client-side rendering</em>, lo que React hace por defecto en una <em>single page application</em>: el navegador recibe un esqueleto vacío y el JavaScript construye la interfaz.</p>
+<p>Ninguna de las tres se comió a las otras. Todas tienen su lugar y la decisión depende del negocio que estés resolviendo. Por eso importa entenderlas: no es un caso de uso muerto el de SSG ni el de SSR ni el de CSR, cada uno resuelve un problema distinto y elegir mal se paga en performance o en complejidad innecesaria.</p>
+<p>Con Next.js pasa lo mismo que con React: es el nombre más mercado-friendly y el que más vas a ver, pero el ecosistema no se agota ahí. Remix y Gatsby son otras opciones, y siguen apareciendo frameworks nuevos enfocados en <em>static-side generation</em>. Aprendé el concepto y después la herramienta concreta es intercambiable.</p>
+<h3 id="isomorfismo-el-mismo-codigo-en-dos-lados">Isomorfismo: el mismo código en dos lados</h3>
+<p>Cuando agarrás React —un framework pensado enteramente para el cliente— y lo renderizás en el servidor, hay cosas que no cierran. En el browser tenés <code>window</code> y todo el set de facilidades que te da el entorno; en el backend eso no existe, porque todavía no estás en el browser. <strong>Isomorfismo</strong> es justamente eso: que las cosas se comporten igual en cliente y en servidor, que el mismo código pueda correr en ambos lados sin romperse. Es un concepto que aparece todo el tiempo cuando trabajás con SSR y que tenés que tener presente cada vez que tocás una API del navegador.</p>
+<h3 id="cdns-y-cache">CDNs y cache</h3>
+<p>SSR a primera vista parece un mal negocio: si es lo mismo que CSR pero del lado del servidor, tardaría lo mismo, solo que trabajando el servidor en vez del cliente —suponiendo un servidor igual de potente que el cliente—. La realidad es que no, porque se cachea mucho de lo que se obtiene.</p>
+<p>Ahí entran las <strong>CDNs</strong>, <em>content delivery networks</em>: servidores cercanos a los usuarios que abastecen el contenido. Si estás en Buenos Aires, te sirve una CDN con presencia en la región, no un servidor en otro continente. Y como la mayoría de las páginas no cambian en cada request, la CDN puede responder la misma información a todos los que la pidan. El primero que llega hace que la página se genere en el servidor; los siguientes reciben la copia cacheada. En la práctica es casi un <em>static-side generation</em>, solo que cada tanto se regenera del lado del servidor.</p>
+<h3 id="testing-unitario-con-react-testing-library">Testing: unitario con React Testing Library</h3>
+<p>En frontend hay dos tipos de test que importan, pero antes que el tipo importa el nivel. Hay muchas escuelas, y la recomendación que más rinde es testear a nivel de casos de uso: un punto intermedio entre testear cada detalle y testear todo <em>end-to-end</em> como si fueras un QA manual. Ese intermedio te da la mayor cantidad de seguridad con la menor cantidad de fricción.</p>
+<p>Para eso está el <strong>unit testing</strong>, y en React la herramienta es <strong>RTL</strong> (React Testing Library). Si usás otro framework vas a tener otra librería, pero los principios son los mismos. La idea es simular el renderizado de un componente y verificar que se comporte como esperás ante las interacciones: si picás un botón, esperás que aparezca un texto. Antes de picar, el texto no tiene que estar; después de picar, sí. Todo esto tiene una interfaz visual porque el test simula que renderiza.</p>
+<p>Y acá aparece una pregunta clave: ¿cómo elegís qué botón testear si no ves la interfaz? Por la semántica del HTML. Vas a encontrar el botón porque es un botón y porque tiene determinado texto. Esa es la conexión directa entre escribir HTML semántico y poder testear: si todo son <code>div</code> con handlers, no tenés forma de identificar los elementos de manera estable.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Un componente o un hook se puede testear unitariamente, pero eso no te dice nada sobre si la aplicación real funciona. El test simula; la simulación tiene límites.</p>
+</blockquote>
+<h3 id="end-to-end-testing">End-to-end testing</h3>
+<p>RTL es rápido y cómodo, pero no sirve bien para <em>end-to-end</em>: por un lado simula, y por otro lado <em>mockear</em> —simular inputs o componentes para que se comporten como vos querés— en un test E2E no es fácil, no es bonito y no siempre vale la pena.</p>
+<p>Para eso hay herramientas como <strong>Cypress</strong> o <strong>Selenium</strong>, que levantan la página real: abren un browser, tocan como un usuario real y esperan que las cosas funcionen. Trabajan parecido a RTL —buscame el botón con este texto, logueate, picalo— pero contra el sitio de verdad. La contra es que es más lento, más tedioso y menos agradable de escribir; la ventaja es que es mucho más fiel al resultado final del usuario.</p>
+<p>Por eso conviene reservarlo para los flujos críticos: login, <em>sign up</em>, registro, el <em>pricing</em> donde se compra el producto. Que una página no muestre bien un texto es un problema que hay que arreglar, pero no supone una pérdida neta. Que el usuario no pueda loguearse, pagar o crearse la cuenta es un problema mucho más grande, y ahí sí vale la inversión de tenerlo bien testeado de punta a punta.</p>
+<h3 id="accesibilidad-el-punto-de-partida">Accesibilidad: el punto de partida</h3>
+<p><strong>Accesibilidad</strong> es un mundo enorme, pero el principio es simple: que un usuario con algún tipo de discapacidad o impedimento pueda usar la página tan bien como uno que no lo tiene.</p>
+<p>Un ejemplo de alto nivel: una persona mayor necesita leer un texto que está muy chico. Si la página no permite agrandarlo, y cuando cambiás el tamaño del browser el texto sigue igual de chico, esa página no es accesible. El usuario queda impedido de usarla simplemente porque no puede ver el contenido, más allá de que la página &quot;funcione&quot;. Hay casos mucho más severos que este, y por eso la accesibilidad no es un extra que se agrega al final: es una condición de que la página sirva para todos.</p>
+<h2 id="accesibilidad-y-troubleshooting-de-frontend">Accesibilidad y troubleshooting de frontend</h2>
+<p>Cuando armás una página, la pregunta no es &quot;¿le agrego accesibilidad?&quot; sino &quot;¿por qué la estoy necesitando?&quot;. Hay una distinción que conviene tener clara: <strong>diseño universal</strong> y <strong>diseño accesible</strong> no son lo mismo. Universal es levantar la vara de cuánta gente puede usar la página por defecto: que el texto se lea bien cuando se agranda, que las cosas sean intuitivas, que nadie tenga que hacer un esfuerzo extra para entender dónde está parado. Accesible, en cambio, es incluir a la mayor cantidad de gente posible con consideraciones particulares.</p>
+<p>La analogía clásica viene de la ingeniería civil. Una rampa al lado de una escalera es diseño accesible: la persona en silla de ruedas entra por la rampa en lugar de usar la escalera. Un diseño universal sería tener el edificio al nivel del suelo: no necesitás ni escalera ni rampa, y nadie tiene que pensar en cómo hacerlo accesible. La consecuencia práctica es esta: cuando estás agregando accesibilidad, en general es porque la universalidad falló o no alcanzó.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No esperes al final del proyecto para sumar accesibilidad. Si terminás parchando con consideraciones particulares lo que debería haber sido universal desde el principio, el costo es mucho más alto y el resultado peor.</p>
+</blockquote>
+<h3 id="tipos-de-problemas-de-accesibilidad">Tipos de problemas de accesibilidad</h3>
+<p>El caso más obvio y el primero que se piensa es una persona no vidente. ¿Cómo interactúa con una página si no la ve? No visualmente: lo hace con un <strong>screen reader</strong>, que lee la página en voz alta y le va diciendo qué hay. Le dice si hay botones, si algo es contenido o parte de una lista de links para navegar dentro de la misma página, y si hay una imagen le describe qué contiene. En una página bien hecha, una persona ciega puede navegar casi con las mismas facilidades que alguien vidente.</p>
+<p>Pero la ceguera es solo un caso. Hay personas con problemas motrices —por distintas enfermedades que afectan sus capacidades motoras— que no pueden usar el mouse y necesitan manejarse con tabs, flechitas y teclado. Hay personas daltónicas, para quienes un texto sobre determinado fondo puede directamente no ser perceptible. Hay personas disléxicas, para quienes ciertos bloques de texto son difíciles de leer. La lista es larga, y conocerla es lo que te permite tomar decisiones que no dejen a nadie afuera.</p>
+<h3 id="semantica-y-alt-text">Semántica y alt text</h3>
+<p>El screen reader es, además, el caso más fácil de detectar cuando algo no funciona. Si tu página no es <strong>semánticamente correcta</strong>, el screen reader no sabe qué está leyendo. Por eso importa tanto tener en claro qué es un párrafo, qué es una sección, qué es un artículo y qué jerarquía tienen los títulos: es lo que le permite a ese lector navegar la página de una forma que vos no estás acostumbrado a ver.</p>
+<p>El otro punto es el <strong>alt text</strong>. Toda imagen que aporta información tiene que poder decir qué es. La palabra clave es &quot;información&quot;: hay imágenes meramente decorativas que no aportan nada y no necesitan alt. Si estás contando una noticia sobre dos leoncitos que nacieron en un zoológico y la foto los muestra mamando de la madre, esa imagen es parte de la información. Un alt correcto sería algo así como &quot;dos pequeños leones toman del pecho de la madre en lo que parece ser una jaula&quot;, con los detalles relevantes de lo que se ve. Un alt vacío o un &quot;imagen&quot; a secas desperdicia lo que la foto le está diciendo al lector.</p>
+<h3 id="como-atacar-problemas-de-frontend">Cómo atacar problemas de frontend</h3>
+<p>La otra mitad del tema es el <strong>troubleshooting</strong>. En frontend vas a escuchar todo el tiempo &quot;mi página carga lento&quot; o &quot;esto no funciona&quot;, y la tentación es buscar la herramienta que te lo resuelva. Las herramientas existen y conviene conocerlas, pero lo que te saca del pozo son los fundamentos: entender qué está pasando y dónde está el problema antes de perder tiempo en cosas que no son.</p>
+<p>&quot;Mi página carga lento&quot; puede ser muchísimas cosas. Puede ser que las imágenes tarden demasiado en cargar. Puede ser que estés usando client-side rendering cuando la página no lo necesita y un static rendering hubiera alcanzado. Puede ser que estés precargando elementos que no forman parte del camino del usuario. Y &quot;carga lento&quot; tampoco es una sola cosa: no es lo mismo que tarde en aparecer la primera imagen que que tarde en aparecer todo el contenido; a veces la página se muestra bien, pero scrolleás y el contenido todavía no está. Detectar el tipo de lentitud es la mitad del trabajo.</p>
+<p>La interacción lenta es otro caso típico. Pensá en un e-commerce tipo Mercado Libre: buscás &quot;auto Mitsubishi&quot; y tarda cinco segundos en mostrarte resultados. ¿El problema es del servidor? ¿Es de cómo se muestra la información? ¿Se están haciendo demasiadas requests y saturando el servidor? ¿La información llegó pero la animación entre que se obtiene y se muestra es poco fluida? ¿Hay cosas que podrían estar cacheadas y no lo están? Cada respuesta te lleva por un camino distinto, y por eso importa saber descartar.</p>
+<p>En React el problema clásico es el estado. O no se actualiza cuando debería —y hay que preguntarse qué impide que los cambios se muestren— o se actualiza más de lo que debería. Esto último es lo más interesante: algo que debería ejecutarse una sola vez se ejecuta dos o tres veces. En el mejor de los casos solo hace la página más lenta; en el peor, dispara llamadas al servidor, trae estado de vuelta y duplica operaciones que tienen un costo en otro lado.</p>
+<p>Y un último ejemplo bien de frontend: &quot;mi z-index está siendo ignorado&quot;. Le ponés un millón y algo con z-index cero aparece adelante. Es un problema muy común en gente que no está familiarizada con el área, y casi siempre se explica por no entender bien los <strong>stacking context</strong>.</p>
+<h2 id="z-index-csr-ssr-y-bem">Z-index, CSR/SSR y BEM</h2>
+<h3 id="z-index-decidir-que-queda-adelante">Z-index: decidir qué queda adelante</h3>
+<p>Cuando dos elementos se superponen, el orden del HTML no siempre alcanza para saber cuál se ve primero. Ahí entra <strong>z-index</strong>, que controla la profundidad con la que se muestran las cosas. El caso típico es una ventana y un botón que tiene que quedar por encima. Si el z-index de la ventana es más bajo que el del botón, el botón se muestra adelante; si invertís los valores, la ventana tapa el botón. Es una comparación de números, pero también importa el peso de las reglas: si una declaración está marcada como importante y la otra no, el resultado puede cambiar y los estilos se pisan. Por eso, cuando algo no aparece donde esperás, revisá el z-index y las reglas importantes antes de tocar otra cosa.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Un z-index alto no garantiza que un elemento quede adelante si otra regla con más peso lo está tapando. Revisá las dos cosas juntas.</p>
+</blockquote>
+<h3 id="client-side-rendering-bajar-la-aplicacion-completa">Client-side rendering: bajar la aplicación completa</h3>
+<p>En <strong>client-side rendering</strong> (CSR), cuando entrás a una página no recibís solo el HTML de esa pantalla: te descargás la aplicación completa. YouTube es el ejemplo: al entrar a youtube.com ya te bajaste todo YouTube. Por eso, cuando pasás de una sección a otra, no ves que se refresca toda la página; la aplicación ya está en tu computadora o en tu teléfono y solo cambia lo que muestra. La ventaja es que después la navegación se siente rápida. La contra es la primera carga: bajar la aplicación entera es mucho más pesado.</p>
+<h3 id="server-side-rendering-mandar-solo-lo-que-se-ve">Server-side rendering: mandar solo lo que se ve</h3>
+<p>Con <strong>server-side rendering</strong> (SSR), en vez de traer toda la aplicación, el servidor manda solo la sección que estás viendo, ya renderizada. Además, ese HTML se puede guardar en un CDN y reutilizar. En general recibís HTML y CSS, no JavaScript; por eso es más liviano: el cliente no tiene que ejecutar instrucciones para armar la vista, solo mostrarla. Digo “en general” porque puede haber un mix: una página hecha sobre todo en server side con una parte chica en client side. Pero la diferencia de peso entre mandar HTML y CSS y mandar JavaScript para que el cliente lo ejecute es grande.</p>
+<h3 id="spa-y-ssr-quien-dibuja-la-aplicacion">SPA y SSR: quién dibuja la aplicación</h3>
+<p>Un <strong>SPA</strong> y SSR parecen contradictorios, y en general lo son. La pregunta que ordena todo es quién dibuja o renderiza la aplicación: el celular o la computadora de quien entra, o el servidor del dueño del sitio. En un SPA le decís al cliente “vos dibujás la aplicación”, y por eso le mandás todo el JavaScript. En SSR el servidor dibuja y te manda el HTML listo. No tiene mucho sentido bajar toda la aplicación y además pedir un pedacito renderizado por el servidor. El caso híbrido posible es hacer SSR solo de la página inicial y, a partir de ahí, tener toda la aplicación del lado del cliente. También está la landing ultra básica: una sola página, poca interacción, que el servidor renderiza y manda; eso se parece al <strong>static site generation</strong>, el primer tipo de páginas web.</p>
+<h3 id="server-components-islas-y-mixes">Server components, islas y mixes</h3>
+<p>Hay enfoques intermedios. Los <strong>server components</strong> permiten que, cuando la página necesita un cambio, en vez de ir al servidor y traer toda una página de vuelta con su HTML cacheado o no, traigas solo la parte de HTML que cambia. Algo parecido son las <strong>islands</strong> de algunos frameworks: tenés algunas facilidades de un SPA, pero sin bajar toda la aplicación. La gracia del SSR aparece cuando no tenés un SPA completo; si igual vas a bajar todo el SPA, estás perdiendo. También existen los <strong>micro frontends</strong>: no bajás la aplicación completa, bajás la aplicación completa de esa sección, lo que agrega otro factor. Y frameworks como Next permiten mezclar: una parte común para todos se renderiza en el servidor y una parte única de cada persona se renderiza en el cliente. Por eso hay secciones que cargan más rápido que otras.</p>
+<p>En Mercado Libre se nota: el esqueleto carga rápido algunas secciones y otras no, porque hay partes iguales para todos, como el footer con la oficina y el campo de ayuda, que no tiene sentido renderizar en el cliente. En Facebook, en cambio, el inicio es dinámico y personalizado: imágenes, posts y tiempos cambian para cada usuario, así que una página estática no alcanza. Si te pasaran un SPA de Facebook, tendrías que bajar toda la aplicación para tener las interacciones. Lo mejor es renderizar del lado del servidor todo lo que vas a ver en tu feed y mandarte el HTML; para vos se siente como una página estática, aunque después tengas interacciones al scrollear. La página te llega con el contenido de una, y eso se siente más veloz.</p>
+<h3 id="bem-nombrar-clases-de-css">BEM: nombrar clases de CSS</h3>
+<p><strong>BEM</strong> no es una tecnología de HTML ni un framework: es una nomenclatura de CSS. Lo único que afecta es el nombre que le das a las clases. No cambia la semántica del HTML ni cómo se renderiza la página; cambia cómo organizás y nombrás las clases. Si te preguntan por BEM en HTML, la respuesta es que ahí no actúa: BEM es una convención de nombres para CSS.</p>
+<h2 id="hydration-acoplamiento-y-cuando-usar-cada-renderizado">Hydration, acoplamiento y cuándo usar cada renderizado</h2>
+<p>Cuando trabajás con server-side rendering, la primera pregunta que aparece es qué pasa exactamente entre que el servidor arma la página y vos podés hacer clic en un botón. Si abrís la pestaña <em>Network</em> de Chrome y pedís una página renderizada en servidor, lo que ves en la respuesta es el HTML ya armado: la petición viaja, el servidor construye la página y te la devuelve lista, en lugar de que ese trabajo se haga en el front. Eso es exactamente el mecanismo, y esa es la forma más rápida de confirmarlo con tus propios ojos.</p>
+<p>Ahora bien, el HTML solo no alcanza, porque las páginas suelen ser interactivas. Por eso, después del HTML se envía también el JavaScript que aporta esa interacción. El orden importa: primero llega todo el HTML, el front lo renderiza y te lo muestra, aunque todavía no puedas interactuar con nada. Tenés que ser muy rápido para empezar a clickear antes de que llegue el JavaScript. Esa pequeña diferencia es justamente la ventaja: el cliente está pintando la página mientras sigue recibiendo el código de las interacciones, de modo que los botones se vuelven activos un instante después. A ese proceso de darle funcionalidad a un HTML que ya está en pantalla se lo llama <strong>hydration</strong>, el hidratado de la página, y desde el cliente se siente rapidísimo porque recibió el HTML como si fuera estático, como si ya estuviera generado.</p>
+<p>El contraste con una SPA pura es el corazón del asunto. En una single page application, JavaScript tiene que calcular qué HTML y qué CSS va a renderear; en server-side rendering ese cálculo ya te viene hecho desde el servidor. Toda esa fase de cómputo que el navegador haría, y que el usuario percibe como espera, se movió al otro lado del cable.</p>
+<h3 id="donde-queda-el-servidor-de-renderizado">Dónde queda el servidor de renderizado</h3>
+<p>Hay gente que habla de backend, frontend y <strong>middle end</strong>, porque el servidor de Next no encaja del todo en las dos categorías clásicas: es un servidor el que renderiza, así que no es frontend, pero tampoco es necesariamente el backend de tu aplicación. En el backend vas a tener tu API Gateway, tus microservicios y toda esa estructura; el servidor que hace server-side rendering puede ser un servidor dedicado cuyo único fin es ese, y que se comunica con el API Gateway para llegar a los microservicios. Esa capa intermedia es la que algunos llaman middle end.</p>
+<p>El nombre no ayuda: <em>middle end</em> traducido literalmente sería &quot;la punta del medio&quot;, y un hilo no tiene una punta en el medio. Peor todavía, cada uno le dice middle end a lo que quiere. A veces se le dice al servidor de renderizado que acabamos de describir, y a veces al CDN y al caching que ocurre en el camino. Preferí decir CDN cuando hablás de eso, porque es más explícito. La razón por la que existe esa capa tiene sentido: hay casos en los que no querés mostrar al usuario exactamente el HTML precomputado que viene del backend, sino hacerle una pequeña modificación según la parte del mundo en la que vive, según alguna cookie, según alguna pavada. Si querés precomputar pero no podés resolverlo en el servidor de origen, lo hacés en el CDN.</p>
+<p>Para distinguir a ojo si una página es server-side o client-side, usá el inspector de Chrome. Si es client-side, vas a ver todos los requests que se van haciendo al backend para traer la información. Si es server-side, esas peticiones ya ocurrieron del lado del servidor que hizo el render, y a vos te llega directamente el HTML con el CSS: no vas a ver ese pedido al backend, porque lo hizo un servidor y no tu computadora.</p>
+<h3 id="el-acoplamiento-entre-backend-y-frontend">El acoplamiento entre backend y frontend</h3>
+<p>Una objeción habitual contra estas prácticas es que el back queda acoplado al front. La respuesta corta es que sí, queda acoplado. La pregunta útil es otra: ¿podés lidiar con eso, o te genera más problemas que las soluciones que te brinda? Hay una fantasía bastante extendida de tener el frontend en Vue y el backend en Rust, y es una idea linda en términos de versatilidad conceptual, pero empresarialmente rara vez pasa. En la práctica terminás trabajando con las dos partes en el mismo proyecto, salvo que quieras hacer algo demasiado fuera de la norma, como que ese mismo frontend también tenga que convertirse en una aplicación mobile.</p>
+<p>Conviene además preguntarse qué tan desacoplado está un backend de un frontend en cualquier escenario. Si los requests de ese backend están hechos específicamente para un frontend, ya están compartiendo firmas y claramente enganchados; al final están acoplados igual. Y del lado operativo, el acoplamiento existe aunque no lo escribas en el código: cada vez que levantás la aplicación frontend tenés que levantar el backend, y en Java tenés que hacer tal cosa, después tal otra. La pregunta real es si querés que ese acoplamiento sea parte del código o no. Se puede trabajar muy bien de las dos maneras, pero al final del día son dos partes del mismo proyecto, y mantenerlas separadas solo tiene sentido cuando hay un motivo fuerte. Si el acoplamiento no está bien, al menos tampoco está mal; es una decisión, no un pecado.</p>
+<h3 id="troubleshooting-el-costo-real-del-ssr">Troubleshooting: el costo real del SSR</h3>
+<p>Donde el server-side rendering se vuelve incómodo es en el <strong>troubleshooting</strong>. En una SPA es trivial: vas al inspector, ves que el request al backend está tardando media hora y descartás todo el frontend del análisis del problema, porque claramente lo que falla es el backend. Con server-side rendering, en cambio, el HTML y el CSS pueden tardar una eternidad en cargar y no vas a saber tan fácilmente, mirando el inspector, si el problema está en el backend o en el frontend. Esa es la parte que más cuesta cuando venís de una separación estricta entre las dos capas.</p>
+<blockquote>
+<p><strong>Ojo.</strong> En SSR el error puede estar en cualquiera de los dos lados: puede haber fallado algo antes de que la respuesta se mande al cliente, puede que el cliente no esté interpretando bien lo que recibió, o puede haber una discordancia entre ambos. Un caso típico es que el frontend y el backend estén calculando distinto el hash de algo y aparezcan comportamientos rarísimos. Son gotchas molestas, pero ingeniería es una cuestión de <em>trade-off</em>: la pregunta que decide es si esos problemas son mayores o menores que las soluciones que la estrategia te brinda, y eso depende de cada equipo, de cada persona, de cada proyecto y de cada producto.</p>
+</blockquote>
+<h3 id="infinite-scroll-se-puede-hacer-con-ssr">Infinite scroll: ¿se puede hacer con SSR?</h3>
+<p>El infinite scroll es un buen test para la intuición, porque parece el ejemplo de interacción que rompería el modelo. La respuesta es que se puede. Al final del día, si tenés herramientas dentro de una single page application para hacer ese scrolling infinito, esas mismas herramientas las vas a poder importar como JavaScript en un server-side rendering; quizás no sea exactamente la misma librería, pero algo similar vas a encontrar. Y el esquema ya lo conocés: primero llega el HTML, después llega el JavaScript que hace que funcione.</p>
+<p>Hay otra razón por la que el infinite scroll no complica demasiado las cosas: no es un cambio de routing. Funcione como funcione, no modifica la navegación. Donde sí aparece una diferencia con una SPA es cuando el usuario visita otra página, entre comillas, porque en una single page application no la visita: simula que la visita.</p>
+<h3 id="como-elegir-entre-ssr-ssg-y-csr">Cómo elegir entre SSR, SSG y CSR</h3>
+<p>El criterio se entiende mejor con un ejemplo a gran escala. Pensá en Facebook: su landing page es muy probablemente una página estática, cacheada en servidor, siempre la misma para todos, con quizás un poquito de información que cambia según alguna cookie y que se resuelve en el CDN. No es algo que se renderice ni en servidor ni en cliente. En cambio, una vez que te logueaste y entraste a tu cuenta, puede ser server-side o client-side rendering, y ahí ya no importa tanto: ya te creaste la cuenta, ya estás usando el producto, y está bien si la primera carga de tu home tarda un poquito más en client-side, porque el usuario ya está acostumbrado a que eso pasa. Muchas empresas juegan con esa diferencia.</p>
+<p>El criterio práctico queda así:</p>
+<ul>
+<li><strong>Static site generation</strong> cuando la página no va a cambiar: la misma información para todos, modificada muy esporádicamente, cada nuevo build. Un blog es el caso perfecto: se genera del lado del servidor en tiempo de build y se manda como HTML al cliente.</li>
+<li><strong>Server-side rendering</strong> cuando el contenido cambia con cierta periodicidad pero necesitás que cargue rápido. Pensá en la landing de un servicio de trading: los datos cambian todo el tiempo, pero la gente que opera está apurada y quiere ver algo en tres segundos, y tres segundos ya es tarde. Renderizás en el servidor, mandás la página y cacheás los últimos cinco o diez segundos: entre los millones de usuarios que entran en esa ventana, todos ven exactamente la misma página, y después se regenera.</li>
+<li><strong>Client-side rendering dentro de una SPA</strong> cuando el usuario ya está adentro de la aplicación y va a tener mucha interacción. Aplicaciones bancarias, redes sociales y similares encajan acá: ya te logueaste, ya pasaste las barreras donde la lentitud se siente molesta, y cambiarte de banco te cuesta mucho más que esperar dos segundos a que cargue la pantalla.</li>
+</ul>
+<p>Hay una pregunta previa que ordena todo lo demás: ¿para qué querés server-side rendering? La respuesta es casi siempre velocidad, y la velocidad casi siempre persigue un fin concreto, aparecer en los primeros resultados de Google. De ahí sale la pregunta realmente decisiva: el contenido que estás renderizando en servidor, ¿es contenido susceptible de ser googleado? El home banking de un usuario, evidentemente, no: no querés que la información personal de cada cliente quede indexada y optimizada para búsquedas. Por eso muchos bancos separan las cosas en dos aplicaciones. La landing institucional, la que aparece cuando buscás el Banco Francés, se hace con server-side rendering o static site generation y carga volando; cuando tocás &quot;entrar al home banking&quot; te redirige a una single page application que no indexa nada, y entonces ya no te preocupa tanto que cada pantalla de adentro sea ultrarrápida. El SEO es la mayor razón por la que alguien se pasa a server render o a static generation: todo suena muy lindo dicho como experiencia de usuario, pero en realidad es una consecuencia de cómo Google rankea, y Google premia las páginas rápidas porque así sostiene su propio negocio.</p>
+<h2 id="seguridad-entrevistas-y-criterio-tecnico">Seguridad, entrevistas y criterio técnico</h2>
+<p>La seguridad en frontend suele aparecer en las entrevistas como una pregunta incómoda: ¿hasta dónde hay que saber? ¿Alcanza con conocer <strong>cross-site scripting (XSS)</strong> y <strong>cross-site request forgery (CSRF)</strong>, o también tenés que dominar validación de entradas, control de acceso y autenticación? La respuesta práctica es que necesitás un entendimiento de alto nivel: saber cuáles son los peligros comunes, de dónde vienen y en qué situaciones conviene frenar y preguntar. No hace falta ser especialista, pero sí tener el tema en el radar.</p>
+<h3 id="seguridad-en-frontend">Seguridad en frontend</h3>
+<p>Lo primero es entender cómo funcionan las cuestiones de seguridad en frontend a grandes rasgos. Los peligros comunes son <strong>cross-site scripting (XSS)</strong>, <strong>cross-site request forgery (CSRF)</strong> y vectores similares. No todo el mundo los tiene claros, y muchas veces uno tiene un conocimiento básico: sabe que ahí puede haber un problema, pero no tiene el ojo completamente entrenado. Eso no es grave si lo reconocés. Lo importante es conocer el tema, saber de dónde viene y, ante la duda, decir: “Acá como mínimo me surge la duda”.</p>
+<p>El caso concreto que tenés que poder detectar es cuando tomás un string que vino del usuario y lo mandás directo al backend, a una base de datos o lo mostrás como elemento de HTML. Eso es <strong>dangerous HTML</strong> y es peligrosísimo. Ahora: no es el mismo riesgo si ese HTML viene server-side rendered y nunca llegó a manejarse del lado del cliente; ahí el problema se acota bastante. Pero si se maneja del lado del cliente, es un problema real. Por eso, desde frontend, la recomendación es entender las prácticas comunes y tener una idea de los vectores de ataque, siempre por arriba.</p>
+<p>No hace falta sabérselas todas ni fingir que tenés una especialidad que no tenés. Si ves algo sospechoso, hablás con alguien de la empresa que sepa más y le preguntás: “Esto me parece que puede tener problemas, ¿me confirmás si es así?”. Eso no es un problema; al contrario, es mucho mejor que presumir que va a andar porque sí. Ante la ignorancia, preguntás y ves.</p>
+<p>La misma lógica aplica a cualquier herramienta que no conocés. Si en una entrevista te preguntan por Kubernetes y no sabés, no te ponés seis meses a aprender a configurar un clúster desde cero. Te alcanza con saber que existe, qué problemática resuelve, qué pros y contras tiene y en qué caso estaría bueno usarlo. En las entrevistas no van a ir a mayor profundidad. Nunca te van a hacer un Live Code Challenge de protección de cross-site scripting para ver si lo sabés. Simplemente es saber que existe y qué situaciones pueden darse. El día que tengas que hacerlo en tu trabajo, lo investigás a fondo. No necesitás saber todo lo que te preguntan para desempeñarte bien en el rol ni para pasar la entrevista. Con entender esto, en la enorme mayoría de los casos, es mucho más que suficiente.</p>
+<h3 id="entrevistas-tecnicas">Entrevistas técnicas</h3>
+<p>La entrevista técnica no es un formulario de sí/no; es una conversación. El entrevistador quiere ver si con esta persona puede hablar de los problemas que surgen día a día en el trabajo, si puede argumentar, si no es un creído que se cree solamente lo suyo y no escucha las opiniones ajenas, y si tampoco se limita a repetir opiniones de otros sin tener las propias. Si la entrevista se respondiera solo con “sí”, te pasarían un formulario por internet y listo. Lo que se busca es alguien con quien puedas tener discusiones de acuerdo.</p>
+<p>En una entrevista técnica, la charla fue todo React y TypeScript. Terminamos debatiendo con el entrevistador acerca de TypeScript: a él le parecía que no iba para backend o para frontend, y yo le decía que sí, por tal y tal razón. Fue una ida y vuelta. Al final, eso es lo que el entrevistador quiere ver: cómo conversás, cómo defendés una posición sin cerrarte, cómo escuchás la del otro.</p>
+<p>Después tuve otra entrevista con una persona técnica del cliente. Arrancó diciendo: “Vi que en la entrevista anterior me dijeron que la tenés bastante clara con React y TypeScript. Así que en esta no vamos a hablar de eso”. “Ok, ¿y de qué vamos a hablar?” “¿Alguna vez trabajaste con Jamstack?” “No”. “¿Con esto?” “No”. “¿Con esto?” “No”. No conocía casi el 90% del stack que me preguntaban. Pero no era un “no” seco: era “No, nunca trabajé, pero ¿qué es? ¿Es para poner contenido, como una especie de WordPress?” o “Tengo un poco de entendimiento de cómo funciona, nunca tuve que usar uno”. Y seguíamos hablando. Incluso hacía preguntas sobre lo que no entendía. No hubo drama.</p>
+<p>Lo importante es no tener miedo a llevar la entrevista hacia donde te sentís cómodo. No la estás forzando: el entrevistador busca ver qué sabés y qué no, y cómo llevás algo que no conocés a algo conocido. A veces parece que te quiere hundir porque cada pregunta es más complicada. Por un lado quiere ver cuánto sabés; por otro, salvo que sea una mala persona, quiere que te sientas cómodo y que hables de algo que sabés. Te pregunta por un proyecto personal, por server-side rendering, por client-side rendering, no para matarte, sino para ver por dónde te sentís cómodo y empezar una conversación.</p>
+<p>Eso se ve también con herramientas parecidas. En una entrevista me preguntaron: “¿Conocés SQS, la cola de mensajería de AWS?”. “Mirá, no, pero trabajé con Kafka y Rabbit, que es esencialmente lo mismo, una cola de mensajería”. “Ah, bueno, listo, bárbaro”. Y la conversación siguió como si nada, sin restar puntos. Si no hubiese sabido, preguntaba: “¿Qué es?”. “Es una cola de mensajería de AWS”. “Ah, bueno, como Kafka”. Y listo. Es esa inteligencia de dar una buena entrevista: aceptar otro punto de vista, no quedarte cerrado en “la solución es esta”.</p>
+<p>También evalúan cómo te comportás ante la adversidad. Hay gente a la que le preguntás dos o tres cosas que no sabe, se bloquea, y después tampoco puede contestar las que sí sabe. Me pasó en una de las entrevistas más difíciles: habré respondido el 30% correctamente. Después el entrevistador me dijo que no esperaban que supiera responder, que eran cosas ultra complejas y muy avanzadas; era para ver si era honesto y contestaba qué sabía, o si me bloqueaba, y cómo me comportaba antes de que me preguntaran cosas que no tenía ni idea. Por eso siempre suma la predisposición, la apertura, el diálogo y mostrar cómo pensás.</p>
+<h3 id="criterio-tecnico">Criterio técnico</h3>
+<p>¿Qué criterio tenés? Mucha gente aprende dos o tres cositas y, si la sacás de ahí, no tiene herramientas porque no entiende lo que está haciendo. Aprendió a repetir lo que le dijeron: “Me enseñaron que si hago así, así se renderiza un componente”. ¿Qué es un componente? Ni idea. ¿Qué es renderear? Tampoco. No le preguntes mucho porque sabe el ABC; si lo sacás de ahí, le rompiste la estructura.</p>
+<p>En estas conversaciones se nota el entendimiento que tenés de lo que hacés. Por eso conviene entender lo que hacés, para poder defenderlo en una charla. Si nunca conociste Angular y te dicen “igual que en React, tiene componentes”, ya empezás a conectar. Se vuelve más sencillo. Si nunca usaste algo similar, la salida es mostrar interés y preguntar qué es. No hace falta mucho más.</p>
+<h3 id="no-hay-que-tener-miedo-a-mostrar-ignorancia">No hay que tener miedo a mostrar ignorancia</h3>
+<p>Separemos las cosas. No hay que tener miedo a mostrar ignorancia de aquellas cosas que no se saben. Es mucho mejor alguien que dice: “Mirá, no lo conozco, la verdad. ¿Cómo funciona? Ah, ok, después lo voy a buscar”. En algún nivel algo tenés que conocer de algunas cosas. No está mal mostrar ignorancia; lo único que no puede pasar es que lo único que muestres sea ignorancia. Si alguna cosa no la sabés: “Mirá, no tenía idea; por ese nombre siempre lo vi de esta manera, pero nunca le puse nombre o lo vi académicamente”. Está perfecto, no hay drama.</p>
+<p>Lo que bajo ningún punto hagas es decir “sí, lo conozco” si te hacen una pregunta de eso, porque vas a quedar extremadamente mal. Hay una anécdota literal: alguien que trabajaba con React, ante la pregunta “¿me podrías decir qué es el <strong>virtual DOM</strong>?”, respondió: “Ah, no, nosotros no usamos eso”. Queda mal. Si no sabés, mejor decirlo.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Nunca digas que conocés una herramienta si no podés responder una pregunta básica sobre ella. Quedás peor que si admitís que no la usaste.</p>
+</blockquote>
+<p>En los tres frentes vale la misma regla: entender lo que hacés, conocer los nombres y los problemas a alto nivel, y no fingir lo que no sabés. Con eso, en la enorme mayoría de los casos, alcanza.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Explicar semántica HTML y por qué importa para SEO, tab navigation, screen readers y testing.</li>
+<li>Diferenciar contenedores HTML y forms, y elegir entre BEM, CSS Modules, CSS-in-JS y Sass según la arquitectura de estilos.</li>
+<li>Describir React con Virtual DOM, JSX y hooks principales, y entender cuándo Redux agrega complejidad innecesaria.</li>
+<li>Diferenciar TypeScript de JavaScript y qué aportan el tipado de funciones, las uniones y los Type Utils.</li>
+<li>Distinguir estado en JavaScript/HTML, local storage, session storage, cookies y manejo de estado optimista.</li>
+<li>Explicar CSR, SSR, SSG, hydration, CDN/cache y cuándo elegir cada estrategia por SEO, velocidad o tipo de negocio.</li>
+<li>Diferenciar testing unitario con React Testing Library de E2E con Cypress/Selenium, y atacar accesibilidad, z-index, performance y troubleshooting con criterio.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué es la semántica en HTML y por qué importa aunque un div y un botón se vean igual?</li>
+<li>¿Qué diferencia hay entre contenedores como section y article, y cuándo conviene usar cada uno según la clase?</li>
+<li>¿Qué permite BEM y qué problema de CSS intenta resolver?</li>
+<li>¿Qué diferencia hay entre CSS-in-JS, CSS Modules y Sass dentro de la arquitectura de estilos?</li>
+<li>¿Qué es el Virtual DOM y cómo decide React si modificar el DOM real?</li>
+<li>¿Para qué sirven useState, useEffect, useContext y useRef en React?</li>
+<li>¿Qué aporta TypeScript sobre JavaScript y qué son las uniones y los Type Utils?</li>
+<li>¿Cuál es la diferencia entre local storage y session storage, y por qué las cookies pueden ser el mecanismo más seguro?</li>
+<li>¿Qué es el manejo de estado optimista y en qué tipos de acciones conviene o no usarlo?</li>
+<li>¿Cuándo elegirías SSR, SSG o CSR, y qué papel juegan SEO, CDN/cache e hydration?</li>
+<li>¿Qué diferencia hay entre testing unitario con React Testing Library y E2E con Cypress/Selenium?</li>
+<li>¿Qué diferencia hay entre diseño universal y diseño accesible, y cómo se usa un screen reader y el alt text?</li>
+<li>¿Por qué puede fallar un z-index y qué relación tiene con el stacking context?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="../06-entrevistas-tecnicas-back/24-24-taller-webhooks.html"><small>← clase 24</small>Webhooks: que el proveedor te avise cuando hay novedades</a>
+      
+      
+        <a href="02-2-css-flavors-accesibilidad-html-semantico.html"><small>clase 02 →</small>Fundamentos de HTML y CSS: semántica, selectores y especificidad</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

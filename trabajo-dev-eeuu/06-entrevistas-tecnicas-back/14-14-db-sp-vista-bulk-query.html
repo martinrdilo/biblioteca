@@ -1,0 +1,309 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Triggers, vistas materializadas, store procedures y métodos bulk de SQL · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>06 · Entrevistas técnicas: back</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 14 de 24</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>06 · Entrevistas técnicas: back</b>
+      clase 14 de 24
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#vistas-y-vistas-materializadas-query-guardada-y-cache" data-toc-target="vistas-y-vistas-materializadas-query-guardada-y-cache">
+          Vistas y vistas materializadas: query guardada y caché
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#vistas" data-toc-target="vistas">
+          Vistas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#vistas-materializadas" data-toc-target="vistas-materializadas">
+          Vistas materializadas
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#store-procedures-y-triggers-logica-dentro-de-la-base-y-automatizacion" data-toc-target="store-procedures-y-triggers-logica-dentro-de-la-base-y-automatizacion">
+          Store procedures y triggers: lógica dentro de la base y automatización
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#store-procedures" data-toc-target="store-procedures">
+          Store procedures
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#triggers" data-toc-target="triggers">
+          Triggers
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#metodos-bulk-carga-masiva-en-un-solo-insert" data-toc-target="metodos-bulk-carga-masiva-en-un-solo-insert">
+          Métodos bulk: carga masiva en un solo insert
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 06 · Entrevistas técnicas: back · 11 min de lectura</p>
+      <h1>Triggers, vistas materializadas, store procedures y métodos bulk de SQL</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a entender qué son las vistas, las vistas materializadas, los store procedures y los triggers en SQL, y para qué sirven.
+Vas a poder distinguir cuándo una vista es solo una query guardada y cuándo una vista materializada funciona como caché.
+Vas a reconocer por qué la lógica de negocio debería quedar en el backend y no repartida en la base.
+Vas a conocer los métodos bulk para cargas masivas sin bucles y por qué importan en migraciones o entrevistas.</p>
+<hr />
+<h2 id="vistas-y-vistas-materializadas-query-guardada-y-cache">Vistas y vistas materializadas: query guardada y caché</h2>
+<p>Tenés una consulta que une cinco o seis tablas, con sus joins y sus filtros, y la necesitás todas las semanas. Copiarla y pegarla cada vez es tedioso y, peor, es la clase de cosa que alguien termina tocando de más y rompiendo. Para eso existen las <strong>vistas</strong>: te dejan guardar esa query en la base y después invocarla como si fuera una tabla más.</p>
+<h3 id="vistas">Vistas</h3>
+<p>Una vista es, en definitiva, una query: una query que se comporta como si fuese una tabla. Siguiendo el ejemplo, podés crear una vista llamada <code>reporte_semanal</code> que una esas cinco o seis tablas y devuelva el resultado final con todo ya unido y seleccionado. Después la llamás con un <code>SELECT * FROM reporte_semanal</code> y la base ejecuta por vos la query que ya tenía programada. Bastante sencillo.</p>
+<p>Eso sí: la vista no guarda datos, guarda la query. Cada vez que la consultás, la base la vuelve a correr de cero, con todo lo que eso cuesta si la consulta es pesada.</p>
+<p>Como <em>data engineer</em> o analista funcional se usaban mucho, sobre todo trabajando con plataformas medio viejas, pero cada vez se utilizan menos. Salvo que estés trabajando directamente contra la base porque sos DBA o porque estás haciendo algo de <em>big data</em>, en realidad no deberías necesitarlas: el ORM arma la query, o si no la escribís vos desde el backend. Lo que no querés nunca es tener lógica de negocio distribuida entre la base y el backend. La lógica de negocio va únicamente en el backend, siempre.</p>
+<h3 id="vistas-materializadas">Vistas materializadas</h3>
+<p>Las <strong>vistas materializadas</strong> son exactamente lo mismo —una query ya definida que puede unir muchas tablas y lo que haga falta— con una diferencia enorme: la query ya se ejecutó. La vista materializada es como si fuese un caché del resultado.</p>
+<p>Supongamos que es una query que tarda media hora porque revisa miles de millones de registros, y vos solo necesitás dos mil. Esperar media hora cada vez que querés mirarlos sería súper molesto. Con una vista materializada el resultado ya está calculado y lo leés al toque: es como guardarte la respuesta en un Excel y consultarla cada vez que la necesitás.</p>
+<p>El costo está en la frescura. Si en el medio se actualizó información, eso no va a estar reflejado hasta que se vuelva a actualizar la vista materializada.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Una vista materializada no es una fuente de verdad en tiempo real: es una foto del momento en que se ejecutó. Si tu caso necesita el último dato al segundo, no te sirve.</p>
+</blockquote>
+<p>Y justamente ahí está el criterio para elegir. Si estás haciendo un analítico del promedio de venta de los últimos tres años, las ventas del último día no van a marcar una gran diferencia respecto de un análisis anual. Lo mismo pasa con cosas que cambian muy poco, como una declaración de ganancias anual: ahí una vista materializada rinde muchísimo. Si en cambio el dato tiene que estar siempre al día, te quedás con la vista común.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Vista</th>
+<th>Vista materializada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qué guarda</td>
+<td>La query</td>
+<td>El resultado de la query</td>
+</tr>
+<tr>
+<td>Cuándo se ejecuta</td>
+<td>Cada vez que la consultás</td>
+<td>Una vez, y después se refresca</td>
+</tr>
+<tr>
+<td>Frescura del dato</td>
+<td>Siempre actualizado</td>
+<td>Puede estar desactualizado</td>
+</tr>
+<tr>
+<td>Caso típico</td>
+<td>Reutilizar queries largas</td>
+<td>Analítica sobre datos que cambian poco</td>
+</tr>
+</tbody>
+</table>
+<p>Esto está más cerca del <em>data engineer</em> que del <em>developer</em>, pero sirve igual. Mientras más conozcas de data, mejor: y con las vistas materializadas, en particular, podés sacar beneficios bastante grandes.</p>
+<h2 id="store-procedures-y-triggers-logica-dentro-de-la-base-y-automatizacion">Store procedures y triggers: lógica dentro de la base y automatización</h2>
+<p>Estás debuggeando un sistema que tiene diez años. Insertás una fila en una tabla, todo parece normal, y de golpe aparece un registro en otra tabla que nadie escribió desde el código. Revisás el backend, buscás el insert, no lo encontrás. No está en tu repositorio: está adentro del motor de base de datos. Ese es el síntoma clásico de un store procedure o un trigger haciendo trabajo por detrás, y es también la razón por la que hoy se los mira con desconfianza.</p>
+<p>El principio que ordena todo lo que sigue es uno solo: <strong>la lógica de negocio vive en el backend</strong>, en un único lugar, versionada en Git y accesible desde el editor. Todo lo que saques de ahí y metas en la base te va a dar beneficios de performance y te va a cobrar la factura en mantenibilidad. Vale la pena conocer estas herramientas porque aparecen en sistemas viejos y en arquitecturas de datos, y porque saber identificarlas te ahorra horas de desconcierto.</p>
+<h3 id="store-procedures">Store procedures</h3>
+<p>Un <strong>store procedure</strong> es una función, igual que las que escribís en cualquier lenguaje: delegás un pedazo de lógica en un bloque con nombre y después lo llamás. La diferencia es que corre adentro del servidor de base de datos, y para eso el motor maneja un lenguaje arriba de SQL. En Oracle se llama <strong>PL/SQL</strong>, en SQL Server se llama <strong>Transact-SQL</strong>. No son lo mismo: la sintaxis difiere y las capacidades también, pero en todos los casos es un lenguaje de programación completo ejecutándose dentro del motor.</p>
+<p>Con eso podés hacer tareas de ETL sin salir de la base: construir una tabla nueva, automatizar cargas de información, calcular a partir de cinco tablas una tabla diaria que hay que dejar armada, crear o modificar campos, filtrar, cruzar datos. Incluso podés pegarle a una API externa haciendo un request desde el procedure.</p>
+<p>El pro es real y conviene entenderlo: si tenés que analizar un volumen enorme de información, procesarla adentro de la base te evita mandar todo por la red hasta el backend. El manejo de los datos es más eficiente porque nunca salen del servidor donde ya están.</p>
+<p>El contra es más grande. Estás poniendo lógica de negocio dentro del servidor de base de datos, es decir, distribuida: parte en el backend, parte en la base. A partir de ahí empiezan a pasar cosas que no se entienden, que funcionan como funcionan hasta que descubrís que detrás se está ejecutando un store procedure que cambia todo. Y no hay un sistema de versionado prolijo que puedas consultar tipo Git, ni podés abrir Visual Studio Code y llegar al código del procedure. Esa combinación —código invisible para el repositorio y efectos que no ves desde el backend— es la que lo convierte en mala práctica.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Hay exactamente dos escenarios donde se justifica. Uno es <strong>big data</strong>: un data warehouse o un data lake con manejo masivo de información, donde hacerlo desde el backend o desde un script de Python pegándole a la base sería extremadamente pesado. El otro es una solución programática vieja que ya tiene todo montado sobre store procedures y hay que adaptarse. Fuera de esos dos casos, no.</p>
+</blockquote>
+<h3 id="triggers">Triggers</h3>
+<p>Un <strong>trigger</strong> es lo mismo que un store procedure, pero se activa automáticamente. Vos configurás que cada vez que se inserta una factura o un recibo porque hubo una venta, se ejecute solo un procedure que recalcula el balance anual de ganancias. El disparador puede ser la inserción, el borrado o la actualización de determinada cuestión, y también puede programarse por horarios.</p>
+<p>Dicho de otro modo, es un store procedure automatizado: lo que en programación se conoce como un <em><strong>cron job</strong></em>. La diferencia está en el disparador. Un cron se activa en el tiempo, a un horario fijo; un trigger se activa por la alteración de otra tabla o de cualquier cosa que afecte a lo que está observando. Es una lógica reactiva que vive en la base y se ejecuta sin que nadie la llame desde el código.</p>
+<p>Las utilidades son las mismas que las del store procedure: calcular cosas de muy grandes volúmenes en un data warehouse o un data lake. Y las advertencias, también. Estas herramientas se usaban mucho antes y cada vez caen más en desuso, pero si estás trabajando sobre algo viejo te vas a cruzar con ellas, y si estás debuggeando algo viejo y no entendés qué está pasando, la hipótesis a descartar es esa: hay un store procedure o un trigger ejecutándose y por eso ocurren cosas que no encontrás en ningún lado del código.</p>
+<p>Todo esto está más cerca del trabajo de un <em>data engineer</em> que del de un <em>developer</em>, pero conocerlo te da ventaja: te permite entender por qué un sistema se comporta como se comporta y, sobre todo, decidir con criterio cuándo esa lógica se queda en el backend.</p>
+<h2 id="metodos-bulk-carga-masiva-en-un-solo-insert">Métodos bulk: carga masiva en un solo insert</h2>
+<p>¿Qué pasa cuando hay que insertar 100.000 o 1.000.000 de filas? La tentación es escribir un bucle que recorra los valores y ejecute un insert por cada uno. Es la opción más obvia y también la más lenta y pesada: después de cada insert el motor hace toda una serie de chequeos extra que no ves, y multiplicados por un millón el costo se vuelve enorme. Peor todavía, muchas veces la base se cuelga —se traba, deja de responder—, la conexión se colapsa y se pierde, y el resultado final es que la carga no termina de completarse.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Un bucle de inserts uno a uno no solo tarda muchísimo: puede dejar la base inutilizable a mitad de camino y hacerte perder la conexión. Si ves un <code>for</code> insertando filas de a una, conviene desconfiar.</p>
+</blockquote>
+<p>Los <strong>métodos bulk</strong> existen justamente para evitar eso. Según el motor de SQL —cada uno tiene su propia sintaxis—, permiten hacer una carga masiva en un solo insert: en lugar de mandar una fila y esperar, mandás 100.000 valores juntos en una sola sentencia. Ganás en velocidad, porque hay un único viaje y un único conjunto de chequeos, y no hay bucle del lado del cliente. Después el servidor procesa todo internamente a su ritmo, sin que vos le estés mandando diez filas más antes de que termine de escribir la anterior, que es exactamente el mecanismo por el que la base se traba.</p>
+<p>¿Cuándo aparece esto en la práctica? Cuando migrás datos de una base a otra, cuando tenés que volcar a SQL información que ya vivía en otro tipo de base de datos, o cuando la naturaleza del negocio exige cargas masivas de información. En esos escenarios el bucle no es una opción: necesitás el bulk.</p>
+<p>Conviene saber que cada motor lo resuelve distinto. En Oracle, por ejemplo, es súper fácil y anda muy bien; en otros motores cuesta más. Lo mismo pasa con las réplicas y los backups: son temas muy propios de cada base y cada una los expone a su manera. Con que te lleves la existencia de los métodos bulk y entiendas por qué conviene evitar el insert uno a uno, ya tenés un conocimiento de base de datos bastante sólido, del tipo que se nota en una entrevista.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Qué es una vista y por qué se usa para no repetir una query larga.</li>
+<li>La diferencia entre vista y vista materializada: la materializada guarda el resultado ejecutado y puede quedar desactualizada.</li>
+<li>Por qué la lógica de negocio debe estar en el backend y no distribuida entre la base y el backend.</li>
+<li>Qué es un store procedure y qué lenguajes como PLSQL o Transact SQL permiten programar dentro del servidor.</li>
+<li>Qué es un trigger y en qué se parece a un store procedure automatizado o cron job.</li>
+<li>Cuándo se justifican store procedures y triggers, y cuándo son malas prácticas.</li>
+<li>Qué son los métodos bulk y por qué evitan bucles lentos al insertar grandes volúmenes.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué es una vista en SQL y por qué se dice que se comporta como una tabla?</li>
+<li>¿Qué diferencia hay entre una vista y una vista materializada?</li>
+<li>¿Qué problema puede tener una vista materializada si cambian los datos originales?</li>
+<li>¿Para qué tipo de análisis puede convenir una vista materializada según la clase?</li>
+<li>¿Qué es un store procedure y qué relación tiene con lenguajes como PLSQL o Transact SQL?</li>
+<li>¿Por qué el docente considera una mala práctica poner lógica de negocio en store procedures?</li>
+<li>¿Qué ventaja puede tener un store procedure cuando hay que analizar muchos datos sin mandarlos por red al backend?</li>
+<li>¿Qué es un trigger y en qué se diferencia de un store procedure común?</li>
+<li>¿Qué son los métodos bulk y qué problema evitan frente a insertar datos uno por uno en un bucle?</li>
+<li>¿En qué situaciones menciona la clase que los métodos bulk son útiles?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="13-13-docker-kubernetes.html"><small>← clase 13</small>Docker, Kubernetes y Docker Compose para take home challenges</a>
+      
+      
+        <a href="15-15-clean-architecture-parte-1.html"><small>clase 15 →</small>Clean Architecture: atributos de calidad, responsabilidades y capas</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

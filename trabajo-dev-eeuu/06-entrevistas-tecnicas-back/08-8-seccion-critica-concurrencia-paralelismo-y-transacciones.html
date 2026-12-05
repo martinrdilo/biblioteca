@@ -1,0 +1,403 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concurrencia, paralelismo y sección crítica: balance, semáforos, event loop y transacciones · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>06 · Entrevistas técnicas: back</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 08 de 24</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>06 · Entrevistas técnicas: back</b>
+      clase 08 de 24
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#el-balance-que-se-pisa-seccion-critica-concurrencia-y-paralelismo" data-toc-target="el-balance-que-se-pisa-seccion-critica-concurrencia-y-paralelismo">
+          El balance que se pisa: sección crítica, concurrencia y paralelismo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-conflicto-del-balance" data-toc-target="el-conflicto-del-balance">
+          El conflicto del balance
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-es-una-seccion-critica" data-toc-target="que-es-una-seccion-critica">
+          Qué es una sección crítica
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#concurrencia-y-paralelismo-no-son-lo-mismo" data-toc-target="concurrencia-y-paralelismo-no-son-lo-mismo">
+          Concurrencia y paralelismo no son lo mismo
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#semaforos-y-monitores-para-proteger-la-seccion-critica" data-toc-target="semaforos-y-monitores-para-proteger-la-seccion-critica">
+          Semáforos y monitores para proteger la sección crítica
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#semaforos" data-toc-target="semaforos">
+          Semáforos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#monitores" data-toc-target="monitores">
+          Monitores
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#threads-procesos-y-el-gil-de-python" data-toc-target="threads-procesos-y-el-gil-de-python">
+          Threads, procesos y el GIL de Python
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#un-proceso-muchos-hilos-chrome" data-toc-target="un-proceso-muchos-hilos-chrome">
+          Un proceso, muchos hilos: Chrome
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#como-se-reparten-los-recursos" data-toc-target="como-se-reparten-los-recursos">
+          Cómo se reparten los recursos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#lenguajes-monohilo-python-ruby-y-node" data-toc-target="lenguajes-monohilo-python-ruby-y-node">
+          Lenguajes monohilo: Python, Ruby y Node
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-gil" data-toc-target="el-gil">
+          El GIL
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#el-event-loop-round-robin-microondas-y-eficiencia-de-recursos" data-toc-target="el-event-loop-round-robin-microondas-y-eficiencia-de-recursos">
+          El event loop: round robin, microondas y eficiencia de recursos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#round-robin-darle-un-poco-de-atencion-a-cada-cosa" data-toc-target="round-robin-darle-un-poco-de-atencion-a-cada-cosa">
+          Round robin: darle un poco de atención a cada cosa
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#eficiencia-de-recursos" data-toc-target="eficiencia-de-recursos">
+          Eficiencia de recursos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#interfaz-grafica-y-node-en-el-backend" data-toc-target="interfaz-grafica-y-node-en-el-backend">
+          Interfaz gráfica y Node en el backend
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#pedidos-asincronicos-en-el-dia-a-dia" data-toc-target="pedidos-asincronicos-en-el-dia-a-dia">
+          Pedidos asincrónicos en el día a día
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#pedidos-asincronicos-promesas-actores-y-corrutinas" data-toc-target="pedidos-asincronicos-promesas-actores-y-corrutinas">
+          Pedidos asincrónicos, promesas, actores y corrutinas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#promesas-y-async-await" data-toc-target="promesas-y-async-await">
+          Promesas y async/await
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#actores-erlang-y-elixir" data-toc-target="actores-erlang-y-elixir">
+          Actores: Erlang y Elixir
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#corrutinas-de-go" data-toc-target="corrutinas-de-go">
+          Corrutinas de Go
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#transacciones-de-base-de-datos-rollback-y-atomicidad" data-toc-target="transacciones-de-base-de-datos-rollback-y-atomicidad">
+          Transacciones de base de datos: rollback y atomicidad
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-significa-que-sea-atomica" data-toc-target="que-significa-que-sea-atomica">
+          Qué significa que sea atómica
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#lo-secuencial-tiene-un-precio" data-toc-target="lo-secuencial-tiene-un-precio">
+          Lo secuencial tiene un precio
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#multiples-conexiones-no-todo-se-serializa" data-toc-target="multiples-conexiones-no-todo-se-serializa">
+          Múltiples conexiones: no todo se serializa
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#transacciones-fuera-de-la-base-de-datos" data-toc-target="transacciones-fuera-de-la-base-de-datos">
+          Transacciones fuera de la base de datos
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 06 · Entrevistas técnicas: back · 25 min de lectura</p>
+      <h1>Concurrencia, paralelismo y sección crítica: balance, semáforos, event loop y transacciones</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Entender por qué dos instancias que actualizan el mismo recurso pueden pisarse y dejar un balance incorrecto.
+Diferenciar sección crítica, concurrencia y paralelismo con ejemplos prácticos.
+Reconocer semáforos, monitores, threads, procesos, GIL, event loop, promesas, actores y corrutinas como soluciones distintas.
+Comprender cuándo una transacción de base de datos aporta consistencia y por qué su costo secuencial puede justificarse o no.</p>
+<hr />
+<h2 id="el-balance-que-se-pisa-seccion-critica-concurrencia-y-paralelismo">El balance que se pisa: sección crítica, concurrencia y paralelismo</h2>
+<p>Cuando escalás horizontalmente —sean procesadores, servidores de aplicación o nodos de un clúster de base de datos— la problemática es siempre la misma: un solo servidor de base de datos no aguanta tantos pedidos, entonces ponés varios; un servidor de aplicación no aguanta tantos pedidos, entonces ponés varios. La escalabilidad vertical queda afuera de esta discusión, porque justamente estás hablando de algo que querés poder replicar. Configurar el <strong>load balancer</strong> es un problema aparte, más mecánico y dependiente de la solución. El que importa acá es otro: varias instancias escribiendo sobre el mismo dato al mismo tiempo.</p>
+<h3 id="el-conflicto-del-balance">El conflicto del balance</h3>
+<p>Suponé que tenés el balance de una cuenta en 20 dólares. El servidor 1 recibe un depósito de 5: le pregunta a la base cuánto hay, le contesta 20, suma en memoria y escribe 25. El servidor 2, casi en el mismo instante, recibe un pedido de extracción de 7: también pregunta, también recibe 20, resta en memoria y escribe 13.</p>
+<p>Si el depósito se escribe primero y la extracción después, el balance termina en 13. Y está mal: la extracción debería haberse aplicado sobre 25, así que el resultado correcto era 18. Los dos servidores arrancaron con una versión vieja del balance. El segundo no pisó un valor arbitrario: pisó 25 con el resultado de una cuenta hecha sobre 20. La escritura llegó tarde respecto de la lectura que la originó.</p>
+<p>Ahí está el corazón del problema. No es que las escrituras se ordenen mal: es que entre el momento en que leés el valor y el momento en que lo escribís, alguien más puede haberlo cambiado. Cuanto más ancha sea esa ventana —más trabajo en el medio, más latencia de red, más carga—, más probable es que ocurra.</p>
+<h3 id="que-es-una-seccion-critica">Qué es una sección crítica</h3>
+<p>Ese balance es una <strong>sección crítica</strong>: una variable o un valor que se comparte entre más de una instancia y que más de una instancia quiere manipular, leer y modificar. Puede ser una fila puntual, un contador en memoria o la base de datos entera; el concepto es el mismo.</p>
+<p>Las lecturas no suelen traer problemas: si veinte instancias leen el balance, las veinte leen 20 y está todo bien. Los problemas aparecen con las escrituras, porque varias instancias escribiendo a la vez producen exactamente el escenario anterior. La solución es sincronizar: que mientras uno escribe, los demás esperen su turno. Cómo se implementa esa protección es otra discusión; lo que importa ahora es que hace falta.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Un error común es creer que alcanza con que cada escritura esté bien hecha. Cada uno de los dos servidores hizo una operación perfectamente válida: uno sumó 5, el otro restó 7. El error está en la coordinación entre las dos, no adentro de ninguna de las dos.</p>
+</blockquote>
+<h3 id="concurrencia-y-paralelismo-no-son-lo-mismo">Concurrencia y paralelismo no son lo mismo</h3>
+<p><strong>Concurrencia</strong> es cuando más de una instancia está usando el mismo recurso al mismo tiempo. Pensá en un hostel con un solo microondas y todos queriendo calentar la comida: no lo pueden usar todos a la vez, así que se van turnando, cada uno espera que el anterior saque su comida y pone la propia. El microondas es el recurso y también la sección crítica; los que hacen cola son las instancias.</p>
+<p><strong>Paralelismo</strong> es otra cosa: si hay cuatro personas que quieren calentar la comida, ponés cuatro microondas y cada una calienta la suya al mismo tiempo. Las cuatro terminan antes, pero tuviste cuatro microondas.</p>
+<p>En los dos casos las cuatro comidas se calientan. La diferencia es el tiempo y los recursos. Con un microondas las cuatro esperan turno; con cuatro, terminan todas juntas a cambio de un costo mayor. Y ese costo escala mal: si pusieras un servidor de aplicación por usuario, un millón de usuarios te pediría un millón de servidores. Encima la demanda no es constante: a la madrugada quizás tenés cien personas usando el sistema y el resto de esa capacidad está ociosa. Por eso la decisión nunca es &quot;paralelismo sí o no&quot;, sino cuánto paralelismo, dónde, y qué parte del problema resolvés coordinando el acceso a lo que ya tenés.</p>
+<h2 id="semaforos-y-monitores-para-proteger-la-seccion-critica">Semáforos y monitores para proteger la sección crítica</h2>
+<p>Queda claro que hay que turnar el acceso, pero la pregunta es cómo. Si tres usuarios quieren actualizar el balance casi al mismo tiempo, siempre, aunque sea a nivel de nanosegundos, hubo alguien que llegó antes. Lo que falta es que ese orden se traduzca en una garantía para el programa: que nadie lea mientras otro escribe. Explicado así suena a sentido común, pero es uno de los grandes problemas de la programación, y por eso existen muchísimas soluciones, más modernas y menos modernas. Hay incluso una materia universitaria de cuatro meses dedicada exclusivamente a arquitecturas concurrentes. Arranquemos por lo menos moderno.</p>
+<h3 id="semaforos">Semáforos</h3>
+<p>Un <strong>semáforo</strong> es una estructura de datos que se usaba mucho en C y que sigue existiendo para algunos casos medio borde, cosas avanzadas que haya que coordinar. Lo que hace es reservar la sección crítica: si hay más de un usuario queriendo modificar la misma cosa, el semáforo deja pasar a uno y frena al resto.</p>
+<p>Supongamos que tres usuarios quieren actualizar el balance al mismo tiempo. El primero que llegó toma el semáforo para acceder a esa sección crítica, que ya sabemos que es problemática. Los otros dos, cuando quieren acceder, reciben un &quot;no, no podés: esta variable ahora la está usando este usuario&quot;. Y cuando el primero termina, el semáforo se libera y ahí sí se le permite al siguiente leer y escribir.</p>
+<p>Pensalo como un auto en alquiler. El usuario 1 llegó primero, agarra las llaves y usa el auto todo lo que quiere; cuando termina, suelta las llaves y quedan disponibles para que otro las agarre. Ahí las agarra el usuario 2. El usuario 3 no puede, porque las llaves las tiene el 2; recién cuando el 2 también las larga, el 3 puede tomar el semáforo y manipular la variable.</p>
+<p>Lo importante no es solo el orden, sino lo que eso garantiza. El usuario 1 tomó el semáforo, leyó el balance, lo actualizó y lo soltó; el usuario 2, cuando entra, lee el balance ya actualizado. Así te asegurás de que siempre leés la última versión y de que la actualización de otro no te pisa la tuya. Sin semáforo, ese mismo usuario 2 podría haber leído una versión vieja y estaría escribiendo sobre datos ya obsoletos.</p>
+<p>Hay semáforos de todos los tipos, y esa variedad es parte de por qué se siguen usando. Algunos dejan entrar hasta cierta cantidad de usuarios simultáneos —los cuatro microondas de un hostel son exactamente eso: no uno para todos ni uno por huésped, sino cuatro para atender de a cuatro—; otros permiten un solo usuario a la vez; otros dejan que varios lean pero no que escriban; y otros no te dejan ni leer ni escribir si alguien lo está usando. En todos los casos el mecanismo es el mismo: alguien sostiene el semáforo y, hasta que no lo suelta, es el único que puede usar ese recurso. Si todos queremos usar la misma impresora, no podemos imprimir a la vez.</p>
+<h3 id="monitores">Monitores</h3>
+<p>El problema de los semáforos es que la lógica de turnos la manejás vos: quién toma, quién suelta, en qué orden. Los <strong>monitores</strong> son una estructura que encapsula esa lógica y te la da resuelta. Es la que maneja Java, por ejemplo, aunque es bastante más privativa que la de C, que te permite especificar en qué orden se coordinan las cosas.</p>
+<p>Con un monitor resolvés directamente la cuestión de múltiples usuarios accediendo a una sección crítica, y se garantiza que no haya más de una persona leyendo y escribiendo a la vez. Como es una implementación interna, no tiene demasiado sentido explicar cómo funciona por dentro: es de esas cosas que te dicen &quot;no te preocupes, yo te lo resuelvo&quot;. Es parecido a los semáforos, pero en vez de manejar vos la lógica de cómo se van turnando los usuarios, la maneja el monitor.</p>
+<p>Esas son las dos formas más básicas de resolverlo. Existen muchas otras, cada una con sus pros y sus contras, y hay lenguajes creados exclusivamente para resolver de una de esas tantas formas un problema específico de concurrencia y paralelismo.</p>
+<h2 id="threads-procesos-y-el-gil-de-python">Threads, procesos y el GIL de Python</h2>
+<p>No todos los lenguajes resuelven la concurrencia de la misma forma: Python, Node y Ruby no soportan multithreading real, mientras que Java sí. Antes de ver qué ofrece cada uno conviene tener en claro qué es un proceso y qué es un hilo, porque la respuesta a &quot;cómo atiendo a varios clientes a la vez&quot; cambia por completo según cuál de los dos uses.</p>
+<p>Un <strong>proceso</strong> es lo que ves cuando ejecutás tu backend y abrís el administrador de tareas de Windows o Mac: una entrada que se llama Python.exe, java.exe o como se llame tu ejecutable. Ese proceso tiene asignada una cantidad de memoria RAM, un porcentaje de CPU, un porcentaje de disco y demás. El problema es que los procesos son pesados: crearlos y mantenerlos en memoria cuesta, y si tuvieras que levantar muchos, el costo se nota. Por eso existen los <strong>threads</strong> (hilos), que son como mini procesos: piden muy poca memoria y muy poco procesador, pero dan la misma funcionalidad de ejecutar varias cosas a la vez.</p>
+<p>La idea es que puedas tener un solo proceso de Java —un solo java.exe— y adentro múltiples hilos ejecutando distintas cosas. Eso hace un uso más eficiente de los recursos y, a la vez, te da paralelismo real.</p>
+<h3 id="un-proceso-muchos-hilos-chrome">Un proceso, muchos hilos: Chrome</h3>
+<p>El ejemplo más a mano lo tenés en Google Chrome. Mirás el monitor de actividad y ves un solo proceso, el proceso de Chrome, pero adentro tiene casi 29 hilos. Generalmente Chrome abre un hilo por pestaña, y las extensiones corren como procesos aparte. Por eso, cuando acumulás muchas extensiones, el navegador empieza a andar más lento: cada una es un proceso independiente, y cada pestaña suma lo suyo, además de los procesos que ya tiene desplegados el sistema. Es la mejor forma de ver que dentro de un único proceso puede haber muchos hilos trabajando.</p>
+<h3 id="como-se-reparten-los-recursos">Cómo se reparten los recursos</h3>
+<p>Los hilos no traen recursos propios: viven dentro del presupuesto que ya tiene el proceso. Si el proceso tiene 50 megas de memoria asignados, esos 50 megas se distribuyen entre todos sus hilos, y los hilos no pueden consumir más de lo que el proceso tiene. Si necesitan más, es el proceso el que tiene que pedirle recursos al sistema operativo. Así es como Java atiende a múltiples clientes con un solo proceso: en vez de tener muchos procesos, tenés un proceso con muchos hilos. Y cuando ese servidor no alcanza —pongamos que atiende bien a cuatro usuarios—, no cambiás el modelo: levantás otro servidor de aplicación con su propio proceso y sus propios cuatro hilos.</p>
+<h3 id="lenguajes-monohilo-python-ruby-y-node">Lenguajes monohilo: Python, Ruby y Node</h3>
+<p>Python, Ruby y Node son <strong>monohilo</strong>: cada proceso puede tener un solo hilo. Si querés atender más de un pedido a la vez dentro del mismo servidor de aplicación, la salida no es sumar hilos sino sumar instancias, es decir, múltiples procesos. En vez de muchos hilos, muchos procesos. Es el mismo objetivo —paralelismo— con otra estrategia y otro costo.</p>
+<h3 id="el-gil">El GIL</h3>
+<blockquote>
+<p><strong>Ojo.</strong> Python puede tener threads, pero no son threads reales.</p>
+</blockquote>
+<p>En el fondo se parecen más a levantar pequeños procesos, y no es recomendable apoyarse en ellos. La razón tiene nombre: el <strong>GIL</strong> (<em>Global Interpreter Lock</em>). Lo que hace el GIL es coordinar la ejecución de forma tal que, aunque tengas varios hilos dentro del mismo proceso, solamente uno toca las cosas a la vez. Si querés hacer más de una cosa al mismo tiempo, tenés que ir a múltiples procesos.</p>
+<p>El costo de ese camino es que crear procesos es más pesado que crear hilos y consume más recursos. Para amortiguarlo, Python tiene librerías optimizadas para abrir procesos de la forma más liviana posible —GUNICORN es la más conocida—, y Ruby y Node tienen sus equivalentes.</p>
+<p>Existe además una tercera estrategia, que no pasa ni por hilos ni por procesos: el <strong>event loop</strong>, que JavaScript trae nativo y que Python resuelve con una librería. Es la pieza que explica cómo Node atiende a miles de clientes con un solo hilo.</p>
+<h2 id="el-event-loop-round-robin-microondas-y-eficiencia-de-recursos">El event loop: round robin, microondas y eficiencia de recursos</h2>
+<p>¿Cómo hace un solo hilo para atender varias tareas asincrónicas a la vez sin bloquearse esperando que cada una termine? Esa es la pregunta que responde el <strong>event loop</strong>. Pensá en un microondas: ponés la comida a calentar y tarda 20 minutos, pero en el medio tenés que hacer un café (5 minutos) y retirar un paquete. Si hicieras todo de forma secuencial —mirar cómo gira el plato durante 20 minutos, después hervir el agua, después bajar a buscar el paquete— tardarías 27 minutos. El event loop propone otra cosa: no esperes a que se termine una tarea para arrancar la siguiente. Encendés el microondas y, mientras gira la comida, te vas a hacer el café; dejás el café haciéndose y salís a retirar el paquete. Ninguna tarea bloquea: las tres quedan procesándose a la vez y vos vas retomando cada una cuando corresponde.</p>
+<h3 id="round-robin-darle-un-poco-de-atencion-a-cada-cosa">Round robin: darle un poco de atención a cada cosa</h3>
+<p>Al mecanismo se lo llama <strong>round robin</strong>: el event loop va recorriendo en círculo las tareas pendientes y le da un poquito de atención a cada una en cada vuelta, revisando si ya terminaron. En el ejemplo, cuando da la vuelta y pregunta por el paquete, esa tarea —la más corta, la de dos minutos— responde «ya terminé», así que la saca del loop y procesa lo que sigue; de ahí en adelante el loop solo pregunta por el café y por la comida. Cuando el café está listo, ejecuta las tareas posteriores al café y lo tacha; sigue esperando la comida y, cuando se calienta, hace lo de después, que es comer. Así atendió todo sin quedarse nunca con una sola tarea de principio a fin.</p>
+<p>La diferencia con el enfoque secuencial está en el tiempo total. Con round robin tardás como máximo lo que dura la tarea más larga: 20 minutos. No podés tardar menos porque la comida igual tarda 20; pero lo que sí ganás es que a los 5 minutos ya tenés el café listo y te lo podés tomar mientras esperás, y en el medio retirás el paquete. Es exactamente lo que pasa cuando ponés la comida a calentar y te vas a trabajar, a una reunión o a mirar un video: hay algo que se está procesando en paralelo y, cuando termina, volvés y le das atención.</p>
+<h3 id="eficiencia-de-recursos">Eficiencia de recursos</h3>
+<p>Lo bueno del event loop es lo eficiente que resulta a nivel de recursos. Es mucho más liviano tener un event loop coordinando estas tareas que crear muchos hilos o procesos que, en definitiva, pueden terminar esperando a que algo se complete. ¿Qué sentido tiene tener 20 procesos esperando a que la base de datos les devuelva información? Node, por ejemplo, plantea lo contrario: hacé los 20 pedidos a la base de datos al mismo tiempo y, a medida que cada uno vaya contestando, ejecutá las instrucciones que le corresponden. No crees 20 procesos para hacer 20 llamadas y 20 esperas; hacés todos los pedidos juntos y te quedás esperando que cada uno, de a uno, se vaya resolviendo, dándole atención a cada uno en cada momento. En Python existe una <em>library</em> que agrega esta funcionalidad, <strong>asyncio</strong>, que replica el event loop de JavaScript.</p>
+<h3 id="interfaz-grafica-y-node-en-el-backend">Interfaz gráfica y Node en el backend</h3>
+<p>El event loop nació pensado para interfaces gráficas, que es para lo que se creó JavaScript, y ahí se ve clarísimo por qué sirve. Una interfaz tiene una ventanita con un botón, una caja de texto, un panel de notificaciones y un <em>pop-up</em>. El usuario no va a hacer todo eso al mismo tiempo: no va a estar escribiendo en la caja de texto, apretando un botón, revisando notificaciones y mirando un <em>pop-up</em> a la vez. Va haciendo de a una: primero escribe, después hace clic en continuar. Si tuvieras que hacer un proceso para la caja de texto, otro para el botón, otro para las notificaciones y otro para el <em>pop-up</em>, tener una página web sería súper pesado. Con un solo proceso alcanza: mientras el botón espera ser apretado, el event loop le sigue dando atención a lo que el usuario está usando ahora, que es la caja de texto; cuando termina de escribir, deja de darle atención a eso y se la da al clic del botón. Node lleva esta misma lógica al <em>backend</em>: es JavaScript del lado del servidor y permite hacer en el servidor lo que antes se hacía en la interfaz.</p>
+<h3 id="pedidos-asincronicos-en-el-dia-a-dia">Pedidos asincrónicos en el día a día</h3>
+<p>En el lenguaje de todos los días, un pedido asincrónico puede ser un servidor de aplicación al que le llega un <em>request</em> a un proveedor, otro <em>request</em> a otro proveedor y una búsqueda en la base de datos, y que recién con esas tres respuestas toma una decisión. Podrías hacerlo secuencial: primero al proveedor 1, después al proveedor 2, después a la base de datos. Pero si el proveedor 1 tarda 20 minutos, recién al minuto 20 podrías arrancar la tarea 2, y así con todo. En cambio, si para el paso 4 necesitás las tres cosas resueltas, en lugar de ir de a una podés lanzar los tres pedidos al mismo tiempo —proveedor 1, proveedor 2 y base de datos— y quedarte esperando a que cada uno vaya resolviéndose para seguir.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El event loop no sirve para todo. Depende de la naturaleza del problema: para una interfaz gráfica es ideal porque el usuario usa las cosas de a una, pero para un gran procesamiento de datos quizás necesitás esperar que se termine de procesar un paso para empezar el siguiente, porque la salida de un paso es la entrada del otro. Ahí el round robin no te aporta nada y la ejecución secuencial es la correcta.</p>
+</blockquote>
+<h2 id="pedidos-asincronicos-promesas-actores-y-corrutinas">Pedidos asincrónicos, promesas, actores y corrutinas</h2>
+<p>Si tenés que pedirle datos a tres proveedores y lo hacés en serie —le pedís al primero, esperás los 15 minutos que tarda, después al segundo, después al tercero—, el tiempo total es la suma de las tres esperas. El problema no es el trabajo: es la espera. La solución es hacer los tres pedidos al mismo tiempo y quedarte esperando a que se resuelvan. Ahí el total pasa a ser el del más lento: si el proveedor 1 tarda 15 minutos y los otros dos tardan 2 cada uno, terminás en 15 y no en 19. A medida que cada uno responde vas guardando la información, y cuando tenés las tres cosas juntas avanzás al paso siguiente.</p>
+<p>Ese patrón es lo que se llama <strong>pedido asincrónico</strong>, y aparece en todos lados: cuando le pedís algo a una cola de mensajería, a la base de datos, a otro microservicio o a la API de un proveedor. También en el frontend, cuando esperás que el usuario escriba en una caja de texto: esa espera es tan asincrónica como las otras. Manejar todo eso con el event loop es lo que permite que un solo hilo y un solo proceso atiendan múltiples cosas a la vez con un uso muy eficiente de los recursos. Por eso hay tantos casos de backends que pasaron de Java a Node y bajaron el consumo: no es magia, es que el modelo de espera es otro. Igual, a Node le podés poner varios procesos, como a Python, y cada uno va a tener su propio event loop.</p>
+<h3 id="promesas-y-async-await">Promesas y async/await</h3>
+<p>El costo de este modelo es que el orden del código deja de ser intuitivo. No necesariamente la línea 3 se ejecuta después de la 2: si la 2 está esperando que se resuelva algo, el programa sigue con la 3, la 4 y la 5. <strong>async/await</strong> ayuda mucho con eso: es la sintaxis nueva de Node para lo que antes se escribía con promesas encadenadas, y hace que el código se lea casi como si fuera secuencial.</p>
+<p>Una <strong>promesa</strong> (promise) es el objeto que representa ese pedido pendiente. Cuando la creás, hiciste un pedido de información a la base de datos, y la promesa queda en estado <em>pending</em> mientras la base no responde. Si la base contesta, pasa a <em>resolved</em>: ya contás con la información que solicitaste. Si nunca responde o falla, pasa a <em>failed</em>, que es la forma de decir &quot;no pude conseguir lo que pediste&quot;. Lo que hace el event loop es ir revisando las promesas a ver si alguna ya está resuelta: si lo está, le da atención; si sigue pendiente, espera; y si falló, hay que manejar el error. Si estás dentro de un <em>try/catch</em>, ese fallo te va a hacer caer en el <em>catch</em>, porque la promesa rechazada genera una excepción.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si asumís que el código se ejecuta línea por línea, este modelo te va a morder. Una línea que dispara un pedido asincrónico no bloquea a la siguiente, y el resultado puede llegar mucho después de que el resto de la función ya terminó de correr.</p>
+</blockquote>
+<h3 id="actores-erlang-y-elixir">Actores: Erlang y Elixir</h3>
+<p>Hay otra forma de resolver el mismo problema que no se parece ni a los semáforos ni a los monitores: el modelo de <strong>actores</strong>, que usan Erlang y Elixir. Elixir es un superset de Erlang, igual que Kotlin se para arriba de Java para mejorarlo: la misma base, con una capa más amable encima. Estos lenguajes manejan procesos muy livianos, parecidos al event loop en el sentido de que son internos a un solo proceso y adentro conviven muchísimos microprocesos. Está todo pensado para atender a muchas personas al mismo tiempo y para no caerse: Erlang se creó para centrales telefónicas que tenían que procesar múltiples llamadas simultáneas, y resultó más que útil en ese terreno.</p>
+<p>Son lenguajes funcionales: no manejan objetos, al menos Elixir, y están 100% optimizados para atender muchos pedidos a la vez. Discord corre sobre esto y anda extremadamente bien. El problema es de mercado: es muy difícil conseguir programadores de Elixir, hay pocas ofertas laborales y es un nicho. Aun así, saber que existe ya suma, porque es una forma totalmente disruptiva de encarar el programa respecto de cómo lo viene manejando todo el mundo.</p>
+<h3 id="corrutinas-de-go">Corrutinas de Go</h3>
+<p>Las <strong>corrutinas</strong> de Go son otra vuelta de tuerca sobre la misma idea del event loop. Los pedidos asincrónicos se atienden de a uno, pero los pedidos externos se hacen al mismo tiempo: mientras esperás que conteste una API o la base de datos no estás procesando nada, así que avanzás pidiéndole a todo el mundo que haga su parte y, a medida que las cosas se resuelven, seguís procesando lo que estabas esperando.</p>
+<p>Ninguna de estas formas es universalmente mejor que las otras. Todas tienen pros y contras, y por eso hay tantas soluciones distintas: el problema es complejo y cada lenguaje le busca su enfoque. Que existan lenguajes cuyo único fin es manejar múltiples cosas al mismo tiempo, como Elixir o Go, da la pauta de que no es un tema menor. Es el tipo de problema con el que se cruza la gente senior; si sos junior, probablemente todavía no te hayas enterado de que existe, pero vale la pena dedicarle tiempo.</p>
+<h2 id="transacciones-de-base-de-datos-rollback-y-atomicidad">Transacciones de base de datos: rollback y atomicidad</h2>
+<p>Pensá en una transferencia de dinero entre dos usuarios. La operación son dos escrituras: restarle el saldo a uno y sumárselo al otro. Si el sistema hace la primera y falla antes de la segunda, la plata desaparece del sistema: uno quedó sin su saldo y el otro nunca lo recibió. Ese estado intermedio, con la mitad del trabajo hecho, es exactamente lo que una <strong>transacción</strong> de base de datos existe para evitar.</p>
+<p>Una transacción se parece bastante a los semáforos que protegen una sección crítica. Cuando arranca, bloquea el recurso que va a tocar —en el ejemplo, el balance— y cualquier otra persona que quiera escribir sobre ese mismo recurso tiene que esperar a que la transacción termine. Y termina de una sola de dos maneras: se ejecuta completa, o no se ejecuta. No hay estados intermedios visibles para el resto.</p>
+<h3 id="que-significa-que-sea-atomica">Qué significa que sea atómica</h3>
+<p>Cuando la transacción llega al final sin errores se hace <strong>commit</strong>: los cambios quedan guardados de forma definitiva. Cuando falla en cualquier punto se hace <strong>rollback</strong>, que devuelve todo al estado que tenía antes de la primera modificación. Esa garantía es la <strong>atomicidad</strong>: la operación se ejecuta de principio a fin sola, sin que ninguna otra transacción se meta en el medio, y si no puede completarse entera no deja rastro.</p>
+<p>Si hay tres pasos para hacer, se ejecuta el 1, después el 2, después el 3. Si el 3 no llega a ejecutarse, se rollbackea todo y los pasos 1 y 2 se deshacen. Si se ejecutaron los tres, se comitea y listo. Mientras la transacción está en curso nadie puede interferir; cuando termina, se libera la sección crítica igual que con un semáforo, y recién ahí otro puede leer, modificar y guardar. Esa segunda operación es a su vez otra transacción, con las mismas reglas: completa o nada.</p>
+<h3 id="lo-secuencial-tiene-un-precio">Lo secuencial tiene un precio</h3>
+<p>Toda esta garantía se paga con velocidad. Al ser tan secuencial, una transacción es lenta, y no siempre vale la pena pagar ese costo. Depende de la naturaleza del problema. Si estás analizando grandes volúmenes de información y lo que te importa es la data en volumen y no el dato específico, quizás no te importe que haya alguna inconsistencia menor. En cambio, si estás actualizando un balance bancario, querés que la información sea perfectamente precisa y ahí no hay margen.</p>
+<p>Por eso a veces una transferencia tarda y tarda bastante: todo se hace secuencialmente para garantizar que nadie modificó lo mismo al mismo tiempo ni quedó nada inconsistente. Y por eso se suelen usar <strong>mainframes</strong> para estos casos: son computadoras que ejecutan las cosas muy rápido comportándose como una sola instancia. Hacen las cosas secuencialmente rapidísimo, pero secuencialmente: no hay paralelismo ahí.</p>
+<h3 id="multiples-conexiones-no-todo-se-serializa">Múltiples conexiones: no todo se serializa</h3>
+<p>Un servidor de base de datos soporta muchas conexiones simultáneas, y lo que hace es analizar a qué estás queriendo acceder antes de decidir si serializa o no. Si cuatro usuarios están actualizando cuatro balances distintos, cada uno sobre su propia cuenta, no hay conflicto posible: las cuatro operaciones pueden ejecutarse al mismo tiempo. En cambio, si tres usuarios comparten una cuenta bancaria y los tres quieren actualizar el mismo balance a la vez, ahí sí se sigue una suerte de transacción que garantiza que las actualizaciones se apliquen de forma ordenada.</p>
+<p>Un detalle importante: no alcanza con que el motor sea una base de datos para que haga esto solo. Tenés que declarar explícitamente que esos pasos van juntos. No es que SQL te haga transacciones por defecto: le tenés que decir «estos cuatro pasos quiero que los hagas como una transacción». Y cada motor —SQL, MySQL, SQL Server, Oracle— tiene su propia forma de gestionarlas.</p>
+<h3 id="transacciones-fuera-de-la-base-de-datos">Transacciones fuera de la base de datos</h3>
+<p>El concepto es propio de las bases de datos, pero hay quien lo lleva al <strong>backend</strong>. Suponé que te llega un request y tenés que actualizar tres repositorios distintos con ese update. Si actualizaste uno sí y los otros dos no, te queda algo inconsistente, y necesitás alguna forma de volver atrás: forzar un fail o borrar el registro. Es la misma idea de transacción, pero a nivel microservicio: que no se actualice nada si no se actualizan los cuatro. Es un tema bastante más avanzado y casi no se habla de él en la práctica, pero conviene tenerlo en el radar. Cuando escuches «transacción», en la enorme mayoría de los casos se está hablando de bases de datos.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Explicar con el ejemplo del balance por qué dos actualizaciones concurrentes pueden leer una versión vieja y pisarse.</li>
+<li>Definir sección crítica como recurso compartido, con problemas principalmente en las escrituras.</li>
+<li>Distinguir concurrencia, que implica compartir y turnarse un recurso, de paralelismo, que implica poner más recursos para hacer cosas a la vez.</li>
+<li>Describir semáforos y monitores como mecanismos para que solo quien tiene el permiso use la sección crítica.</li>
+<li>Diferenciar proceso, thread y GIL, y relacionar Java con hilos y Python, Ruby o Node con procesos o event loop.</li>
+<li>Explicar el event loop con round robin usando el ejemplo del microondas, el café y el paquete, y por qué es eficiente en recursos.</li>
+<li>Describir promesas, async/await, actores, corrutinas y transacciones con rollback y atomicidad como soluciones al problema de la concurrencia.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué conflicto ocurre en el ejemplo del balance cuando un servidor suma 5 y otro resta 7 partiendo ambos de 20?</li>
+<li>¿Por qué el balance termina en 13 en vez del valor correcto y cuál sería el resultado esperado?</li>
+<li>¿Qué es una sección crítica y por qué suele ser más problemática para escrituras que para lecturas?</li>
+<li>¿Cuál es la diferencia entre concurrencia y paralelismo según el ejemplo del microondas en el hostel?</li>
+<li>¿Qué resuelven los semáforos y los monitores al proteger el acceso a una sección crítica?</li>
+<li>¿Qué diferencia hay entre un proceso y un thread, y qué ejemplo usa el docente con Google Chrome?</li>
+<li>¿Qué significa que Python, Ruby o Node sean monohilo y qué papel cumple el GIL en Python?</li>
+<li>¿Cómo explica el event loop el ejemplo del microondas, el café y el paquete, y qué es round robin?</li>
+<li>¿Qué estados puede tener una promesa y cómo se relacionan los pedidos asincrónicos con el event loop?</li>
+<li>¿Qué es una transacción de base de datos, qué es rollback y qué significa que sea atómica?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="07-7-monolito-vs-microservicios.html"><small>← clase 07</small>Monolito versus microservicios: cuándo arrancar con un monolito y cómo partirlo</a>
+      
+      
+        <a href="09-9-transacciones.html"><small>clase 09 →</small>Transacciones de base de datos</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

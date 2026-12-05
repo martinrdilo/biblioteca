@@ -1,0 +1,385 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programación reactiva: eventos, WebSockets, webhooks y colas de mensajería · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>08 · Entrevistas técnicas: general</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 17 de 25</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>08 · Entrevistas técnicas: general</b>
+      clase 17 de 25
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#programacion-reactiva-request-response-y-naturaleza-asincrona" data-toc-target="programacion-reactiva-request-response-y-naturaleza-asincrona">
+          Programación reactiva: request-response y naturaleza asíncrona
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-modelo-request-response" data-toc-target="el-modelo-request-response">
+          El modelo request-response
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#naturaleza-sincrona-y-asincrona" data-toc-target="naturaleza-sincrona-y-asincrona">
+          Naturaleza síncrona y asíncrona
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#eventos" data-toc-target="eventos">
+          Eventos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#eventos-del-dom" data-toc-target="eventos-del-dom">
+          Eventos del DOM
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#eventos-propios-event-emitter-y-publisher-subscriber" data-toc-target="eventos-propios-event-emitter-y-publisher-subscriber">
+          Eventos propios, event emitter y publisher-subscriber
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#eventos-de-dom-y-eventos-propios" data-toc-target="eventos-de-dom-y-eventos-propios">
+          Eventos de DOM y eventos propios
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#hooks-useeffect-y-websockets-en-el-frontend" data-toc-target="hooks-useeffect-y-websockets-en-el-frontend">
+          Hooks, useEffect y WebSockets en el frontend
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-excepcion-al-request-response" data-toc-target="la-excepcion-al-request-response">
+          La excepción al request-response
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#un-chat-con-y-sin-websocket" data-toc-target="un-chat-con-y-sin-websocket">
+          Un chat con y sin WebSocket
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#useeffect-suscribirse-y-reaccionar" data-toc-target="useeffect-suscribirse-y-reaccionar">
+          useEffect: suscribirse y reaccionar
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#backend-tipico-endpoints-polling-y-tareas-cada-cinco-minutos" data-toc-target="backend-tipico-endpoints-polling-y-tareas-cada-cinco-minutos">
+          Backend típico: endpoints, polling y tareas cada cinco minutos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#polling-preguntar-hasta-que-el-estado-cambie" data-toc-target="polling-preguntar-hasta-que-el-estado-cambie">
+          Polling: preguntar hasta que el estado cambie
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-tarea-cada-cinco-minutos" data-toc-target="la-tarea-cada-cinco-minutos">
+          La tarea cada cinco minutos
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#webhooks-suscripcion-endpoints-publicos-whitelisting-y-hmac" data-toc-target="webhooks-suscripcion-endpoints-publicos-whitelisting-y-hmac">
+          Webhooks: suscripción, endpoints públicos, whitelisting y HMAC
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#suscribir-un-endpoint" data-toc-target="suscribir-un-endpoint">
+          Suscribir un endpoint
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#endpoints-publicos-y-whitelisting" data-toc-target="endpoints-publicos-y-whitelisting">
+          Endpoints públicos y whitelisting
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#hmac" data-toc-target="hmac">
+          HMAC
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#websockets-en-el-backend-y-colas-de-mensajeria-tipo-kafka" data-toc-target="websockets-en-el-backend-y-colas-de-mensajeria-tipo-kafka">
+          WebSockets en el backend y colas de mensajería tipo Kafka
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#comunicacion-viva-con-un-proveedor" data-toc-target="comunicacion-viva-con-un-proveedor">
+          Comunicación viva con un proveedor
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#colas-de-mensajeria-el-problema-del-acoplamiento" data-toc-target="colas-de-mensajeria-el-problema-del-acoplamiento">
+          Colas de mensajería: el problema del acoplamiento
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-ejemplo-del-microondas" data-toc-target="el-ejemplo-del-microondas">
+          El ejemplo del microondas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#estado-del-evento-duplicados-y-retrials" data-toc-target="estado-del-evento-duplicados-y-retrials">
+          Estado del evento, duplicados y retrials
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 08 · Entrevistas técnicas: general · 26 min de lectura</p>
+      <h1>Programación reactiva: eventos, WebSockets, webhooks y colas de mensajería</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a entender por qué la programación reactiva aparece cuando el flujo request-response clásico no alcanza para ciertos problemas.
+Vas a reconocer eventos del DOM, eventos propios, publisher-subscriber y observer en el frontend, con useEffect como ejemplo.
+Vas a diferenciar WebSockets de HTTP clásico y ver cómo cambia la comunicación cuando el backend puede avisar sin que el frontend pregunte.
+Vas a analizar webhooks, polling, whitelisting, HMAC y colas de mensajería como formas de manejar eventos y desacoplar servicios.
+Vas a llevarte criterios para decidir cuándo conviene lo sincrónico y cuándo conviene lo asíncrono.</p>
+<hr />
+<h2 id="programacion-reactiva-request-response-y-naturaleza-asincrona">Programación reactiva: request-response y naturaleza asíncrona</h2>
+<p>Para entender qué es la <strong>programación reactiva</strong> conviene arrancar por el modelo que domina el día a día, porque la reactiva se entiende por contraste. Todos los días hablás con un backend a través de HTTP, y esa comunicación tiene una forma muy concreta que conviene tener fresca antes de hablar de eventos, suscripciones y todo lo que viene después.</p>
+<h3 id="el-modelo-request-response">El modelo request-response</h3>
+<p>Supongamos un frontend y un backend. El frontend le hace un pedido al backend, y ese pedido se responde. Siempre, el 100% de las veces, cuando nos comunicamos por HTTP la dinámica es <strong>request-response</strong>: el backend no te puede dar una respuesta si no le hiciste un request previo. Quizás el request es &quot;dame la lista de usuarios&quot; o &quot;créame este nuevo usuario&quot;; en cualquier caso, del otro lado no hay respuesta sin que antes haya salido un request desde el frontend. Esa es la estructura típica y hasta acá no hay nada nuevo: funciona así y anda bien.</p>
+<p>Lo importante es notar que esa naturaleza es, a grandes rasgos, <strong>síncrona</strong>. Si hacés un GET ahora, la intención es que el backend te conteste lo más pronto posible —en los próximos 30 segundos—, no que te responda media hora después cuando tenga ganas. Es un flujo síncrono, tradicional, de toda la vida. Que JavaScript sea asíncrono por otros motivos no cambia el punto: para simplificar, pensá este intercambio como síncrono.</p>
+<h3 id="naturaleza-sincrona-y-asincrona">Naturaleza síncrona y asíncrona</h3>
+<p>Ahora, hay dinámicas de la programación que no obedecen a esa lógica. Pensá en un microondas. Si aplicaras el modelo request-response, pondrías la comida a calentar y te quedarías mirando el microondas cada segundo a ver si terminó: mirar y mirar y mirar, lo que equivale a hacerle un GET constante hasta que te diga &quot;listo, ya está calentada&quot;. Eso es súper ineficiente, y lo es porque la naturaleza del problema es <strong>asíncrona</strong>: la comida puede tardar cinco minutos, o tres, o uno. Entonces lo que hace todo el mundo es poner la comida, irse a hacer otra cosa y, cuando suena el timbre o la campana, el microondas te notifica que terminó el proceso sin que vos le preguntes nada.</p>
+<p>Pasa lo mismo con la comunicación entre humanos. Si te digo &quot;hola, ¿cómo estás?&quot;, espero que me contestes ahora, no que me respondas mañana: esa comunicación es síncrona. En cambio, si te mando un mail o una carta, la comunicación es asíncrona, porque no pretendo tener la respuesta en un segundo. Son naturalezas distintas, y cada una pide un mecanismo distinto.</p>
+<p>Para las cosas de naturaleza síncrona, el formato típico de request-response —ya sea REST o XML, da igual, los dos obedecen a la misma dinámica— está perfecto. El problema aparece cuando querés chequear otras cosas que no necesariamente disparan un flujo del frontend hacia el backend, porque hay veces en que el backend tiene que procesar cosas internas, independientes del frontend o de cualquier consumidor. Ahí es donde entra en juego la programación reactiva. Hay muchos tipos de programación reactiva; acá nos importan los más habituales, y lo más importante al principio es entender el concepto antes que el código.</p>
+<h3 id="eventos">Eventos</h3>
+<p>En programación reactiva se habla mucho de <strong>eventos</strong>. Un evento es justamente algo que sucede —sonó el timbre del microondas— y ante el cual vos reaccionás: vas, apretás el botón, sacás la comida. De eso se trata lo reactivo: no estás preguntando y preguntando todo el tiempo, sino que reaccionás cuando algo pasa. Lo mismo cuando te llega una carta y la contestás: reaccionás a que te llegó la carta en vez de estar imponiendo el ritmo de preguntas y respuestas propio de una conversación cara a cara.</p>
+<h3 id="eventos-del-dom">Eventos del DOM</h3>
+<p>En el mundo del frontend, el caso más cotidiano son los <strong>eventos del DOM</strong>. Cuando movés el mouse o escribís en el teclado estás generando un evento. Por eso, cuando en React querés que un botón reaccione a un clic, le ponés <code>onClick</code>: el botón no sabe cuándo lo van a clickear, solo tiene configurado &quot;cuando suceda el evento de clic, hacé esto&quot;. Pasa lo mismo con <code>onChange</code> en una cajita de texto vacía: la cajita no sabe cuándo le vas a escribir, y sería mega ineficiente que estuviera todo el tiempo preguntando &quot;¿me escribieron algo? ¿me escribieron algo?&quot;. En cambio, se queda pasivamente esperando a que haya un cambio y, cuando entra en el <code>onChange</code>, dispara todo. Con <code>onSubmit</code> y el resto de los eventos del DOM sucede exactamente lo mismo.</p>
+<p>Existen también otros eventos, los de <strong>Event Emitter</strong>, que no son los típicos <code>onClick</code>, <code>onChange</code> u <code>onSubmit</code>. Esos tienen su propia lógica y merecen un tratamiento aparte.</p>
+<h2 id="eventos-propios-event-emitter-y-publisher-subscriber">Eventos propios, event emitter y publisher-subscriber</h2>
+<p>Imaginá un carrito de compras que aparece en varias partes del front: en el header, en un panel lateral, en la pantalla de checkout y en un modal de resumen. Es un estado compartido. Si el carrito tiene que avisarle a cada parte que se vació, el carrito termina conociendo a todas y cada una. Cada vez que agregás una parte nueva que muestra el carrito, tenés que modificarlo para que también le avise. Eso es acoplamiento: el carrito carga con una responsabilidad que no le corresponde y el sistema se vuelve engorroso de mantener. Si mañana tenés ocho partes del front que usan el carrito, el costo de acordarte de todas crece con cada una.</p>
+<p>La solución es invertir la dirección del aviso. En lugar de que el carrito le ordene a cada parte “vaciate”, el carrito emite un <strong>evento propio</strong> llamado <code>vaciar carrito event</code>. Ese evento se publica sobre el DOM y lo reciben los elementos conectados al DOM. A muchos no les va a importar porque no tienen nada que ver con el carrito; los que sí están interesados registran un escuchador —un listener— para ese evento y reaccionan. El carrito emite sin saber quién lo escucha. Ese es el desacople: el carrito deja de ser un jefe que reparte órdenes y pasa a ser una fuente de eventos.</p>
+<p>Un <strong>event emitter</strong> es el mecanismo que cumple ese rol: permite registrar escuchadores para un nombre de evento y emitir ese nombre cuando ocurre algo. El event emitter es la herramienta; <strong>publisher-subscriber</strong> —o pub-sub— es el patrón de diseño que describe esa relación. Hay alguien que publica un mensaje y hay escuchadores que se suscriben a ese mensaje. El publisher no va persona por persona: publica, y el que tiene interés reacciona. Antes de que existieran bibliotecas como React, esa era la forma habitual de manejar estos cambios en el front. Hoy React, que es una library y no un framework, ofrece hooks como <code>useEffect</code> para reaccionar a cambios de estado, que funcionan como azúcar sintáctica sobre esta misma idea: alguien observa un cambio y dispara una reacción.</p>
+<p>Pensá en una agencia tributaria cuando anuncia un nuevo impuesto. Muy rara vez te llama por teléfono para avisarte; lo publica en el boletín oficial, quizás sale en la televisión o en los diarios. Si el impuesto te afecta, vos sos responsable de reaccionar; si no te afecta, lo ignorás. La agencia no necesita conocerte para publicar. Lo mismo pasa con la pantalla de un aeropuerto: no aparece una persona de la aerolínea a avisarle a cada pasajero sentado que el vuelo 409, que sale a las 3 de la tarde, se demora diez minutos. La aerolínea publica el cambio en una pantalla: “El vuelo 409 se demoró 10 minutos”. Si vas en ese vuelo, el evento te importa y le prestás atención; si no, lo desestimás. Esa es la dinámica: el emisor publica el evento y cada receptor decide si le incumbe.</p>
+<h3 id="eventos-de-dom-y-eventos-propios">Eventos de DOM y eventos propios</h3>
+<p>Hay dos familias de eventos. Los <strong>eventos de DOM</strong> son los clásicos: la interfaz gráfica no sabe cuándo el humano va a tocar un botón, entonces el navegador emite el evento y quien esté suscripto reacciona. Los eventos propios son los que inventás vos para modelar lo que pasa en tu aplicación, como <code>vaciar carrito event</code>. En el primer enfoque, el carrito le daba la orden a cada parte; en el segundo, el carrito publica un evento y cada parte se suscribe si le interesa. La diferencia no es cosmética: cambia quién tiene la responsabilidad y cuánto te cuesta agregar una parte nueva.</p>
+<p>Esta forma de organizar el software se relaciona con la <strong>event-driven architecture</strong>. El patrón pub-sub es una pieza concreta; la event-driven architecture es el enfoque más amplio en el que la aplicación se organiza alrededor de eventos que se publican y se consumen. La preferencia general es que todo lo que pueda ser asíncrono lo sea, porque el asincronismo desacopla y permite que las partes evolucionen sin depender del ritmo de las demás. Un evento no espera a que el receptor termine para que el emisor siga; el emisor publica y se desentiende.</p>
+<h2 id="hooks-useeffect-y-websockets-en-el-frontend">Hooks, useEffect y WebSockets en el frontend</h2>
+<p>Hay una tentación de volver todo asincrónico porque el desacople y el <em>retry</em> son cómodos. Pero no todo puede serlo: si me preguntás “Hola, ¿cómo estás?” y te contesto el jueves, el sistema será recontra desacoplado, pero la conversación no funciona. Hay problemas que son de naturaleza sincrónica y no queda otra que resolverlos así. En el frontend, la reacción a lo asíncrono aparece por pocas vías: eventos de DOM y <strong>WebSockets</strong>. Los <strong>hooks</strong> son un caso particular de esa reacción: el componente reacciona ante un suceso externo.</p>
+<h3 id="la-excepcion-al-request-response">La excepción al request-response</h3>
+<p>La dinámica típica entre backend y frontend es siempre la misma: el frontend hace un <strong>request</strong> y el backend devuelve un <strong>response</strong>. El backend no le manda información al frontend para que el frontend le conteste; eso no sucede. Siempre el frontend consume y el backend provee. Además, en esa dinámica hay un <strong>timeout</strong>: si hiciste un request hace 30 segundos y el timeout es de 30 segundos, cortás la conexión y asumís que ya no te van a contestar. La conexión entre backend y frontend dura lo que dura el timeout y después muere.</p>
+<p><strong>WebSockets</strong> rompe esa dinámica. Lo que hay es una conexión viva: en cualquier momento el backend puede mandarle información al frontend y en cualquier momento el frontend puede mandarle información al backend. En HTTP también pasa que en cualquier momento te llega un request del frontend, pero lo que no pasa es que el backend le hable al frontend sin que el frontend haya pedido nada. Ahí está la excepción. Por eso se inventaron WebSockets y <strong>Socket.io</strong>: para permitir que el backend avise, no solo que responda.</p>
+<h3 id="un-chat-con-y-sin-websocket">Un chat con y sin WebSocket</h3>
+<p>Pensá en un chat en vivo. El usuario 1 escribe “hola” y el backend recibe ese mensaje. El usuario 2 abre el chat y no le aparece “hola”. ¿Por qué? Porque hubo request y response entre el frontend del usuario 1 y el backend, pero entre el frontend del usuario 2 y el backend no hubo ninguna comunicación. En ningún momento el backend pudo mandarle información al frontend del usuario 2 para mostrarle ese mensaje.</p>
+<p>Con HTTP clásico, el usuario 2 tiene que darle actualizar a la página. Cuando actualiza, el frontend hace un GET al backend pidiendo los mensajes de ese chat; ahí sí llegan las actualizaciones y aparece el “hola”. Hasta que no actualiza, no hay GET; hasta que no hay GET, no aparece el mensaje. Hace muchos años los servicios de mail funcionaban así: había que poner actualizar para ver si llegó un mail nuevo. Después Ajax cambió eso y permitió ver los mails en tiempo real, pero durante mucho tiempo no fue así.</p>
+<p>Con WebSockets, el backend sabe que hay un frontend conectado a ese chat esperando mensajes. Entonces el usuario 1 publica “hola”, el backend lo recibe y automáticamente se lo manda al frontend del usuario 2, sin que el usuario 2 haya preguntado nada. El frontend 2 recibe información sin haber hecho un request. Eso también es lo que se busca en un videojuego, donde la reactividad tiene que ser muy rápida: no podés esperar a que el jugador actualice para ver lo que hizo el otro.</p>
+<h3 id="useeffect-suscribirse-y-reaccionar">useEffect: suscribirse y reaccionar</h3>
+<p>Casi todo lo reactivo del frontend cae en un evento de DOM o en un WebSocket. Los hooks son, en el fondo, un caso particular de evento: el componente reacciona a un suceso externo. <strong>useEffect</strong> es el lugar donde registrás esa reacción. Si lo mirás como un <strong>observer</strong>, la idea es simple: hay una fuente que emite —un evento, un mensaje de WebSocket— y hay un observador que reacciona cuando eso pasa. El componente se suscribe a esa fuente y actualiza su estado cuando llega algo nuevo.</p>
+<p>Esa suscripción no es gratis: cuando el componente se desmonta, tenés que desuscribirte. Si abrís un WebSocket en un useEffect y no lo cerrás en la limpieza, la conexión queda viva aunque el componente ya no exista. El backend sigue mandando mensajes a un frontend que ya no está escuchando.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No alcanza con abrir la conexión y escuchar: si no limpiás la suscripción, acumulás conexiones y listeners. En un chat o en un juego con muchos componentes montándose y desmontándose, eso se nota rápido.</p>
+</blockquote>
+<p>La diferencia central es quién inicia la conversación. En HTTP, el frontend pregunta y el backend responde; la conexión dura hasta el timeout. En WebSocket, la conexión queda viva y el backend puede avisar sin que el frontend haya preguntado. Para un chat o un videojuego, esa es la diferencia entre actualizar a mano y ver las cosas pasar.</p>
+<h2 id="backend-tipico-endpoints-polling-y-tareas-cada-cinco-minutos">Backend típico: endpoints, polling y tareas cada cinco minutos</h2>
+<p>¿Qué puede pasar en el backend? Mucho más que en el frontend, pero conviene arrancar por la dinámica clásica: un backend recibe pedidos. Por eso existen los <strong>endpoints</strong>. Un endpoint es como un amarradero en un muelle: no sabés cuándo va a llegar un barco, pero dejás el lugar disponible y preparado. Si el puerto 2 está habilitado para barcos que descargan pescado, cualquier barco de pescado puede atracar ahí cuando llegue; si no llega ninguno, el puerto igual queda esperando. Así funciona un endpoint: no sabés cuándo te van a pedir algo, pero lo dejás publicado y respondés cuando el pedido llega.</p>
+<p>Esa comunicación es <strong>request-response</strong> y es sincrónica. El backend recibe un request del frontend, o de otro backend —por ejemplo, un microservicio que necesita preguntarle algo—, y devuelve un response. También puede ser consumidor: le pide datos a una API externa o a la base de datos. Cuando consulta si existe el usuario Pepito, la base le responde sí o no; la base no le manda un usuario por las dudas. Es la misma lógica: alguien pregunta, alguien responde. Hasta acá no hay nada raro: el backend es productor cuando responde a un frontend o a otro backend, y es consumidor cuando consulta a un proveedor o a la base.</p>
+<p>Lo interesante aparece cuando el pedido no se resuelve en el mismo instante. Suponé que sos el backend de una billetera virtual como Mercado Pago. No sos un banco: usás un proveedor bancario para mover la plata. Iniciás una transferencia, pero esas operaciones a veces tardan dos o tres días hábiles en consolidarse. Mientras tanto, el proveedor no te avisa nada. Con HTTP clásico te queda preguntar: hacés un GET cada 30 segundos para ver si la transferencia terminó, y el proveedor te responde “todavía no” una y otra vez. Es como poner algo en el microondas y mirar cada un segundo: el microondas no te avisa, así que tenés que ir a revisar. Eso es <strong>polling</strong>, y es mega ineficiente.</p>
+<h3 id="polling-preguntar-hasta-que-el-estado-cambie">Polling: preguntar hasta que el estado cambie</h3>
+<p>Para que el polling sea manejable, lo típico es mandarle al proveedor un <strong>reference ID</strong>. Muchos proveedores te dejan elegir un ID propio; lo guardás junto con la transacción en tu base y después preguntás por ese reference cada X cantidad de tiempo. Si el proveedor no es bueno, no te deja crear el reference: te da un ID propio, lo guardás, y le pasás ese ID en cada consulta. En ambos casos el backend queda atado a preguntar hasta que el estado cambie.</p>
+<p>El problema es que la mayoría de esas consultas no traen novedad. Multiplicás pedidos, gastás tiempo y recursos, y del otro lado te contestan lo mismo hasta que la operación termina. Por eso el polling resuelve el problema, pero no está bueno: es la opción que queda cuando el proveedor no ofrece otra forma de avisar.</p>
+<h3 id="la-tarea-cada-cinco-minutos">La tarea cada cinco minutos</h3>
+<p>Como el polling puro no es reactivo —el backend inicia cada consulta—, se suele encapsular en una tarea programada. Se crea un microservicio o un proceso de <strong>cron job</strong> que corre cada cinco minutos: el evento es el paso del tiempo. Cuando se cumplen los cinco minutos, reacciona y consulta al proveedor por las transacciones pendientes. Podés ajustar el intervalo, pero la lógica es la misma: no hay aviso del otro lado, hay una revisión periódica. Ese es el backend típico: endpoints para recibir, request-response para responder, y polling o tareas cada cinco minutos para lo que no se resuelve en el momento.</p>
+<h2 id="webhooks-suscripcion-endpoints-publicos-whitelisting-y-hmac">Webhooks: suscripción, endpoints públicos, whitelisting y HMAC</h2>
+<p>Preguntarle al proveedor si tiene novedades cada cinco minutos funciona, pero es una solución pobre. Si tenés cinco transacciones en estado pendiente en tu base de datos, cada cinco minutos le preguntás al proveedor por esas cinco, y cuando te contesta que la segunda ya está finalizada, le cambiás el estado y dejás de preguntar por ella la próxima vez. Es mejor que preguntar cada treinta segundos, sí, pero sigue siendo un evento medio trucho: un evento de tiempo, no un evento de negocio. Y a veces no te queda otra: si el proveedor es medio malo, te tenés que comer el polling. Si el proveedor es bueno, en cambio, tiene webhooks, y ahí la dinámica cambia por completo.</p>
+<h3 id="suscribir-un-endpoint">Suscribir un endpoint</h3>
+<p>La dinámica del <strong>webhook</strong> arranca con un pedido explícito tuyo. En vez de estar preguntando todo el tiempo por las transferencias a ver en qué estado están, le decís al proveedor: «Habilitame la posibilidad de suscribir un endpoint». Eso se hace con un POST a un endpoint que el proveedor expone, que se suele llamar <code>subscribe</code> o algo parecido, y en el cuerpo va la URL tuya que querés recibir novedades. Es, literalmente, decirle al banco: «Cuando haya una novedad, avisame; no quiero tener que estar preguntándote yo». Suscribís, por ejemplo, tu endpoint <code>/novedades</code>, el proveedor te contesta que quedó suscripto, y a partir de ahí el flujo se invierte.</p>
+<p>Acá está lo interesante, y es lo que rompe la intuición de un backend típico. En un backend típico nunca esperarías que un proveedor te mande un request: siempre vos hacés el request y el proveedor te devuelve el response. Con webhooks, cuando el proveedor tiene novedades, te manda un POST a tu endpoint <code>/novedades</code> diciéndote «estas tres transferencias ya se finalizaron». Vos lo recibís, actualizás tu estado y le contestás que OK. Sigue siendo HTTP de toda la vida, pero la ecuación se invirtió: ahora el proveedor es el que hace el request y vos el que responde. Suscribiste un consumidor de información que, aunque te manda datos, es consumidor porque el request lo hace él y no vos.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Muchos webhooks reintentan si el mensaje no llegó, porque justo tu backend no estaba andando. Pero al cabo de cierta cantidad de reintentos fallidos pueden desuscribirte, asumiendo que ese endpoint ya no existe o no funciona. Si tu endpoint se cae y no volvés a suscribirte, te enterás de las novedades tarde o nunca.</p>
+</blockquote>
+<h3 id="endpoints-publicos-y-whitelisting">Endpoints públicos y whitelisting</h3>
+<p>Un backend normalmente tiene endpoints públicos y endpoints que no lo son. Los que usan internamente tus microservicios no son públicos: no es que cualquiera con Postman te puede pegar un request ahí. Dejás públicos solamente los que interactúan con el frontend, porque no sabés de qué IP va a venir el navegador, y el resto es comunicación interna. El endpoint <code>/novedades</code> que suscribiste, en cambio, sí o sí tiene que quedar disponible para afuera, y ahí aparece la pregunta incómoda: ¿cómo sé que el que publicó la novedad fue el proveedor y no un desconocido?</p>
+<p>La primera respuesta es el <strong>whitelisting</strong>: en lugar de dejar el endpoint abierto a cualquiera, ponés en una lista de IPs permitidas las del proveedor. Cuando llega un request desde esa IP, sabés que es seguro. El problema es que esto se complejiza, porque un proveedor puede tener muchas IPs; pero asumiendo que el proveedor nunca cambia la IP, es una solución válida y te permite que <code>/novedades</code> no sea un endpoint público. Si no podés asumir eso, el endpoint queda público y cualquiera puede publicarte novedades ahí.</p>
+<h3 id="hmac">HMAC</h3>
+<p>Para eso existe el <strong>HMAC</strong>, que es un mecanismo de seguridad basado en una firma. El proveedor tiene una llave privada con la que firma los mensajes que te manda, y vos, mediante un <em>guard</em> de HMAC, validás que efectivamente ese mensaje lo mandó el proveedor y no otro. Un desconocido no tiene la información privada, así que no puede firmar correctamente, y te das cuenta enseguida de que ese evento es falso.</p>
+<p>Entonces quedan dos caminos para protegerte: hacer el endpoint público y ponerle un guard de HMAC o algún método de seguridad con firma, o directamente no ponerle ningún mecanismo de seguridad y whitelistear la IP del proveedor, asumiendo que esa IP no cambia nunca. Elegir entre una y otra depende de cuánto control tenés sobre el proveedor y de qué tan estable es su infraestructura, no de cuál es más moderna: el whitelisting es más simple pero más frágil, y el HMAC resiste mejor porque no depende de por dónde salga el request.</p>
+<h2 id="websockets-en-el-backend-y-colas-de-mensajeria-tipo-kafka">WebSockets en el backend y colas de mensajería tipo Kafka</h2>
+<h3 id="comunicacion-viva-con-un-proveedor">Comunicación viva con un proveedor</h3>
+<p>Del otro lado de un WebSocket puede haber cualquier cosa: un proveedor, el front, otro microservicio. Mientras la conexión esté abierta hay comunicación viva todo el tiempo, y el backend puede volverse reactivo sin que nadie le haya hecho un request. Eso es lo que cambia el modelo: ya no esperás a que te llamen al endpoint, sino que te enterás de lo que pasa porque alguien te lo empuja por el socket abierto.</p>
+<p>El caso concreto me tocó en mi último trabajo: teníamos una conexión viva con el proveedor para que nos informe novedades de las blockchain. Uno nunca esperaría que el proveedor te mande un request; no tiene sentido que un tercero te llame a tu API. Pero con un WebSocket abierto el proveedor publica el evento y vos reaccionás en el momento.</p>
+<p>¿Y cuándo conviene? Cuando necesitás información segundo a segundo. Suponete que el proveedor te da el precio de las criptos segundo a segundo y vos tenés que ir mostrando en el front el cambio de determinada moneda. No podés estar haciendo un GET cada segundo para mostrar el nuevo valor: ni vos ni el proveedor aguantan ese tráfico. Para cosas altamente reactivas —un videojuego, un exchange de cripto, cualquier cosa que tenga que reflejar el cambio al instante— lo que corresponde es un WebSocket que te vaya mostrando todo a medida que sucede.</p>
+<p>Webhooks y WebSockets son las dos dinámicas más parecidas a lo que ya viste: en ambas el backend se vuelve reactivo porque recibió un evento, sea porque le pegaron a un endpoint público o porque algo llegó por la conexión abierta. Pero no son las únicas formas en que te puede llegar un evento.</p>
+<h3 id="colas-de-mensajeria-el-problema-del-acoplamiento">Colas de mensajería: el problema del acoplamiento</h3>
+<p>Ahora aparecen los eventos que no son tan normales, aunque en el fondo todo termina siendo un evento y una notificación. Pensá en una comunicación asincrónica con una cola de Kafka, algo que se está pidiendo mucho en los trabajos. Supongamos que tenés el backend 1, el 2, el 3 y el 4, todos microservicios. Cada vez que se registra un usuario hay que hacer algo en el 2, en el 3 y en el 4, así que el 1 les manda un request-response a cada uno y listo, funciona.</p>
+<p>El tema es que eso escala muy mal. Si mañana tenés que avisar a nueve microservicios, tenés que estar modificando el backend 1 todo el tiempo por cosas que no tienen nada que ver con el backend 1. Y si al backend 4 ahora le interesa saber que se creó un nuevo usuario, ¿por qué tenés que cambiar el backend 1? Si lo tenés que cambiar, es porque esos microservicios están acoplados: no cambió nada del 1, solo cambió que el 4 quiere escuchar también. Eso debería ser un <strong>code smell</strong>, algo que te llame la atención cuando lo ves en el código.</p>
+<p>La solución es el asincronismo con una cola de mensajería. No es un tubo entre cada par de servicios: es una cola general donde el backend 1 publica &quot;se creó un usuario&quot;, y todos los que estén interesados en ese evento —el evento &quot;creación usuario&quot;— se ponen a escuchar. Cuando el usuario se crea, cada suscripto reacciona como le corresponda, y los que no están suscriptos no hacen nada. Fijate que esto no es HTTP: es otro protocolo que, según lo que uses, suele ser <strong>AMQP</strong>. En vez de que el backend esté esperando que le peguen a un endpoint, está suscripto a la cola y se entera automáticamente.</p>
+<h3 id="el-ejemplo-del-microondas">El ejemplo del microondas</h3>
+<p>Es exactamente lo mismo que el microondas. Cuando ponés a calentar la comida te suscribís al evento &quot;suena el timbre&quot;: cuando suena, a vos te interesa. Suponé que en tu casa hay cuatro personas pero la comida que estás calentando es tuya. Las otras tres van a escuchar el timbre igual, pero no están suscriptas a ese evento, no les interesa porque no es su comida. El único que procesa el evento sos vos.</p>
+<p>Con las colas pasa lo mismo: los suscriptos reaccionan y los demás no hacen nada, y listo. Y si mañana el backend 4, que no estaba suscripto, se quiere suscribir, agregás el código en el backend 4 y ya está, sin tocar nada más. Así queda completamente desacoplado el backend 1 del 2, del 3 y del 4, y además el 1 no necesita esperar a que los otros terminen de procesar para cumplir su labor. Obviamente va a haber casos en que esto no sea posible, pero mientras lo sea conviene organizarlo de esta manera.</p>
+<p>Visto del lado del consumidor, es una especie de endpoint, solo que el consumidor ya no es otro backend ni el frontend sino <strong>Kafka</strong>, <strong>RabbitMQ</strong> o <strong>SQS</strong>. SQS te dice &quot;tomá, acá tenés un evento que acaba de suceder&quot; y vos lo procesás igual que en un endpoint HTTP, pero quien te manda la información es la cola.</p>
+<h3 id="estado-del-evento-duplicados-y-retrials">Estado del evento, duplicados y retrials</h3>
+<p>Una duda razonable: si tres microservicios están suscriptos al mismo evento, ¿cómo se maneja el estado del evento? No hay ningún estado general; hay un estado para cada consumidor en particular. Lo que te aseguran estas colas es que, aunque sea una vez, te van a notificar —el famoso <strong>at-least-once</strong>—, y de hecho te avisan que un mismo mensaje puede llegarte dos veces.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si te avisan que una transferencia ya se finalizó, quizás te lo avisan dos veces. Hoy es raro que pase, pero tenés que protegerte igual, y por eso se usan mucho los <strong>reference ID</strong> para verificar si ese mensaje ya te llegó. Procesar dos veces el mismo evento es un bug silencioso: no falla nada, simplemente duplicás el efecto.</p>
+</blockquote>
+<p>Más allá de eso, la cola trae algo que está buenísimo y es que ya implementa los <strong>retrials</strong>. En HTTP las buenas prácticas dicen que el retrial lo tenés que implementar vos: si el backend 1 le manda algo al backend 2 y hubo un error porque el 2 justo se estaba reiniciando, no podés darte por vencido y decirle al usuario &quot;dio error&quot; al primer intento. Los servicios que están buenos, tipo Facebook o Instagram, no se rinden al primer intento; muchas veces cuando ves que tarda, lo que está haciendo es reintentar. Pero esa lógica la escribís vos: reintentás hasta tres veces y, si falla las tres, ahí sí le decís al usuario que no se pudo hacer. Con una cola de mensajería, en cambio, ese reintento ya viene resuelto del lado de la infraestructura.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Explicar la diferencia entre un flujo síncrono request-response y un flujo reactivo basado en eventos.</li>
+<li>Reconocer eventos del DOM clásicos, eventos propios y el patrón publisher-subscriber.</li>
+<li>Relacionar useEffect con un observer que reacciona al cambio de un estado o dependencia.</li>
+<li>Describir WebSockets como una conexión viva donde el backend puede enviar información sin un request previo del frontend.</li>
+<li>Explicar polling, tareas cada cinco minutos, webhooks y suscripción de endpoints para recibir novedades.</li>
+<li>Justificar el uso de whitelisting o HMAC para validar que un webhook viene del proveedor.</li>
+<li>Explicar cómo una cola de mensajería desacopla microservicios y por qué hay que protegerse contra mensajes repetidos.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Cuál es la dinámica típica de toda comunicación HTTP entre frontend y backend?</li>
+<li>¿Por qué el ejemplo del microondas sirve para explicar una naturaleza asíncrona?</li>
+<li>¿Qué diferencia hay entre un evento DOM clásico como onClick y un evento propio como vaciar carrito event?</li>
+<li>¿Qué problema resuelve el patrón publisher-subscriber cuando un carrito se accede desde muchas partes del frontend?</li>
+<li>¿Qué hace un useEffect cuando recibe un array de dependencias como carritoState.cantidad?</li>
+<li>¿Qué permite WebSockets que no permite el request-response típico de HTTP?</li>
+<li>¿Por qué hacer polling cada 30 segundos para saber si terminó una transferencia es ineficiente?</li>
+<li>¿Qué es un webhook y cómo cambia la dirección del request respecto de la dinámica clásica del backend?</li>
+<li>¿Para qué se usan el whitelisting de IPs y el HMAC en un endpoint de novedades?</li>
+<li>¿Qué ventaja aporta una cola de mensajería entre microservicios y qué garantía de entrega menciona la clase?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="16-16-patron-adapter.html"><small>← clase 16</small>El patrón adapter: convertir de una estructura A a una estructura B</a>
+      
+      
+        <a href="18-18-programacion-reactiva-2.html"><small>clase 18 →</small>Reaccionar a eventos: colas, hooks, caché, streams y SSE</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

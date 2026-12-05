@@ -1,0 +1,364 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arquitectura con Kafka, caché, Cognito y predicciones: criterio para decidir · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>09 · Entrevistas teórico-técnicas</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 04 de 06</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>09 · Entrevistas teórico-técnicas</b>
+      clase 04 de 06
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#decisiones-de-arquitectura-kafka-cache-de-redis-autenticacion-y-stack" data-toc-target="decisiones-de-arquitectura-kafka-cache-de-redis-autenticacion-y-stack">
+          Decisiones de arquitectura: Kafka, caché de Redis, autenticación y stack
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#kafka-y-la-persistencia-relacional" data-toc-target="kafka-y-la-persistencia-relacional">
+          Kafka y la persistencia relacional
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cache-de-redis" data-toc-target="cache-de-redis">
+          Caché de Redis
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#autenticacion" data-toc-target="autenticacion">
+          Autenticación
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#almacenamiento-intermedio" data-toc-target="almacenamiento-intermedio">
+          Almacenamiento intermedio
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#websockets-webhooks-o-polling" data-toc-target="websockets-webhooks-o-polling">
+          WebSockets, webhooks o polling
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#stack-typescript-y-nest" data-toc-target="stack-typescript-y-nest">
+          Stack: TypeScript y Nest
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#justificar-cada-decision" data-toc-target="justificar-cada-decision">
+          Justificar cada decisión
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#agregar-una-prediccion-microservicio-lambda-o-provider" data-toc-target="agregar-una-prediccion-microservicio-lambda-o-provider">
+          Agregar una predicción: microservicio, lambda o provider
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#opcion-1-un-microservicio-que-consume-un-provider" data-toc-target="opcion-1-un-microservicio-que-consume-un-provider">
+          Opción 1: un microservicio que consume un provider
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#opcion-2-un-microservicio-propio-en-python" data-toc-target="opcion-2-un-microservicio-propio-en-python">
+          Opción 2: un microservicio propio en Python
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#opcion-3-una-lambda" data-toc-target="opcion-3-una-lambda">
+          Opción 3: una Lambda
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#como-elegir-entre-las-tres" data-toc-target="como-elegir-entre-las-tres">
+          Cómo elegir entre las tres
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#cloud-agnostic-kafka-vs-sqs-y-acoplarse-o-no-al-provider" data-toc-target="cloud-agnostic-kafka-vs-sqs-y-acoplarse-o-no-al-provider">
+          Cloud agnostic: Kafka vs SQS y acoplarse o no al provider
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-significa-ser-cloud-agnostic" data-toc-target="que-significa-ser-cloud-agnostic">
+          Qué significa ser cloud agnostic
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-contra-que-duele-todos-los-dias-no-poder-reproducir-el-entorno-local" data-toc-target="el-contra-que-duele-todos-los-dias-no-poder-reproducir-el-entorno-local">
+          El contra que duele todos los días: no poder reproducir el entorno local
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#donde-guardar-los-datos" data-toc-target="donde-guardar-los-datos">
+          Dónde guardar los datos
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 09 · Entrevistas teórico-técnicas · 16 min de lectura</p>
+      <h1>Arquitectura con Kafka, caché, Cognito y predicciones: criterio para decidir</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>A decidir qué piezas poner en una arquitectura y justificar cada una, desde Kafka y la base relacional hasta Redis y Cognito.
+A comparar autenticación propia contra un provider, y a distinguir pedidos sincrónicos, asincrónicos, webhooks, polling y websockets.
+A evaluar alternativas para agregar una predicción: provider, microservicio propio en Python o lambda, con sus pros y contras.
+A reconocer qué implica ser cloud agnostic frente a acoplarse al cloud provider, y por qué no hay una solución universalmente mejor.</p>
+<hr />
+<h2 id="decisiones-de-arquitectura-kafka-cache-de-redis-autenticacion-y-stack">Decisiones de arquitectura: Kafka, caché de Redis, autenticación y stack</h2>
+<p>El desafío no es solo que la aplicación funcione: es poder justificar cada pieza que ponés en el diagrama. Cada componente tiene que responder a un problema concreto, y si no podés explicar por qué está ahí, probablemente no debería estar. Con esa premisa, veamos cómo se arma la base de una solución de finanzas personales.</p>
+<h3 id="kafka-y-la-persistencia-relacional">Kafka y la persistencia relacional</h3>
+<p>Para recibir y enviar novedades, <strong>Kafka</strong> encaja como sistema de mensajería. Del otro lado necesitás persistir la información, y acá la pregunta es qué tipo de base. La respuesta sale del problema: los datos financieros son inherentemente relacionales (cuentas, movimientos, usuarios), así que una base de datos relacional es la opción natural. Kafka para la ingesta asincrónica y un motor SQL para la persistencia consistente forman así la columna vertebral.</p>
+<h3 id="cache-de-redis">Caché de Redis</h3>
+<p>Si te dicen que es súper habitual tener que consultar el balance, ahí aparece la posibilidad de sumar un pequeño caché de <strong>Redis</strong>. La idea es simple: en vez de recalcular el balance con toda la operativa cada vez, dejás el valor ya calculado guardado y, si no hubo cambios, respondés directo desde el caché. Es una buena estrategia para responder rápido.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El punto delicado de cualquier caché es la actualización. Servir un balance desactualizado es peligroso: si el usuario tiene X cantidad y vos le mostrás otra, el caché dejó de ser una ayuda y se volvió un problema. Cuando hay una actualización, tenés que notificar al <em>account</em> para que marque la versión cacheada como antigua y dispare el recálculo antes de volver a responder.</p>
+</blockquote>
+<p>El mantenimiento del caché tiene sus propias estrategias, y conviene pensarlas. No tiene sentido cachear el balance de alguien que no entra a la cuenta hace tres años. En cambio, sí tiene sentido cachear a todos los usuarios que entraron en los últimos 30 minutos, porque es muy probable que vuelvan a operar. Si después pasan días o una semana sin volver, les borrás el caché y listo. La lógica es ir cacheando a medida que hace falta, con cada cambio disparando una notificación que mantiene el caché al día solo para quien lo necesita.</p>
+<h3 id="autenticacion">Autenticación</h3>
+<p>Otra decisión es si programás tu propia autenticación o delegás en un <strong>provider</strong>. En AWS la opción natural es <strong>Cognito</strong>, aunque también podrías armar un microservicio de autenticación: eso ya sería demasiado para el caso. La clave está en el <strong>API Gateway</strong>: lo único que tiene que hacer es autenticar. Por eso tiene sentido conectarlo a Cognito y que valide contra el provider; si mañana cambiás de provider, el gateway no se toca, porque su responsabilidad no cambia.</p>
+<p>Delegar en Cognito te ahorra programar toda la autenticación y te deja confiar en cómo resuelve la sesión, los tokens y el resto. El gateway valida contra Cognito que todo esté bien y, si está todo bien, deja pasar a las siguientes capas de la arquitectura.</p>
+<h3 id="almacenamiento-intermedio">Almacenamiento intermedio</h3>
+<p>No todo va a la base relacional. Si hay algún dato que no te da un provider y necesitás guardar un valor intermedio que no se relaciona con nada, podés usar <strong>Mongo</strong> para eso. Es un buen complemento: la base relacional para lo que es relacional, y un almacenamiento documental para lo que no necesita relaciones.</p>
+<h3 id="websockets-webhooks-o-polling">WebSockets, webhooks o polling</h3>
+<p>Hay una pregunta que conviene hacerse temprano: si además de esto tenés que operar contra el mercado y necesitás los precios segundo a segundo, ¿alcanza con lo que tenés? Cuando el requerimiento es actualización constante, un <strong>webhook</strong> o <strong>polling</strong> contra el provider no siempre alcanza. Ahí necesitás un <strong>websocket</strong>, una conexión viva y bidireccional que te mantiene al día en tiempo real.</p>
+<p>No es tan habitual necesitar algo así. Aparece en videojuegos o en operaciones bursátiles, donde hay cientos o miles de cambios por minuto. En esos escenarios los websockets se justifican; para el resto, con webhooks o polling suele ser suficiente.</p>
+<h3 id="stack-typescript-y-nest">Stack: TypeScript y Nest</h3>
+<p>La pregunta sobre el lenguaje también tiene que tener una razón. Elegí <strong>TypeScript</strong> porque, en la práctica, programar back y front con el mismo lenguaje facilita bastante el trabajo: hay mucho full stack trabajando con TypeScript. El tipado estático aporta beneficios grandes y ahorra muchos bugs, y el código queda más fácil de leer y de revisar en los code reviews. Además es de propósito general y, en mi experiencia, es de lo que mejor funciona para este tipo de proyecto.</p>
+<p>Para el framework elegí <strong>Nest</strong> por sobre <strong>Express</strong>. Nest trae resuelto un montón de cosas que agilizan la programación: tiene buenas prácticas, está muy desacoplado, tiene nativamente la inyección de dependencias, facilita el testing, la validación de JSON, la creación de endpoints y de services, y la conexión con TypeORM es muy fácil. Express se usa más y es más liviano, pero viene muy vacío: estás reinventando la rueda todo el tiempo y armando desde cero lo que Nest ya te da. Nest puede traer cosas que no uses, pero la agilidad de programación compensa ese peso extra.</p>
+<h3 id="justificar-cada-decision">Justificar cada decisión</h3>
+<p>Fijate que en todo lo anterior no hubo una sola pieza puesta sin explicar el porqué. Eso es a lo que tenés que apuntar: no digas &quot;pongo Cognito porque me lo dijeron&quot;, pensá por qué estás haciendo lo que estás haciendo. Cuando te planteen un cambio o te pregunten &quot;¿y por qué?&quot;, vas a tener una respuesta concreta para cada decisión, en vez de una arquitectura armada por costumbre.</p>
+<h2 id="agregar-una-prediccion-microservicio-lambda-o-provider">Agregar una predicción: microservicio, lambda o provider</h2>
+<p>En algún momento del diseño aparece un pedido que no estaba en el roadmap: pronosticar ventas, estimar demanda o detectar patrones en datos históricos. Es una necesidad disruptiva respecto de todo lo que venías construyendo, y la primera tentación es decir “si me hubieras avisado, hacía todo el backend en Python”. Ese es justamente el atajo que conviene evitar: si trabajás con microservicios, no necesitás reescribir el backend entero para agregar una sola capacidad de inteligencia artificial. La decisión real es otra: resolverlo con un <strong>provider</strong>, con un microservicio propio o con una <strong>Lambda</strong>, y cada opción tiene costos, requerimientos de equipo y riesgos de <strong>acoplamiento</strong> distintos.</p>
+<h3 id="opcion-1-un-microservicio-que-consume-un-provider">Opción 1: un microservicio que consume un provider</h3>
+<p>La primera alternativa es crear un microservicio de <strong>forecast</strong> —forecast es predicción— que no implemente el modelo, sino que consuma un servicio externo que ya lo resuelve. Ese microservicio lee solamente la base de datos de transacciones, porque ahí están los datos históricos que necesita, y se comunica con el <strong>gateway</strong> para devolver la predicción. La lógica pesada queda del lado del provider: vos te ocupás de integrar, autenticar y exponer el resultado. No conozco de memoria el módulo exacto de AWS que resuelve esta problemática, pero es muy probable que exista; el trabajo inicial es verificarlo y confirmar que cubre el caso.</p>
+<p>Esta opción suele ser la más rápida si la predicción no es el corazón de tu negocio. No tenés que elegir un modelo, entrenarlo, validarlo ni mantener infraestructura de machine learning. El costo aparece por uso y por dependencia: si el provider cambia precios, limita el servicio o te obliga a migrar, desacoplarte después puede ser caro. Es el mismo tipo de riesgo que asumís con cualquier servicio gestionado, como Cognito para autenticación: delegás el control y ganás velocidad, pero perdés margen de maniobra.</p>
+<h3 id="opcion-2-un-microservicio-propio-en-python">Opción 2: un microservicio propio en Python</h3>
+<p>La segunda alternativa es hacer tu propio microservicio de forecast. Acá aparece una de las grandes ventajas de los microservicios: no todos tienen que estar en el mismo lenguaje. Si el resto de la infraestructura está en TypeScript, este servicio puede estar en Python porque tiene librerías de datos y machine learning que hacen el trabajo mucho más directo. Podés tener un <strong>data scientist</strong> en el equipo o alguien con experiencia en modelos, y encapsular esa capacidad en un servicio independiente.</p>
+<p>La contra es el costo de construirlo. Hay que elegir el modelo, probarlo, evaluar su calidad y mantenerlo en el tiempo. Además, si es la única necesidad de Python que tiene el equipo, es posible que nadie lo domine lo suficiente y que la funcionalidad tarde más de lo previsto. Por eso, para una necesidad puntual, no es la opción que elegiría por defecto. Ahora, si la predicción es central para el producto y vas a iterar sobre el modelo, tener el control del código y de los datos puede justificar el esfuerzo.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Decir “hagamos todo el backend en Python porque necesitamos una predicción” es confundir una necesidad puntual con una decisión de arquitectura global. Los microservicios existen, entre otras cosas, para evitar ese acoplamiento tecnológico.</p>
+</blockquote>
+<h3 id="opcion-3-una-lambda">Opción 3: una Lambda</h3>
+<p>La tercera opción es una <strong>Lambda</strong>: una función de código que vive en la nube y se activa cuando llega una petición específica, sin que tengas que levantar un microservicio completo. Es parecida a un microservicio en el sentido de que responde a un evento, pero no implica mantener un repositorio desplegado, sumar el servicio al clúster de Kubernetes, pedirle una IP a DevOps ni resolver toda la red alrededor. Para una necesidad muy particular y poco frecuente, esa diferencia operativa es enorme.</p>
+<p>Si la Lambda va a consumir un provider que resuelve la predicción, no hace falta escribirla en Python: puede estar en TypeScript, que es el lenguaje que ya maneja el equipo. Si, en cambio, va a hacer la predicción por su cuenta, puede estar en Python y usar alguna librería de inteligencia artificial dentro de la misma función. La Lambda devuelve el resultado y listo. El problema aparece cuando el volumen crece: el procesamiento por Lambda suele ser caro, y si recibís muchas requests todo el tiempo, puede convenirte pasar a un microservicio propio.</p>
+<h3 id="como-elegir-entre-las-tres">Cómo elegir entre las tres</h3>
+<table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Cuándo conviene</th>
+<th>Costo principal</th>
+<th>Skills del equipo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microservicio + provider</td>
+<td>Necesidad puntual, poca experiencia en ML, querés salir rápido</td>
+<td>Dependencia del provider y costo por uso</td>
+<td>Integración y backend</td>
+</tr>
+<tr>
+<td>Microservicio propio en Python</td>
+<td>La predicción es central y vas a iterar el modelo</td>
+<td>Construcción, entrenamiento y mantenimiento</td>
+<td>Python, datos y ML</td>
+</tr>
+<tr>
+<td>Lambda</td>
+<td>Necesidad específica y de baja frecuencia</td>
+<td>Costo por invocación si el volumen sube</td>
+<td>El lenguaje de la función o una librería de IA</td>
+</tr>
+</tbody>
+</table>
+<p>La regla general es no reinventar la rueda si no es tu negocio. Si no te dedicás a hacer predicciones con inteligencia artificial, probablemente haya un provider que lo resuelva en dos segundos y a bajo costo; lo mismo vale para analizar una foto y encontrar patrones. Ahora, si el volumen es alto, si el costo del provider se vuelve prohibitivo o si la capacidad es estratégica, construir tu propio microservicio puede tener sentido. No hay una solución universalmente mejor: hay que mirar la naturaleza del problema, el dominio y lo que el equipo puede sostener.</p>
+<p>Este tipo de decisión es la que aparece en una entrevista de arquitectura cuando te piden diagramar un sistema y agregar una predicción. El entrevistador no busca que recites una opción, sino que justifiques por qué elegiste Lambda y no un microservicio, por qué usaste un provider y no un modelo propio, o qué harías si mañana el provider duplica su precio. Si no tenés claros estos conceptos, la conversación se vuelve un “no sé” detrás de otro; si los tenés, podés explicar pros, contras y condiciones de cambio.</p>
+<h2 id="cloud-agnostic-kafka-vs-sqs-y-acoplarse-o-no-al-provider">Cloud agnostic: Kafka vs SQS y acoplarse o no al provider</h2>
+<p>Cuando elegís una cola de mensajería, la primera decisión no es técnica sino estratégica: ¿querés que tu arquitectura sea portable o te da igual quedar atado al cloud donde corre hoy? La oferta se divide en dos mundos. Del lado open source tenés RabbitMQ, Kafka y también Redis, que además de caché permite hacer colas de mensajería. Del lado privativo aparece <strong>SQS</strong>, el servicio de colas de Amazon. Hay más, pero esos son los habituales, y la elección entre ellos define cuánto te va a costar mudarte el día de mañana.</p>
+<p>Esa misma lógica aplica a todo el stack. ¿Por qué vas a usar la base de datos que te ofrece AWS en lugar de un MySQL o un SQL Server propio? Porque el día que quieras cambiar de provider, llevar esa base va a ser un problema serio, mientras que un motor estándar te lo podés llevar a cualquier lado sin drama. El contrapeso es real y conviene tenerlo claro: AWS optimiza todo para que salga más barato y funcione más rápido si usás lo suyo. Esa conveniencia es exactamente el mecanismo que después te deja atado. Pros y contras, como en casi todo.</p>
+<p>Por eso la postura de desacoplarse lo máximo posible del provider tiene una lógica concreta detrás. Si en lugar del caché de AWS usás <strong>Redis</strong>, si en lugar del servicio API Gateway de AWS hacés tu propio repositorio de API Gateway, si en lugar de SQS usás <strong>Kafka</strong>, el día que quieras llevar toda la arquitectura a Azure, a GCP —la nube de Google— o a cualquier otro cloud, lo vas a poder hacer: todos esos providers tienen Kafka, tienen MySQL o SQL Server, tienen Redis. Lo que no tienen es Cognito, porque Cognito es un servicio de AWS y punto. Ahí está la frontera: si el objetivo es desacoplarse, no deberías apoyarte en tantas cosas privativas, sino todo lo contrario, inclinarte por lo open source.</p>
+<h3 id="que-significa-ser-cloud-agnostic">Qué significa ser cloud agnostic</h3>
+<p><strong>Cloud agnostic</strong> significa ser agnóstico de qué cloud provider tenés abajo: tu arquitectura no asume un proveedor específico. Hay empresas que toman la decisión opuesta y se acoplan absolutamente al cloud, y eso tiene beneficios concretos: se programa rápido, no se reinventa la rueda, se aprovechan servicios que ya vienen resueltos. El costo aparece después, cuando la solución completa se vuelve inservible si querés pasar a otro cloud.</p>
+<p>Ese costo se ve con claridad en un patrón que hoy está muy extendido: en lugar de repositorios y microservicios, mucha gente arma directamente funciones que viven dentro de la nube de Amazon. No hay repositorios ni microservicios en el sentido tradicional, sino algo que se parece a microservicios pero está todo adentro del proveedor. El día que no querés trabajar más con Amazon —porque te cobran una fortuna, por ejemplo— no podés simplemente levantar las valijas: tenés que reprogramar la solución entera, lo cual es extremadamente costoso. Amazon va a hacer todo lo posible para que sigas con ellos, y ahí la pregunta es cuánto cloud agnostic querés ser vos.</p>
+<h3 id="el-contra-que-duele-todos-los-dias-no-poder-reproducir-el-entorno-local">El contra que duele todos los días: no poder reproducir el entorno local</h3>
+<p>Hay un problema menos glamoroso pero mucho más frecuente que la migración entre clouds, y es que acoplarse al 100% te impide reproducir el entorno local. Si querés tener Cognito corriendo en tu máquina, no podés: tenés que pegarle a una instancia de dev de AWS para probar tu solución. Si querés probar una Lambda, tenés que probarla directamente en el deployment de AWS, porque localmente en tu computadora no corre. Y el debugging tampoco es bueno en ese esquema.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El acoplamiento total no solo te complica el día que cambias de cloud: te saca la posibilidad de desarrollar y depurar sin depender de una instancia remota. Ese costo lo pagás todas las semanas, no una sola vez.</p>
+</blockquote>
+<h3 id="donde-guardar-los-datos">Dónde guardar los datos</h3>
+<p>La decisión más delicada es dónde persiste la información, porque es lo único que no se puede reprogramar rápido. Puede pasar que directamente no necesites persistir nada y que todo lo resuelva el provider; en ese caso, ni siquiera hace falta una base de datos, y es una decisión de arquitectura válida. El problema aparece cuando guardás todo en un servicio del provider y después te mudás: perdiste la información y tenés que ver cómo recuperarla. Ese escenario no es teórico. Nos pasó en mi trabajo actual, y la salida fue construir nuestra propia base de datos: así, no importa si cambiamos de provider, la información de todos sigue estando del lado nuestro.</p>
+<p>La conclusión no es una regla fija, es criterio. Ante cada arquitectura conviene preguntarse qué vale la pena resolver con un servicio privativo y qué conviene mantener portable, sopesando velocidad de desarrollo contra libertad de movimiento. Cuanto más cerca del dato y del entorno de desarrollo esté la decisión, más conviene el lado agnóstico.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Justificar cada pieza: Kafka para asincronía, base relacional porque el problema es relacional y Redis para lecturas frecuentes con estrategia de actualización.</li>
+<li>Cuidar la invalidación del caché: si cambia el balance, notificar para que no se responda con un valor viejo; definir también qué usuarios o datos conviene cachear.</li>
+<li>Usar API Gateway para autenticar y delegar en Cognito si se quiere evitar programar autenticación, asumiendo pros y contras como dependencia del provider.</li>
+<li>Distinguir pedidos sincrónicos y asincrónicos; elegir webhooks o polling salvo que se necesiten actualizaciones segundo a segundo, donde se justifica WebSocket.</li>
+<li>Elegir TypeScript por tipado estático y mismo lenguaje front/back; elegir Nest por inyección de dependencias, testing, validación y TypeORM frente a Express.</li>
+<li>Para una predicción, evaluar provider, microservicio propio en Python o lambda; considerar skills del equipo, costo, operación, Kubernetes y volumen de uso.</li>
+<li>Entender cloud agnostic: preferir Kafka, RabbitMQ, Redis, MySQL o SQL Server si se quiere migrar; acoplarse al cloud da velocidad pero genera lock-in y menos reproducibilidad local.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Por qué se elige una base de datos relacional para persistir las novedades en el caso planteado?</li>
+<li>¿Qué estrategia de caché Redis se propone para el balance y qué riesgo hay si no se actualiza cuando cambia?</li>
+<li>¿Qué rol cumple el API Gateway si se decide usar Cognito para autenticación?</li>
+<li>¿En qué caso se justifica usar WebSockets en vez de webhooks o polling?</li>
+<li>¿Por qué se elige TypeScript y por qué se prefiere Nest frente a Express?</li>
+<li>¿Qué opciones se plantean para agregar la funcionalidad de predicción y cuál es una contra de cada una?</li>
+<li>¿Por qué una lambda puede convenir para una necesidad específica y en qué caso podría terminar siendo más cara que un microservicio?</li>
+<li>¿Qué significa que una arquitectura sea cloud agnostic y qué ventaja principal tiene?</li>
+<li>¿Qué contras tiene acoplarse a servicios privativos como Cognito o SQS?</li>
+<li>¿Qué problema aparece si se guarda toda la información en el provider y luego se cambia de provider?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="03-3-diagrama-de-arquitectura-conceptos-y-ejercicios.html"><small>← clase 03</small>Arquitectura de una billetera virtual con KYC</a>
+      
+      
+        <a href="05-5-entrevista-de-9000-usd-parte-1.html"><small>clase 05 →</small>Entrevista de arquitectura para mintiar un NFT con proveedores externos</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

@@ -1,0 +1,323 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open-closed principle: abierto a extensión, cerrado a modificación · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>08 · Entrevistas técnicas: general</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 08 de 25</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>08 · Entrevistas técnicas: general</b>
+      clase 08 de 25
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#open-closed-principle-abierto-a-extension-cerrado-a-modificacion-2" data-toc-target="open-closed-principle-abierto-a-extension-cerrado-a-modificacion-2">
+          Open-closed principle: abierto a extensión, cerrado a modificación
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#inyeccion-de-dependencias-el-usuario-y-su-repositorio" data-toc-target="inyeccion-de-dependencias-el-usuario-y-su-repositorio">
+          Inyección de dependencias: el usuario y su repositorio
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#testear-sin-tocar-la-clase" data-toc-target="testear-sin-tocar-la-clase">
+          Testear sin tocar la clase
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-principio-tambien-aplica-a-funciones" data-toc-target="el-principio-tambien-aplica-a-funciones">
+          El principio también aplica a funciones
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#testing-sin-modificar-la-clase-el-repositorio-mock" data-toc-target="testing-sin-modificar-la-clase-el-repositorio-mock">
+          Testing sin modificar la clase: el repositorio mock
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#funciones-de-orden-superior-map-filter-reduce-y-foreach" data-toc-target="funciones-de-orden-superior-map-filter-reduce-y-foreach">
+          Funciones de orden superior: map, filter, reduce y forEach
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#componentes-de-orden-superior-y-microservicios" data-toc-target="componentes-de-orden-superior-y-microservicios">
+          Componentes de orden superior y microservicios
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#microservicios" data-toc-target="microservicios">
+          Microservicios
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#ejemplo-de-funcion-de-orden-superior-wrapper-y-decorator" data-toc-target="ejemplo-de-funcion-de-orden-superior-wrapper-y-decorator">
+          Ejemplo de función de orden superior: wrapper y decorator
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#openclosed-en-accion-logging-y-alertas-en-la-funcion-de-orden-superior" data-toc-target="openclosed-en-accion-logging-y-alertas-en-la-funcion-de-orden-superior">
+          OpenClosed en acción: logging y alertas en la función de orden superior
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 08 · Entrevistas técnicas: general · 19 min de lectura</p>
+      <h1>Open-closed principle: abierto a extensión, cerrado a modificación</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Entenderás qué significa que el software esté abierto a extensión pero cerrado a modificación, y por qué es clave para escribir código flexible y testeable.
+Verás cómo la inyección de dependencias permite extender una clase sin tocar su código fuente, facilitando el testing con mocks.
+Reconocerás el principio en funciones de orden superior como map, filter, reduce y forEach, y en componentes de React.
+Aplicarás la idea a microservicios y a la creación de wrappers o decorators que agregan comportamiento sin modificar la función original.</p>
+<hr />
+<h2 id="open-closed-principle-abierto-a-extension-cerrado-a-modificacion-2">Open-closed principle: abierto a extensión, cerrado a modificación</h2>
+<p>Arrancamos por el más abstracto de los cinco: la O de SOLID. La definición es corta: los objetos o las funcionalidades deberían estar <strong>abiertos a extensión pero cerrados a modificación</strong> del código fuente. Dicho así suena a trabalenguas, y la primera vez que lo escuchás probablemente no te diga demasiado. La idea se entiende recién cuando ves qué implica en la práctica: que puedas agregar comportamiento nuevo sin tocar el código que ya existe y que ya funciona. Y ojo, que no es exclusivo de los objetos: aplica a clases, a módulos, a funciones y a un montón de construcciones más, así que los ejemplos van a ir variando de paradigma.</p>
+<h3 id="inyeccion-de-dependencias-el-usuario-y-su-repositorio">Inyección de dependencias: el usuario y su repositorio</h3>
+<p>En objetos, una forma concreta de respetar el principio es la <strong>inyección de dependencias</strong>. Suponé una clase <code>Usuario</code>. En su constructor recibe por parámetro un repositorio: otra clase que sabe cómo traer y guardar la información del usuario. Como la recibís por constructor en lugar de instanciarla adentro, la clase <code>Usuario</code> queda abierta a extensión. Si mañana querés que el repositorio haga más cosas, le pasás otro repositorio más completo, con otras funcionalidades, y la clase <code>Usuario</code> puede hacer cosas nuevas sin que cambie una línea de su código fuente. Eso es literalmente lo que pide el principio: extendés lo que inyectás, no modificás la clase base.</p>
+<p>Vale la pena aclarar que la inyección de dependencias también aparece como la I de SOLID, la inversión de dependencias, que es otro principio. Los principios están medio pegados entre sí porque unos dependen de otros; acá la menciono solo como vehículo para ejemplificar la O.</p>
+<p>Y en el fondo esto se apoya en el <strong>single responsibility principle</strong>. Si respetás SRP, la clase <code>Usuario</code> no gestiona cómo trae y cómo guarda la información: eso lo resuelve <code>UserRepository</code>, otra clase. La lógica propia del usuario —comentar una publicación, dar like, lo que corresponda al contexto de tu aplicación— vive en <code>Usuario</code>; guardar en una base de datos o en una API y traerlo de vuelta no es propio de la lógica del usuario, es propio de la lógica de persistencia, y eso es lo que hace el repositorio. Son dos clases diferentes que resuelven dos cosas diferentes. Si el repositorio todavía no te cierra, no te preocupes: se trata en detalle dentro de Clean Architecture.</p>
+<h3 id="testear-sin-tocar-la-clase">Testear sin tocar la clase</h3>
+<p>Con esa estructura, testear se vuelve muy simple. Querés probar <code>Usuario</code>, entonces le inyectás un <code>UserRepository</code> <strong>mock</strong>: un repositorio falso que da respuestas automáticas en vez de ir realmente a la base de datos a guardar y traer cosas. Cuando le pidan tal cosa, responde esto, como si lo estuviera haciendo de verdad, pero no lo hace. Y lo importante es que la misma clase <code>Usuario</code> sirve en el test y sirve en la aplicación, con el código tal cual está, porque en cada caso le inyectás una implementación distinta del repositorio. Técnicamente esto es inversión de dependencias, un concepto un poco más profundo, pero sirve perfecto para mostrar la O.</p>
+<p>Ahí está el corazón del principio: la misma clase se usa para dos cosas distintas, no porque haya cambiado, sino porque está abierta a extensión y cerrada a modificación.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si tuvieras que modificar la clase <code>Usuario</code> para poder testearla, la clase está mal planteada. Estarías modificando el código fuente en lugar de extenderlo, y eso rompe open-closed. Lo ideal es escribir la clase una vez y, cuando necesites extender, inspeccionar lo que inyectás, sin tocar el código de la clase.</p>
+</blockquote>
+<h3 id="el-principio-tambien-aplica-a-funciones">El principio también aplica a funciones</h3>
+<p>Un ejemplo más bajado a tierra, y encima de otro paradigma: <code>map</code>, <code>filter</code>, <code>reduce</code>, <code>forEach</code> y todas las típicas funciones que usamos en funcional, en JavaScript o en lo que sea, obedecen esta misma lógica. Aunque no lo veas, adentro de <code>map</code> hay toda una implementación que el equipo de JavaScript tuvo que programar, y esa implementación es open-closed. Vos ponés <code>.map</code> y le pasás una función por parámetro: le sumás uno a todas las edades de un array, o de cada ciudad sacás solo el código postal, y en los dos casos <code>map</code> sigue siendo la misma función. La función que va por parámetro tiene nombres distintos según el lenguaje: en JavaScript se le dice <strong>arrow function</strong> o función anónima; en la mayoría de los lenguajes se le dice lambda. Y también podés sacarla de la llamada y definirla aparte, con nombre, en lugar de escribir la lógica ahí mismo.</p>
+<h2 id="testing-sin-modificar-la-clase-el-repositorio-mock">Testing sin modificar la clase: el repositorio mock</h2>
+<p>¿Cómo testear una clase sin tocar una sola línea de su código fuente? La respuesta está en la inyección de dependencias, que es la forma más concreta de aplicar el open-closed principle a una clase.</p>
+<p>Tomá una clase <code>Usuario</code>. En su constructor recibe por parámetro un <code>Repository</code>, otra clase que sabe cómo traernos y guardar la información del usuario. Como esa dependencia entra por el constructor y no se crea adentro de la clase, <code>Usuario</code> queda abierta a extensión: si mañana querés que el repositorio haga más cosas, le pasás otro repositorio más completo o con otras funcionalidades, y la clase base no cambia. Esa es la extensión de la que habla el principio.</p>
+<p>Esto se termina de entender si respetás el single responsibility principle. La clase <code>Usuario</code> no debería gestionar cómo trae ni cómo guarda la información: eso es responsabilidad de otra clase, un <code>UserRepository</code>. La lógica propia del usuario —si es un usuario de Facebook, comentar una publicación, dar un like— vive en <code>Usuario</code>; cómo se persiste en la base de datos vive en <code>UserRepository</code>. Son dos clases que resuelven dos cosas distintas. No hace falta que tengas claro todavía qué es un repository: eso lo vas a ver en Clean Architecture.</p>
+<p>Entonces, ¿cómo testeás <code>Usuario</code> sin modificarla? Le inyectás por el constructor un <strong>user repository mock</strong>: un repositorio falso que devuelve respuestas automáticas. No va a la base de datos a guardar ni a traer nada; cuando le pedís algo, responde como si lo hubiera hecho. La clase <code>Usuario</code> es la misma en la aplicación y en el test; lo único que cambia es qué repositorio le pasás.</p>
+<p>Ahí está el open-closed en acción: la misma clase se usa para la aplicación y para testear, no porque haya cambiado, sino porque está abierta a extensión y cerrada a modificación.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si tuvieras que modificar la clase <code>Usuario</code> porque ahora querés testearla, la clase está mal planteada. Al tocar su código fuente para poder testearla la estás modificando, no extendiendo, y con eso rompés el open-closed. Idealmente hacés la clase una vez y, si necesitás extenderla, no tocás su código: inyectás lo que necesites.</p>
+</blockquote>
+<p>Un detalle de vocabulario que conviene no mezclar: esto también roza la inversión de dependencias, la I de SOLID, que es un concepto más profundo. Acá no hace falta meterse con la I; alcanza con ver cómo la inyección por constructor te deja testear sin tocar la clase.</p>
+<h2 id="funciones-de-orden-superior-map-filter-reduce-y-foreach">Funciones de orden superior: map, filter, reduce y forEach</h2>
+<p>En programación funcional, el <strong>open-closed principle</strong> aparece en funciones que usás todo el tiempo: <code>map</code>, <code>filter</code>, <code>reduce</code> y <code>forEach</code>. La pregunta es cómo pueden estar abiertas a extensión y cerradas a modificación si nunca tocás su código cuando cambiás de caso de uso. La respuesta está en que son <strong>funciones de orden superior</strong>: reciben otra función como argumento. Esa función que pasás define el comportamiento concreto; la función de orden superior se queda con el esqueleto del algoritmo.</p>
+<p>Casi todas las funciones que escribís reciben valores: un número, un string, un objeto. <code>map</code>, en cambio, recibe una función. Eso es lo que la vuelve de orden superior y lo que te permite extenderla sin modificarla. Por más que en JavaScript escribas <code>miArray.map(...)</code> y parezca que el <code>map</code> hace magia, el equipo de JavaScript tuvo que programar una implementación interna. Esa implementación está cerrada: vos no la modificás. Si querés sumarle uno a todas las edades de una lista, pasás una función que recibe una edad y retorna <code>edad + 1</code>. Si en cambio tenés una lista de ciudades y de cada ciudad querés el código postal, pasás otra función que recibe una ciudad y retorna <code>ciudad.codigoPostal</code>. El <code>map</code> es exactamente el mismo; lo que cambia es la función que le mandás por argumento.</p>
+<p>Esa función puede ser una arrow function, una función anónima o una función nombrada que definís aparte, por ejemplo <code>sumarUno(edad)</code> que retorna <code>edad + 1</code>. En JavaScript se la suele llamar lambda o función anónima; en Python se le dice lambda; la idea es la misma: es una función que se pasa como argumento. Lo importante no es el nombre que le des, sino que <code>map</code> la recibe y le indica que la aplique sobre cada elemento de la lista. Podrías mandarle cualquier función por argumento, y <code>map</code> seguiría funcionando igual.</p>
+<p>Ahí está el open-closed: extendés el comportamiento de <code>map</code> sin modificar su código fuente. Si tuvieras que editar <code>map</code> cada vez que querés sumar uno, después para extraer el código postal, después para otra transformación, estarías violando el principio: estarías modificando la función en lugar de extenderla. <code>map</code> no hace decenas de cosas: hace una sola, aplicar una función a cada elemento. Por eso también respeta el single responsibility principle. Pero al recibir una función como argumento, es flexible y extensible. Lo mismo vale para las otras funciones de orden superior: no necesitás tocar su implementación para cambiar el comportamiento; se lo inyectás desde afuera.</p>
+<p><code>filter</code> sigue la misma filosofía, aunque con otra idea. No modifica los elementos: crea una nueva lista con los elementos que cumplen el criterio. Ese criterio es justamente la función que recibe por argumento. Como podés darle infinitos criterios de filtrado —por precio, por categoría, por lo que necesites—, <code>filter</code> queda abierto a extensión y cerrado a modificación. Lo mismo pasa con <code>reduce</code> y con <code>forEach</code>: todos reciben una función como argumento y todos respetan open-closed. Cada uno sirve para una sola cosa, pero puede recibir una función distinta según el caso.</p>
+<p>El patrón no es exclusivo de estas cuatro funciones: vos también podés crear tus propias funciones de orden superior. Lo único que tenés que hacer es declarar en los argumentos que vas a recibir una función y, adentro, aplicarla donde corresponda. Esa función que recibís puede ser cualquier cosa; por eso tu función queda abierta a extensión y cerrada a modificación. Si en cambio tuvieras que cambiar tu función cada vez que querés un comportamiento distinto, estarías otra vez en el lado equivocado del principio.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si para agregar un comportamiento tenés que abrir la implementación de <code>map</code>, <code>filter</code>, <code>reduce</code> o <code>forEach</code> y meterle un <code>if</code> o cambiar su código, no estás extendiendo: estás modificando. La extensión va por el argumento, no por editar la función de orden superior.</p>
+</blockquote>
+<h2 id="componentes-de-orden-superior-y-microservicios">Componentes de orden superior y microservicios</h2>
+<p>Una vez que entendés que una función puede recibir otra función por argumento, aparece la pregunta de hasta dónde llega esa idea. No se queda en <code>map</code>, <code>filter</code>, <code>reduce</code> o <code>forEach</code>: también se puede trasladar a otras estructuras. En React, por ejemplo, existen los <strong>componentes de orden superior</strong>. Un componente de orden superior es un componente que recibe otro componente como argumento. Esa definición es la que importa: no recibe datos sueltos, recibe un componente que después va a renderizar.</p>
+<p>Pensá en la lista de productos de un e-commerce, con el estilo de Mercado Libre, el e-commerce más grande de Latinoamérica. Cada producto se muestra como un componente individual: tiene una foto, un precio, una descripción y las estrellitas. Después hay un componente que contiene a todos esos productos, que es la lista. Ese componente contenedor puede recibir por parámetro el componente de cada ítem. Puede no estar planteado así, pero el caso típico es que lo reciba: vos le pasás el componente “artículo” y la lista se encarga de renderizar uno por cada elemento.</p>
+<p>Ahí aparece el ejemplo concreto: un componente llamado <code>ListaDeCosas</code>. Su única función es listar cosas y, por ejemplo, agregar paginación. No sabe si abajo hay productos, usuarios o cualquier otra cosa: solo sabe que tiene que listar lo que vos le mandes. Por eso le pedís que reciba el componente que querés renderizar en cada caso. Además de ese componente, le vas a pasar la información con la que se rellena cada ítem, o se la vas a hacer llegar de otra forma; eso depende de cómo armes la solución. Lo importante es que <code>ListaDeCosas</code> recibe un componente por argumento y renderiza componentes de menor orden, que son los que no reciben a otro componente como argumento.</p>
+<p>La misma idea aparece en una clase que recibe otra clase como argumento. Podés tener una clase <code>User</code> que recibe un <code>UserRepository</code>; esa también es una clase de orden superior, porque recibe otra clase como argumento. En los tres casos —funciones, componentes y clases— lo que estás haciendo es extender sin modificar el código original. <code>ListaDeCosas</code> queda cerrada a modificación y abierta a extensión: si mañana querés listar otro tipo de elemento, le pasás otro componente y listo.</p>
+<h3 id="microservicios">Microservicios</h3>
+<p>Todo lo anterior no aplica solamente a la programación orientada a objetos. Con la interpretación adecuada, también se puede extrapolar a <strong>microservicios</strong>, aunque el escenario es un poco más complejo. Suponé que tenés un microservicio de sueldos o salarios que se comunica con otro microservicio de AFIP, la agencia tributaria argentina. El microservicio de sueldos consume al de AFIP para hacer su trabajo.</p>
+<p>Si el microservicio de sueldos apunta a una dirección y a una forma de comunicación determinadas, del otro lado podés cambiar el microservicio de AFIP por otro completamente nuevo. Suponé que la forma de conectarse cambia y amerita rehacerlo: creás un nuevo microservicio, respetás la dirección y la forma de comunicarte, dejás de ejecutar el viejo y empezás a ejecutar el nuevo. El código original de sueldos no se modificó. Lo que cambió fue la implementación que está del otro lado.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Eso funciona si respetás los contratos. La abstracción se sostiene mientras la dirección y la forma de comunicación se mantengan. Si el contrato cambia, el microservicio de sueldos también va a tener que cambiar. Por eso respetar los contratos es fundamental para hacer estas abstracciones, algo que también aparece en interface segregation.</p>
+</blockquote>
+<p>Con los tests pasa lo mismo. Cuando testeás de forma automática no usás el proveedor real: creás un <strong>mock</strong>. Podés hacer un AFIP mock y hacer que el microservicio de sueldos consuma ese mock en lugar del microservicio verdadero. El microservicio es exactamente el mismo, pero ahora está apuntando a una versión simulada. Ahí tenés otro ejemplo de <strong>OpenClosed</strong>: con el mismo código podés testear automáticamente y, a la vez, hacer andar la aplicación.</p>
+<h2 id="ejemplo-de-funcion-de-orden-superior-wrapper-y-decorator">Ejemplo de función de orden superior: wrapper y decorator</h2>
+<p>Una vez que la idea de función de orden superior deja de sonar abstracta, la pregunta que queda es cómo se ve en código una que recibe otra función como parámetro. El ejemplo básico en JavaScript no tiene nada de loco. Definís una función —la llamamos <code>funcionDeOrdenSuperior</code>— que recibe una función cualquiera y sus argumentos, y lo único que hace es invocar esa función con esos argumentos. En principio parece que no aporta nada: es un pasamanos. El asunto cambia cuando la empezás a usar.</p>
+<p>Definís <code>saludar</code>, que recibe una edad y arma un saludo para una persona, y llamás a la función de orden superior pasándole <code>saludar</code> junto con <code>23</code>. Después definís <code>saludarPerro</code>, que saluda a un perro y encima dice &quot;parc&quot;, como ladran los perros, y llamás a la misma función de orden superior con <code>saludarPerro</code> y <code>23</code>. Fijate que no solo te devolvió un mensaje distinto al anterior: además hizo una cosa extra. Ahí está la primera señal de que la función de orden superior está haciendo más de una cosa.</p>
+<p>Ese ejemplo aislado todavía parece no tener mucho sentido. Donde cobra sentido de verdad es cuando la función de orden superior agrega comportamiento propio antes y después de la función que recibe. Suponé que, antes de ejecutar, deja registrado qué argumento de edad le llegó —&quot;se mandó el argumento de edad 23&quot;— y que, después de ejecutar, avisa que la función se ejecutó. La estructura queda así:</p>
+<pre><code class="language-js">function funcionDeOrdenSuperior(func, argumento) {
+  console.log(`se mandó el argumento de edad ${argumento}`);
+  const resultado = func(argumento);
+  console.log(&quot;la función se ejecutó correctamente&quot;);
+  return resultado;
+}
+</code></pre>
+<p>Fijate que ahora tu función queda en el medio de otras dos operaciones. Eso es lo que se conoce como <strong>wrapper</strong>: la función que le pasás queda envuelta por código que corre antes y código que corre después. Algunos dirían que esto es un <strong>decorator</strong>, y no sería del todo incorrecto: se puede hacer un decorator tanto con objetos como con funciones.</p>
+<p>Volvé a <code>saludarPerro</code> pasada por la función de orden superior. Lo primero que aparece es &quot;se mandó el argumento de edad 23&quot;, que no es parte de <code>saludarPerro</code>. Después viene lo que sí es de <code>saludarPerro</code>: el saludo al perro y el &quot;parc&quot;. Y al final, el aviso de que la función se ejecutó correctamente. Es decir, le pusiste comportamiento antes y después del cuerpo que realmente te importaba.</p>
+<p>Y esto pasa siempre, no importa qué función le mandes. La función de orden superior va a poner primero ese mensaje de entrada, al último ese mensaje de salida, y en el medio va a correr lo que sea que le hayas pasado. Si mañana aparece una función nueva, <code>darAlert</code>, la metés ahí y la de orden superior la envuelve igual, sin tocar nada de lo que ya estaba.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si la función que envuelve dispara un <code>alert</code>, la ejecución queda interrumpida hasta que apretás OK: el programa no sigue hasta entonces. Para probar el wrapper conviene no usar un <code>alert</code> como ejemplo, porque no vas a poder ver el resultado en la consola mientras tanto.</p>
+</blockquote>
+<p>Lo que ilustra el ejemplo es que la función de orden superior puede hacer lo que vos quieras, siempre dentro de lo que la otra función le pasa como parámetro. En este caso la tarea es informar qué argumento se envió y notificar que la ejecución terminó bien. Pero podría ser decir en qué minuto empezó a ejecutarse y en qué minuto terminó. Podrían ser mil cosas: el ejemplo es didáctico, no una receta.</p>
+<h2 id="openclosed-en-accion-logging-y-alertas-en-la-funcion-de-orden-superior">OpenClosed en acción: logging y alertas en la función de orden superior</h2>
+<p>El problema aparece cuando querés que una <strong>función de orden superior</strong> empiece a dejar rastro de lo que hace: registrar un log, disparar una alerta o sumar cualquier otro comportamiento alrededor de la función que envuelve. La tentación es abrir esa función de orden superior y agregarle código adentro. Eso funciona una vez, pero cada comportamiento nuevo te obliga a volver a tocarla, y ahí el principio OpenClosed se rompe: la función deja de estar cerrada a modificación.</p>
+<p>La alternativa es tratar esos comportamientos como funciones que se pasan desde afuera. La función de orden superior no sabe qué hace el log ni cómo se dispara una alerta: sólo recibe la función y la ejecuta en el momento que corresponde. Si mañana querés otro agregado, le mandás otra función. La implementación de la función de orden superior queda intacta; lo que cambia es lo que le inyectás.</p>
+<p>Fijate lo que pasa con la versión inicial. En un momento la función de orden superior no hacía nada en el medio: se limitaba a ejecutar la función recibida, así que era equivalente a usar directamente esa función. No había valor agregado. La diferencia aparece cuando se suman los agregados: logging, alertas u otro comportamiento. Ahí la función de orden superior empieza a hacer un trabajo real, pero lo hace delegando en las funciones que recibe, no incorporando ese código en su cuerpo.</p>
+<p>Ese es el punto que consolida OpenClosed. La función de orden superior queda cerrada: no la modificás para agregar logging ni alertas. Queda abierta: la extendés pasándole una función nueva. Si mañana querés que además de loguear dispare una alerta, no editás la función de orden superior; le pasás la función de alerta. Y si querés otro comportamiento,mandás otra función.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Agregar un <code>if</code> dentro de la función de orden superior para decidir si loguea o alerta no es extender: es modificarla. La extensión vive afuera, en las funciones que recibe. Si el comportamiento nuevo entra como parámetro, la función de orden superior no cambia; si entra como condición interna, volviste al problema original.</p>
+</blockquote>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>El Open-Closed Principle establece que las entidades de software deben estar abiertas a extensión pero cerradas a modificación del código fuente.</li>
+<li>La inyección de dependencias permite extender una clase pasando por constructor diferentes implementaciones (por ejemplo, un repositorio real o un mock) sin modificar la clase base.</li>
+<li>Para testear una clase sin violar OCP, se le inyecta un repositorio mock que simula respuestas automáticas en lugar de acceder a la base de datos real.</li>
+<li>Las funciones de orden superior (map, filter, reduce, forEach) reciben una función como argumento, lo que las hace extensibles sin modificar su implementación interna.</li>
+<li>Un componente de orden superior en React recibe otro componente como argumento y lo renderiza, aplicando OpenClosed al permitir listar cualquier tipo de elemento.</li>
+<li>En microservicios, si se respetan los contratos de comunicación, se puede cambiar un microservicio por otro sin modificar el código del servicio que lo consume.</li>
+<li>Un wrapper o decorator es una función de orden superior que agrega comportamiento antes y después de la función que recibe, sin modificar esa función original.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué significa que una clase esté abierta a extensión pero cerrada a modificación?</li>
+<li>¿Cómo se relaciona la inyección de dependencias con el Open-Closed Principle?</li>
+<li>¿Por qué usar un repositorio mock en testing respeta el principio OpenClosed?</li>
+<li>¿Qué son las funciones de orden superior y cómo se aplican en map, filter, reduce y forEach?</li>
+<li>¿Cómo cumple la función map con OpenClosed al recibir una función como argumento?</li>
+<li>¿Qué es un componente de orden superior en React y cómo ejemplifica OpenClosed?</li>
+<li>¿Cómo se aplica OpenClosed en la comunicación entre microservicios?</li>
+<li>¿Qué es un wrapper o decorator en el contexto de funciones de orden superior?</li>
+<li>¿Qué riesgo hay si para testear una clase tenemos que modificar su código fuente?</li>
+<li>¿Cómo se relaciona OpenClosed con el Single Responsibility Principle según la clase?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="07-7-s-single-responsability.html"><small>← clase 07</small>Single responsibility: una clase, un motivo para cambiar</a>
+      
+      
+        <a href="09-9-l-liskov-substitution.html"><small>clase 09 →</small>Liskov substitution: reemplazar la clase padre sin romper el programa</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

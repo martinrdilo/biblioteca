@@ -1,0 +1,343 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Queue, queue con prioridad y listas enlazadas · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>10 · Entrevistas de algoritmia</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 12 de 13</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>10 · Entrevistas de algoritmia</b>
+      clase 12 de 13
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#stack-y-queue" data-toc-target="stack-y-queue">
+          Stack y queue
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#listas-de-javascript-como-pila" data-toc-target="listas-de-javascript-como-pila">
+          Listas de JavaScript como pila
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#fila-con-prioridad" data-toc-target="fila-con-prioridad">
+          Fila con prioridad
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#programar-una-queue" data-toc-target="programar-una-queue">
+          Programar una queue
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#encolar-tareas-con-prioridad" data-toc-target="encolar-tareas-con-prioridad">
+          Encolar tareas con prioridad
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#tareas-con-la-misma-prioridad-y-complejidad-de-desencolar" data-toc-target="tareas-con-la-misma-prioridad-y-complejidad-de-desencolar">
+          Tareas con la misma prioridad y complejidad de desencolar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#por-que-desencolar-es-o-n" data-toc-target="por-que-desencolar-es-o-n">
+          Por qué desencolar es O(n)
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#listas-enlazadas-y-el-costo-de-splice" data-toc-target="listas-enlazadas-y-el-costo-de-splice">
+          Listas enlazadas y el costo de splice
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#nodos-que-no-se-mueven-de-lugar" data-toc-target="nodos-que-no-se-mueven-de-lugar">
+          Nodos que no se mueven de lugar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-costo-esta-en-otro-lado" data-toc-target="el-costo-esta-en-otro-lado">
+          El costo está en otro lado
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 10 · Entrevistas de algoritmia · 16 min de lectura</p>
+      <h1>Queue, queue con prioridad y listas enlazadas</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Distinguir una pila (LIFO) de una cola (FIFO) y reconocer cuándo un problema pide cada comportamiento.
+Implementar una queue con operaciones de encolar y desencolar, incluyendo una variante con prioridad.
+Explicar cómo se desencola la tarea más prioritaria y qué pasa cuando hay prioridades iguales.
+Justificar por qué desencolar con prioridad es O(n) y cómo influye el uso de splice sobre un array.
+Entender por qué una lista enlazada evita reacomodar todos los elementos al borrar.</p>
+<hr />
+<h2 id="stack-y-queue">Stack y queue</h2>
+<p>Hay problemas que piden que lo último que guardaste sea lo primero que recuperás, y hay otros que piden exactamente lo contrario. El primer caso es una <strong>pila</strong> o <em>stack</em>: guardás con un <em>push</em> y sacás con un <em>pop</em>, y siempre el último elemento que entró es el primero que sale. Es la pila de platos: vas apilando y el último plato que apoyaste arriba es el primero que vas a agarrar cuando empieces a lavar. Ese comportamiento se conoce como <strong>LIFO</strong>, <em>last in, first out</em>.</p>
+<p>El segundo caso es una <strong>cola</strong> o <em>queue</em>, y obedece la naturaleza inversa. Pensá en la fila del banco o en la caja del supermercado: la persona que llegó primera es la que se atiende primero, después la que vino después, y así. Lo mismo pasa cuando procesás una lista de pedidos y querés respetar el orden en que fueron entrando. Eso es <strong>FIFO</strong>, <em>first in, first out</em>: el primero que entró es el primero que sale. Seguramente lo cruzaste en algún otro lado, pero la idea de fondo es que la cola es la pila dada vuelta.</p>
+<p>La diferencia entre ambas estructuras no está en cómo metés los elementos, sino en cómo los sacás. Encolar (<em>enqueue</em>) y empilar son la misma operación: agregás al final. Lo que cambia es el desencolado (<em>dequeue</em>): en la pila sacás el último que pusiste, en la cola sacás el primero que pusiste. Si te quedás con esa distinción, el resto es implementación.</p>
+<h3 id="listas-de-javascript-como-pila">Listas de JavaScript como pila</h3>
+<p>Las listas de JavaScript ya se comportan como una pila, sin que tengas que armar nada. Si tenés <code>pila</code> y hacés <code>pila.push(a)</code>, <code>pila.push(b)</code> y <code>pila.push(c)</code>, la lista queda con <code>a</code>, <code>b</code> y <code>c</code> en ese orden. Cuando hacés <code>pila.pop()</code>, se elimina la <code>c</code>, que es lo último que insertaste, y si imprimís la lista ves <code>a, b</code>. Eso es literalmente una pila funcionando.</p>
+<p>Ahora, si quisieras una cola, el mismo <code>pop()</code> no te sirve: te saca la <code>c</code> cuando en realidad deberías sacar la <code>a</code>, la primera que pusiste. Por eso una cola no se resuelve con las operaciones que la lista te da gratis; hay que programar la lógica del desencolado.</p>
+<blockquote>
+<p><strong>Ojo.</strong> En una pila insertás y sacás por el mismo extremo. En una cola entrás por un extremo y salís por el otro. Confundir esos dos extremos es el error más común cuando se pasa de una estructura a la otra.</p>
+</blockquote>
+<h3 id="fila-con-prioridad">Fila con prioridad</h3>
+<p>La fila del supermercado parece el ejemplo perfecto de FIFO, hasta que llega una embarazada o un adulto mayor. Casi todos los supermercados y los servicios tienen prioridad para esas personas, así que por más que hayan llegado últimas, se las atiende primero. La fila deja de ser estrictamente FIFO: en condiciones normales el primero que llegó se va a atender primero, pero si aparece alguien con prioridad, esa persona pasa adelante; cuando termina, se sigue con la siguiente prioritaria o se retoma la primera persona que había ingresado.</p>
+<p>Eso es una <strong>fila con prioridad</strong>, y es un ejercicio típico de algoritmia. Antes de meterse con ella conviene tener la cola simple funcionando, porque la prioridad agrega requerimientos que complican bastante el desencolado. La dinámica, igual, es la de todos los días: ya la entendés sin necesidad de ver el código.</p>
+<h2 id="programar-una-queue">Programar una queue</h2>
+<p>Una queue necesita dos operaciones sobre una misma lista: encolar agrega al final, desencolar saca del principio. La pregunta es cómo implementarlas sin reasignar el array y sin perder el orden de llegada.</p>
+<p>Para <strong>encolar</strong> alcanza con <code>push</code>. Si ingresás A, B y C en ese orden, el array queda <code>[A, B, C]</code> y el primero en llegar queda en la posición 0. <code>push</code> muta el array interno: el mismo objeto se modifica por dentro, no se crea uno nuevo ni se reasigna la variable.</p>
+<p>Para <strong>desencolar</strong> la tentación es <code>pop</code>, que saca el último, pero en una queue sale primero el que llegó primero. Por eso usás <code>splice(0, 1)</code>: arranca en la posición 0 y borra un solo elemento. Le podrías pedir que borre los dos primeros, pero solo querés uno.</p>
+<blockquote>
+<p><strong>Ojo.</strong> <code>splice</code> no devuelve el elemento suelto: devuelve un array nuevo con todo lo que removió. Para entregar lo desencolado, tomás <code>resultado[0]</code> y lo retornás.</p>
+</blockquote>
+<p>El detalle importante es que <code>splice</code> tiene <strong>efecto de lado</strong>: modifica la lista original. Después de llamarlo, el array interno ya no tiene ese primer elemento. Por eso la queue no necesita reasignar nada: <code>push</code> modifica por dentro y <code>splice</code> también, y la lista se transforma a medida que encolás y desencolás. Lo mismo pasa con <code>pop</code> en una pila: muta la lista, más allá de que guardes en una variable el valor que sacaste.</p>
+<p>Con números se entiende mejor. Encolás 1, después 2, después 3: el array queda <code>[1, 2, 3]</code>. Al desencolar, <code>splice(0, 1)</code> devuelve <code>[1]</code> y la lista interna pasa a <code>[2, 3]</code>. Si guardás lo que devolvió el dequeue y lo imprimís, ves 1: el primero que entró, el primero que salió.</p>
+<p>Un error común es dejar la lista interna como pública. Si el array se puede tocar desde afuera, cualquiera puede hacerle <code>push</code>, <code>splice</code> o vaciarlo y romper el orden de la queue. Conviene mantenerla <code>internal</code> o privada y que el único camino sea <code>enqueue</code> y <code>dequeue</code>.</p>
+<h2 id="encolar-tareas-con-prioridad">Encolar tareas con prioridad</h2>
+<p>Hasta acá la queue desencolaba siempre lo primero que entraba. Eso funciona mientras no haya tareas prioritarias: si aparece una más importante, tiene que pasar adelante. Querés que la tarea más prioritaria salga primero, sin importar cuándo se encoló. ¿Cómo se garantiza eso? La respuesta no está en el encolado sino en el desencolado. Encolar una tarea con prioridad es lo mismo que apilar: un <code>push</code> a la lista interna. La magia —y todo el costo de esta estructura— está en <code>desencolar</code>, que es donde hay que decidir cuál de todas las tareas guardadas es la que más pesa.</p>
+<p>Así que lo primero es definir cómo se representa la prioridad. Acá vamos a asumir que el número más alto es el más prioritario: una tarea con prioridad 5 sale antes que una con prioridad 1. La <code>task</code> tiene que tener los campos <code>name</code> y <code>priority</code>, <code>encolar</code> recibe una <code>task</code>, <code>internalQueue</code> es una lista de <code>task</code>, y <code>desencolar</code> devuelve una <code>task</code> o <code>undefined</code> si la cola está vacía. Armemos un ejemplo con cuatro tareas: cortar el pasto con prioridad 1, pagar la tarjeta de crédito con prioridad 5, estudiar para el examen con prioridad 4 y mirar el Juego del Calamar con prioridad 2. La cola queda, literalmente, en el orden en que las encolaste: 1, 5, 4, 2. No está ordenada por prioridad, y no hace falta que lo esté: la idea es que, por más que encollemos en cualquier orden, siempre salga lo más prioritario primero.</p>
+<p>Ahora sí, el desencolado. Cada vez que se llama a <code>desencolar</code>, recorrés todas las tareas de <code>internalQueue</code> y buscás cuál de todas tiene la prioridad más alta. No hay una forma más fácil de hacerlo: hay que mirar una por una. Para eso te guardás un índice, <code>maxIndex</code>, que arranca en 0: la primera tarea es la candidata inicial, aunque puede no ser la más prioritaria. Después iterás desde <code>i = 0</code> hasta <code>this.internalQueue.length</code>, y en cada paso comparás la prioridad de la tarea analizada contra la de <code>this.internalQueue[maxIndex]</code>. Si la analizada tiene más prioridad que la que tenías como máxima, actualizás <code>maxIndex</code> a <code>i</code>. Cuando terminás el recorrido, <code>maxIndex</code> apunta al índice de la tarea más prioritaria de todas.</p>
+<p>Y ahí el desencolado es trivial: agarrás ese índice y quitás solamente ese elemento de la lista. Si la más prioritaria era la del índice 3, la lista pasa de <code>0, 1, 2, 3, 4, 5, 6</code> a <code>0, 1, 2, 4, 5, 6</code>, y devolvés la tarea que estaba en el 3. Con el ejemplo anterior, la primera llamada a <code>desencolar</code> devuelve pagar la tarjeta de crédito, porque tiene prioridad 5. Si volvés a llamar, devuelve estudiar para el examen, que sigue con prioridad 4. Si imprimís lo que quedó en <code>internalQueue</code>, ves cortar el pasto y mirar el Juego del Calamar, que son las de prioridad más baja.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Encontrar el índice de la tarea más prioritaria no la desencola por sí solo: tenés que sacarla de <code>internalQueue</code> usando ese índice. Si solo la devolvés sin quitarla, la próxima llamada va a encontrar la misma tarea y te va a devolver lo mismo para siempre.</p>
+</blockquote>
+<p>Fijate que <code>isEmpty</code> y <code>encolar</code> no tienen nada especial: el primero es mirar si <code>internalQueue.length === 0</code>, el segundo es un <code>push</code>. Toda la lógica distinta de una queue con prioridad está en el desencolado, y por eso vale la pena escribirlo con cuidado. Si el desencolado fuera el de una cola común, sería mucho más fácil: siempre sacás lo primero. Con criterio de prioridad, la complejidad se concentra en esa búsqueda.</p>
+<h2 id="tareas-con-la-misma-prioridad-y-complejidad-de-desencolar">Tareas con la misma prioridad y complejidad de desencolar</h2>
+<p>¿Qué pasa cuando varias tareas comparten la misma prioridad? La cola con prioridad no puede elegir por prioridad porque están empatadas, así que necesita un criterio de desempate. Ese criterio es el <strong>orden de llegada</strong>: entre tareas de igual prioridad, sale primero la que se encoló primero. Dicho de otro modo, la cola con prioridad se comporta como una cola común mientras no aparezca una prioridad más alta. Si todas las tareas tienen prioridad 2, el orden de salida es exactamente el orden en que las pusiste.</p>
+<p>Por ejemplo, si encolás primero &quot;cortar el pasto&quot; y después otras tareas de prioridad 2, lo primero que sale es &quot;cortar el pasto&quot;. Si cambiás el orden y ponés &quot;estudiar para el examen&quot; primero, sale primero &quot;estudiar para el examen&quot;. Ahora, si en el medio llega una tarea de prioridad 4, como &quot;pagar la tarjeta de crédito&quot;, esa pasa adelante: primero se desencola &quot;pagar la tarjeta de crédito&quot; y después se siguen procesando las de prioridad 2 en el orden en que llegaron. El desempate no altera la prioridad; solo decide entre iguales.</p>
+<h3 id="por-que-desencolar-es-o-n">Por qué desencolar es O(n)</h3>
+<p>Para desencolar con prioridad no alcanza con mirar el frente de la estructura. En esta implementación tenés que encontrar cuál es el elemento más prioritario, y la única forma es recorrer todos los elementos y comparar sus prioridades. En el peor de los escenarios, ese recorrido pasa por los n elementos de la cola. Una vez que identificás el más prioritario, lo sacás. Por eso la <strong>complejidad algorítmica</strong> de desencolar es O(n), lineal: el costo crece en proporción a la cantidad de tareas encoladas.</p>
+<p>Hay un segundo costo que muchas veces se pasa por alto: la eliminación. Si la cola está implementada sobre un array, como en JavaScript, y usás <code>splice</code> para quitar el elemento, tenés que reacomodar todos los elementos que estaban a la derecha una posición hacia la izquierda. Esa reacomodación también es O(n). No es lo mismo que acceder al elemento y dejarlo en <code>null</code>: eso es O(1), pero deja un hueco y no compacta el array. Si necesitás que el array quede sin huecos, el costo lineal aparece igual. En lenguajes que por dentro usan una lista enlazada, borrar un nodo es más liviano porque solo se cambia el puntero del anterior, pero el recorrido para encontrar el más prioritario sigue siendo O(n).</p>
+<blockquote>
+<p><strong>Ojo.</strong> Un <code>splice</code> o un <code>delete</code> que obliga a reacomodar el array nunca es gratis: siempre tiene un costo computacional grande. No uses <code>splice</code> sin saber qué costo estás pagando.</p>
+</blockquote>
+<h2 id="listas-enlazadas-y-el-costo-de-splice">Listas enlazadas y el costo de splice</h2>
+<p>Tenés la cola de tareas guardada en un array y de golpe hace falta sacar una tarea del medio: no la del frente, sino una que se canceló. El reflejo es <code>tareas.splice(indice, 1)</code>. Funciona, devuelve la tarea que sacaste y deja el array sin ese hueco. La pregunta que importa no es si funciona, sino cuánto cuesta hacerlo cuando la cola tiene diez elementos y cuánto cuando tiene cien mil.</p>
+<p>Un array es un bloque contiguo de memoria: el elemento 0, el 1, el 2 y así, uno al lado del otro sin espacios libres en el medio. Esa contigüidad es lo que hace que acceder a <code>tareas[7]</code> sea instantáneo, porque la posición se calcula con una suma. Pero es también lo que hace caro borrar: si sacás el elemento que está en la posición 3, no podés dejar un agujero, porque a partir de ahí todos los accesos por índice quedarían corridos. Entonces el motor corre un lugar a la izquierda a todos los elementos que estaban a la derecha del borrado. Sacar el primero de una lista de cien mil obliga a mover 99.999 elementos. Eso es O(n), y <code>splice</code> lo paga complete aunque el elemento que sacás sea uno solo.</p>
+<p>A eso se le suma el costo de encontrar la tarea. Salvo que tengas el índice guardado en algún lado, primero hay que buscarla con <code>findIndex</code> o <code>indexOf</code>, que también recorre el array de punta a punta. Desencolar una tarea de prioridad intermedia termina siendo una búsqueda lineal más un corrimiento lineal, todo para eliminar un único elemento.</p>
+<h3 id="nodos-que-no-se-mueven-de-lugar">Nodos que no se mueven de lugar</h3>
+<p>Una <strong>lista enlazada</strong> ataca el problema desde el otro lado: en vez de mantener los elementos pegados, los deja dispersos por la memoria y los conecta con referencias. Cada <strong>nodo</strong> guarda dos cosas: el valor de la tarea y un puntero al nodo siguiente. La lista entera se conoce por su cabeza, y el último nodo apunta a <code>null</code> (o a la cabeza, si es circular).</p>
+<p>Con esa estructura, borrar un nodo concreto no requiere tocar a nadie más que a sus vecinos. Si tenés una referencia al nodo que querés eliminar y sabés cuál es el anterior, la operación es reasignar un puntero: <code>anterior.siguiente = nodo.siguiente</code>. El nodo borrado queda huérfano y el recolector de basura se lo lleva. Ningún otro elemento cambia de lugar, porque nunca estuvieron ordenados en memoria. Eso es O(1), y es O(1) tanto para el primero de la lista como para el que está en la mitad.</p>
+<p>Volviendo a la cola de tareas: si cada tarea encolada guarda junto a su valor la referencia a su nodo, cuando llega la cancelación no hay que buscar nada ni correr nada, solo reconectar. Esa es la diferencia de fondo con <code>splice</code>: el array paga por mantener la invariante de contigüidad, la lista enlazada no tiene esa invariante que mantener.</p>
+<table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Array + <code>splice</code></th>
+<th>Lista enlazada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acceder al i-ésimo elemento</td>
+<td>O(1)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Borrar sabiendo la posición o el nodo</td>
+<td>O(n), por el corrimiento</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Buscar un elemento por valor</td>
+<td>O(n)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Insertar al principio</td>
+<td>O(n)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Memoria por elemento</td>
+<td>Solo el valor</td>
+<td>Valor + puntero(s)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="el-costo-esta-en-otro-lado">El costo está en otro lado</h3>
+<p>La lista enlazada no gana en todo. Perdés el acceso por índice: para llegar al elemento número 50 hay que caminar cincuenta punteros, no hay atajo aritmético. También gastás memoria extra en cada nodo para guardar las referencias, y perdés localidad de caché, porque los nodos están salteados y el procesador no puede traerlos de a bloques como hace con un array. Recorrer una lista enlazada suele ser más lento que recorrer un array del mismo tamaño, aun cuando ambos sean O(n).</p>
+<blockquote>
+<p><strong>Ojo.</strong> Para borrar en O(1) necesitás el nodo anterior. Si solo tenés el nodo a eliminar en una lista simplemente enlazada, tenés que recorrer desde la cabeza para encontrar a su predecesor y volvés a O(n). La solución habitual es la <strong>lista doblemente enlazada</strong>, donde cada nodo guarda también un puntero al anterior, y entonces el borrado se resuelve con el nodo en la mano.</p>
+</blockquote>
+<p>La decisión, como casi siempre, depende de qué operación domina. Si tu cola de prioridad encola mucho y desencola poco, o desencola siempre desde un extremo, el array es perfectamente razonable y hasta más conveniente por su acceso directo. Si el patrón es borrar tareas arbitrarias del medio todo el tiempo, <code>splice</code> se convierte en el cuello de botella y la lista enlazada paga sola. Antes de cambiar la estructura, medí: en listas de decenas de elementos el corrimiento es tan barato que la diferencia no se nota, y optimizar sin medir solo agrega complejidad.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Una pila es LIFO: lo último que entra es lo primero que sale. Una cola es FIFO: lo primero que entra es lo primero que sale.</li>
+<li>Las listas de JavaScript se comportan como una pila con push y pop: push agrega al final y pop saca el último elemento.</li>
+<li>En una queue común, enqueue agrega al final y dequeue saca el primero; is_empty permite detectar si está vacía y devolver undefined al desencolar sin elementos.</li>
+<li>En una queue con prioridad, al desencolar se recorre toda la lista de tareas y se guarda el índice de la tarea con mayor prioridad.</li>
+<li>Si dos tareas tienen la misma prioridad, queda primero la que se analizó o encoló antes.</li>
+<li>Desencolar con prioridad es O(n) porque hay que recorrer todas las tareas para encontrar la más prioritaria.</li>
+<li>splice modifica la lista original, devuelve los elementos removidos y en un array puede implicar reacomodar elementos; en una lista enlazada borrar solo cambia punteros y el último nodo apunta a null.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué significan FIFO y LIFO y a qué estructura corresponde cada uno?</li>
+<li>Si en una pila hago push de a, push de b, push de c y luego pop, ¿qué elemento sale y qué queda en la pila?</li>
+<li>¿Cómo se comportan las listas de JavaScript como pila según la clase?</li>
+<li>¿Qué debe hacer is_empty y qué retorna dequeue cuando la queue está vacía?</li>
+<li>En una queue común, ¿qué elemento se desencola primero?</li>
+<li>En la queue con prioridad, ¿cómo se decide qué tarea se desencola?</li>
+<li>Si dos tareas tienen la misma prioridad, ¿cuál sale primero y por qué?</li>
+<li>¿Qué complejidad tiene desencolar en la queue con prioridad y por qué?</li>
+<li>¿Qué efecto tiene splice sobre la lista original y qué devuelve?</li>
+<li>¿Por qué borrar en una lista enlazada no obliga a reacomodar todos los elementos como en un array?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="11-10-primer-caracter-no-repetido.html"><small>← clase 11</small>Primer carácter no repetido: HashMap, for old school y complejidad O(n)</a>
+      
+      
+        <a href="13-12-ocurrencias-doble-sort.html"><small>clase 13 →</small>Ordenar un array de enteros basado en dos criterios</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

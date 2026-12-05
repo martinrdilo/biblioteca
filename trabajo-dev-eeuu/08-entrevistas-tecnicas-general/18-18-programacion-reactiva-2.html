@@ -1,0 +1,396 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reaccionar a eventos: colas, hooks, caché, streams y SSE · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>08 · Entrevistas técnicas: general</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 18 de 25</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>08 · Entrevistas técnicas: general</b>
+      clase 18 de 25
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#cola-de-mensajeria-confirmacion-reintentos-dlq-y-hooks-sobre-la-base" data-toc-target="cola-de-mensajeria-confirmacion-reintentos-dlq-y-hooks-sobre-la-base">
+          Cola de mensajería: confirmación, reintentos, DLQ y hooks sobre la base
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#confirmacion-el-mensaje-no-se-da-por-entregado-hasta-que-alguien-lo-procesa" data-toc-target="confirmacion-el-mensaje-no-se-da-por-entregado-hasta-que-alguien-lo-procesa">
+          Confirmación: el mensaje no se da por entregado hasta que alguien lo procesa
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#dlq-que-pasa-cuando-los-reintentos-se-agotan" data-toc-target="dlq-que-pasa-cuando-los-reintentos-se-agotan">
+          DLQ: qué pasa cuando los reintentos se agotan
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-estado-interno-quien-estaba-suscripto-en-ese-momento" data-toc-target="el-estado-interno-quien-estaba-suscripto-en-ese-momento">
+          El estado interno: quién estaba suscripto en ese momento
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#hooks-reaccionar-a-un-cambio-en-la-base" data-toc-target="hooks-reaccionar-a-un-cambio-en-la-base">
+          Hooks: reaccionar a un cambio en la base
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#por-que-no-meter-esa-logica-en-el-endpoint" data-toc-target="por-que-no-meter-esa-logica-en-el-endpoint">
+          Por qué no meter esa lógica en el endpoint
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#invalidar-el-cache-procesar-streams-y-observar-estados-compartidos" data-toc-target="invalidar-el-cache-procesar-streams-y-observar-estados-compartidos">
+          Invalidar el caché, procesar streams y observar estados compartidos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#invalidar-el-cache" data-toc-target="invalidar-el-cache">
+          Invalidar el caché
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#procesamiento-en-tiempo-real" data-toc-target="procesamiento-en-tiempo-real">
+          Procesamiento en tiempo real
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#observer-sobre-un-objeto-con-estado" data-toc-target="observer-sobre-un-objeto-con-estado">
+          Observer sobre un objeto con estado
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#alertas-con-sns-estado-compartido-y-escalar-la-base" data-toc-target="alertas-con-sns-estado-compartido-y-escalar-la-base">
+          Alertas con SNS, estado compartido y escalar la base
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#estado-en-un-cluster-con-balanceador-de-cargas" data-toc-target="estado-en-un-cluster-con-balanceador-de-cargas">
+          Estado en un cluster con balanceador de cargas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#escalar-la-base-de-datos" data-toc-target="escalar-la-base-de-datos">
+          Escalar la base de datos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-dispara-codigo-reactivo-en-el-backend" data-toc-target="que-dispara-codigo-reactivo-en-el-backend">
+          Qué dispara código reactivo en el backend
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#server-sent-events-para-verificar-la-cuenta-sin-polling-ni-websocket" data-toc-target="server-sent-events-para-verificar-la-cuenta-sin-polling-ni-websocket">
+          Server-Sent Events para verificar la cuenta sin polling ni WebSocket
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-es-sse-y-en-que-se-diferencia-de-websocket" data-toc-target="que-es-sse-y-en-que-se-diferencia-de-websocket">
+          Qué es SSE y en qué se diferencia de WebSocket
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-caso-verificar-la-cuenta-sin-recargar" data-toc-target="el-caso-verificar-la-cuenta-sin-recargar">
+          El caso: verificar la cuenta sin recargar
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#sse-notificaciones-y-cierre-de-la-cursada" data-toc-target="sse-notificaciones-y-cierre-de-la-cursada">
+          SSE, notificaciones y cierre de la cursada
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#como-lo-resuelve-cada-alternativa" data-toc-target="como-lo-resuelve-cada-alternativa">
+          Cómo lo resuelve cada alternativa
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#wisbu-y-consultas" data-toc-target="wisbu-y-consultas">
+          WISBU y consultas
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 08 · Entrevistas técnicas: general · 23 min de lectura</p>
+      <h1>Reaccionar a eventos: colas, hooks, caché, streams y SSE</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a entender cómo el backend puede ejecutar código sin un request-response tradicional: colas de mensajería que confirman, reintentan y derivan a DLQ; hooks sobre cambios en la base; invalidación asíncrona de caché; streams en tiempo real; observers sobre estado; y SSE frente a polling y WebSockets. Te llevás criterios para no acoplar endpoints y para decidir dónde guardar estado cuando hay varias instancias. También una introducción a Server-Sent Events como alternativa liviana para verificar cuentas o autorizar operaciones.</p>
+<hr />
+<h2 id="cola-de-mensajeria-confirmacion-reintentos-dlq-y-hooks-sobre-la-base">Cola de mensajería: confirmación, reintentos, DLQ y hooks sobre la base</h2>
+<p>Siempre que algo se pueda resolver de forma asíncrona, conviene hacerlo asíncrono: la cola de mensajería se encarga de que a todos los suscriptos les llegue el mensaje. Pero esa garantía no aparece sola, tiene un mecanismo detrás, y entenderlo es lo que te permite confiar en el desacople.</p>
+<h3 id="confirmacion-el-mensaje-no-se-da-por-entregado-hasta-que-alguien-lo-procesa">Confirmación: el mensaje no se da por entregado hasta que alguien lo procesa</h3>
+<p>La cola primero le informa a un suscriptor —pongamos el backend 2— que hay un evento para él, y se queda esperando. El backend 2 tiene que contestar que lo procesó. Recién ahí la cola anota &quot;listo, al backend 2 no le informo más de este evento&quot;, porque ya se lo mandé y me confirmó que le llegó. Esa confirmación es la que convierte el envío en una entrega efectiva: sin respuesta del consumidor, la cola sigue considerando el mensaje pendiente.</p>
+<p>Con el backend 3 supongamos que hubo un error. La cola ya le avisó, pero el procesamiento falló. En ese caso espera un tiempito y vuelve a enviarle el mensaje. Si vuelve a dar error, lo reintenta varias veces de forma automática, sin que el programador programe nada: es el comportamiento <em>default</em> de la cola. Va a intentar entregar el mensaje la cantidad de veces necesaria hasta que se procese.</p>
+<h3 id="dlq-que-pasa-cuando-los-reintentos-se-agotan">DLQ: qué pasa cuando los reintentos se agotan</h3>
+<p>En algunas colas, como <strong>SQS</strong>, hay una cantidad de intentos configurada. Pasada esa cantidad, el mensaje no se descarta: se mueve a otra cola, la <strong>DLQ</strong> (<em>dead letter queue</em>, cola de mensajes muertos). Ahí quedan los mensajes que se intentaron enviar varias veces, que por algún motivo no se pudieron procesar, para no sobrecargar la cola existente.</p>
+<p>Fijate la división de responsabilidades. La cola se hace cargo de que cada suscriptor pueda procesar el mensaje y de los <em>retries</em>, automáticamente. La lógica de negocio de cada consumidor queda de su lado; lo que la cola no negocia es que el mensaje se entregue y se reintente.</p>
+<h3 id="el-estado-interno-quien-estaba-suscripto-en-ese-momento">El estado interno: quién estaba suscripto en ese momento</h3>
+<p>La cola también mantiene un estado interno con la lista de suscriptos a cada evento, asociada al <em>timestamp</em> del mensaje. Si en febrero me suscribí a un evento, la cola le va a mandar ese evento a todos los que estaban suscriptos en ese momento, no a los que se sumen después.</p>
+<p>Un mensaje de creación de usuario generado el día 21 se intenta entregar a los que estaban suscriptos al 21: el backend 2 y el backend 3. El 2 confirma que lo pudo recibir; el 3 no lo pudo procesar. El 22 se suscribe además el backend 4. En los reintentos, la cola <strong>no</strong> va a reintentar contra el backend 4, porque ese microservicio se suscribió después de que el mensaje se envió. Solo termina de reintentar con el backend 3 y, cuando el 3 dice &quot;listo, lo procesé&quot;, el evento se cierra.</p>
+<p>Con esto ya tenés tres formas de que el backend reaccione a un evento: webhooks, websockets y cola de mensajería. Hay una cuarta que no depende de que nadie te avise hacia afuera, sino de lo que pasa dentro de tu propia base.</p>
+<h3 id="hooks-reaccionar-a-un-cambio-en-la-base">Hooks: reaccionar a un cambio en la base</h3>
+<p>Algunos frameworks le dicen <strong>hook</strong>, otros le dicen directamente programación reactiva, como Java. La idea es simple: tenés un registro en la base de datos y, cuando ese registro se modifica, se te dispara una ejecución de código. No hay polling ni un proveedor externo notificando; el disparador es el cambio en la tabla.</p>
+<p>Supongamos una tabla de transacciones —se suele abreviar <strong>TXS</strong>— con muchas columnas, pero una que importa especialmente: <code>estado</code>. Lo que querés es que, cuando algo que está en <em>pending</em> pase a <em>success</em> o a <em>done</em>, el backend reaccione.</p>
+<p>El ejemplo de la transferencia bancaria que tarda tres días en finalizar no sirve para esto: ese caso lo resuelve el proveedor con un webhook. Sirve otro. Supongamos que la transacción la tiene que validar alguien de nuestro equipo de soporte y, cuando esa persona le da el OK, la transacción pasa de <em>pending</em> a <em>success</em>. No hubo ningún cambio de proveedor: hubo una persona que cambió un registro de la base de datos, lo movió de <em>pending</em> a <em>success</em> porque ya lo autorizó.</p>
+<h3 id="por-que-no-meter-esa-logica-en-el-endpoint">Por qué no meter esa lógica en el endpoint</h3>
+<p>Con HTTP clásico, el endpoint que usa el empleado para validar la transacción tendría que, además de cambiar el estado, avisar a todo el mundo. Eso acopla el endpoint al comportamiento de otra cosa que no tiene nada que ver con él.</p>
+<p>Volvemos a SOLID, al principio S: <em>Single Responsibility Principle</em>. Si le hice un endpoint al empleado para que cambie el estado de una transacción, ese endpoint solamente debería cambiar el estado de la transacción. Que haya gente interesada en enterarse de ese cambio y quiera hacer algo al respecto es otro problema, de otro componente.</p>
+<p>Hay otro principio que aplica acá, el de la <strong>mínima sorpresa</strong> (<em>Least Astonishment</em>): una funcionalidad debería sorprenderte lo menos posible. No esperás que un endpoint llamado &quot;actualizar transacción&quot; además mande un mail y haga cinco cosas más. Esperás que actualice la transacción y listo.</p>
+<p>Entonces, en lugar de acoplar, ponés un hook: un escuchador de la base de datos, suscripto a los cambios de <em>pending</em> a <em>done</em>, igual que con Kafka. Cuando ocurre ese evento, reacciona y dispara una serie de cosas. Por ejemplo, mandarle un mail al usuario: &quot;Pepito, quiero informarte que tu transferencia ya fue efectivamente procesada y ya podés ver el saldo nuevo en tu cuenta&quot;. El endpoint sigue haciendo solo lo suyo y el efecto secundario vive donde corresponde.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Esto es conocimiento de perfil senior. Si estás en un nivel semi senior o junior y te cuesta seguirlo, es esperable: son temas avanzados y se terminan de fijar con la práctica, no con una sola lectura.</p>
+</blockquote>
+<h2 id="invalidar-el-cache-procesar-streams-y-observar-estados-compartidos">Invalidar el caché, procesar streams y observar estados compartidos</h2>
+<p>Además de la cola, el backend puede reaccionar a otros eventos asíncronos. Uno típico es un cambio en la base de datos. Normalmente el backend le pide algo a la base y la base le responde; acá la dinámica se invierte: la base cambió y, a partir de ese cambio, el backend reacciona. Por ejemplo, cuando se acredita dinero en una cuenta, querés enviarle un mail al usuario diciéndole «Pepito, ya tenés el dinero creditado en tu cuenta». Nunca esperarías que un cambio en la base dispare un comportamiento del backend, pero con esta dinámica sí pasa. Ese es un caso de evento asíncrono distinto de la cola.</p>
+<h3 id="invalidar-el-cache">Invalidar el caché</h3>
+<p>Otro caso importante es la invalidación del <strong>caché</strong>. El caché da para un taller aparte, pero hay algo que siempre tenés que identificar: cuándo tiene que ser invalidado. Suponé que tenés 5.000 dólares en tu cuenta y ya transferiste 4.000 desde otra computadora. Si querés transferir de nuevo 4.000, no deberías poder, porque en la base de datos figura que te quedan mil dólares. Sin embargo, puede pasar que el sistema te permita hacer la transacción porque hay un caché que dice «Jose tiene 4.000» y no se actualizó lo suficientemente rápido. Gracias a ese caché incorrecto, terminás transfiriendo dos veces 4.000 dólares cuando solo tenías 5.000. Por eso es tan importante invalidar el caché a tiempo.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Un caché desactualizado no es un detalle menor: puede permitir operaciones inválidas, como duplicar una transferencia, porque la respuesta rápida no refleja el estado real de la base de datos.</p>
+</blockquote>
+<p>Podés invalidar ese caché de forma síncrona, acoplando todo, pero no es lo ideal. También podés hacerlo de forma asíncrona: que el backend, con un <strong>hook</strong>, esté escuchando cambios en la base de datos y, si hay un cambio, actualice el caché. Otra opción —no sé si la ideal— es hacer una conexión directa entre la base y el caché: cuando la base cambia, el caché se entera y se actualiza solo. En ese caso el escuchador lo tiene el caché en vez del backend. En definitiva es lo mismo; lo único que cambia es quién es responsable de invalidar el caché. En un caso el caché se autoinvalida al ver un cambio en la base; en el otro, el backend escucha el cambio e invalida el caché. En ambos casos la dinámica es asíncrona, porque estás esperando un cambio en la base para invalidar el caché.</p>
+<h3 id="procesamiento-en-tiempo-real">Procesamiento en tiempo real</h3>
+<p>También existe el procesamiento en tiempo real. Para la gente de <strong>Data Engineer</strong>, los <strong>streams</strong> de datos son como una conexión abierta, que puede ser vía WebSockets o alguna conexión especial. En vez de esperar a que te llegue un HTTP request, recibís información todo el tiempo, la procesás todo el tiempo y la depositás en otra parte. Se le dice stream porque es como la televisión: recibís, procesás y enviás información en tiempo real.</p>
+<p>Puede ser información del clima, por ejemplo. Si tenés un backend complejo que hace machine learning sobre datos del clima, probablemente necesites procesar segundo a segundo toda la información. Sería muy ineficiente que te manden un HTTP request segundo a segundo. En vez de eso, recibís información en tiempo real, la procesás en tiempo real y dejás los resultados depositados. Esto se suele hacer con <strong>Spark</strong>, aunque no es la única forma, pero es muy habitual. Otra forma de procesar información en tiempo real es con <strong>Hadoop</strong>, que era más old school; hoy directamente podés hacerlo desde Spark. Es otra cosa que típicamente un backend no habría hecho y ahora puede hacer. Después es bastante parecido a WebSocket: recibir información en tiempo real y procesarla en tiempo real.</p>
+<h3 id="observer-sobre-un-objeto-con-estado">Observer sobre un objeto con estado</h3>
+<p>Por último, lo más típico que te puede tocar es tener un <strong>observer</strong> en un objeto con estado. Es similar a los estados de React: hay un estado compartido entre todos y, si cambia, querés enterarte. La realidad es que es raro manejar un estado en un backend; de hecho, generalmente es una mala práctica. Se busca que los endpoints sean RESTful y, siendo RESTful, parte de la definición es que sean <strong>stateless</strong>, que no tengan estado. Si ya hiciste una acción, eso no debería influir si querés volver a intentarla.</p>
+<p>En HTTP, salvo un par de métodos, la mayoría son stateless. Si hacés diez veces un GET, las diez veces deberías recibir el mismo resultado; lo mismo con PUT y con PATCH. El POST es el caso claro en que repetir la acción no da el mismo comportamiento. DELETE tiene su matiz: si ya borraste algo, no podés volver a borrar lo que ya fue borrado, aunque también ahí se puede discutir si entra o no en la definición de mismo comportamiento. Más allá de eso, no es buena práctica que el backend tenga estado, que si ya hizo algo las cosas cambien. Pero a veces no queda otra.</p>
+<p>Pensá en la conexión con la base de datos. Los backends suelen tener un <strong>pool de conexiones</strong>: no una conexión directa única, sino múltiples conexiones con la base. ¿Por qué? Más que nada por paralelismo. Si tenés muchos requests al mismo tiempo, quizás cinco conexiones andan mejor que una sola; con una sola conexión tenés que esperar a que se libere para resolver otro pedido, mientras que con cinco podés resolver cinco pedidos a la vez.</p>
+<p>Ahora supongamos que tenés una sola conexión y que esa conexión está activa. Muchas veces se usa el patrón de diseño <strong>singleton</strong> porque todos comparten el único recurso, que es la conexión a la base de datos. Si esa conexión falla —no porque la base se rompió, sino porque la conexión se invalida—, como todos comparten la misma variable por el singleton, todos quedan afectados. Si tenés muchos requests y de repente la variable compartida que es la conexión a la base se muere, necesitás reaccionar. Ahí aparece el observer sobre el estado compartido: si identificás que hubo un cambio en el estado de esa conexión, quizás querés que se dispare un comportamiento, por ejemplo, que el frontend reciba una notificación por <strong>SNS</strong>. Es un ejemplo hipotético, pero muestra la idea: observar un estado compartido y reaccionar cuando cambia.</p>
+<h2 id="alertas-con-sns-estado-compartido-y-escalar-la-base">Alertas con SNS, estado compartido y escalar la base</h2>
+<p>Cuando se cae una conexión a la base a las tres de la mañana, no querés enterarte por el primer usuario que abre un ticket. El backend sabe que perdió esa conexión en el instante exacto en que la pierde, y ese instante es la única oportunidad de avisar antes de que todo lo que venga después falle en cascada. Ahí entra <strong>SNS</strong>, el servicio de notificaciones de AWS: publicás un mensaje y SNS lo entrega por el canal que configures, sea un mail, un Slack, un WhatsApp, un SMS o un log. El contenido del aviso es lo de menos; lo que importa es que el aviso sale solo, sin que nadie lo pida. El mensaje es, en criollo, &quot;cuidado, esto dejó de funcionar, quizás quieras ir a revisarlo ahora, porque todo lo que suceda de ahora en adelante va a andar mal&quot;.</p>
+<p>Mirá lo que pasó ahí: no hubo ningún <em>request-response</em> que hiciera ejecutar código en el backend. Nadie llamó a un endpoint. Simplemente se invalidó una conexión, y esa invalidación no es otra cosa que un cambio de estado, una variable del backend que pasó de &quot;conectada&quot; a &quot;caída&quot;. Con un <strong>observer</strong> sobre esa variable, el cambio dispara la ejecución de código: mandar la alerta, loguearlo o incluso intentar reconectar. Es el mismo razonamiento que el cron job que cada 5 minutos dispara un estímulo de tiempo, solo que acá el estímulo es que un valor cambió de valor. Eso es programación reactiva, y el observador puede vivir tranquilamente en la instancia, porque una conexión no es información: si se cae, la volvés a crear y no perdiste nada.</p>
+<h3 id="estado-en-un-cluster-con-balanceador-de-cargas">Estado en un cluster con balanceador de cargas</h3>
+<p>La pregunta que aparece enseguida es si un backend con estado puede convivir con un cluster y un <strong>load balancer</strong>. Puede, pero se vuelve problemático, y por eso conviene entender bien dónde está el límite. Si tenés varias instancias del mismo microservicio detrás de un balanceador, cualquier estado local te obliga a resolverlo por fuera. Podés zafar si el algoritmo del balanceador usa preferencia o <em>sticky sessions</em>: si la instancia uno tiene el caché y la información, el balanceador manda siempre los pedidos ahí y el estado nunca te molesta. El problema surge cuando el estado es algo que querés compartir entre todas las instancias, como la conexión a la base.</p>
+<p>Ahí necesitás una solución externa, algo que no viva en la instancia. La opción típica es un <strong>caché de Redis</strong> usado directamente como <em>state manager</em>: todas las instancias acceden a Redis para todo lo que sea <em>stateful</em>, para todo lo que requieras recordar. La otra opción es una base de datos tradicional compartida: tenés múltiples instancias del microservicio, pero todas leen y escriben en el mismo lugar, así que no hay contradicción posible. En los dos casos el patrón es el mismo: sacar el estado de la instancia y ponerlo en un servicio que todas consultan.</p>
+<blockquote>
+<p><strong>Ojo.</strong> La razón de fondo es que la instancia es descartable. Docker y Kubernetes tratan a los containers como algo que puede morir en cualquier momento, sin aviso. Si guardás información ahí, la perdés con el container. Si esa información tiene que sobrevivir a la muerte de la instancia, va sí o sí a una base de datos o a algo externo que no muera fácilmente. Mantené las cosas lo más <em>stateless</em> posible y te ahorrás toda esta discusión.</p>
+</blockquote>
+<h3 id="escalar-la-base-de-datos">Escalar la base de datos</h3>
+<p>Si el cuello de botella está en la base, escalarla también tiene su complejización, y ya acá te empezás a meter en sistemas distribuidos. En una base relacional lo que hacés es un cluster: ponés tres bases iguales, les adelantás un load balancer y las hacés comportarse como una sola. El backend le habla al balanceador, el balanceador reparte y se encarga de mantener la consistencia entre las tres. Con millones de peticiones, tres bases te sirven. Al principio cada escritura cae en una de las tres y después se replica al resto; el detalle de cómo se replica ya es estrategia de replicación y excede lo que tiene que ver con programación reactiva.</p>
+<h3 id="que-dispara-codigo-reactivo-en-el-backend">Qué dispara código reactivo en el backend</h3>
+<p>Vale la pena juntar los motivos por los que puede ejecutarse código en el backend sin que nadie haya hecho un request. Uno es el observer sobre un objeto o sobre una variable, como la conexión que se invalida y dispara la alerta por SNS. Otro es el caché observando directamente la base de datos. Y otro es un cambio en la base que dispara un flujo posterior: porque llegó un mensaje de Kafka, porque se modificó un registro, porque algo externo empujó un evento. En todos los casos el patrón es idéntico: cambia un estado, hay un observador esperando ese cambio, y ese cambio ejecuta código.</p>
+<h2 id="server-sent-events-para-verificar-la-cuenta-sin-polling-ni-websocket">Server-Sent Events para verificar la cuenta sin polling ni WebSocket</h2>
+<p>Verificar una cuenta es un caso donde el backend tiene que reaccionar a algo que pasa afuera y avisarle al frontend sin que el frontend haya preguntado nada. Eso rompe el molde tradicional: un frontend u otro backend hace un request, recibe un response y se terminó la historia. Acá no hay request nuevo que dispare la novedad, hay un evento que llega por otro lado. Todo lo que orbita este capítulo entra en esa categoría: el stream manda un evento, el webhook se puede leer como un evento, el WebSocket manda un evento, observar un objeto o hacer <em>polling</em> también se trata como un evento, en Kafka es un evento, y mirar una base de datos para detectar un cambio es un evento. En todos los casos el backend ejecuta código sin que el frontend ni otro backend le hayan hecho un request.</p>
+<h3 id="que-es-sse-y-en-que-se-diferencia-de-websocket">Qué es SSE y en qué se diferencia de WebSocket</h3>
+<p><strong>Server-Sent Events</strong> (SSE) es una tecnología que permite que un servidor envíe actualizaciones en tiempo real a un cliente mediante una conexión HTTP unidireccional. El frontend se suscribe a un evento en el backend y reacciona cuando el backend lo emite. La clave está en la dirección: en SSE el flujo va solo del servidor al cliente, mientras que un WebSocket es bidireccional y mantiene la conexión abierta. Además, SSE viaja sobre HTTP y lo puede recibir un frontend común y corriente, siempre que el navegador lo soporte.</p>
+<p>Hay un cambio de roles que vale la pena mirar: con SSE el frontend queda convertido, por así decirlo, en una especie de backend que tiene un endpoint esperando. Por eso se llama <em>Server-Sent Events</em>. Es la excepción a la regla de que el front recibe un request y devuelve un response.</p>
+<p>Ahora, ¿cuándo conviene? Toda conexión viva de WebSockets implica un procesamiento importante, y tiene sentido cuando hay ida y vuelta segundo a segundo: el exchange que cambia el valor de las cripto todo el tiempo, o un juego. Si las cosas cambian muy poco o prácticamente casi nunca, no necesitás una conexión viva y SSE alcanza.</p>
+<blockquote>
+<p><strong>Ojo.</strong> SSE es unidireccional. Si necesitás que el cliente también mande mensajes por el mismo canal mientras dura la suscripción, la herramienta es WebSocket, no SSE.</p>
+</blockquote>
+<h3 id="el-caso-verificar-la-cuenta-sin-recargar">El caso: verificar la cuenta sin recargar</h3>
+<p>Imaginá que te creaste una cuenta en Instagram y te piden verificar el mail para acceder. El front muestra «Felicitaciones, te registraste. Estado: registro pendiente de verificación». Vos entrás al mail, hacés clic en verificar y volvés. Lo que querés es que ese mismo frontend, sin recargar ni nada, pase a decir «Verificado. Redireccionando en tres segundos». Otro caso que se ve seguido es el del broker que pide validar con el celular: te manda un WhatsApp al número que registraste, contestás OK y quedás verificado; o te dice «verificá en la aplicación», ponés verificar en la app y el front se da cuenta solo.</p>
+<p>¿Cómo se resolvía esto toda la vida? Con <strong>polling</strong>: cada 10 o 20 segundos el frontend hace un GET al backend para fijarse si ya está verificado. Muchos servicios incluso te dicen «Expirado» cuando pasan tres minutos y no diste el OK. Funciona, pero es caro: son requests que en su enorme mayoría vuelven con la misma respuesta vacía.</p>
+<p>La solución un poco menos tradicional es WebSockets: al entrar a la pantalla se abre un socket y, cuando la verificación se completa, el backend avisa y el front lo recibe sin haber mandado nada. El problema es que no necesitás una conexión viva todo el tiempo: lo único que necesitás es enterarte, una vez, de que ya está todo bien. Ahí es donde SSE gana. Abrís el stream, el backend emite el evento cuando llega la verificación, el front actualiza el estado y listo. Te ahorrás los recursos que consume un WebSocket, que es bastante pesado, y también te ahorrás el polling, que también lo es. Es como un webhook, pero para el frontend.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Dirección</th>
+<th>Cuándo conviene</th>
+<th>Costo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Polling</td>
+<td>Cliente pregunta cada N segundos</td>
+<td>Casos simples, sin infraestructura de push</td>
+<td>Requests repetidos que casi siempre vuelven vacíos</td>
+</tr>
+<tr>
+<td>WebSocket</td>
+<td>Bidireccional, conexión viva</td>
+<td>Cambios segundo a segundo (exchange, juegos)</td>
+<td>Procesamiento y conexión permanente</td>
+</tr>
+<tr>
+<td>SSE</td>
+<td>Servidor → cliente, sobre HTTP</td>
+<td>Cambios poco frecuentes, un aviso y nada más</td>
+<td>Una suscripción HTTP liviana</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sse-notificaciones-y-cierre-de-la-cursada">SSE, notificaciones y cierre de la cursada</h2>
+<p>Cada tanto aparece la misma pregunta: si el backend ya sabe que pasó algo, ¿cómo hace el frontend para enterarse en el instante en que ocurre, sin preguntar todo el tiempo? El caso más reconocible es la notificación clásica de Facebook, pero el que más se ve en productos serios es el de Binance o Google: entrás a tu cuenta y te aparece «¿Podés autorizar desde el teléfono que querés entrar?». Pulsás verificar en el teléfono y el frontend de la computadora ya lo sabe, solo, sin que hayas recargado nada.</p>
+<p>Antes de seguir, conviene despejar una confusión frecuente con las siglas. SSE no tiene nada que ver con <strong>UDP</strong>. UDP es un protocolo de capa de transporte, de un nivel bastante más bajo, que se usa sobre todo para streaming: manda información sin verificar que llegue, y si se corrompe, se corrompe, igual que una transmisión de televisión. SSE, en cambio, vive en la capa de aplicación, montado sobre HTTP, y por eso se piensa como una herramienta del mismo nivel que una API o un WebSocket.</p>
+<h3 id="como-lo-resuelve-cada-alternativa">Cómo lo resuelve cada alternativa</h3>
+<p>Hay tres caminos y la diferencia está en el costo. El primero es el <strong>polling</strong>: el frontend pregunta cada tanto si ya hay novedad. Funciona, pero es muy ineficiente, porque gastás requests aunque no haya pasado nada. El segundo es <strong>WebSocket</strong>: más eficiente que el polling, pero monta un canal bidireccional que para este caso es más de lo que necesitás. El tercero es SSE, que se suscribe directamente a un <strong>server-side event</strong>: el servidor empuja el evento y el cliente lo escucha. Es lo más liviano en materia de recursos cuando lo único que hace falta es esperar algo de afuera, como la confirmación de que autorizaste el ingreso desde el teléfono.</p>
+<blockquote>
+<p><strong>Ojo.</strong> SSE no es lo habitual. En el 99,9% de los casos y de las empresas no vas a encontrar que se haya usado, y por eso casi nunca aparece en las discusiones de arquitectura del día a día. Saber que existe y cuándo conviene es lo que importa.</p>
+</blockquote>
+<h3 id="wisbu-y-consultas">WISBU y consultas</h3>
+<p>La grabación del taller se sube a <strong>WISBU</strong>, avisando por los canales habituales cuando ya está disponible. Para ordenarte con el material, marcá en WISBU los videos que ya viste: recorriendo los módulos vas viendo los nuevos, y todo lo que quedó sin marcar como completo es lo que se subió recientemente. Es la forma más simple de gestionar el avance sin llevar una lista aparte.</p>
+<p>Para las consultas, entrá directamente al evento de Google Calendar y pedí acceso; avisá por WhatsApp que lo pediste y se te otorga.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>La cola de mensajería no alcanza con enviar: espera que el suscriptor confirme que procesó el mensaje; si no, reintenta automáticamente.</li>
+<li>DLQ es la cola de mensajes muertos: guarda los mensajes que fallaron reiteradas veces para no sobrecargar la cola principal.</li>
+<li>La cola mantiene estado interno de suscriptores por timestamp: un microservicio suscripto después del mensaje no recibe esos reintentos.</li>
+<li>Un hook o escuchador de base de datos permite reaccionar a cambios de estado sin meter en el endpoint de actualización lógica de otras cosas, respetando responsabilidad única y mínima sorpresa.</li>
+<li>Invalidar el caché a tiempo evita errores graves, por ejemplo permitir dos transferencias de 4000 dólares cuando el saldo real era 5000; puede hacerse asíncrono con hook o con el caché autoinvalidándose.</li>
+<li>Los streams procesan información en tiempo real con conexiones abiertas, por ejemplo con Spark o Hadoop, en lugar de recibir un HTTP request por cada dato.</li>
+<li>Un backend stateful complica el cluster y el balanceador; si hay que guardar estado, conviene usar algo externo como Redis o una base de datos, porque containers e instancias pueden morir.</li>
+<li>SSE es una conexión HTTP unidireccional para que el servidor envíe eventos al cliente; puede ser más liviano que WebSocket y bastante mejor que polling para verificaciones o autorizaciones puntuales.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué tiene que hacer un suscriptor para que la cola de mensajería deje de enviarle un evento?</li>
+<li>¿Qué es una DLQ y por qué existe?</li>
+<li>Si un microservicio se suscribe después del timestamp de un mensaje, ¿recibe los reintentos de ese mensaje?</li>
+<li>¿Qué ventaja tiene usar un hook de base de datos frente a poner el envío de un mail dentro del endpoint que actualiza una transacción?</li>
+<li>¿Qué riesgo existe si no se invalida a tiempo el caché en el ejemplo de las transferencias bancarias?</li>
+<li>¿Cuáles son dos formas asíncronas de invalidar el caché cuando cambia la base de datos?</li>
+<li>¿Qué es un stream y qué herramientas se mencionan para procesarlo en tiempo real?</li>
+<li>¿Por qué no es buena práctica que un backend tenga estado y qué alternativas se mencionan para compartir estado entre instancias?</li>
+<li>En el caso de verificación de cuenta, ¿qué diferencia hay entre polling, WebSocket y SSE?</li>
+<li>¿Qué significa que SSE sea unidireccional y en qué se diferencia del protocolo UDP según la explicación?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="17-17-programacion-reactiva-1.html"><small>← clase 17</small>Programación reactiva: eventos, WebSockets, webhooks y colas de mensajería</a>
+      
+      
+        <a href="19-19-grabar-de-vuelta-novedades-pogramacion.html"><small>clase 19 →</small>Tasa de interés, burbuja de startups y tendencias del mercado laboral</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

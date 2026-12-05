@@ -1,0 +1,355 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Binary search: partir el array a la mitad y buscar en log n · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>10 · Entrevistas de algoritmia</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 04 de 13</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>10 · Entrevistas de algoritmia</b>
+      clase 04 de 13
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#binary-search-buscar-partiendo-el-array-a-la-mitad" data-toc-target="binary-search-buscar-partiendo-el-array-a-la-mitad">
+          Binary search: buscar partiendo el array a la mitad
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#por-que-la-complejidad-termina-siendo-log-n" data-toc-target="por-que-la-complejidad-termina-siendo-log-n">
+          Por qué la complejidad termina siendo log n
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#programar-binary-search-caso-base-pivot-y-recursividad" data-toc-target="programar-binary-search-caso-base-pivot-y-recursividad">
+          Programar binary search: caso base, pivot y recursividad
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-caso-base" data-toc-target="el-caso-base">
+          El caso base
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#calcular-el-pivot" data-toc-target="calcular-el-pivot">
+          Calcular el pivot
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-comparacion-y-los-slices" data-toc-target="la-comparacion-y-los-slices">
+          La comparación y los slices
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-debugger-y-el-problema-del-indice-relativo" data-toc-target="el-debugger-y-el-problema-del-indice-relativo">
+          El debugger y el problema del índice relativo
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#devolver-el-indice-original-y-por-que-log-n-escala-tan-bien" data-toc-target="devolver-el-indice-original-y-por-que-log-n-escala-tan-bien">
+          Devolver el índice original y por qué log n escala tan bien
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#por-que-es-tan-bueno-lo-logaritmico" data-toc-target="por-que-es-tan-bueno-lo-logaritmico">
+          Por qué es tan bueno lo logarítmico
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 10 · Entrevistas de algoritmia · 14 min de lectura</p>
+      <h1>Binary search: partir el array a la mitad y buscar en log n</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a entender qué es un binary search y por qué solo tiene sentido sobre un array ordenado.
+Vas a ver cómo se elige un pivot, cómo se descarta una mitad y cómo se repite el proceso de forma recursiva.
+Vas a poder programar el caso base, el cálculo del pivot y las llamadas recursivas con slice.
+Vas a entender por qué devolver el índice relativo es un bug y cómo corregirlo guardando el índice original.
+Vas a dimensionar por qué log n escala mucho mejor que una búsqueda lineal.</p>
+<hr />
+<h2 id="binary-search-buscar-partiendo-el-array-a-la-mitad">Binary search: buscar partiendo el array a la mitad</h2>
+<p>El problema es concreto: tenés un array y querés saber si un valor está adentro, con la menor <strong>time complexity</strong> posible, es decir, la menor complejidad algorítmica. Si lo resolvés con la metodología tradicional —recorriendo de punta a punta y comparando uno por uno—, en el peor de los casos tenés que mirar todos los elementos. Y como el peor caso es siempre el que se toma para medir la complejidad, ese algoritmo es O(n): si el array tiene ocho elementos podés llegar a mirar ocho, y si tiene diez millones podés llegar a mirar diez millones.</p>
+<p>Ahora, si el array ya viene ordenado —y eso es un dato, no un detalle—, no hace falta recorrerlo completo. Ahí entra el <strong>binary search</strong>: una búsqueda que va partiendo el array a la mitad en cada paso. La idea es mirar el elemento del medio, compararlo con lo que buscás y, según sea mayor o menor, descartar media estructura de una sola vez. No descartás un elemento: descartás todo un costado.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El binary search solo funciona sobre un array ordenado. Si los elementos no están ordenados, saber que el del medio es mayor que el que buscás no te dice nada sobre el resto, y el algoritmo pierde todo su sentido.</p>
+</blockquote>
+<p>Pensalo con un array ordenado de ocho elementos, algo como <code>[1, 3, 5, 9, 11, 15, ...]</code>, y la pregunta de si el 5 está adentro. Cuando la cantidad de elementos es par no hay un centro único, así que hay que tomar una decisión: sacás la mitad —la mitad de 8 es 4— y arrancás por el índice 3, o sea el cuarto elemento, que en este caso es el 9. Si el array tuviera nueve elementos y justo en el medio estuviera el 10, con cuatro elementos de cada lado, no habría duda de que el 10 es el pivot. Ese valor que vas tomando y desplazando en cada vuelta es el <strong>pivot</strong>.</p>
+<p>Primer paso: comparás el pivot, 9, con el 5. No es igual. Entonces preguntás si es mayor o menor que lo que buscás, y resulta mayor. Con eso ya sabés que todo lo que está a la derecha del 9 —el 9 mismo, el 11, el 15 y lo que siga— no sirve: si el array está ordenado y el 9 ya es más grande que 5, nada a su derecha puede ser un 5. Te quedás con la mitad izquierda.</p>
+<p>Segundo paso: reiniciás el proceso sobre ese subarray, que es <code>[1, 3, 5]</code>, como si fuera un array completamente nuevo desde cero. El medio es el 3. Comparás: no es 5, y es menor. Ahora descartás el costado de los menores y te quedás con lo que está a la derecha del 3.</p>
+<p>Tercer paso: queda un array de un solo elemento, <code>[5]</code>. La mitad de 1 es 0,5; lo tirás para la izquierda y el pivot queda en el índice 0. Ese valor sí es igual a 5: lo encontraste. Tres pasos, tres elementos mirados, sobre un array de ocho. Eso es exactamente lo que te ahorra el binary search.</p>
+<p>El peor escenario, igual, es cuando el valor no está. Si en lugar del 5 buscaras el 6, el recorrido es parecido: el 9 es mayor, vas a la izquierda; el 3 es menor, vas a la derecha; el 5 es menor que 6, así que mandás el costado derecho, que no tiene nada, y te queda un array vacío. Ahí ya no hay nada que preguntar: la búsqueda termina y devolvés -1, que es la convención para decir &quot;no lo encontré&quot;. Aun así miraste tres elementos, no ocho.</p>
+<h3 id="por-que-la-complejidad-termina-siendo-log-n">Por qué la complejidad termina siendo log n</h3>
+<p>Cada paso parte el array a la mitad, y esa es la razón de que la cuenta cambie. Con n elementos, ¿cuántas veces podés dividir a la mitad antes de quedarte con uno solo? Esa cantidad es el logaritmo en base 2 de n. Por eso la complejidad deja de ser n y pasa a ser <strong>log n</strong>: no recorrés todos los elementos ni siquiera en el peor de los casos, porque en cada comparación tirás la mitad del problema.</p>
+<p>Lo bueno del logaritmo es la forma de la curva: al principio crece, crece, y después se estanca y queda plana. En la práctica eso significa que no hay una diferencia enorme entre buscar en un array de 10.000 elementos y buscar en uno de 10 millones: el tiempo que tarda no cambia gran cosa. Un algoritmo lineal, en cambio, sí tarda muchísimo más en el de 10 millones que en el de 10.000. Por eso el binary search es una de las mejores complejidades algorítmicas que vas a encontrar, y por eso vale la pena el trabajo de pensarlo así en lugar de recorrer todo.</p>
+<h2 id="programar-binary-search-caso-base-pivot-y-recursividad">Programar binary search: caso base, pivot y recursividad</h2>
+<p>Para llevar binary search a código, la primera decisión es qué recibe y qué devuelve la función. Va a recibir un array de números ordenado y el valor que querés buscar, y va a devolver un <code>number</code>: el índice donde está ese valor o <code>-1</code> si no aparece. La parte que más cuesta no es la comparación sino la <strong>recursividad</strong>: entender que cada llamada trabaja sobre un subarray más chico. Si recursividad no está firme, conviene repasarla antes, porque acá se usa en cada paso.</p>
+<p>Una primera versión, con la lógica que vas a ir armando, queda así:</p>
+<pre><code class="language-ts">function binarySearch(array: number[], valueToFind: number): number {
+  if (array.length === 0) return -1;
+
+  const mitad = array.length / 2;
+  const pivot = array.length % 2 === 0 ? mitad - 1 : Math.floor(mitad);
+
+  if (array[pivot] === valueToFind) return pivot;
+
+  if (valueToFind &lt; array[pivot]) {
+    return binarySearch(array.slice(0, pivot), valueToFind);
+  }
+
+  return binarySearch(array.slice(pivot + 1, array.length), valueToFind);
+}
+</code></pre>
+<h3 id="el-caso-base">El caso base</h3>
+<p>El <strong>caso base</strong> de esta recursión es el array vacío. Si <code>array.length === 0</code>, significa que ya recorriste todas las subdivisiones posibles y no encontraste el valor buscado; entonces devolvés <code>-1</code>. Al inicio, si el array tiene elementos, este caso no se cumple, pero sí se va a cumplir cuando la búsqueda descarte todo y la sublista quede sin elementos. Sin ese corte, la función se seguiría llamando para siempre con arrays vacíos.</p>
+<h3 id="calcular-el-pivot">Calcular el pivot</h3>
+<p>El <strong>pivot</strong> es la posición que vas a probar primero: el elemento del medio del array o del subarray actual. Se calcula a partir de <code>array.length / 2</code>, pero con un ajuste para que el algoritmo se quede con la mitad izquierda cuando hay que partir. Si la longitud es par, como 8, la división da 4 y al pivot le restás 1: te queda 3. Si la longitud es impar, como 7, la división da 3,5 y te quedás con el piso: 3. En los dos casos terminás eligiendo el elemento de la izquierda del medio.</p>
+<p>El operador <code>%</code> te dice si la división es exacta: <code>array.length % 2 === 0</code> es verdadero cuando la longitud es par. Si es par, devolvés <code>mitad - 1</code>; si es impar, devolvés <code>Math.floor(mitad)</code>. Ese sesgo hacia la izquierda no es capricho: evita que el pivot se vaya al elemento de la derecha y permite descartar la mitad correcta sin saltearte candidatos.</p>
+<h3 id="la-comparacion-y-los-slices">La comparación y los slices</h3>
+<p>Una vez que tenés el pivot, preguntás si en <code>array[pivot]</code> ya está lo que buscás. Si está, devolvés <code>pivot</code> y la función termina. Si no está, comparás: si <code>valueToFind</code> es menor que <code>array[pivot]</code>, el valor tiene que estar en la mitad izquierda, porque el array está ordenado y todo lo que está a la izquierda es más chico. Si es mayor, tiene que estar en la mitad derecha.</p>
+<p>Para quedarte con la mitad izquierda usás <code>array.slice(0, pivot)</code>. El método <strong>slice</strong> de JavaScript te devuelve una copia desde el primer índice hasta el segundo, sin incluir el segundo. Por eso <code>slice(0, pivot)</code> toma desde 0 hasta <code>pivot - 1</code>: el pivot ya lo chequeaste y sabés que ahí no está. Para la mitad derecha usás <code>array.slice(pivot + 1, array.length)</code>, que arranca después del pivot y llega hasta el final. Acordate de que el segundo argumento de <code>slice</code> tampoco se incluye: si le pasás <code>array.length</code>, el último índice que entra es <code>array.length - 1</code>. Por eso, con un array de longitud 8, <code>slice(4, 8)</code> te devuelve las posiciones 4, 5, 6 y 7.</p>
+<h3 id="el-debugger-y-el-problema-del-indice-relativo">El debugger y el problema del índice relativo</h3>
+<p>Cuando probás la implementación, algunos casos parecen funcionar y otros no. Para entender qué pasa, ponés un <strong>debugger</strong> en la línea donde querés frenar, ejecutás el archivo con el debugger y avanzás paso a paso. Así podés mirar, en cada llamada, qué array recibió la función y cuánto vale el pivot.</p>
+<p>Si buscás 7, el primer pivot es 3 y <code>array[3]</code> es 7: la función devuelve 3, que coincide con el índice original. Si buscás 8, el valor no está; el algoritmo prueba el 7, después el 11, después el 9 y termina cayendo en un array vacío, donde devuelve <code>-1</code>. Si buscás 1, el camino siempre va hacia la izquierda: 7, después 4, después 1; devuelve 0, que también coincide con el índice original.</p>
+<p>El caso que expone el problema es buscar 6. El primer pivot es 3, donde está el 7; como 6 es menor, se va a la izquierda y recibe <code>[1, 4, 6]</code>. En ese subarray el pivot es 1, donde está el 4; como 6 es mayor, se va a la derecha y recibe <code>[6]</code>. En esa última llamada el pivot es 0, encuentra el 6 y devuelve 0. Pero el 6 estaba en el índice 2 del array original, no en el 0.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El <code>pivot</code> que devolvés es un índice relativo al subarray que recibió esa llamada, no un índice del array original. Cada <code>slice</code> crea un array nuevo y la recursión pierde el desplazamiento. Los casos que siempre van a la izquierda o que aciertan en el primer pivot no muestran el bug porque el offset es 0 o coincide por casualidad.</p>
+</blockquote>
+<p>Ahí queda identificado el problema: la búsqueda y la partición están bien, pero el índice que sale de la recursión perdió la cuenta de cuántos elementos quedaron a la izquierda. La corrección no pasa por cambiar las comparaciones ni los slices, sino por devolver el índice original y no el relativo.</p>
+<h2 id="devolver-el-indice-original-y-por-que-log-n-escala-tan-bien">Devolver el índice original y por qué log n escala tan bien</h2>
+<p>Con el binary search recursivo ya funcionando, aparece un problema que no tiene nada que ver con la búsqueda en sí: el índice que devuelve no es el que uno espera. Cuando la recursión encuentra el valor, retorna el pivot, pero ese pivot es relativo al subarray con el que está trabajando en ese momento, no al array original. Si buscás un número en un array de veinte posiciones y el valor está en la posición 6, la llamada que lo encuentra puede estar mirando un subarray de un solo elemento y devolver 0. El algoritmo no está mal: encuentra el valor correctamente. Lo que está mal es el sistema de coordenadas con el que se calcula el índice.</p>
+<p>La corrección es mínima y no toca ni el caso base, ni el cálculo del pivot, ni la recursión. Alcanza con envolver el array con <strong>Object.entries</strong>, que devuelve una lista de listas donde a la izquierda está el índice en el array original y a la derecha el valor. En vez de procesar un array de números, pasás a procesar un array en el que cada elemento es un par <code>[índice, número]</code>. Eso cambia una sola cosa en el código: la comparación y el filtrado pasan a mirar la posición <code>[1]</code> del par, porque ahí está el valor que estás buscando.</p>
+<p>Una vez que encontrás el valor que querés, retornás el <code>index</code>, es decir la posición <code>[0]</code>, y le aplicás un <code>Number</code> porque <code>Object.entries</code> te lo entrega como string y vos querés devolver un número. Con ese cambio y nada más, cualquier búsqueda devuelve la posición real dentro del array original. Lo podés ver con un array de 23 posiciones: si buscás el 12, que no está, no lo encuentra y consume cuatro pivots; si buscás el 13, lo encuentra en la posición 5 después de cuatro pivots (0, 1, 2, 3, 4, 5). El programa va imprimiendo qué pivots toma en cada paso, así que podés seguir la traza completa.</p>
+<p>Vale la pena ordenar dónde está la dificultad real de todo esto. Calcular el pivot no es difícil, a lo sumo cuesta un poco al principio. Lo que más cuesta entender es el caso recursivo, esa parte donde la función se llama a sí misma con la mitad que corresponde. Pero una vez que eso cierra, el resto del algoritmo es mucho más simple de lo que parece, y el ajuste con <code>Object.entries</code> es buena prueba de eso.</p>
+<h3 id="por-que-es-tan-bueno-lo-logaritmico">Por qué es tan bueno lo logarítmico</h3>
+<p>La razón por la que el binary search es espectacular no se ve con arrays chicos, donde la diferencia con una búsqueda lineal es despreciable. Se ve cuando el array crece, porque la cantidad de pivots que hay que tomar crece muchísimo más despacio que la cantidad de elementos:</p>
+<table>
+<thead>
+<tr>
+<th>Elementos</th>
+<th>Pivots</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>20</td>
+<td>4</td>
+</tr>
+<tr>
+<td>200</td>
+<td>7</td>
+</tr>
+<tr>
+<td>2.000</td>
+<td>11</td>
+</tr>
+<tr>
+<td>20.000</td>
+<td>14</td>
+</tr>
+<tr>
+<td>200.000</td>
+<td>17</td>
+</tr>
+<tr>
+<td>2 millones</td>
+<td>21</td>
+</tr>
+<tr>
+<td>20 millones</td>
+<td>24</td>
+</tr>
+<tr>
+<td>200 millones</td>
+<td>27</td>
+</tr>
+<tr>
+<td>2.000 millones</td>
+<td>31</td>
+</tr>
+</tbody>
+</table>
+<p>Mirá la evolución. De 2 a 200 elementos pasás de 1 a 7 pivots, que todavía parece que crece rápido. Pero de 200 a 2.000 elementos solo agregás 4 pivots, y de ahí en adelante cada salto de un orden de magnitud cuesta apenas 3 o 4 pivots más. Llegás a 200.000 elementos con 17 pivots, y a 2 millones ni siquiera llegás a 21. Cada pivot parte el problema a la mitad, y por eso el costo es logarítmico: multiplicar el tamaño del array por diez suma una cantidad constante de trabajo.</p>
+<p>Comparalo con la búsqueda tradicional. Si en vez de partir a la mitad tuvieras que revisar los elementos uno por uno, buscar en un array de 2.000 millones de posiciones te costaría hasta 2.000 millones de comparaciones. Con binary search, ese mismo array se resuelve con 31 pivots como máximo: revisás 31 elementos y listo. Pasar de dos mil millones a 31 es lo que hace que la complejidad logarítmica sea tan valiosa, siempre y cuando sea posible aplicarla, es decir, siempre que el array esté ordenado y puedas aprovechar esa propiedad para descartar mitades enteras.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Un binary search sirve para buscar un valor en un array ordenado partiendo el rango a la mitad en cada paso.</li>
+<li>El caso base es cuando el array queda vacío: ahí se retorna -1 porque no se encontró el valor.</li>
+<li>El pivot se calcula sobre array.length / 2; si la división es exacta se resta 1, y si no, se toma el piso.</li>
+<li>Si el valor buscado es menor que array[pivot], se busca en la mitad izquierda; si es mayor, en la mitad derecha, usando slice.</li>
+<li>El pivot ya se descarta en la recursión: el slice izquierdo va de 0 a pivot y el derecho de pivot + 1 hasta length.</li>
+<li>El algoritmo puede encontrar el valor pero devolver un índice relativo al subarray; para devolver el índice original hay que conservar la posición original, por ejemplo con object entries.</li>
+<li>La complejidad log n hace que pasar de miles a millones de elementos agregue muy pocos pasos frente a una búsqueda lineal.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué condición debe cumplir el array para poder aplicar binary search?</li>
+<li>¿Por qué en el peor caso una búsqueda lineal puede recorrer todos los elementos y binary search no?</li>
+<li>¿Qué representa el pivot en el algoritmo?</li>
+<li>¿Cuál es el caso base de la recursividad en la implementación vista?</li>
+<li>¿Qué se retorna cuando el array queda vacío y qué significa?</li>
+<li>¿Cómo se calcula el pivot cuando array.length / 2 da una división exacta y cuando no?</li>
+<li>¿Qué se hace si el valor buscado es menor que el valor del pivot?</li>
+<li>¿Qué dos rangos se usan con slice para buscar a la izquierda y a la derecha?</li>
+<li>¿Por qué el primer código devolvía una posición incorrecta aunque encontrara el valor?</li>
+<li>¿Cómo se corrige el índice que se devuelve y qué estructura se usa para conservar el índice original?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="03-2-1-ejercicio-parte-2.html"><small>← clase 03</small>Contadores, trampas del enunciado y HackerRank</a>
+      
+      
+        <a href="05-4-leetcode-easy-two-sum.html"><small>clase 05 →</small>Sumar dos números y leer bien el enunciado</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

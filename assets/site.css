@@ -1,0 +1,31 @@
+/* Lo propio del sitio exportado, encima de app.css (que se copia tal cual de la biblioteca). */
+
+/* El buscador protagonista: centrado, grande, con los resultados debajo. */
+.finder { max-width: 860px; margin: 7vh auto 3rem; }
+.finder > h1 {
+  margin: 0 0 0.5rem; text-align: center;
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem); letter-spacing: -0.02em;
+}
+.finder__lede {
+  margin: 0 auto 1.8rem; max-width: 60ch; text-align: center;
+  color: var(--soft); font-size: 1rem;
+}
+.finder--page { margin-top: 4vh; }
+
+.q--hero {
+  padding: 20px 26px; font-size: 24px; border-radius: 14px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+.q--hero .q__icon { font-size: 26px; color: var(--accent); }
+/* La ✕ nativa del campo desentona con el diseño: Esc ya limpia la búsqueda. */
+.q--hero input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+
+.finder__results .invite { text-align: center; }
+.finder__results .res { margin-top: 28px; }
+.finder__results .empty { text-align: center; margin-top: 24px; }
+.res__more { margin: 18px 0 0; color: var(--faint); font-size: 14px; text-align: center; }
+
+@media (max-width: 720px) {
+  .finder { margin-top: 3vh; }
+  .q--hero { padding: 14px 16px; font-size: 19px; }
+}

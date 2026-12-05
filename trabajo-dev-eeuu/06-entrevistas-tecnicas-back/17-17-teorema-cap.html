@@ -1,0 +1,435 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teorema CAP, escalabilidad y elección de soluciones de persistencia · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>06 · Entrevistas técnicas: back</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 17 de 24</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>06 · Entrevistas técnicas: back</b>
+      clase 17 de 24
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#escalabilidad-vertical-horizontal-y-teorema-cap" data-toc-target="escalabilidad-vertical-horizontal-y-teorema-cap">
+          Escalabilidad vertical, horizontal y teorema CAP
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#escalar-para-arriba-tiene-techo" data-toc-target="escalar-para-arriba-tiene-techo">
+          Escalar para arriba tiene techo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#escalar-para-afuera-el-cluster" data-toc-target="escalar-para-afuera-el-cluster">
+          Escalar para afuera: el clúster
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-teorema-cap" data-toc-target="el-teorema-cap">
+          El teorema CAP
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-c-de-consistency" data-toc-target="la-c-de-consistency">
+          La C de *consistency*
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-a-de-availability" data-toc-target="la-a-de-availability">
+          La A de *availability*
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#particion-combinaciones-del-teorema-y-bases-sql" data-toc-target="particion-combinaciones-del-teorema-y-bases-sql">
+          Partición, combinaciones del teorema y bases SQL
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#las-combinaciones-ca-cp-y-ap" data-toc-target="las-combinaciones-ca-cp-y-ap">
+          Las combinaciones: CA, CP y AP
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#elegir-persistencia-consistencia-inmediata-o-eventual-y-mitigaciones" data-toc-target="elegir-persistencia-consistencia-inmediata-o-eventual-y-mitigaciones">
+          Elegir persistencia: consistencia inmediata o eventual y mitigaciones
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#criterios-para-elegir-una-solucion-de-persistencia" data-toc-target="criterios-para-elegir-una-solucion-de-persistencia">
+          Criterios para elegir una solución de persistencia
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#mitigaciones-en-sql-master-esclavos-y-hardware-especifico" data-toc-target="mitigaciones-en-sql-master-esclavos-y-hardware-especifico">
+          Mitigaciones en SQL: máster, esclavos y hardware específico
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#consistencia-y-particion-mongo-y-los-errores-de-sincronizacion" data-toc-target="consistencia-y-particion-mongo-y-los-errores-de-sincronizacion">
+          Consistencia y partición: Mongo y los errores de sincronización
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#consistencia-eventual-cdns-p2p-y-blockchain" data-toc-target="consistencia-eventual-cdns-p2p-y-blockchain">
+          Consistencia eventual, CDNs, P2P y blockchain
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#consistencia-eventual" data-toc-target="consistencia-eventual">
+          Consistencia eventual
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cdns" data-toc-target="cdns">
+          CDNs
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#p2p-y-blockchain" data-toc-target="p2p-y-blockchain">
+          P2P y blockchain
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#lecturas-y-escrituras-redes-sociales-iot-y-data-warehouse" data-toc-target="lecturas-y-escrituras-redes-sociales-iot-y-data-warehouse">
+          Lecturas y escrituras: redes sociales, IoT y data warehouse
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#redes-sociales-mucho-mas-leer-que-escribir" data-toc-target="redes-sociales-mucho-mas-leer-que-escribir">
+          Redes sociales: mucho más leer que escribir
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#iot-cuando-casi-todo-es-escritura" data-toc-target="iot-cuando-casi-todo-es-escritura">
+          IoT: cuando casi todo es escritura
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#data-warehouse-separar-el-historico-de-lo-reciente" data-toc-target="data-warehouse-separar-el-historico-de-lo-reciente">
+          Data warehouse: separar el histórico de lo reciente
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#como-decidir" data-toc-target="como-decidir">
+          Cómo decidir
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 06 · Entrevistas técnicas: back · 26 min de lectura</p>
+      <h1>Teorema CAP, escalabilidad y elección de soluciones de persistencia</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a entender por qué la escalabilidad horizontal aparece cuando la vertical llega a un límite y qué problemas nuevos trae en sistemas distribuidos.
+Vas a distinguir consistencia, disponibilidad y tolerancia a partición, y por qué CAP obliga a elegir dos en un sistema distribuido.
+Vas a reconocer combinaciones CA, CP y AP con ejemplos como SQL, MongoDB, redes sociales, CDNs, blockchain e IoT.
+Vas a poder decidir si conviene priorizar consistencia inmediata o eventual según lecturas, escrituras y relación de los datos.</p>
+<hr />
+<h2 id="escalabilidad-vertical-horizontal-y-teorema-cap">Escalabilidad vertical, horizontal y teorema CAP</h2>
+<p>Cuando un sistema empieza a quedarse corto, la señal es concreta: tenés una máquina con 4 GB de RAM, las solicitudes superan esa memoria y el sistema se pone lento, empieza a fallar. Ahí tenés tres caminos. El primero es optimizar lo que ya tenés, hacerlo más eficiente; suponé que esa opción ya la agotaste. El segundo es la <strong>escalabilidad vertical</strong>: a esa misma máquina le agregás más recursos, si tenía 4 GB de RAM le ponés 8. El tercero es la <strong>escalabilidad horizontal</strong>, más complicada pero la que te permite crecer de verdad.</p>
+<h3 id="escalar-para-arriba-tiene-techo">Escalar para arriba tiene techo</h3>
+<p>La escalabilidad vertical es la opción más fácil, pero choca contra un límite físico. No podés tener un servidor con 9 TB de RAM porque el sistema operativo tiene un máximo de memoria que puede gestionar; en Windows ese límite rondaba los 190 GB. Lo mismo pasa con los procesadores: hay un techo de gigahertz, de núcleos y hasta de cantidad de procesadores que puede tener una misma computadora. Y con los discos pasa igual: no existe un disco rígido de 90 petabytes. Por más que agregues recursos, en algún momento la máquina sola no alcanza.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Escalar verticalmente no es malo: mientras puedas hacerlo, es lo más simple. El problema es que no es una estrategia infinita. Si tu crecimiento depende solo de agregar RAM o CPU a una máquina, tarde o temprano te encontrás con el límite del hardware o del sistema operativo.</p>
+</blockquote>
+<h3 id="escalar-para-afuera-el-cluster">Escalar para afuera: el clúster</h3>
+<p>La escalabilidad horizontal consiste en tener múltiples discos comportándose como si fueran uno solo, o múltiples computadoras comportándose como una sola computadora con mucha más RAM, más procesadores y más discos. Eso es un <strong>clúster</strong>: un conjunto de máquinas que responden como una sola. La ventaja es que, al menos en teoría, podés tener recursos infinitos: no dependés de una máquina de 190 GB de RAM, sino que podés sumar muchas máquinas con esa capacidad; no dependés de un procesador de 24 núcleos, sino que podés sumar muchos.</p>
+<p>Esa escalabilidad infinita trae problemas nuevos. Cuando el sistema deja de ser una sola computadora y pasa a ser un conjunto de nodos que tienen que coordinarse, aparecen los problemas de los sistemas distribuidos. Ahí entra el <strong>teorema CAP</strong>, que es el marco para entender qué podés garantizar y qué tenés que sacrificar cuando escalás horizontalmente.</p>
+<h3 id="el-teorema-cap">El teorema CAP</h3>
+<p>El teorema CAP lo formuló Eric Brewer, profesor de Berkeley especializado en redes distribuidas, en el año 2000. Formalmente lo publicó el MIT en 2002. Lo que dice es que en un sistema distribuido tenés tres propiedades en juego y sí o sí tenés que elegir dos: no podés tener las tres al mismo tiempo. Por eso se lo conoce como el teorema de la sábana corta: si te tapás la cabeza, te destapás los pies; si te tapás los pies, te destapás la cabeza. No existe a hoy un sistema distribuido que pueda garantizar las tres cosas juntas.</p>
+<p>En un sistema que no es distribuido podés tener las tres y no hay conflicto. El problema aparece cuando los datos viven en varios nodos y la red entre ellos puede fallar. Ahí tenés que decidir qué priorizás según lo que necesite tu aplicación. Las tres letras son C, A y P; acá nos importa entender bien las dos primeras, porque son las que primero necesitás distinguir.</p>
+<h3 id="la-c-de-consistency">La C de <em>consistency</em></h3>
+<p>La C es de <em>consistency</em>, es decir, <strong>consistencia</strong>. Significa que, no importa a qué nodo le preguntes, todos te van a dar la misma respuesta. Si tenés un clúster con 50 servidores de base de datos y todos guardan el balance bancario de una persona, le preguntás al nodo A y te dice 5.000 dólares; le preguntás al B y te dice 5.000; al C, lo mismo. No puede pasar que A te diga 5.000, B te diga 11.000 y C te diga 1.000, porque eso no sería consistente.</p>
+<p>Uno podría pensar: «Obvio, ¿quién no querría consistencia?». El problema es que tiene un costo alto: las escrituras se hacen más lentas. Si todos los nodos tienen que responder lo mismo, cada vez que se escribe un dato todos tienen que sincronizarse y quedar con la misma información antes de poder proveerlo. En una solución que recibe millones de usuarios al mismo tiempo, que cada escritura espere esa sincronización puede ser exactamente lo que no querés. Por eso hay sistemas que no priorizan la consistencia.</p>
+<h3 id="la-a-de-availability">La A de <em>availability</em></h3>
+<p>La A es de <em>availability</em>, es decir, <strong>disponibilidad</strong>. Significa que siempre que le pidas información al sistema de persistencia, te va a dar una respuesta. Que te dé una respuesta no quiere decir que sea la correcta o la más actualizada. Es el chiste de «decime rápido cuánto es 2 más 2»: «5». «Está mal». «Sí, pero me pediste rápido; te respondí rápido, no te respondí bien». La disponibilidad es eso: te contestan siempre, aunque el dato no sea el último.</p>
+<p>Lo bueno de la disponibilidad es la tolerancia a fallos. Si un nodo se desconecta o hay un error de red, el sistema igual te responde. Si no tenés disponibilidad y justo consultás un dato que estaba en el nodo que desapareció, podés recibir un error. Por eso, según el caso, puede estar bien sacrificar precisión con tal de que el sistema siempre conteste. La pregunta que queda abierta es qué combinación te conviene: eso depende de si tu aplicación puede tolerar una respuesta vieja o si necesita el dato exacto aunque tenga que esperar.</p>
+<h2 id="particion-combinaciones-del-teorema-y-bases-sql">Partición, combinaciones del teorema y bases SQL</h2>
+<p>¿Qué hacés cuando una sola base de datos ya no alcanza y necesitás repartir la información entre varios nodos? Ahí aparece la <strong>tolerancia a partición</strong>, la tercera letra del teorema CAP. Particionar significa distribuir los datos: por ejemplo, en el nodo A tenés los clientes de la A a la J y en el B los de la K a la Z. El criterio puede ser alfabético, por facturación, por distribución geográfica, por tiempo de compra o por cualquiera de mil criterios posibles. Lo importante es que la partición es inherente a los sistemas distribuidos: si tenés una sola computadora o un solo servidor, no hay nada para particionar porque está todo en uno.</p>
+<p>Esa restricción tiene consecuencias. Un servidor único te da consistencia y disponibilidad —las dos primeras letras—, pero no tolerancia a partición. La consistencia se mantiene porque no hay que sincronizarse con nadie; la disponibilidad, siempre que no haya un error, te responde sin problemas. Ahora, si ese mismo servidor recibe millones de <em>requests</em>, se puede saturar, empezar a responder lento y hasta afectar la disponibilidad. Por eso el análisis de partición importa sobre todo a gran escala: es la pregunta típica de entrevista cuando se discute escalabilidad en bases de datos o sistemas.</p>
+<h3 id="las-combinaciones-ca-cp-y-ap">Las combinaciones: CA, CP y AP</h3>
+<p>En el medio de los tres círculos del teorema no hay nada: no podés garantizar las tres propiedades al mismo tiempo. Lo que sí existen son combinaciones de dos. La primera es <strong>CA</strong>, consistencia y disponibilidad. Ahí entran las soluciones SQL tradicionales: MySQL, SQL Server, Postgres SQL y MariaDB. Te van a contestar siempre el dato certero y te van a responder siempre que se pueda. El problema es que, al no tolerar partición, no podés tener una parte de la información en un nodo y otra parte en otro. Lo habitual es usar una lógica maestro-esclavo: hay una copia maestra que termina siendo un cuello de botella y réplicas a las que se les hacen lecturas. Eso acelera las lecturas, pero las escrituras siguen siendo lentas. Para un sistema chico con una SQL estás excelente; si no tenés millones de <em>requests</em>, quizás con un solo servidor alcanza.</p>
+<p>La segunda combinación es <strong>CP</strong>, consistencia y partición. Acá querés distribuir los datos en múltiples servidores y que cualquiera de los nodos a los que consultás se las ingenie para responder lo que corresponde. Además, todos te dan el mismo dato: hay una coordinación entre nodos para mantener la información actualizada y distribuida. MongoDB es el ejemplo más conocido. Trabaja con <em>replica sets</em> y, por consenso, los nodos se van actualizando entre sí para respetar la consistencia y mantener los datos distribuidos. La contra es que, mientras se están sincronizando o mientras un nodo está desactualizado, una consulta puede devolver un error. El nodo dice, en efecto: “esperá, no tengo la información actualizada, no te quiero contestar algo que no sea cierto”. Ahí afectás la disponibilidad. No tenés asegurado que, con millones de <em>requests</em>, no vaya a fallar.</p>
+<blockquote>
+<p><strong>Ojo.</strong> CP no significa que el sistema sea invulnerable ni que siempre esté disponible. Significa que prefiere no responder antes que responder un dato inconsistente. Si tu sistema no puede fallar nunca, esa decisión de diseño es una variable que tenés que considerar.</p>
+</blockquote>
+<p>MongoDB escala muy bien horizontalmente: agregar servidores que se distribuyan la información con distintos criterios es relativamente fácil. Eso no se puede hacer en los RDBMS tradicionales, los motores SQL, porque justamente tienen la restricción de no escalar horizontalmente. La contracara es que MongoDB, hasta hace no mucho, no tenía ACID, esa garantía de que la información esté correctamente, no se afecte y quede consistente. Todo tiene pros y contras.</p>
+<p>La tercera combinación es <strong>AP</strong>, disponibilidad y partición. Es la más polémica: mucha gente pregunta qué sentido tiene si no te responde el dato exacto. Para un balance de cuenta bancaria nunca vas a usar una solución AP, porque no podés responder mal un saldo. Pero hay casos donde no importa. Si subís un video a Instagram o TikTok y todavía no ves exactamente la cantidad real de likes porque se está sincronizando, no cambia nada: que te muestre 297 likes cuando en realidad tenés 300 durante unos segundos o minutos es irrelevante para el negocio. No es que estas soluciones no tengan consistencia para nada; tienen consistencia eventual, y el dato termina de sincronizarse después.</p>
+<p>Lo mismo pasa en análisis de Big Data. Si estás calculando el promedio de facturación mensual sobre un millón de facturas y la última hora todavía no se sincronizó, agregar las 100 facturas de esa hora no te cambia rotundamente el promedio contra los últimos 10 años de facturación. Ahí podés priorizar disponibilidad y partición, aceptar que el dato se actualice más tarde y seguir funcionando.</p>
+<table>
+<thead>
+<tr>
+<th>Combinación</th>
+<th>Garantiza</th>
+<th>Ejemplo</th>
+<th>Costo principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CA</td>
+<td>Consistencia y disponibilidad</td>
+<td>MySQL, SQL Server, Postgres SQL, MariaDB</td>
+<td>No tolera partición; el maestro limita las escrituras</td>
+</tr>
+<tr>
+<td>CP</td>
+<td>Consistencia y partición</td>
+<td>MongoDB con <em>replica sets</em></td>
+<td>Puede devolver error si el nodo no está actualizado</td>
+</tr>
+<tr>
+<td>AP</td>
+<td>Disponibilidad y partición</td>
+<td>Likes de Instagram/TikTok, análisis de Big Data</td>
+<td>El dato puede estar desactualizado por un rato</td>
+</tr>
+</tbody>
+</table>
+<h2 id="elegir-persistencia-consistencia-inmediata-o-eventual-y-mitigaciones">Elegir persistencia: consistencia inmediata o eventual y mitigaciones</h2>
+<p>La pregunta no es qué base de datos es mejor, sino qué necesita tu sistema. Si el dato tiene que ser exacto en el instante en que lo leés, necesitás <strong>consistencia inmediata</strong>; si podés tolerar que durante un rato veas información desactualizada, la <strong>consistencia eventual</strong> te abre la puerta a soluciones más disponibles y escalables. En Big Data muchas veces no importa el dato ultra preciso sino el promedio, un máximo o un mínimo. En una red social, cuando subís un video a YouTube, TikTok o Instagram, es normal que durante un rato veas cero likes y de repente, al actualizar, aparezcan 32. No es que llegaron todos de golpe: se terminaron de sincronizar. Lo mismo pasa con los comentarios: desde la web ves uno que desde el celular no aparece, porque hay una partición entre el tráfico web y móvil y todavía no se sincronizó. Que un comentario tarde media hora o una hora no es crítico. Para esos casos, una solución <strong>AP</strong> (availability y partition tolerance) es ideal.</p>
+<h3 id="criterios-para-elegir-una-solucion-de-persistencia">Criterios para elegir una solución de persistencia</h3>
+<p>El primer criterio es el grado de consistencia que exige el negocio. Para likes, comentarios, análisis de Big Data o agregados, la eventual alcanza. Para el balance de una cuenta bancaria o una contraseña que acabás de actualizar, necesitás inmediata. Si acabás de cambiar la contraseña y el sistema te trae la vieja para validar, te va a rechazar aunque estés poniendo la correcta; si te muestra un balance distinto al real, es un escándalo. En esos casos la operación tiene que ser inmediata o fallar, pero nunca devolver un dato viejo como si fuera actual. Si necesitás consistencia eventual, conviene elegir una solución que no imponga consistencia inmediata, porque así aprovechás los beneficios de la eventual.</p>
+<p>El segundo criterio es el crecimiento esperado del volumen de datos. Si sabés que no vas a tener miles de millones de usuarios, una solución de consistencia y disponibilidad (<strong>CA</strong>) puede ir perfecto. Si ya prevés un escalado grande, tenés que pensar en partición: después elegís si querés partición con disponibilidad (<strong>PA</strong>) o partición con consistencia (<strong>CP</strong>).</p>
+<p>El tercero es el volumen y el grado de relación de los datos. Para datos íntimamente relacionados, la consistencia y la disponibilidad van de la mano, y relacionar información en una base SQL es mucho menos costoso que hacerlo en MongoDB. Mongo puede hacer consultas complejas con su <strong>aggregate framework</strong>, que es un motor de query muy potente, pero no está preparado para eso: está pensado para consultas sencillas y, cuando empezás a cruzar mucha información, empieza a tardar. Si necesitás relacionar mucho, SQL suele ser mejor opción.</p>
+<p>El cuarto es la capacidad de búsqueda y recuperación. Si tenés datos relacionados pero para responder una consulta tenés que ir a buscar un poco a un nodo y otro poco a otro, la búsqueda se vuelve compleja y lenta. Podés haber ganado escalabilidad horizontal para responder rápido, pero si después hacés queries complejas contra muchos nodos, lo que ganaste por un lado lo perdés por el otro y no hay gran beneficio. Por eso, si tus consultas son muy complejas, no conviene Mongo.</p>
+<p>Cada solución tiene formas de mitigar sus contras. SQL, por ejemplo, no escala bien horizontalmente, pero hay técnicas para que las escrituras sigan siendo lentas y las lecturas sean mucho más rápidas.</p>
+<h3 id="mitigaciones-en-sql-master-esclavos-y-hardware-especifico">Mitigaciones en SQL: máster, esclavos y hardware específico</h3>
+<p>Las bases de datos relacionales tradicionales (<strong>RDBMS</strong>) son la opción típica cuando necesitás consistencia y disponibilidad. Su punto débil es la escritura: si todas las escrituras van a un solo nodo, ese nodo se convierte en cuello de botella. Para mitigar las lecturas lentas se arma un clúster con una copia maestra, que es la <strong>source of truth</strong>, la fuente de verdad: si no sabés a quién creerle, le creés al máster. Siempre escribís al máster; después la información se copia a los esclavos (<em>slave</em>). El máster escribe y los esclavos leen, y a su vez se van copiando entre sí. Cuando hay que consultar, le preguntás a los esclavos y no al máster, porque el máster está ocupado escribiendo.</p>
+<p>Con esa arquitectura podés soportar millones de lecturas, porque tenés una especie de escalabilidad horizontal al menos para leer. Lo que no resolvés es la escritura: si tuvieras miles de millones de escrituras simultáneas, el máster va a sufrir y no hay mucho más que hacer que optimizar para usar la menor cantidad de recursos posible. Para casos extremos existe hardware específico para procesar bases de datos, como Exadata, que sale una fortuna. Un conocido que manejaba volúmenes de miles de millones de peticiones logró que una query mega compleja que no se podía optimizar bajara de 30 minutos a 10 segundos (o 10 milisegundos, la mejora era exagerada). Eso es escalabilidad vertical: ponés una computadora muchísimo mejor como máster, y para las lecturas escalás horizontalmente con servidores que no necesitan ser tan potentes. Es una solución interesante para gran escala.</p>
+<h3 id="consistencia-y-particion-mongo-y-los-errores-de-sincronizacion">Consistencia y partición: Mongo y los errores de sincronización</h3>
+<p>En el otro extremo tenés las soluciones CP, como Mongo, que priorizan consistencia y partición. Aseguran la consistencia aunque haya errores de red en la comunicación: si un nodo todavía no sincronizó, te puede decir “no te puedo contestar ahora porque no tengo la información sincronizada”. Ese es un factor a tener en cuenta, porque no todos los sistemas están preparados para que la base de datos falle cuando le preguntás. Si elegís CP, tenés que programar tu solución contando con que la consulta puede fallar: definir si vas a reintentar en unos segundos o si vas a mostrarle un error al usuario. Se analiza caso por caso.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si consultás a un nodo que aún no se sincronizó, vas a recibir un error. No es un detalle menor: tu código tiene que saber qué hacer en ese momento. Mongo, Redis o Memcaché son soluciones habituales para estos escenarios.</p>
+</blockquote>
+<p>Por último, si necesitás la máxima escala y disponibilidad, aparecen las soluciones PA (partición y availability), que son las más polémicas y las que más escalan. Ahí aceptás partición y disponibilidad a cambio de renunciar a la consistencia inmediata; es la opción que tiene sentido cuando el negocio tolera datos desactualizados por un rato y prefiere seguir respondiendo.</p>
+<h2 id="consistencia-eventual-cdns-p2p-y-blockchain">Consistencia eventual, CDNs, P2P y blockchain</h2>
+<p>Cuando elegís una solución AP —la que prioriza disponibilidad y tolerancia al particionado por encima de la consistencia—, la pregunta inmediata es qué pasa con el dato. La respuesta corta: no queda siempre perfecto, pero el sistema siempre te devuelve algo. Y en muchísimos casos eso es suficiente.</p>
+<p>Pensá en los likes de un reel o de una foto de Instagram. Preferís que te conteste 297 antes que te dé un error. No necesitás el dato ultra actualizado: con un número bastante acercado a la realidad te alcanza. Un 297 te sirve; un 0 o un error, no. Esa es exactamente la lógica de un sistema AP: la tolerancia a fallos se traduce en &quot;siempre te voy a responder algo&quot;, aunque ese algo no sea el valor exacto en ese instante.</p>
+<p>El beneficio es concreto. Las escrituras son súper rápidas porque no tenés que encargarte de verificar la consistencia en cada operación. Y esto es lo que mejor escala: tenés particionado y disponibilidad, y el particionado funciona sin que los nodos tengan que sincronizarse exhaustivamente. Ojo, se sincronizan: no es que todo esté mal todo el tiempo, pero lo hacen de forma relajada, y esa laxitud es justamente lo que te permite escalar.</p>
+<h3 id="consistencia-eventual">Consistencia eventual</h3>
+<p>Lo ideal sería tener las tres propiedades de CAP al mismo tiempo, pero las tres a la vez no se pueden tener. Lo que sí podés hacer es mitigar la pata que falta. Acá falta la consistencia, y la forma de mitigarla se llama <strong>consistencia eventual</strong>.</p>
+<p>Consistencia eventual significa que ahora mismo puede que la información no esté correcta, pero en 5, 10 minutos, una hora o un día se va a sincronizar y va a quedar actualizada. La clave está en el matiz: no es que nunca vaya a estar bien, es que todavía no lo está. Si para lo que necesitás hacer, &quot;en 15 minutos va a estar bien&quot; es suficiente, entonces la consistencia eventual te sirve perfectamente. Y en la mayoría de los sistemas que construís, ese margen alcanza.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Que un sistema sea AP no significa que el dato esté mal para siempre. &quot;Eventual&quot; quiere decir que converge en algún plazo, no que nunca se sincroniza.</p>
+</blockquote>
+<h3 id="cdns">CDNs</h3>
+<p>Un <strong>CDN</strong> es una <em>Content Delivery Network</em>: una red de servidores distribuidos geográficamente. Netflix no te manda la película desde un único servidor en Estados Unidos; tiene servidores en Brasil, Argentina, Estados Unidos, México, Europa, Australia. Si alguien de Nueva Zelanda pide una película, no conviene que el pedido viaje hasta Estados Unidos —la latencia sería enorme— sino que se sirva desde el CDN de Australia, mucho más cerca.</p>
+<p>Acá aparece la consistencia eventual en su forma más visible: cuando subís o cambiás algo, a veces tarda en replicarse. Tenés tu dominio alojado en Brasil y los cambios se reflejan al instante ahí, pero en Australia puede tardar un día en verse bien. ¿Por qué se acepta? Porque si tu página está en Brasil, es muy poco probable que alguien de Australia la acceda en los próximos diez minutos. La réplica puede tomarse su tiempo; lo que se busca es justamente eso, consistencia eventual y no sincronización perfecta todo el tiempo.</p>
+<h3 id="p2p-y-blockchain">P2P y blockchain</h3>
+<p>En este tipo de contextos se favorece la comunicación <strong>P2P</strong>, <em>peer-to-peer</em>: los nodos se manejan entre iguales, sin un maestro y un esclavo. Lo que se va resolviendo es un <strong>consenso</strong>, una conciliación entre pares. La <strong>blockchain</strong> funciona exactamente así.</p>
+<p>En una blockchain de criptomonedas no hay un nodo maestro al que todos obedecen. Existe la regla del 51%: si el 51% de los nodos dicen que la persona A le transfirió criptos a la persona B, se confía en que eso es así. Ningún nodo es más importante que otro; es una especie de democracia donde, si la mayoría considera que algo pasó, ese algo pasó. Y esto escala muy bien, porque la conciliación se resuelve por mayoría y no por validación centralizada.</p>
+<p>De ahí viene el famoso <strong>ataque del 51%</strong>: para hacerle creer a la red que sucedió una transacción que en realidad no sucedió, bastaría con que el 51% de los nodos digan que sí. En teoría es &quot;sencillo&quot;, en la práctica no pasa, porque hay tantos nodos que conseguir ese 51% es imposible para cualquier país del mundo, incluidos China o Estados Unidos. La seguridad no viene de un guardián central sino de la cantidad de participantes.</p>
+<p>Compará esto con una transferencia bancaria. Un banco obedece a consistencia y disponibilidad: centraliza el procesamiento en un servidor y hace muchísimas validaciones para asegurarse de que el dato esté 100% preciso. Por eso es normal que una transferencia hoy se refleje en el estado de cuenta de la otra persona en dos o tres días hábiles, y por eso la página del banco suele ser lenta. Una blockchain, en cambio, te permite pasar tres millones de dólares en un minuto: si es lo suficientemente rápida y el 51% se pone de acuerdo rápido, en dos minutos la transferencia está hecha. Es redefinir las finanzas y la economía.</p>
+<p>Por eso ya hay bancos que arman blockchains privadas entre servidores centrales, con soluciones de criptomonedas propias. Lo que buscan es destrabar la burocracia bancaria, que toda la vida tardó una eternidad en hacer todo. La idea es que las cosas se hagan muchísimo más rápido, manteniendo las buenas prácticas del sistema: que el valor siempre sea el que tiene que ser.</p>
+<p>Lo que cambia en cada caso es qué decidís favorecer. Un sistema AP te da escrituras rápidas y escalabilidad a costa de la consistencia inmediata; la consistencia eventual es el puente que hace que eso sea usable. La siguiente decisión —si vas a tener más escrituras o más lecturas— es la que define qué tipo de base te conviene.</p>
+<h2 id="lecturas-y-escrituras-redes-sociales-iot-y-data-warehouse">Lecturas y escrituras: redes sociales, IoT y data warehouse</h2>
+<p>Antes de elegir motor, esquema o tipo de base, hay una pregunta que ordena casi todo: ¿qué va a hacer más tu sistema, leer o escribir? La respuesta no es un detalle de performance, define qué tenés que optimizar y qué podés dejar lento sin que nadie lo note. Y no hay una respuesta universal: cambia según el caso. Veamos los dos extremos con ejemplos concretos.</p>
+<h3 id="redes-sociales-mucho-mas-leer-que-escribir">Redes sociales: mucho más leer que escribir</h3>
+<p>Pensá en una red social y hacete la pregunta al revés de lo que sugiere la intuición: ¿cuánta gente entra a crear contenido y cuánta entra a consumirlo? La proporción es brutal. Hay aproximadamente un 99% de usuarios que solo consumen y un 1% que produce. Los que crean son los que generan escrituras; los que miran generan lecturas. El sistema, entonces, está dominado por lecturas.</p>
+<p>Podés objetar que las interacciones también son escrituras: un like, un comentario, una reproducción contada. Es cierto, pero mirá los números de cualquier reel viral. Un video con 5 millones de reproducciones tendrá 200.000 likes: hubo 4.800.000 personas que no comentaron ni reaccionaron. Aun sumando todas las interacciones, el volumen de lectura sigue siendo enorme frente al de escritura. Cuando diseñes para un caso así, la decisión se inclina hacia cachés, réplicas de lectura y todo lo que permita servir el mismo contenido a muchísimos usuarios a la vez.</p>
+<h3 id="iot-cuando-casi-todo-es-escritura">IoT: cuando casi todo es escritura</h3>
+<p>El caso opuesto son los dispositivos de <strong>Internet of Things</strong>. Tomá las boyas marinas: aparatos que flotan en el océano con sensores que registran información sísmica o meteorológica, para anticipar un tsunami o ver cómo viene el clima. Ese aparato manda datos todo el tiempo y no lee nada. El servidor que los recibe tampoco está leyendo todo el tiempo: está absorbando escrituras constantes de miles de millones de boyas.</p>
+<p>¿Y las lecturas? Prácticamente no existen en tiempo real. A lo sumo vas a consultar promedios anuales, mensuales o semanales. Ahí conviene una tecnología muy agresiva en escrituras, que no se preocupe demasiado por las lecturas. Fijate además que esos datos tienen una particularidad: no están relacionados con nada. Si estás midiendo la temperatura del agua, ¿con qué se relaciona esa temperatura? Con nada. No hay un cliente, un pedido ni una entidad que vincular.</p>
+<p>Eso habilita una simplificación importante. Mandás los millones de escrituras de temperatura y horario a un sistema que guarda todo sin relaciones, y después, aparte, calculás un promedio diario o mensual. Con ese resumen ya sí podés ir a una base SQL y responder consultas complejas, del tipo &quot;quiero ver el promedio de temperatura de septiembre en esta zona del mundo en los últimos 100 años&quot;. Son dos soluciones distintas: una donde se escribe y otra donde se analiza. Esa separación es una decisión de arquitectura válida, no un parche.</p>
+<table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Domina</th>
+<th>Los datos se relacionan</th>
+<th>Qué priorizar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Red social</td>
+<td>Lecturas</td>
+<td>Sí, entre usuarios, contenido e interacciones</td>
+<td>Réplicas y caché de lectura</td>
+</tr>
+<tr>
+<td>IoT (boyas)</td>
+<td>Escrituras</td>
+<td>No</td>
+<td>Ingesta masiva y agregación posterior</td>
+</tr>
+</tbody>
+</table>
+<h3 id="data-warehouse-separar-el-historico-de-lo-reciente">Data warehouse: separar el histórico de lo reciente</h3>
+<p>Hay un problema de escalabilidad que no depende de cuántos usuarios concurrentes tengas, sino de cuánta información acumulaste. En SQL, cuanto más grande es la tabla, más lenta es la escritura y más lenta es la lectura. Llega un punto en que los índices y todas las optimizaciones habituales ya no resuelven nada. La salida es partir el problema en dos: un <strong>data warehouse</strong> con el histórico y una base operativa con lo reciente.</p>
+<p>La lógica es simple. ¿Quién se fija en Mercado Libre en algo que compró hace ocho años? Nadie. El 99,9% de las consultas apunta a los últimos dos años, o al último año. Entonces no tiene sentido mantener una única base gigante con veinte años de datos para responder ese 99,9%. Se actualiza el histórico pasándole la información al data warehouse día a día o mes a mes, y la base que usa la aplicación queda chica, con lo más reciente. Así las lecturas y las escrituras vuelven a ser rápidas, y seguís teniendo consistencia y disponibilidad a nivel base de datos.</p>
+<p>El data warehouse, por su lado, puede ser lentísimo sin consecuencias: ahí sí tiene sentido correr una query mega compleja y hasta predecir el futuro en base al histórico de los últimos veinte años. Son dos audiencias distintas. El panel del usuario necesita una base chica con sus compras recientes; el equipo de <em>data engineering</em> o <em>data science</em> necesita todo el histórico para análisis y reportes.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El data warehouse resuelve la lentitud que genera el volumen de información, no la concurrencia. Si tenés millones de usuarios simultáneos consultando exactamente lo mismo, esto no te salva: para eso necesitás réplicas y caché.</p>
+</blockquote>
+<h3 id="como-decidir">Cómo decidir</h3>
+<p>Con todo esto sobre la mesa, la elección se reduce a mirar tu patrón real de acceso. Nunca vas a poder tener las tres garantías del teorema CAP al mismo tiempo, pero podés acercarte bastante: con consistencia eventual, réplicas y hardware específico podés hacer que solo las escrituras queden comprometidas, y compensar esa demora con hardware que las acelere. Aun así, elegir es obligatorio. Lo que no se puede es diseñar sin saber si tu sistema es una red social que sirve el mismo feed a millones o una flota de boyas que solo escribe. Ese dato, antes que cualquier benchmark, te dice por dónde empezar.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>La escalabilidad vertical agrega más recursos a un servidor, pero tiene límites físicos; la horizontal usa un clúster de nodos como si fueran uno solo.</li>
+<li>El teorema CAP dice que en un sistema distribuido no se pueden tener consistencia, disponibilidad y tolerancia a partición al mismo tiempo: hay que elegir dos.</li>
+<li>Consistencia significa que todos los nodos responden el mismo dato y encarece las escrituras; disponibilidad significa que siempre hay respuesta, aunque no sea la más actualizada.</li>
+<li>La tolerancia a partición consiste en distribuir los datos en múltiples nodos y es inherente a los sistemas distribuidos.</li>
+<li>CA se asocia a SQL/RDBMS; CP a MongoDB y réplicasets; AP a redes sociales, Big Data, CDNs y blockchain.</li>
+<li>En SQL se usa maestro-esclavo para mitigar lecturas lentas, aunque las escrituras siguen siendo un cuello de botella.</li>
+<li>La consistencia eventual y el data warehouse permiten parecerse a tener las tres propiedades, eligiendo qué priorizar según el caso.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué diferencia hay entre escalar vertical y horizontalmente y por qué la vertical tiene límites físicos?</li>
+<li>¿Qué es un clúster y qué ventaja ofrece frente a un solo servidor?</li>
+<li>¿Qué sostiene el teorema CAP para sistemas distribuidos?</li>
+<li>¿Qué significa consistency y por qué encarece las escrituras?</li>
+<li>¿Qué significa availability y por qué no garantiza que el dato sea el correcto?</li>
+<li>¿Por qué la partition tolerance es inherente a los sistemas distribuidos?</li>
+<li>¿Qué combinación representa una base SQL tradicional y cómo se mitigan las lecturas lentas con maestro-esclavo?</li>
+<li>¿Qué combinación usa MongoDB y qué problema puede aparecer cuando un nodo no está sincronizado?</li>
+<li>¿Qué es la consistencia eventual y en qué casos conviene según la clase?</li>
+<li>¿Cómo se decide entre favorecer escrituras o lecturas? Mencioná ejemplos de red social, IoT y data warehouse.</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="16-16-clean-architecture-parte-2.html"><small>← clase 16</small>Clean Architecture: repository, client y wrapper para desacoplar la arquitectura</a>
+      
+      
+        <a href="18-18-comunicacion-sincronica-y-asincronica.html"><small>clase 18 →</small>Comunicación asíncrona versus síncrona: Kafka, HTTP y criterio de elección</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

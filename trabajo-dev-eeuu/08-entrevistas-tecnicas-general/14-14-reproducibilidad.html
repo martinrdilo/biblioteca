@@ -1,0 +1,421 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reproducibilidad y observabilidad: colas, logs y alertas · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>08 · Entrevistas técnicas: general</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 14 de 25</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>08 · Entrevistas técnicas: general</b>
+      clase 14 de 25
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#reproducibilidad-cola-de-mensajeria-y-logs" data-toc-target="reproducibilidad-cola-de-mensajeria-y-logs">
+          Reproducibilidad: cola de mensajería y logs
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cola-de-mensajeria" data-toc-target="cola-de-mensajeria">
+          Cola de mensajería
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#logs" data-toc-target="logs">
+          Logs
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#logging-centralizado-y-reproducir-el-error-de-punta-a-punta" data-toc-target="logging-centralizado-y-reproducir-el-error-de-punta-a-punta">
+          Logging centralizado y reproducir el error de punta a punta
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#generacion-de-logs" data-toc-target="generacion-de-logs">
+          Generación de logs
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#reproducir-el-error-de-punta-a-punta" data-toc-target="reproducir-el-error-de-punta-a-punta">
+          Reproducir el error de punta a punta
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#alertas-enterarte-sin-mirar" data-toc-target="alertas-enterarte-sin-mirar">
+          Alertas: enterarte sin mirar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#las-tres-soluciones-en-conjunto" data-toc-target="las-tres-soluciones-en-conjunto">
+          Las tres soluciones en conjunto
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#comunicacion-asincrona-idempotencia-y-retry-en-colas" data-toc-target="comunicacion-asincrona-idempotencia-y-retry-en-colas">
+          Comunicación asíncrona, idempotencia y retry en colas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-orden-no-esta-garantizado" data-toc-target="el-orden-no-esta-garantizado">
+          El orden no está garantizado
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#al-menos-una-vez-idempotencia-obligatoria" data-toc-target="al-menos-una-vez-idempotencia-obligatoria">
+          Al menos una vez: idempotencia obligatoria
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#retry-nativo-y-deployment" data-toc-target="retry-nativo-y-deployment">
+          Retry nativo y deployment
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#niveles-de-log-dashboards-y-trace-id" data-toc-target="niveles-de-log-dashboards-y-trace-id">
+          Niveles de log, dashboards y trace ID
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-ingesta-se-paga-que-nivel-activar-en-cada-ambiente" data-toc-target="la-ingesta-se-paga-que-nivel-activar-en-cada-ambiente">
+          La ingesta se paga: qué nivel activar en cada ambiente
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#filtros-y-busqueda-no-estructurada" data-toc-target="filtros-y-busqueda-no-estructurada">
+          Filtros y búsqueda no estructurada
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#trace-id-seguir-un-request-de-punta-a-punta" data-toc-target="trace-id-seguir-un-request-de-punta-a-punta">
+          Trace ID: seguir un request de punta a punta
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#documentacion-trace-id-y-observabilidad-en-entrevistas" data-toc-target="documentacion-trace-id-y-observabilidad-en-entrevistas">
+          Documentación, trace ID y observabilidad en entrevistas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#retry-automatico-o-manual" data-toc-target="retry-automatico-o-manual">
+          Retry automático o manual
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#observabilidad-en-entrevistas-de-arquitectura" data-toc-target="observabilidad-en-entrevistas-de-arquitectura">
+          Observabilidad en entrevistas de arquitectura
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#limites-de-suscriptores-y-configuracion-de-colas" data-toc-target="limites-de-suscriptores-y-configuracion-de-colas">
+          Límites de suscriptores y configuración de colas
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 08 · Entrevistas técnicas: general · 25 min de lectura</p>
+      <h1>Reproducibilidad y observabilidad: colas, logs y alertas</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a aprender a distinguir observabilidad de reproducibilidad y a usar colas de mensajería, logs y alertas como soluciones complementarias.
+Entenderás cuándo conviene una cola, por qué importan el orden, el “al menos una vez” y la idempotencia.
+Sabrás cómo centralizar logs, elegir niveles por ambiente y filtrar por request o microservicio en un dashboard.
+Podrás reconstruir un error de punta a punta con trace ID y explicar en una entrevista cómo enterarte y reproducir fallas.</p>
+<hr />
+<h2 id="reproducibilidad-cola-de-mensajeria-y-logs">Reproducibilidad: cola de mensajería y logs</h2>
+<p>Cuando algo falla en producción, hay dos preguntas que van juntas: cómo te enterás de que falló y cómo volvés a reproducir exactamente lo que pasó. La <strong>reproducibilidad</strong> es el nombre de esa segunda parte, y aparece seguido en las entrevistas de diagrama de arquitectura porque te obliga a decidir componentes a alto nivel: si hay un error en el flujo, ¿por dónde te enterarías? No se trata de escribir el <code>for</code> que reintenta, sino de saber qué alternativas existen, qué resuelve cada una y qué deja afuera. Como todo en informática, no hay una solución universalmente mejor: cada aproximación arregla una cosa y descuida otra, y de lo que se trata es de poder justificar &quot;pongo esto por este motivo&quot;, conociendo los pros y los contras.</p>
+<h3 id="cola-de-mensajeria">Cola de mensajería</h3>
+<p>Supongamos que por webhook te llega un evento que dice que una transacción fue actualizada. Tenés un microservicio escuchando esos webhooks y, cuando llegan, publica un mensaje en Kafka, SQS, RabbitMQ, Redis o la cola que quieras usar. Si los que tienen que procesarlo —los que escuchan esa cola— no pueden hacerlo, el mensaje no muere: queda iterando en la cola, reintentándose. Esa es justamente la gracia: es fácil de reproducir porque el evento sigue ahí, dando vueltas, y podés volver a mirarlo.</p>
+<p>La contra fuerte es que no es una solución universalmente aplicable. Si estás haciendo algo de naturaleza transaccional —crear una cuenta, cualquier cosa que tenga que resolverse en el momento—, seguramente no vas a poder usar una cola de mensajería. Un endpoint que recibe un HTTP request y tiene que ejecutar todos los pasos siguientes de forma instantánea no puede depender de un Kafka que quizás te contesta en media hora; en un escenario de mucha demanda simultánea eso sería rarísimo. A eso se le suma que Kafka, SQS y cualquier cola te garantizan <strong>al menos una vez</strong> la entrega (at-least-once), pero el mensaje se puede procesar dos veces o más, y no sabés cuándo va a pasar: es un proceso asíncrono.</p>
+<p>Tampoco podés garantizar el orden. En un proceso sincrónico podés hacer el paso 1, 2, 3, 4 y 5 con toda la trazabilidad; en una cola de mensajería los mensajes pueden ejecutarse en cualquier orden, salvo que hayas indicado explícitamente una cronología de mensajes. Si tenés una transacción donde es importante que el paso 1 suceda antes que el 2 y no lo hacés prolijamente, el paso 2 va a intentar ejecutarse primero. A veces eso está bien: sabés que el 2 va a fallar, que después llega el 1, que se resuelve bien, y cuando el 2 se reintente automáticamente va a funcionar. Convivís con ese comportamiento y listo. En otros casos sí es un problema, y hay que contemplarlo.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Un mensaje puede quedar infinitamente tratando de ejecutarse y, si no tenés ningún tipo de alerta, no te enterás. Si no entrás en algún lugar donde se puedan ver los eventos, no te vas a dar cuenta de que algo quedó trabado porque hay un bug o porque faltó cargar una información.</p>
+</blockquote>
+<h3 id="logs">Logs</h3>
+<p>La segunda alternativa, y la más habitual que vas a ver, es el <strong>log</strong>: implementar logs en los distintos microservicios, o en el monolito si es un monolito. Tiene la misma ventaja que la cola en cuanto a reproducción, pero con algo que la cola no te da: orden. Podés reconstruir la hilera de lo que pasó —llegó a este microservicio, este le mandó el mensaje a este otro, este al siguiente— y con eso reproducís lo que sucedió cuando se dio el bug o el error. También es fácil de notar, porque sobre un error podés disparar una alerta además de dejarlo logueado (aunque las alertas también se pueden configurar sobre los eventos).</p>
+<p>Su gran ventaja es que está mucho más de la mano de lo sincrónico: sirve en escenarios sincrónicos y también en asincrónicos. Por eso es una solución bastante completa y la más usada. Las desventajas son dos. La primera son los costos, más elevados que en otros esquemas: implica quizás contratar un provider como Datadog o Kibana para consumir los logs y armar la estrategia de alerta. La segunda es la más caras de todas, y no es un costo de plata: que los developers, a conciencia, estén logueando las cosas. Tienen que decidir con criterio qué es un mensaje de debug, qué es info, qué es error y qué es fatal. Es muy habitual que nos olvidemos de poner estas cosas, y si el log que hacen los developers es pobre, no vas a poder reproducir el escenario. Acá hay un trabajo de disciplina que en la cola de mensajería no existe: en la cola no hay que hacer demasiado, el mensaje ya está guardado.</p>
+<p>La pregunta que surge es dónde terminan todos esos logs. En un esquema de microservicios, cada microservicio —y cada evento que quieras loguear— manda su log a Kibana, a Datadog o a quien sea, y todos los logs de todos los microservicios se acumulan en un solo lugar. Ese es el punto de entrada para reconstruir la historia de lo que pasó, y es lo que se conoce como logging centralizado.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Cola de mensajería</th>
+<th>Logs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Escenario</td>
+<td>asincrónico</td>
+<td>sincrónico y asincrónico</td>
+</tr>
+<tr>
+<td>Reproducir</td>
+<td>fácil: el mensaje queda en la cola</td>
+<td>fácil si el log está bien hecho</td>
+</tr>
+<tr>
+<td>Orden</td>
+<td>no garantizado salvo cronología explícita</td>
+<td>sí, es una secuencia</td>
+</tr>
+<tr>
+<td>Costo</td>
+<td>bajo, no requiere trabajo extra</td>
+<td>provider + disciplina de los developers</td>
+</tr>
+<tr>
+<td>Visibilidad</td>
+<td>hay que mirar la cola y alertar</td>
+<td>depende de centralizar y alertar</td>
+</tr>
+<tr>
+<td>Aplicabilidad</td>
+<td>no sirve para transaccional</td>
+<td>sirve en ambos</td>
+</tr>
+</tbody>
+</table>
+<h2 id="logging-centralizado-y-reproducir-el-error-de-punta-a-punta">Logging centralizado y reproducir el error de punta a punta</h2>
+<p>Hay un error en producción con un usuario puntual: cien personas se pudieron registrar sin problemas y una falló. ¿Qué pasó? ¿Por qué falló con esa persona y no con las otras? Sin logs, la respuesta es adivinar cuál fue el request que hizo y cómo reproducirlo, lo cual es bastante conflictivo. Con <strong>logging centralizado</strong>, en cambio, tenés el recorrido completo de ese request y podés reconstruirlo.</p>
+<p>La mecánica es simple. Cada microservicio instala un <strong>SDK</strong>, una library de Datadog, de Kibana o de lo que sea. Después llamás a <code>this.logger.error</code>, le pasás el mensajito y le pasás el payload. Si está bien configurado en cada microservicio, eso viaja a un servidor del proveedor y quedan centralizados todos los errores de todos los microservicios en un solo lugar. A partir de ahí lo segregás con el criterio que quieras: por microservicio, por tipo de error, por timestamp, por request. Literalmente el límite es la imaginación.</p>
+<p>El filtrado no es un lujo: vas a tener millones de mensajes logueados. Por eso lo primero que hacés es acotar. Querés ver qué falló en este microservicio, y ahí ya tenés un primer filtro; no querés ver lo del año pasado, querés ver lo de los últimos 30 minutos, y ahí tenés otro.</p>
+<h3 id="generacion-de-logs">Generación de logs</h3>
+<p>Desde el punto de vista de la generación, es igual que siempre: usás <code>log.error</code>, <code>log.fatal</code> o el nivel que corresponda, con alguna librería que escribe a un archivo o a una base de datos, como en cualquier aplicación. Capaz la llamada es más compleja y tiene otros parámetros, pero la idea es la misma. La diferencia está del otro lado: ese log va a un servicio especial que recolecta todo y lo deja en una base de datos.</p>
+<p>¿Dónde queda esa base? El proveedor internamente la guarda, pero no te la disponibiliza. Lo que te da es una interfaz gráfica donde hacés queries, casi como si fuera SQL, para encontrar el request o el error logueado que estés buscando.</p>
+<h3 id="reproducir-el-error-de-punta-a-punta">Reproducir el error de punta a punta</h3>
+<p>Lo que querés son dos cosas: reproducir y entender. Hubo un error cuando esta persona quiso hacer una cuenta o hacer un pago. Si cien personas pudieron hacerlo bien, necesitás encontrar qué fue lo que disparó ese error en particular.</p>
+<p>Si tenés todo bien logueado de punta a punta, desde el gateway hasta el microservicio que falló, tenés todos los requests que fueron pasando. Entonces, como developer, te metés a mano, reproducís ese mismo request y vas viendo cómo va pasando de microservicio a microservicio. Ahí hacés debugging y encontrás la causa.</p>
+<p>Supongamos un ejemplo hipotético: la persona tiene un nombre con ñ y la base de datos que estás usando no la puede guardar, y por eso falló justo con ese usuario. Listo: hay que aplicar un fix en ese microservicio para que se puedan guardar nombres con ñ. Es un error medio exagerado, pero de ese estilo. Después volvés a probar todo el request de punta a punta y, si funciona correctamente, se envía el fix.</p>
+<h3 id="alertas-enterarte-sin-mirar">Alertas: enterarte sin mirar</h3>
+<p>Estos proveedores tienen otra ventaja grande: se integran con <strong>proveedores de alertas</strong>. Es una forma más cómoda de que vos, como developer, como líder de proyecto o como el rol que sea, te enteres de que está fallando algo.</p>
+<p>Otro ejemplo exagerado: un fin de semana la base de datos deja de funcionar, porque se rompió, porque el proveedor de base de datos dejó de andar, o porque un developer un viernes a las 5 y media de la tarde mandó una migration que rompió la base y no se dio cuenta. Vos querés enterarte de eso lo antes posible, no llegar el lunes y decir &quot;qué raro que nadie compró nada el fin de semana&quot;, para ahí descubrir que falló todo el fin de semana. Las alertas llegan por Slack o Teams, por push notification al celular, por mensaje de texto o por mail.</p>
+<p>Con la cola de mensajería pasa lo mismo: si no estás viendo los mensajes que pasan, te perdiste que hubo un error. Igual se puede reproducir, pero si no entrás en una semana, tenés una semana sin darte cuenta de que hay un mensaje que no se está pudiendo procesar. Con el logging, igual: hay un request que no se pudo procesar, dio error, y nunca te enteraste del bug.</p>
+<p>Ahora, las alertas no son reproducibles. Un SMS o una push notification no alcanzan para reproducir el bug, pero sí para enterarte de que sucedió. Y si fue algo sensible —el primer request que falla pero que en realidad esconde que se rompió la base, que el proveedor no está andando, o que un DevOps bajó a cero la cantidad de pods de un microservicio y por eso se rompen todos los requests— querés enterarte ya. De esa manera, en el primer request que falla ya te enterás y lo podés arreglar lo más rápido posible. De la otra forma, te enterás el lunes de que todos los requests del fin de semana fallaron, lo cual se traduce en pérdida de dinero para la empresa.</p>
+<h3 id="las-tres-soluciones-en-conjunto">Las tres soluciones en conjunto</h3>
+<p>Las alertas son el último recurso, no de lo único de lo que vas a depender. Lo ideal es la combinación de las tres. Todo lo que puedas hacer asíncrono, hacelo asíncrono con cola de mensajería, por todos los beneficios que tiene. Pero por la naturaleza de los problemas, no todos son asíncronos: por eso lo acompañás con logging, que además se complementa con el tema de los eventos, y con las alertas. Son tres cosas diferentes y funcionan juntas.</p>
+<p>Las alertas están solamente para enterarte rápido. La forma de reproducir es con logging, o yendo a la cola de mensajería y tratando de volver a procesar ese mensaje para ver de qué manera está fallando. Lo ideal es que no pierdas ningún request: que cualquier request que tuvo error quede guardado y puedas volver a intentarlo.</p>
+<blockquote>
+<p><strong>Ojo.</strong> A veces la solución es no solucionar nada. El request falló porque el usuario intentó comprar con una tarjeta de crédito que no es válida, y eso lo sabés a ciencia cierta: tenés el request y podés validar por qué sucedió. Quizás es una regla de negocio —España no está contemplada en los países con servicio—, el usuario intentó con una tarjeta española y no pudo. Buscás el request, ves que es de España, y le decís: claro, trataste de comprar con una tarjeta de España y España no está contemplada; si tenés otra tarjeta podés intentarlo y, si no, te avisamos cuando esté disponible el servicio para gente de España. No hay bug que arreglar, pero al menos pudiste volver a intentarlo y decir qué pasó.</p>
+</blockquote>
+<h2 id="comunicacion-asincrona-idempotencia-y-retry-en-colas">Comunicación asíncrona, idempotencia y retry en colas</h2>
+<p>El problema aparece cuando un evento tiene cada vez más interesados. Pensá en la creación de una cuenta: hay cinco microservicios que necesitan enterarse de que la cuenta se creó y mañana aparece un sexto. Si toda la comunicación es síncrona, el microservicio de creación de cuentas tiene que conocer a cada uno y agregar un request nuevo para notificar al sexto. Con una <strong>cola de mensajería</strong>, en cambio, el microservicio publica el evento y se desentiende de quién lo escucha: cada servicio que le interesa la creación de cuentas se suscribe. Si hoy son dos consumidores, se enteran dos; si mañana son cien, el publicador no cambia. Lo único que cambia es qué microservicios se suscriben.</p>
+<p>Esa <strong>comunicación asíncrona</strong> desacopla a productor y consumidores, pero trae dos consecuencias que tenés que diseñar: el orden y la entrega repetida. No son detalles menores; si las ignorás, la cola te resuelve el acoplamiento y te rompe la consistencia.</p>
+<h3 id="el-orden-no-esta-garantizado">El orden no está garantizado</h3>
+<p>Una cola no te garantiza el orden en el que llegan los mensajes. Suponé que necesitás que el microservicio 1 procese algo y recién después el microservicio 2 procese otra cosa, porque el 2 depende de que el 1 haya terminado. Ahí tenés dos caminos. El primero es híbrido: el microservicio 1 se entera por cola de mensajería y después, ya dentro de su procesamiento, le avisa al microservicio 2 con un HTTP request. La parte de aviso al 1 es asíncrona; el paso del 1 al 2 es síncrono y por eso respeta el orden. El segundo es encadenar mensajes: el microservicio 1 procesa el mensaje 1 y emite un mensaje 2 a la cola; el microservicio 2 escucha ese mensaje 2. Así todo sigue siendo asíncrono, pero el orden queda garantizado por la secuencia de mensajes, no por la cola.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si necesitás orden estricto entre dos pasos, no lo dejes librado a la cola. O ponés una llamada síncrona en el medio, o modelás el segundo paso como un mensaje que emite el primero.</p>
+</blockquote>
+<h3 id="al-menos-una-vez-idempotencia-obligatoria">Al menos una vez: idempotencia obligatoria</h3>
+<p>Las colas de mensajería tienen una propiedad que tenés que tener siempre presente: garantizan que el mensaje se procesa <strong>al menos una vez</strong>. Eso significa que el mismo mensaje puede llegarle al microservicio 1 más de una vez: dos, tres veces. La causa es la propia garantía: si el consumidor estaba caído cuando el mensaje debía llegar, o si tuvo un bug y no pudo procesarlo, la cola lo reintenta más tarde para asegurarse de que alguna vez se procese.</p>
+<p>La consecuencia directa es que el consumidor tiene que ser <strong>idempotente</strong>. Si un mensaje igual te llega de nuevo, no vuelvas a guardar todo en la base de datos como si fuera otro evento: tenés que darte cuenta de que ya lo procesaste y saltearlo. Si no lo hacés, un reintento se convierte en una cuenta duplicada o en un registro repetido, y el problema aparece justo cuando la cola está haciendo su trabajo.</p>
+<h3 id="retry-nativo-y-deployment">Retry nativo y deployment</h3>
+<p>Con una cola no tenés que implementar la estrategia de <strong>retry</strong> que se suele armar en forma síncrona: reintentar a los 5 segundos, después a los 15, después a los 30 y así. La cola ya soporta esos reintentos de forma nativa. Cuando el microservicio vuelve a estar disponible, el mensaje pendiente vuelve a llegar y se procesa. Esa es la contracara de &quot;al menos una vez&quot;: la cola insiste hasta que alguien lo procesa bien.</p>
+<p>El caso clásico es un bug en producción. El microservicio 1 no puede procesar el mensaje y la cola lo sigue reintentando. Si tenés una alerta, te enterás; lo arreglás en dev, hacés el deployment a prod y, cuando el fix está arriba, el mensaje que estaba dando vueltas se procesa solo. No tuviste que reintentar nada a mano. Comparalo con el camino síncrono: el usuario intentó registrarse y falló, el request quedó guardado en el log y alguien lo vuelve a ejecutar a mano. Es más caro y más frágil que dejar que la cola haga el reintento.</p>
+<p>Si todo lo que podés hacer asíncrono lo hacés asíncrono, mejor; pero no siempre se puede. Cuando no se puede, esta es la alternativa.</p>
+<h2 id="niveles-de-log-dashboards-y-trace-id">Niveles de log, dashboards y trace ID</h2>
+<h3 id="la-ingesta-se-paga-que-nivel-activar-en-cada-ambiente">La ingesta se paga: qué nivel activar en cada ambiente</h3>
+<p>Cada línea de log que emitís viaja a un proveedor y se guarda, y eso tiene dos costos. Uno es plata: mientras más ingestás y más guardás, más te cobra el proveedor. El otro es performance, porque loguear de más también es una sobrecarga para el servidor. La pregunta, entonces, no es si querés logs, sino cuánto log querés y en qué ambiente.</p>
+<p>La respuesta práctica es separar por ambiente. En un servidor de desarrollo, de Dev o de QA, podés tener todos los niveles activados y guardados en el proveedor: total, sabés que no vas a tener una ingesta masiva porque estás haciendo pruebas con pocos usuarios. Ahí los <strong>warning</strong> y los <strong>debug</strong> te sirven, porque son los que cuentan el detalle fino de lo que pasa mientras desarrollás.</p>
+<p>En producción la cosa cambia. Si sos una aplicación enorme —Amazon, Mercado Libre—, tener todo activado sería una locura: juntarías terabytes de información. Pensá que una sola compra pasa por decenas de microservicios, y si cada uno loguea cada pasito que da, el volumen se vuelve eterno. Por eso en los niveles productivos se suele dejar solamente <strong>info</strong>, <strong>error</strong> y <strong>fatal</strong>, y mandar warning y debug a las instancias de QA o desarrollo que no reciben ingesta masiva.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Dejar debug prendido en producción &quot;para tener más contexto&quot; sale caro: sube la factura del proveedor, puede ralentizar los microservicios y encima te dificulta encontrar el bug, porque el ruido tapa la señal. Podés segregar por nivel de log a la hora de buscar, sí, pero lo barato es no generarlo.</p>
+</blockquote>
+<h3 id="filtros-y-busqueda-no-estructurada">Filtros y búsqueda no estructurada</h3>
+<p>Entrás a Datadog —o a Kibana, la dinámica es la misma— y lo que encontrás es un buscador con filtros y un par de gráficos. En el buscador podés escribir texto libre: el nombre del <strong>endpoint</strong> con el que hiciste el request, un valor del <strong>payload</strong>, o pedir los requests que vinieron de un microservicio en específico. Los gráficos, por su parte, muestran los picos de demanda del servicio en el tiempo.</p>
+<p>El detalle que importa es que el mismo proveedor suele tener QA, Dev y producción juntos. Por eso el filtro no termina en el texto: elegís el ambiente, el microservicio —en la vista de integraciones ves qué microservicios están adheridos al log—, la franja horaria y el endpoint. La pregunta típica queda armada así: de este microservicio de producción, en estas últimas cuatro horas, con este request de este endpoint, mostrame todo.</p>
+<p>Lo que hay abajo no es SQL. Es <strong>búsqueda no estructurada</strong>: data sin esquema, pero con muchísimas etiquetas y metadata, y estas herramientas están optimizadas justamente para consumir eso. Podés filtrar por nivel de prioridad —solo los error, solo los success, solo los info— y armar queries más complejas con expresiones regulares, aunque rara vez hace falta. Tené en cuenta que suele haber mucha más información disponible de la que vas a consumir, así que filtrá antes de leer.</p>
+<p>Con esas mismas herramientas armás las <strong>alertas</strong>. Tienen integración con Slack, con RabbitMQ y con varios servicios más, y la regla se escribe casi en lenguaje natural: si llegaron más de 5 mensajes fatales en los últimos 10 minutos, mandá un mensaje a Slack. Así no estás todo el tiempo mirando el log a ver si hay errores: la herramienta que ya está juntando todo sabe cuándo se cruza un umbral y te avisa para que te metas a ver qué pasa.</p>
+<h3 id="trace-id-seguir-un-request-de-punta-a-punta">Trace ID: seguir un request de punta a punta</h3>
+<p>Con microservicios, los logs dejan de ser un lujo y pasan a ser la única forma de entender qué pasó. En un monolito, cuando algo se rompe, no anda nada: ni siquiera el primer paso. En microservicios puede ser que el 1, el 2 y el 3 anden bien y que el 4 tenga el bug, y sin logs no tenés manera de saber en cuál de los puntos se cortó la cadena.</p>
+<p>El <strong>trace ID</strong> es el ID que identifica ese request puntual. Marca que hubo una acción inicial —crear una cuenta, por ejemplo— y que eso disparó que un microservicio le pegue a otro, y ese a otro. Con el trace ID unificás todos los logs y todos los microservicios involucrados en esa acción, desde su inicio hasta su fin, en una sola vista.</p>
+<p>Y esto se vuelve crítico cuando la escala crece. No pienses en una aplicación de tres microservicios: pensá en una de 100. En una plataforma como Mercado Libre, crear una cuenta puede implicar consumir 100 microservicios, y es imposible saber de memoria cuáles son los 100. Con el trace ID hacés la pregunta al revés: de esos 100, 30 estuvieron implicados en la creación de la cuenta; de esos 30, ¿alguno dio error? Sí, este. Ahí tenés el punto exacto donde falló.</p>
+<h2 id="documentacion-trace-id-y-observabilidad-en-entrevistas">Documentación, trace ID y observabilidad en entrevistas</h2>
+<p>Cuando un error aparece en una cadena de microservicios, la primera pregunta es dónde falla y la segunda es cómo reproducirlo. La documentación ayuda, pero no alcanza. Robert Martin, Uncle Bob, uno de los mayores exponentes de la programación, sostiene que la mejor documentación es el propio código. Podés tener un diagrama precioso con todas las comunicaciones dibujadas, pero no podés contar con que esté siempre actualizado: alguien se olvida, o el diagrama termina sin reflejar la realidad.</p>
+<p>Una mala documentación es peor que no tener documentación. Si no tenés nada, investigás y descubrís exactamente por dónde pasa el flujo. Si tenés un diagrama desactualizado, en cambio, podés pasar por alto un microservicio que está siendo afectado sin saberlo. Por eso el diagrama es un punto de partida, no la fuente de verdad.</p>
+<p>Ahí entra el trace ID. Con logging y un identificador que viaje por todo el recorrido, reconstruís el camino completo: los saltos sincrónicos del 1 al 2 y del 2 al 3, y también los tramos asincrónicos que se disparan por un evento. Las colas de mensajería se suelen representar con una doble línea y una Q de <em>queue</em>, y conviene tenerlas presentes porque muchas veces la arquitectura mezcla ambos mundos: un tramo asincrónico, después uno sincrónico, después otra cola que dispara un proceso asincrónico que a su vez afecta al servicio siguiente. El límite es la imaginación; lo que importa es que con trace ID podés leer ese recorrido completo.</p>
+<p>Con el camino claro podés reproducir localmente y acotar la búsqueda. Si el error se da entre el microservicio 29 y el 30, no tiene sentido probar desde el principio de la cadena: arrancás desde el 30, donde se rompe, y quedan solo dos servicios involucrados. Es mucho más ágil y efectivo que recorrer decenas de saltos para encontrar el punto exacto.</p>
+<h3 id="retry-automatico-o-manual">Retry automático o manual</h3>
+<p>Una vez que arreglás el bug, el destino de los mensajes que fallaron depende de cómo viajaban. Si el tramo era asincrónico y el mensaje no se estaba pudiendo procesar, cuando el bug se corrige se procesa bien y se resuelve automáticamente. Si el tramo era sincrónico, en cambio, ese <em>HTTP request</em> que falló se perdió: murió en el intento y no hay nada que reprocesar. Ahí te queda reintentar manualmente o pedirle al usuario que vuelva a intentar.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No siempre podés reintentar por tu cuenta. Si el usuario intentó comprar con tarjeta de crédito y la operación falló, no vas a guardar los datos de la tarjeta en el log para reintentar: sería un riesgo de seguridad enorme, y por cuestiones de confidencialidad lo único que podés hacer es corregir el bug y pedirle al usuario que lo intente de nuevo.</p>
+</blockquote>
+<p>Cuando el dato sí es reproducible, lo reproducís vos con <strong>Postman</strong> o con alguna herramienta interna del equipo, y con eso arreglás tanto el mensaje puntual como el bug. Vale la pena insistir en la lógica: si no lo podés reproducir, no lo podés probar; y si no lo podés probar, no sabés qué está fallando ni dónde.</p>
+<h3 id="observabilidad-en-entrevistas-de-arquitectura">Observabilidad en entrevistas de arquitectura</h3>
+<p>En una entrevista de diagrama de arquitectura, un feedback habitual es que el candidato dibujó servicios, colas, base de datos, caché, CDN y gateway, pero se olvidó de la <strong>observabilidad</strong> y de la reproducibilidad de errores. Mencionar logging, trace ID y alertas no es un detalle: es lo que muestra que pensaste en cómo se opera el sistema después de que sale a producción.</p>
+<p>Nombrá las comunicaciones vía aplicaciones como email o Slack, y los umbrales (<em>thresholds</em>) con alertas para enterarte de forma proactiva de que algo está pasando y corregirlo lo antes posible. Todo eso suma en entrevistas teórico-técnicas, en las de diagrama de arquitectura y también en un <strong>take home challenge</strong> donde quieras quedar bien: es una buena alternativa para implementar.</p>
+<p>Hay un detalle que delata seniority: si la solución es lo suficientemente abstracta, después da igual si el logging va con <strong>Datadog</strong> o con <strong>Kibana</strong>. Definís un servicio de logging desacoplado y, si más adelante querés pasarlo a Kibana, el esfuerzo es cero. Eso se logra con <strong>Clean Architecture</strong> y capas de abstracción, y es justamente lo que se busca cuando evaluás a alguien.</p>
+<h2 id="limites-de-suscriptores-y-configuracion-de-colas">Límites de suscriptores y configuración de colas</h2>
+<p>¿Cuántos consumidores puede tener un grupo en una cola? La respuesta depende de cómo configures la cola, no de un número fijo que la tecnología te imponga. En Kafka, en SQS o en el sistema que uses, ese límite se define en la configuración del broker o del proyecto, igual que las conexiones simultáneas de una base de datos o la cantidad de pods en un clúster de Kubernetes.</p>
+<p>No tendría sentido que la tecnología hardcodee un límite: sí tiene sentido que vos puedas configurarlo. Circula la idea de que AWS SQS permite 5 consumidores, pero cuando lo verificás —incluso preguntándole a ChatGPT— la respuesta es que no hay un límite definido. Si aparece ese número, es una configuración particular de ese proyecto y no una restricción del servicio.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si te dicen &quot;la cola acepta máximo X consumidores&quot;, preguntá si el número viene del proveedor o de la configuración del equipo. Casi siempre es lo segundo.</p>
+</blockquote>
+<p>El <strong>escalado horizontal</strong> es lo que suele justificar poner límites: sirven para evitar abusos o que un bug escale a niveles enormes y consuma recursos sin control. Hay tecnologías que sí traen límites asociados a los <strong>timeouts</strong>, pero eso ya es otro tema que conviene mirar por separado.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Las tres piezas no compiten: cola de mensajería, logging y alertas se combinan para enterarte y reproducir errores.</li>
+<li>La cola de mensajería es fácil de reproducir y reintenta sola, pero no sirve para todo lo transaccional/sincrónico, no garantiza orden por defecto y sus límites de consumidores son configurables.</li>
+<li>Las colas garantizan al menos una vez, por lo que hay que implementar idempotencia para no reprocesar efectos duplicados.</li>
+<li>Los logs permiten reconstruir de punta a punta y funcionan en sincrónico y asincrónico, pero cuestan y dependen de loguear a conciencia.</li>
+<li>Las alertas no reproducen el bug: sirven para enterarte rápido por Slack, push, SMS o email y actuar antes.</li>
+<li>Con trace ID podés seguir un request por varios microservicios y reducir dónde reproducir el error.</li>
+<li>En dashboards filtrás por microservicio, request, timestamp y nivel; en producción conviene no activar todo para no encarecer ni ralentizar.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué dos cosas se busca resolver con observabilidad y reproducibilidad cuando ocurre un error?</li>
+<li>¿Por qué una cola de mensajería facilita reproducir un error y cuál es su contra en procesos transaccionales?</li>
+<li>¿Qué significa que una cola de mensajería garantice “al menos una vez” y qué obliga a implementar?</li>
+<li>¿Cómo se puede respetar un orden entre pasos usando colas de mensajería sin volver todo sincrónico?</li>
+<li>¿Qué ventajas y desventajas tienen los logs frente a las colas de mensajería?</li>
+<li>¿Para qué sirven las alertas y por qué no alcanzan para reproducir un bug?</li>
+<li>¿Cómo ayuda el trace ID a ubicar en qué microservicio falló un request?</li>
+<li>¿Qué niveles de log suelen quedar activos en producción y por qué?</li>
+<li>¿Qué hacés si un request sincrónico falló y no podés reintentarlo automáticamente por seguridad?</li>
+<li>¿Qué conviene mencionar sobre observabilidad en una entrevista de diagrama de arquitectura?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="13-13-inmutabilidad-part2.html"><small>← clase 13</small>Deep copy, side effects y referencias en collections</a>
+      
+      
+        <a href="15-15-patron-de-diseno-strategy.html"><small>clase 15 →</small>Patrón strategy: qué hace el ordenador y cómo lo hace la strategy</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

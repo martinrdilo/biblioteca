@@ -1,0 +1,318 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep copy, side effects y referencias en collections · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>08 · Entrevistas técnicas: general</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 13 de 25</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>08 · Entrevistas técnicas: general</b>
+      clase 13 de 25
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#deep-copy-y-spread-operator-que-no-te-afecte-el-otro" data-toc-target="deep-copy-y-spread-operator-que-no-te-afecte-el-otro">
+          Deep copy y spread operator: que no te afecte el otro
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#referencia-no-es-lo-mismo-que-valor" data-toc-target="referencia-no-es-lo-mismo-que-valor">
+          Referencia no es lo mismo que valor
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#spread-operator-copia-superficial" data-toc-target="spread-operator-copia-superficial">
+          Spread operator: copia superficial
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#deep-copy-copia-profunda" data-toc-target="deep-copy-copia-profunda">
+          Deep copy: copia profunda
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#metodos-de-collections-cuales-mutan-y-cuales-no" data-toc-target="metodos-de-collections-cuales-mutan-y-cuales-no">
+          Métodos de collections: cuáles mutan y cuáles no
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#arrays-que-devuelven-una-nueva-estructura" data-toc-target="arrays-que-devuelven-una-nueva-estructura">
+          Arrays que devuelven una nueva estructura
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#arrays-que-mutan" data-toc-target="arrays-que-mutan">
+          Arrays que mutan
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#strings-metodos-que-devuelven-un-string-nuevo" data-toc-target="strings-metodos-que-devuelven-un-string-nuevo">
+          Strings: métodos que devuelven un string nuevo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#leer-la-documentacion" data-toc-target="leer-la-documentacion">
+          Leer la documentación
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#pila-referencias-y-garbage-collector" data-toc-target="pila-referencias-y-garbage-collector">
+          Pila, referencias y garbage collector
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#push-pop-y-la-logica-de-pila" data-toc-target="push-pop-y-la-logica-de-pila">
+          Push, pop y la lógica de pila
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-inconsistencia-de-reverse-y-sort" data-toc-target="la-inconsistencia-de-reverse-y-sort">
+          La inconsistencia de reverse y sort
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#referencias-memoria-y-garbage-collector" data-toc-target="referencias-memoria-y-garbage-collector">
+          Referencias, memoria y garbage collector
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-curiosidad-de-python-enteros-precreados" data-toc-target="la-curiosidad-de-python-enteros-precreados">
+          La curiosidad de Python: enteros precreados
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 08 · Entrevistas técnicas: general · 13 min de lectura</p>
+      <h1>Deep copy, side effects y referencias en collections</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a distinguir entre copiar una referencia y hacer un deep copy para no modificar el objeto original.
+Vas a reconocer que strings, números, listas y objetos tienen comportamientos de mutabilidad distintos según el lenguaje.
+Vas a identificar métodos de collections que mutan (push, pop, shift, reverse, sort, splice) y métodos que retornan algo nuevo (filter, map, flat, join, split).
+Vas a entender por qué push, pop y reverse retornan cosas distintas y cómo eso genera inconsistencias.
+Vas a comprender referencias, garbage collector y la curiosidad de Python con los enteros del 0 al 255.</p>
+<hr />
+<h2 id="deep-copy-y-spread-operator-que-no-te-afecte-el-otro">Deep copy y spread operator: que no te afecte el otro</h2>
+<p>El problema aparece cuando tenés dos listas u objetos con los mismos valores y modificás uno esperando que el otro quede intacto. A veces eso no pasa: si ambos apuntan a la misma <strong>referencia de memoria</strong>, cualquier cambio en uno se refleja en el otro. La clave es entender que “tener los mismos valores” no es lo mismo que “ser el mismo objeto”. Dos listas pueden verse idénticas en consola y, aun así, ser dos estructuras distintas en memoria.</p>
+<h3 id="referencia-no-es-lo-mismo-que-valor">Referencia no es lo mismo que valor</h3>
+<p>Cuando hacés una asignación directa, no estás creando una copia: estás copiando la referencia. Si escribís <code>const listaA = [1, 2]</code> y después <code>const listaB = listaA</code>, las dos variables apuntan a la misma lista. Por eso, si hacés <code>listaA.push(3)</code>, <code>listaB</code> también muestra el <code>3</code>. No se copió el <code>push</code>: simplemente hay una sola lista en memoria y dos nombres para acceder a ella.</p>
+<p>Si en cambio creás dos listas por separado, <code>const listaA = [1, 2]</code> y <code>const listaB = [1, 2]</code>, y hacés <code>push</code> en una, la otra no cambia. Se ven iguales, pero son dos listas diferentes, creadas en distintos lugares de memoria. Con los objetos pasa exactamente lo mismo: si asignás <code>const objB = objA</code>, cualquier cambio en <code>objB.valor</code> también aparece en <code>objA</code>, porque estás modificando el único objeto que se creó.</p>
+<h3 id="spread-operator-copia-superficial">Spread operator: copia superficial</h3>
+<p>El <strong>spread operator</strong> permite crear un nuevo objeto o array de nivel superior. Con <code>const objB = { ...objA }</code> o <code>const listaB = [...listaA]</code>, <code>objB</code> es otro objeto: si cambiás una propiedad simple, como <code>objB.valor</code>, el original no se modifica. Eso resuelve el caso directo y evita el efecto de lado más obvio.</p>
+<p>Pero hay un límite importante: si el objeto tiene adentro otra lista u otro objeto, el spread copia la referencia interna, no el contenido. Por ejemplo, con <code>const objA = { valor: 1, datos: { nombre: &quot;Rolando&quot; } }</code> y <code>const objB = { ...objA }</code>, si después hacés <code>objB.datos.nombre = &quot;Solero&quot;</code>, el cambio también aparece en <code>objA.datos.nombre</code>. La propiedad <code>datos</code> es el mismo objeto en los dos lados. Lo mismo pasa con listas dentro de listas: el spread no las duplica.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El spread operator no hace un deep copy. Copia el nivel superior, pero las estructuras anidadas siguen compartidas. Si modificás una, podés afectar a la otra sin darte cuenta.</p>
+</blockquote>
+<h3 id="deep-copy-copia-profunda">Deep copy: copia profunda</h3>
+<p>Para que no te afecte el otro en ningún nivel, necesitás un <strong>deep copy</strong>. La idea es crear un objeto nuevo con los mismos valores, pero también crear nuevos objetos y listas para todo lo que haya adentro. En JavaScript, una forma directa es convertir el objeto a string JSON y volver a parsearlo: <code>const objB = JSON.parse(JSON.stringify(objA))</code>. Ese JSON se parsea y genera un nuevo objeto en memoria con los mismos valores. No apunta al original: es otro objeto con los mismos datos.</p>
+<p>Con el ejemplo anterior, después del deep copy podés hacer <code>objB.datos.nombre = &quot;Solero&quot;</code> y <code>objA.datos.nombre</code> sigue siendo <code>&quot;Rolando&quot;</code>. Lo mismo vale para listas dentro de listas: el deep copy crea nuevas listas internas, no solo una nueva lista exterior. Por eso te deja tranquilo: no importa qué tenga almacenado el array u objeto, modificar la copia no repercute en el original.</p>
+<p>Conviene imprimir antes y después de modificar. Al principio vas a ver los dos objetos iguales, y después uno con <code>&quot;Rolando&quot;</code> y otro con <code>&quot;Solero&quot;</code>. Esa evolución muestra que no son lo mismo aunque arranquen con los mismos valores. Y el concepto no es exclusivo de JavaScript: en Python o en cualquier lenguaje que maneje referencias pasa algo equivalente. Cambia la sintaxis, pero la pregunta es la misma: ¿esto es una copia real o solo otra referencia al mismo dato?</p>
+<h2 id="metodos-de-collections-cuales-mutan-y-cuales-no">Métodos de collections: cuáles mutan y cuáles no</h2>
+<p>¿Por qué <code>miLista.filter(...)</code> deja <code>miLista</code> intacta y <code>miLista.push(...)</code> la cambia? La diferencia está en el <strong>side effect</strong>: un método con efecto de lado modifica la estructura sobre la que lo llamás; uno sin efecto de lado devuelve una estructura nueva y deja la original como estaba. La mayoría de los bugs por este tema no vienen de no saber programar, sino de no darse cuenta de cuál de los dos tenés enfrente. Y no es nada obvio: hay métodos que por nombre parecen devolver una lista nueva y sin embargo mutan la original.</p>
+<h3 id="arrays-que-devuelven-una-nueva-estructura">Arrays que devuelven una nueva estructura</h3>
+<p>En arrays, <code>filter</code>, <code>map</code>, <code>flat</code>, <code>flatMap</code> y <code>every</code> no mutan el array original. Si hacés <code>miLista.filter(n =&gt; n &gt; 1)</code>, obtenés un array nuevo con los elementos que cumplen la condición, pero <code>miLista</code> sigue igual. Lo mismo pasa con <code>map</code>: devuelve un array nuevo con la transformación aplicada. <code>flat</code> devuelve un array aplanado nuevo; si el array ya está plano, no vas a ver un cambio en el original, pero tampoco lo modifica. Para quedarte con el resultado tenés que asignarlo, por ejemplo <code>listaAplanada = miLista.flat()</code>. <code>every</code> devuelve un booleano y tampoco toca el array. <code>flatMap</code> combina las dos ideas y tampoco modifica la lista original.</p>
+<h3 id="arrays-que-mutan">Arrays que mutan</h3>
+<p><code>push</code>, <code>pop</code>, <code>shift</code>, <code>splice</code>, <code>reverse</code> y <code>fill</code> sí mutan el array. Si hacés <code>miLista.push(4)</code>, <code>miLista</code> cambia; lo mismo con <code>pop</code>. Si accedés por índice y asignás <code>miLista[0] = 4</code>, también estás modificando la lista original. <code>shift</code> elimina el primer elemento y lo devuelve, pero el array queda sin ese elemento. <code>reverse</code> invierte el orden de los elementos en el mismo array. <code>splice</code> aplica un efecto de lado sobre la lista. <code>fill</code> también modifica el array original.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No te guíes solo por lo que el nombre del método sugiere. <code>shift</code> y <code>reverse</code> son dos casos donde la intuición dice que deberían devolver una lista nueva, y sin embargo mutan la original. Ahí es donde aparecen los bugs difíciles de encontrar.</p>
+</blockquote>
+<h3 id="strings-metodos-que-devuelven-un-string-nuevo">Strings: métodos que devuelven un string nuevo</h3>
+<p>Los strings son <strong>inmutables</strong>. Métodos como <code>replace</code> y <code>trim</code> no modifican el string original: devuelven uno nuevo. Si tenés <code>nombre.replace('i', 'a')</code>, el resultado es un string nuevo y <code>nombre</code> sigue siendo el mismo. Si tenés <code>' patricia '</code> y le aplicás <code>trim</code>, obtenés <code>'patricia'</code>, pero el string original con espacios no se toca. En general, los métodos de string te devuelven un string nuevo, y eso te protege bastante. Ahora, no confundas <code>join</code> con un método que devuelve un array: <code>join</code> recibe un separador y devuelve un string, por ejemplo <code>[1, 2].join('a')</code> produce <code>'1a2'</code> y el array original queda intacto. <code>split</code> hace lo contrario: convierte un string en un array nuevo.</p>
+<h3 id="leer-la-documentacion">Leer la documentación</h3>
+<p>Antes de usar un método, leé la descripción. Fijate que la descripción de <code>shift</code> dice algo así como “removes the first element from array and return it”: eso ya te está avisando que el array se modifica. Si la descripción no lo dice con claridad, andá a la documentación o buscalo. Muchas veces el editor te muestra la descripción al pasar el puntero, pero si no tenés esa ayuda, googlear el método es parte del trabajo. No alcanza con probar una vez y sacar conclusiones: tenés que tener presente si el método genera una estructura nueva o si tiene efecto de lado.</p>
+<h2 id="pila-referencias-y-garbage-collector">Pila, referencias y garbage collector</h2>
+<p>Los métodos que mutan una collection tienen un problema práctico: no todos devuelven lo mismo. Si guardás el resultado de la llamada en una variable, el valor que te queda depende del método que hayas usado, y ahí es donde aparecen los bugs silenciosos. Está el que devuelve la longitud, el que devuelve el elemento que sacó y el que devuelve la referencia al mismo array ya modificado. Antes de escribir <code>let x = lista.algo()</code>, conviene saber exactamente qué estás guardando.</p>
+<h3 id="push-pop-y-la-logica-de-pila">Push, pop y la lógica de pila</h3>
+<p><code>push</code> muta el array y devuelve la <strong>nueva longitud</strong>. Si hacés <code>push</code> de un 3 sobre una lista de tres elementos y te guardás el resultado, no obtenés la lista actualizada: obtenés un <code>4</code>. El array sí cambió, pero el retorno no es el array. Es un método que hace dos cosas a la vez —modifica y retorna—, solo que lo que retorna no es lo modificado.</p>
+<p><code>pop</code> también muta, pero devuelve el <strong>elemento que sacó</strong>. Esa diferencia no es capricho: <code>push</code> y <code>pop</code> existen por la lógica de <strong>pila</strong>. Una pila es una estructura de datos que restringe cómo se mete y se saca: es una lista como cualquier otra, pero funciona como una pila de platos. No podés sacar el plato del medio; el último que pusiste arriba es el único que podés sacar. Entonces <code>push</code> pone algo en el tope y <code>pop</code> te da el último elemento. Esa lógica —lo último que entra es lo primero que sale— es la que usan internamente los lenguajes para la recursividad, con una pila de ejecución. No hace falta meterse ahí ahora; alcanza con retener que <code>push</code> y <code>pop</code> responden a la misma estructura pero retornan cosas distintas.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El retorno de <code>push</code> es un número, no la lista. Si asignás el resultado esperando el array actualizado, te quedás con la longitud y perdés la referencia a la collection.</p>
+</blockquote>
+<h3 id="la-inconsistencia-de-reverse-y-sort">La inconsistencia de reverse y sort</h3>
+<p><code>reverse</code> hace lo contrario: muta el array y además devuelve la referencia al mismo array ya modificado. <code>sort</code> igual: te lo ordena y te devuelve la referencia a lo ya ordenado. Ahí está la inconsistencia. Si el criterio para las cosas mutables es devolver la referencia a lo que acabás de mutar, entonces <code>push</code> también debería devolverla, y no lo hace. Esto no es exclusivo de JavaScript: pasa en todos los lenguajes, con criterios distintos por método.</p>
+<p>Por eso conviene revisar método a método. Todos estos son métodos de <strong>collections</strong>, que es el nombre que recibe esta familia en todos los lenguajes: buscás &quot;collections&quot; y aparecen las de Java, las de Python, las de JavaScript y las de PHP, donde el equivalente es <code>map</code>. Es el mismo problema conceptual —cómo manejo una lista de cosas— resuelto con decisiones distintas en cada lugar. El <code>sort</code> de Python te devuelve un nuevo array ordenado; el de JavaScript te lo devuelve ordenado porque te lo mutó antes. Mismo nombre, comportamiento distinto, y por eso hay que prestar atención cada vez.</p>
+<h3 id="referencias-memoria-y-garbage-collector">Referencias, memoria y garbage collector</h3>
+<p>Cuando reasignás una variable no estás cambiando el valor que había en una posición de memoria: estás apuntando la variable a otra posición. Si tenés <code>let objeto = 'nombre rolando'</code> y después <code>objeto = 'perro labrador'</code>, hay dos objetos creados en memoria en momentos distintos. La variable apuntaba al primero y ahora apunta al segundo. El primero sigue existiendo hasta que el <strong>garbage collector</strong> lo revise y se pregunte si hay alguna variable que lo referencie. Si la respuesta es no, lo saca de memoria.</p>
+<p>La situación cambia cuando hay otra referencia en el medio. Si antes de reasignar hacés <code>let objeto2 = objeto</code>, entonces <code>objeto</code> deja de apuntar al primer objeto pero <code>objeto2</code> sigue apuntándolo. El garbage collector encuentra esa referencia y mantiene el objeto vivo. Recién cuando nadie lo referencia, lo elimina.</p>
+<p>Esa lógica aplica a todo lo que creás como objeto: strings, arrays, listas. Cada vez que creás uno hay un objeto nuevo en memoria, y cuando perdés la última referencia, el garbage collector tiene permiso para liberarlo.</p>
+<h3 id="la-curiosidad-de-python-enteros-precreados">La curiosidad de Python: enteros precreados</h3>
+<p>Los números enteros son la excepción, al menos en Python. Al arrancar el intérprete, Python ya tiene instanciados los valores del <strong>0 al 255</strong> —los primeros 256 números— porque estadísticamente son los que se usan en la enorme mayoría de los casos. Es raro que hardcodees un 10.000; en cambio el 4, el 5 o el 10 aparecen todo el tiempo. Entonces, en lugar de instanciar un objeto nuevo cada vez que referenciás un 4, reutiliza el que ya tiene.</p>
+<p>Esto tiene una consecuencia medible. Si cronometrás un <code>range</code> de 0 a 255 contra uno de 256 a 512, el segundo tarda un poco más: en una corrida, 1513 contra 1542. La diferencia es ínfima porque el proceso es rapidísimo, pero está, y aparece porque los números del segundo rango tienen que instanciarse. Los primeros 256, en cambio, ya están en memoria.</p>
+<p>Por eso, cuando una variable pasa de apuntar al 5 para apuntar al 4, el 5 no se libera: por particularidad de Python, esos 256 enteros van a estar siempre instanciados. Si en lugar de un número del 0 al 255 fuera el 900, la historia sería otra. Al reasignar la variable, nadie referenciaría ese objeto, el garbage collector lo sacaría, y si después volvés a asignar el 900, Python tiene que volver a crear el objeto inmutable y ponerlo en memoria otra vez.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Esto es una particularidad del intérprete de Python, no una regla general de los lenguajes. No la esperes en otros entornos: es el tipo de detalle que conviene saber que existe, no algo sobre lo que apoyar tu diseño.</p>
+</blockquote>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Que un spread operator en un objeto o lista con estructuras anidadas sigue compartiendo referencias internas; para aislar del todo hay que hacer deep copy.</li>
+<li>Que dos listas con los mismos valores pueden tener distinta referencia de memoria y, por eso, modificar una no afecta a la otra.</li>
+<li>Que strings y números son inmutables: al reasignar, la variable apunta a otro objeto, no se modifica el objeto anterior.</li>
+<li>Que métodos como push, pop, shift, reverse, sort y splice pueden mutar la colección y que hay que revisar qué retorna cada uno.</li>
+<li>Que push devuelve la nueva longitud, pop devuelve el elemento extraído, y reverse/sort mutan y devuelven la referencia al mismo array.</li>
+<li>Que las collections son un concepto transversal y cada lenguaje decide si un método muta o retorna una copia.</li>
+<li>Que el garbage collector libera objetos sin referencias, salvo casos como los enteros precreados de Python del 0 al 255.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué diferencia hay entre dos listas que se ven iguales pero fueron creadas con deep copy?</li>
+<li>¿Qué problema tiene usar spread operator en un objeto que tiene una lista adentro?</li>
+<li>¿Qué hace un deep copy con los objetos y listas internos?</li>
+<li>En JavaScript, ¿qué retorna push y qué retorna pop?</li>
+<li>¿Qué hace reverse con el array original y qué retorna?</li>
+<li>¿Qué hace sort con el array original y qué retorna?</li>
+<li>¿Qué métodos de array vistos no modifican la lista original? Mencioná al menos tres.</li>
+<li>¿Qué significa que un string o un número sea inmutable?</li>
+<li>¿Qué hace el garbage collector cuando una variable deja de referenciar a un objeto?</li>
+<li>¿Qué particularidad tiene Python con los números enteros del 0 al 255?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="12-12-inmutabilidad-part1.html"><small>← clase 12</small>Inmutabilidad: beneficios, costos y ejemplos en código</a>
+      
+      
+        <a href="14-14-reproducibilidad.html"><small>clase 14 →</small>Reproducibilidad y observabilidad: colas, logs y alertas</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

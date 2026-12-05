@@ -1,0 +1,310 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escalabilidad a nivel CPU y red: hardware, load balancer y soluciones ingenieriles · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>06 · Entrevistas técnicas: back</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 02 de 24</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>06 · Entrevistas técnicas: back</b>
+      clase 02 de 24
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#escalabilidad-a-nivel-cpu-el-99-ddos-y-el-camino-del-fierro" data-toc-target="escalabilidad-a-nivel-cpu-el-99-ddos-y-el-camino-del-fierro">
+          Escalabilidad a nivel CPU: el 99%, DDoS y el camino del fierro
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-ataque-que-se-aprovecha-del-99" data-toc-target="el-ataque-que-se-aprovecha-del-99">
+          El ataque que se aprovecha del 99%
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-martillo-y-el-clavo" data-toc-target="el-martillo-y-el-clavo">
+          El martillo y el clavo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#los-dos-caminos-fierro-o-ingenieria" data-toc-target="los-dos-caminos-fierro-o-ingenieria">
+          Los dos caminos: fierro o ingeniería
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#escalabilidad-vertical" data-toc-target="escalabilidad-vertical">
+          Escalabilidad vertical
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#escalabilidad-horizontal-y-el-load-balancer" data-toc-target="escalabilidad-horizontal-y-el-load-balancer">
+          Escalabilidad horizontal y el load balancer
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#nube-elastica" data-toc-target="nube-elastica">
+          Nube elástica
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-contra-de-la-elasticidad" data-toc-target="la-contra-de-la-elasticidad">
+          La contra de la elasticidad
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#solucion-ingenieril-esperas-activas-paginacion-y-filtrar-en-la-base" data-toc-target="solucion-ingenieril-esperas-activas-paginacion-y-filtrar-en-la-base">
+          Solución ingenieril: esperas activas, paginación y filtrar en la base
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#paginacion" data-toc-target="paginacion">
+          Paginación
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#filtrar-en-la-base-de-datos" data-toc-target="filtrar-en-la-base-de-datos">
+          Filtrar en la base de datos
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#microservicios-red-y-uso-eficiente-de-la-red" data-toc-target="microservicios-red-y-uso-eficiente-de-la-red">
+          Microservicios, red y uso eficiente de la red
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 06 · Entrevistas técnicas: back · 15 min de lectura</p>
+      <h1>Escalabilidad a nivel CPU y red: hardware, load balancer y soluciones ingenieriles</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a entender qué significa que un servicio no escale a nivel CPU y por qué no conviene sobrediseñar desde el inicio.
+Vas a distinguir escalabilidad vertical de horizontal, y el rol del load balancer y la nube elástica.
+Vas a reconocer soluciones ingenieriles concretas: evitar esperas activas, paginar y filtrar en la base de datos.
+Vas a ver por qué los microservicios y la red amplifican los problemas cuando se transfieren datos innecesarios.</p>
+<hr />
+<h2 id="escalabilidad-a-nivel-cpu-el-99-ddos-y-el-camino-del-fierro">Escalabilidad a nivel CPU: el 99%, DDoS y el camino del fierro</h2>
+<p>¿Qué significa que algo no escale a nivel CPU? El síntoma más claro aparece cuando la demanda crece y el procesador se queda sin margen. Pasa incluso en algo cotidiano: querés correr un juego demasiado demandante y, más allá de la placa de video, el procesador no llega a procesar todo lo que la aplicación le pide, y el juego empieza a trabarse. Con un servicio pasa lo mismo, solo que la consecuencia no es un tirón en la pantalla sino un pedido que se cae.</p>
+<p>Con un usuario anda bien. Con dos, con tres, también. El problema llega cuando empiezan a haber miles: la CPU empieza a estar al 99%. Y con la CPU al 99% pasan cosas feas. Primero todo se vuelve más lento, porque cada <em>request</em> compite por el mismo procesador. Después el servicio empieza a desechar pedidos, porque ya no hay lugar para almacenar los nuevos. Y finalmente la instancia puede morir directamente: no alcanza a atender a todos, termina consumiendo muchos más recursos de los que debería y se cae.</p>
+<p>Ese es el escenario que hay detrás de muchas páginas de empresa que devuelven un error 500 o un 404 cuando entrás. No siempre es un bug: muchas veces es un pico de demanda que no se pudo resolver, que hizo que el sitio anduviera lento durante un rato largo y que en algún momento se terminara cayendo del todo.</p>
+<h3 id="el-ataque-que-se-aprovecha-del-99">El ataque que se aprovecha del 99%</h3>
+<p>Hay atacantes que explotan exactamente esta situación. Se lo conoce como <strong>DDoS</strong> (<em>Distributed Denial of Service</em>, ataque de denegación de servicio distribuido) y consiste en mandar más peticiones de las que el servidor puede soportar. No buscan entrar al sistema: buscan que el proceso muera por saturación y que el servicio quede inaccesible.</p>
+<h3 id="el-martillo-y-el-clavo">El martillo y el clavo</h3>
+<p>Antes de ver soluciones, un error clásico que conviene desactivar desde el arranque: una vez que aprendés todo lo que tiene que ver con escalabilidad, todo te parece un clavo. Entonces querés que tu proyectito, que todavía no usó nadie, sea escalable en CPU, en memoria y en código desde el día uno. No tiene ningún sentido.</p>
+<p>La escalabilidad es algo de lo que te ocupás cuando se vuelve necesario, y por una razón concreta: la mayoría de los proyectos nunca llega a tener demasiados usuarios. ¿Para qué vas a perder tiempo haciendo un producto megaescalable si ni siquiera sabés si al mercado le va a gustar? Programá dentro de ciertas buenas prácticas, de la forma más sencilla posible, y mirá cómo evoluciona el producto.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Optimizar para millones de usuarios antes de tener el primer usuario real no es previsión, es tiempo regalado. La escalabilidad se resuelve cuando duele.</p>
+</blockquote>
+<h3 id="los-dos-caminos-fierro-o-ingenieria">Los dos caminos: fierro o ingeniería</h3>
+<p>Cuando el problema de CPU aparece de verdad, hay dos caminos. El primero es el que en la universidad llaman el camino del <strong>fierro</strong>, o, dicho más académicamente, el camino del <em>hardware</em>: agregar capacidad de procesamiento. El segundo es la solución ingenieril: en vez de sumar hardware para que soporte el mismo software, cambiar el software para que consuma menos. Las dos existen y las dos se usan; acá nos ocupamos de la primera.</p>
+<p>Antes de descartar el fierro como la salida berreta, mirá los números. Si estás al 99% con el CPU actual, podés poner uno del doble de potencia y bajar al 50%. ¿Cuánto sale eso? Quizás 300 dólares. ¿Y cuánto le sale a la empresa pagarte a vos todos los meses, o una semana o veinte días de trabajo, para llevar el consumo del 99 al 50%? Seguramente bastante más. Por eso, ni bien aparece el problema, lo habitual es la solución más sencilla: aumentamos el hardware y listo. Si con eso se resuelve rápido, no se le dedica más tiempo. Y está bien: resuelve el problema. Lo que puede pasar, obviamente, es que si siguen llegando pedidos vuelvas a estar en la misma.</p>
+<h3 id="escalabilidad-vertical">Escalabilidad vertical</h3>
+<p>La <strong>escalabilidad vertical</strong> es la forma más directa del camino del fierro: si el CPU se queda corto, lo subís a una potencia mayor. Le pagás a Amazon un procesador más caro, con más capacidad, y listo. Si tenés un solo nodo, funciona perfecto: no cambiás nada de la arquitectura, seguís teniendo una única instancia y lo único que hiciste fue mejorar el hardware.</p>
+<p>El techo es físico. No existe un procesador de 900 GHz con 9000 núcleos: llega un momento en que los procesadores dejan de crecer verticalmente. Ahí la escalabilidad vertical sola ya no alcanza y hay que pasar al otro eje.</p>
+<h3 id="escalabilidad-horizontal-y-el-load-balancer">Escalabilidad horizontal y el load balancer</h3>
+<p>La <strong>escalabilidad horizontal</strong> ataca el problema por otro lado. Aceptás que ya tenés el mejor CPU del mercado y, en vez de tener una sola instancia de tu servicio, tenés una; si hay más demanda, creás otra, que puede estar en otro servidor; y si sigue habiendo demanda, creás todas las que quieras. En teoría escala hasta el infinito, porque lo único que hay que hacer es sumar instancias, con su computadora correspondiente, algo que pasa tras bambalinas en el <em>cloud provider</em>: Amazon, Azure, GCP o el que sea.</p>
+<p>Con múltiples instancias hace falta algo en el medio que las coordine: el <strong>load balancer</strong>. No procesa los pedidos, apenas los recibe y los deriva a la instancia menos cargada. Tiene que ser un servidor bastante potente: si el load balancer se colapsa, volvés al problema original, ahora con un solo punto de falla.</p>
+<p>Los criterios con los que decide son variados, y vale conocerlos aunque sea de curiosidad. Una estrategia es la distribución equitativa: todas las instancias al mismo porcentaje de ocupación, sea 5%, 20% o el que definas. Y ojo con la métrica: la misma cantidad de requests no es lo mismo que la misma carga de procesamiento, porque un request puede ser mucho más pesado que otros diez. Por eso muchos balancean directamente por uso de CPU. La otra estrategia es el umbral: usás una instancia hasta el 85% y, cuando lo alcanza, el balanceador crea una nueva. Herramientas que hacen esto hay varias; la más famosa y una de las más usadas es <strong>Kubernetes</strong>, y también están <strong>Docker Swarm</strong> y <strong>Docker Compose</strong>. Después está <strong>EKS</strong>, un Kubernetes autogestionado de Amazon.</p>
+<h3 id="nube-elastica">Nube elástica</h3>
+<p>La estrategia del umbral tiene un beneficio enorme: solo usás las instancias que necesitás. Pensá en Walmart, o en cualquier cadena de supermercados o de regalos, en Navidad. Ya saben que van a tener un pico de demanda gigantesco y que tienen que poder soportar todos los requests que lleguen, así que crean instancias a medida que las necesitan. Cuando termina Navidad y la carga baja, el mismo load balancer va eliminando las que sobran y vuelve al punto de partida. Eso es una <strong>nube elástica</strong>: grande si hay más demanda, chica si hay menos, y pagás únicamente por lo que consumís.</p>
+<h3 id="la-contra-de-la-elasticidad">La contra de la elasticidad</h3>
+<p>La elasticidad tiene su trampa. Si te hacen un ataque de denegación de servicio y no tenés cómo protegerte, ahora tenés capacidad de procesamiento infinita a tu disposición. El ataque no tumba el servicio, pero el balanceador va a estar creando instancias todo el tiempo para atender miles de millones de pedidos inútiles, y eso sale de tu bolsillo: la factura de fin de mes puede ser gigantesca. El servicio no se cayó, pero pagaste todo ese procesamiento.</p>
+<p>Por eso hoy los <em>cloud providers</em> traen bastantes protecciones contra DDoS incorporadas. En los viejos tiempos, cuando configurábamos nuestro propio load balancer, este era un problema grande y había empresas contratadas específicamente para evitar que un ataque te matara a costos.</p>
+<h2 id="solucion-ingenieril-esperas-activas-paginacion-y-filtrar-en-la-base">Solución ingenieril: esperas activas, paginación y filtrar en la base</h2>
+<p>Antes de salir a comprar fierro hay un atajo que rinde más y sale gratis: revisar qué está haciendo el software con la CPU que ya tenés. Muchas veces el servidor no está saturado porque el tráfico sea enorme, sino porque el código desperdicia ciclos en tareas que no hacían falta o porque espera de la peor manera posible. Cambiar esas prácticas no cuesta un peso en infraestructura y suele tener un impacto inmediato en los tiempos de respuesta.</p>
+<p>El caso más elemental lo podés reproducir en cualquier lenguaje: poné un <code>while true</code> (o <code>while 1</code>) con cualquier cosa adentro y mirá el monitor de recursos. La CPU se va al 100%. Eso es una <strong>espera activa</strong>: en lugar de esperar a que algo se resuelva, lo chequeás infinitas veces. El procesador queda trabajando a fondo para preguntar una y otra vez si ya pasó algo, sin que ese trabajo produzca ningún resultado útil.</p>
+<p>La solución pasa por los <strong>eventos</strong>. Existen en todos los niveles: a nivel de arquitectura de la computadora son las interrupciones y las excepciones, y a nivel de código son mecanismos como el <em>event loop</em> de JavaScript. La lógica es siempre la misma: si tenés que pedirle algo a una API, hacés una espera sobre ese pedido y decís &quot;te encargo esto; cuando termines, avisame y yo sigo con lo demás&quot;. Así trabajás de forma asíncrona y no gastás CPU en preguntar si el pedido terminó. Hay otras estrategias para evitar esperas activas, pero la idea rectora es esa: no consumir ciclos mientras se aguarda un resultado.</p>
+<h3 id="paginacion">Paginación</h3>
+<p>El segundo frente es procesar cosas que no hacen falta procesar. Un error habitual, que también castiga la CPU, es no paginar. En el <em>frontend</em> la diferencia se ve clarísimo: renderear un elemento no cuesta nada, pero a medida que la lista crece todo empieza a andar más lento. Probalo en React con una lista de 5000 elementos donde cada uno sea un componente: el proceso se tilda, porque el navegador tiene que construir y mantener en memoria una cantidad de nodos que no guarda relación con lo que el usuario puede ver ni usar.</p>
+<p>La <strong>paginación</strong> corta ese problema de raíz: mostrás cuatro resultados y ofrecés la opción de pasar a la página siguiente con un clic en el número de página, en la flechita o en la doble flechita para saltar al final. Del otro lado, el mismo criterio: el backend tampoco debería devolver todo junto. La estrategia te resguarda justamente de ese crecimiento descontrolado.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El <code>while true</code> para chequear si un recurso ya está listo y la lista sin paginar son dos clásicos que aparecen en code reviews y en proyectos reales. Los dos se detectan mirando el uso de CPU, no el volumen de tráfico.</p>
+</blockquote>
+<h3 id="filtrar-en-la-base-de-datos">Filtrar en la base de datos</h3>
+<p>El tercer error es de los más caros y de los más comunes en gente que no domina las bases de datos. No sabés armar la consulta o no sabés usar el ORM que tenés a mano, así que traés la tabla entera —supongamos 100 millones de usuarios— y después, a nivel de código, filtrás esa colección para quedarte con los cinco o diez que realmente necesitabas. El filtro se está aplicando en la capa equivocada: en la aplicación en lugar de en el motor de base de datos.</p>
+<p>Pensá lo que implica. Cada request va a la base, se lleva diez millones de usuarios por la red, los deja en memoria del servidor de aplicación y recién ahí descarta casi todos para usar diez. Si llegan cien requests de ese tipo, multiplicá el desastre: cien viajes de diez millones de registros, cien veces la memoria ocupada, cien veces el trabajo de filtrado en el lugar donde menos conviene hacerlo. Escala pésimamente a nivel CPU, y aunque agregar hardware lo palíe hasta cierto punto, el problema de fondo es que está mal programado.</p>
+<p>La corrección es que la base filtre directamente y te entregue diez en lugar de diez millones. Así reducís en varios órdenes de magnitud lo que viaja por red y lo que el servidor de aplicación tiene que tener en memoria. La regla que conviene internalizar es que el servidor de aplicación procese la menor cantidad de información posible: si la base de datos ya puede hacer ese trabajo, aprendé a usar el ORM y a escribir las consultas como corresponde. No es solo una cuestión de recursos: la aplicación anda más rápido y el usuario lo nota.</p>
+<p>Hay casos reales que dimensionan esto. Es habitual encontrarse con un request que tarda diez minutos porque hay una consulta que nunca se hizo y se está procesando información innecesaria; reescribiendo esa consulta para que el filtrado ocurra en la base, un request de 35 minutos puede bajar a 30 segundos. Un request de diez minutos es una barbaridad si pensás que una página que tarda 30 segundos en cargar ya nos molesta. Mejorar la consulta reduce el tiempo de respuesta, mejora la experiencia de usuario y baja el consumo de recursos, todo con el mismo hardware, la misma base y el mismo servidor: lo único que cambió fue el software que corre adentro.</p>
+<p>El mismo criterio aplica cuando la información no viene de una base sino de otro microservicio. Ahí el objetivo es que ese microservicio exponga <strong>query parameters</strong> que permitan filtrar desde su propia capa, porque si el pedido mal hecho atraviesa dos servicios, el problema se duplica: los diez millones de usuarios viajan de la base al primer microservicio, que no hace nada con ellos, y de ahí al segundo que los pidió. La lógica de &quot;filtrá lo antes posible&quot; no es exclusiva de las bases de datos; es una regla de diseño que se aplica en cada salto.</p>
+<h2 id="microservicios-red-y-uso-eficiente-de-la-red">Microservicios, red y uso eficiente de la red</h2>
+<p>¿Qué pasa si tu sistema procesa diez millones de usuarios y los envía enteros por la red para que después, en otra capa, se terminen filtrando esos resultados? Eso no se hace. La red es uno de los recursos más lentos de toda la arquitectura, y cada byte que viaja de más cuesta tiempo, capacidad y, a la larga, usuarios que se van molestos.</p>
+<p>El problema se multiplica cuando trabajás con <strong>microservicios</strong>. Pensá en una cadena donde el servicio número ocho es el que realmente consume la información: antes de llegar a él, hubo siete microservicios pasándose los datos de uno en otro. Diez millones de usuarios atravesando diez microservicios no colapsan solo los servicios: colapsan también la red. Y no escala por una razón muy simple: estás transfiriendo demasiada información que no necesita ser transferida. Si el filtro podés hacerlo directamente en el origen, no tiene sentido que los datos viajen hasta el final de la cadena para descartarse ahí.</p>
+<p>La <strong>escalabilidad a nivel red</strong> se trata de una sola cosa: minimizar la cantidad de <em>requests</em> y el volumen de datos que viajan. La forma de que esto ande lo mejor posible es que la cantidad de peticiones necesaria sea la menor posible. Si lográs evitar esas cadenas de ida y vuelta innecesarias, ayudás muchísimo. Entrar en más detalle acá ya es terreno de <strong>DevOps</strong> —balanceo, CDN, tuning de red—, pero quedate con el criterio: hacer el uso más eficiente posible de la red. De modo que si mañana aumenta la cantidad de usuarios, puedas seguir dando soporte con la red que ya tenés, sin salir corriendo a comprar más ancho de banda.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Filtrar al final de la cadena y transferir todo por el medio no es un detalle de optimización: es la diferencia entre un sistema que aguanta y uno que se cae. Revisá dónde filtrás y cuántos microservicios tocan el dato antes de que alguien lo use.</p>
+</blockquote>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Qué señales indican que un servicio no escala a nivel CPU: lentitud, pedidos desechados y caída de la instancia.</li>
+<li>Por qué es un error hacer un proyecto mega escalable desde el inicio, antes de saber si el producto va a tener usuarios.</li>
+<li>La diferencia entre escalabilidad vertical, que agranda una instancia, y escalabilidad horizontal, que agrega más instancias.</li>
+<li>La función del load balancer: recibir requests, derivarlos y evitar que una instancia se sobrecargue.</li>
+<li>Qué es una nube elástica y cómo puede proteger la disponibilidad pero también encarecer la factura ante un ataque DDoS.</li>
+<li>Cómo evitar esperas activas usando eventos o asincronía, y por qué un while true puede llevar la CPU al 100%.</li>
+<li>Por qué conviene paginar en frontend y filtrar en la base de datos en vez de traer y procesar información innecesaria en la aplicación.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué puede suceder cuando la CPU de un servicio está funcionando al 99%?</li>
+<li>¿Por qué el docente dice que es un error clásico querer hacer todo mega escalable desde el inicio?</li>
+<li>¿Qué es un ataque DDoS y cómo se relaciona con recibir más peticiones de las que el servidor puede soportar?</li>
+<li>¿Cuál es la diferencia entre escalabilidad vertical y escalabilidad horizontal?</li>
+<li>¿Cuál es la limitación principal de la escalabilidad vertical?</li>
+<li>¿Qué hace un load balancer y qué no hace?</li>
+<li>¿Qué criterios puede usar un load balancer para distribuir los requests entre instancias?</li>
+<li>¿Qué es una nube elástica y qué riesgo económico puede aparecer ante un ataque de denegación de servicio?</li>
+<li>¿Qué es una espera activa y cómo se puede evitar usando eventos o asincronía?</li>
+<li>¿Por qué filtrar en la base de datos es mejor que traer todos los registros y filtrarlos en el servidor de aplicación?</li>
+<li>¿Qué problema puede causar no paginar cuando hay muchos elementos para renderear en el frontend?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="01-1-taller-introduccion-a-entrevistas-tecnicas.html"><small>← clase 01</small>Roadmap de entrevistas técnicas: qué mirar y cómo prepararte</a>
+      
+      
+        <a href="03-3-escalabilidad-de-memoria-y-nociones-de-db.html"><small>clase 03 →</small>Escalabilidad de memoria y cuándo escalar en horizontal</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

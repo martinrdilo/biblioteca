@@ -1,0 +1,338 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clean Architecture: atributos de calidad, responsabilidades y capas · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>06 · Entrevistas técnicas: back</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 15 de 24</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>06 · Entrevistas técnicas: back</b>
+      clase 15 de 24
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#atributos-de-calidad-acoplamiento-y-abstraccion" data-toc-target="atributos-de-calidad-acoplamiento-y-abstraccion">
+          Atributos de calidad, acoplamiento y abstracción
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#mantenibilidad-y-flexibilidad" data-toc-target="mantenibilidad-y-flexibilidad">
+          Mantenibilidad y flexibilidad
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#acoplamiento-y-abstraccion" data-toc-target="acoplamiento-y-abstraccion">
+          Acoplamiento y abstracción
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#separacion-de-responsabilidades" data-toc-target="separacion-de-responsabilidades">
+          Separación de responsabilidades
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#controllers-clients-y-puntos-de-entrada-o-salida" data-toc-target="controllers-clients-y-puntos-de-entrada-o-salida">
+          Controllers, clients y puntos de entrada o salida
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#controllers-los-endpoints-que-expones" data-toc-target="controllers-los-endpoints-que-expones">
+          Controllers: los endpoints que exponés
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#clients-cuando-el-backend-es-el-que-consume" data-toc-target="clients-cuando-el-backend-es-el-que-consume">
+          Clients: cuando el backend es el que consume
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-unica-responsabilidad-del-controller" data-toc-target="la-unica-responsabilidad-del-controller">
+          La única responsabilidad del controller
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#de-controller-service-a-repository-y-orm" data-toc-target="de-controller-service-a-repository-y-orm">
+          De controller-service a repository y ORM
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-service-hace-todo" data-toc-target="el-service-hace-todo">
+          El service hace todo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#repository-una-capa-tonta" data-toc-target="repository-una-capa-tonta">
+          Repository: una capa tonta
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#orm-y-cambio-de-base-de-datos" data-toc-target="orm-y-cambio-de-base-de-datos">
+          ORM y cambio de base de datos
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 06 · Entrevistas técnicas: back · 14 min de lectura</p>
+      <h1>Clean Architecture: atributos de calidad, responsabilidades y capas</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a entender que toda arquitectura se elige por atributos de calidad y que mantenibilidad y flexibilidad son centrales en Clean Architecture.
+Vas a distinguir acoplamiento de abstracción y por qué la separación de responsabilidades reduce el impacto de los cambios.
+Vas a identificar controllers y clients según HTTP, base de datos, AMQP y WebSockets.
+Vas a ver la evolución de controller-service a repository y ORM, y por qué cada capa debe tener una responsabilidad acotada.</p>
+<hr />
+<h2 id="atributos-de-calidad-acoplamiento-y-abstraccion">Atributos de calidad, acoplamiento y abstracción</h2>
+<p>¿Qué estás optimizando cuando diseñás una arquitectura? No estás eligiendo un dibujo lindo: estás eligiendo qué propiedades del sistema te importan más. Esas propiedades son los <strong>atributos de calidad</strong>: escalabilidad, seguridad, consistencia, mantenibilidad, flexibilidad, velocidad. Cada una te obliga a trabajar de una manera distinta, y ninguna sale gratis.</p>
+<p>La primera verdad incómoda es que no podés tener todo. No existe una aplicación mega escalable, mega veloz, súper segura, hiper consistente, mantenible y flexible al mismo tiempo, o al menos no con un equipo razonable. Si quisieras esa arquitectura perfecta entre comillas, necesitarías un equipo gigantesco para sostenerla, y a la mayoría de los productos eso no le conviene. Lo que hacés es elegir variables y aceptar que estás resignando otras.</p>
+<p>Un sistema de Big Data que procesa miles de millones de datos en real time te lo muestra claro: ahí la escalabilidad y la velocidad pesan mucho; la mantenibilidad, en cambio, no es la prioridad, porque no vas a estar cambiando requerimientos todo el tiempo y hacerlo sería catastrófico. La seguridad depende del caso: si los datos son confidenciales, te importa; si no, quizás no. En una aplicación web típica buscás más flexibilidad y mantenibilidad, algo de escalabilidad para dar servicio, y la consistencia suele ser deseable aunque se complica cuando hay mucho paralelismo. En un home banking, en cambio, la seguridad pasa por delante de la velocidad: por eso los bancos digitales nunca suelen ser rápidos.</p>
+<h3 id="mantenibilidad-y-flexibilidad">Mantenibilidad y flexibilidad</h3>
+<p>Hay dos atributos que, en la práctica, son fundamentales para casi cualquier producto: <strong>mantenibilidad</strong> y <strong>flexibilidad</strong>. Que algo sea mantenible significa que sea fácil de actualizar; si tenés que hacer un cambio, no deberías terminar programando toda la aplicación de nuevo. Que sea flexible significa que, si mañana cambian los requerimientos de la arquitectura, la arquitectura pueda soportar esos cambios sin tirar la aplicación completa a la basura y volver a hacerla desde cero.</p>
+<p><strong>Clean Architecture</strong> ataca justamente esas dos cuestiones. Te da buena mantenibilidad porque genera una buena <strong>separación de responsabilidades</strong>, y esa separación después facilita la flexibilidad: si cambiás una sola de las capas, aplicás los cambios ahí y listo. No es que la arquitectura te vuelva mágicamente flexible; lo que hace es aislar el impacto de los cambios para que no se propaguen por todos lados.</p>
+<h3 id="acoplamiento-y-abstraccion">Acoplamiento y abstracción</h3>
+<p>Ahora, ¿por qué un cambio en un módulo te obliga a tocar otro? Por el <strong>acoplamiento</strong>. Imaginá un elemento A que necesita cosas de B, y B que necesita cosas de A, todo el tiempo dependiendo uno del otro. Si modificás B, tenés que cambiar A. Y si A es consumido por un servicio C, al cambiar A también tenés que cambiar C. Eso es alto acoplamiento: un cambio en un punto te arrastra a modificar una cadena entera.</p>
+<p>Si esos servicios son independientes y respetan una interfaz, un <strong>contrato</strong>, el cambio de uno no debería obligarte a cambiar el otro. Ahí está la clave: lo que querés evitar es que el cambio de un servicio te obligue a tocar todos los que dependen de él. Lo mismo aplica a las funciones. Si en vez de tener múltiples funciones tenés todo en un solo <code>main</code> o en una función súper larga, cada vez que cambie algo probablemente tengas que modificar varias partes de esa mega función, porque las responsabilidades no están separadas. Si esa función contiene quince funciones y cambia una, cambiás esa y el resto queda igual.</p>
+<p>La <strong>abstracción</strong> es lo que te ayuda a desacoplarte. Si el servicio A es realmente independiente del servicio B, y cambia B, no te importa: A sigue funcionando. B se abstrae de la implementación interna de A, y A se abstrae de la implementación interna de B. Mientras se respete el contrato, a cada uno no le importa cómo está programado el otro por dentro. Por eso decimos que están desacoplados y, a la vez, abstraídos.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Al principio Clean Architecture puede resultar molesto: cosas que resolvías en uno o dos pasos ahora parecen estar en cuatro o cinco, y tenés la sensación de que hacés lo mismo tocando más archivos. Los beneficios se ven después, cuando cambian los requerimientos y no tenés que rewriting todo.</p>
+</blockquote>
+<h3 id="separacion-de-responsabilidades">Separación de responsabilidades</h3>
+<p>La <strong>separación de responsabilidades</strong> es el mecanismo que hace posible todo lo anterior. Aplica a las funciones, como viste con la mega función, y aplica a la arquitectura: si cada parte tiene una responsabilidad clara, un cambio en una no debería obligarte a revisar las demás. Clean Architecture organiza la aplicación en capas con responsabilidades bien delimitadas justamente para comprar mantenibilidad y flexibilidad. Esa es la base que justifica el resto del diseño: no separás por estética, separás para que el cambio sea local y el acoplamiento no te arrastre.</p>
+<h2 id="controllers-clients-y-puntos-de-entrada-o-salida">Controllers, clients y puntos de entrada o salida</h2>
+<p>Un backend nunca vive solo. Le llegan pedidos de afuera, sale a buscar datos, publica eventos, mantiene conexiones abiertas. Antes de discutir capas y estructura conviene responder una pregunta más básica: por dónde entra y por dónde sale la información de la aplicación, y qué pieza del código se hace cargo de cada una de esas puertas.</p>
+<p>Los medios externos habituales son cuatro. El primero es <strong>HTTP</strong>: te hacen un GET o un POST y te están pidiendo información, y vos devolvés una response. El segundo es la <strong>base de datos</strong>, y acá hay que corregir la intuición: la base no es un punto de entrada, es un punto de consumo de tu aplicación, porque la comunicación va desde el backend hacia la base y no al revés. El tercero es <strong>AMQP</strong>, que cubre Kafka, RabbitMQ, SQS y todas las colas de mensajería: podés publicar eventos y también recibirlos. El cuarto, el más extraño pero cada vez más común, son los <strong>web sockets</strong>: una conexión viva en tiempo real por la que tanto te puede llegar información como podés mandarla.</p>
+<p>Tres de esos cuatro medios funcionan siempre con la lógica <em>request-response</em>. Llega un evento de Kafka y respondés que lo pudiste procesar; llega un HTTP y respondés lo que corresponde; hacés un request a la base y la base te devuelve la información que pediste. Siempre hay alguien que pide y alguien que contesta. WebSockets rompe ese molde: es como un chat o un juego, donde podés recibir tres mensajes sin haber pedido ninguno y mandar sin que nadie te lo haya solicitado. No hay request ni response, hay flujo libre en las dos direcciones. Podrá aparecer alguna tecnología que agregue un quinto elemento, pero con estos cuatro cubrís lo que vas a encontrar en casi cualquier backend.</p>
+<h3 id="controllers-los-endpoints-que-expones">Controllers: los endpoints que exponés</h3>
+<p>Los <strong>controllers</strong> son los endpoints que vos exponés para que te hagan requests. Son la forma en la que recibís pedidos. De ahí se desprende la regla: solo tenés controller donde hay un request que alguien te dirige y que vos resolvés.</p>
+<p>Por eso no vas a tener un controller para la base de datos. La base no te hace requests; sos vos el que va a buscarla. Tampoco vas a tener un controller para WebSockets, porque ahí la comunicación es libre en ambos sentidos. Sí vas a tener controller para HTTP, y también para AMQP: estás escuchando un evento de Kafka y del otro lado esperan que respondas que lo procesaste.</p>
+<p>Hay un caso borde que conviene tener claro. Suponete que la base de datos tiene un stored procedure que se comunica con tu backend. Aunque el origen sea la base, la comunicación ocurre vía HTTP, y eso ya lo resuelve el controller HTTP: no existe un &quot;controller de base de datos&quot; separado.</p>
+<h3 id="clients-cuando-el-backend-es-el-que-consume">Clients: cuando el backend es el que consume</h3>
+<p>Los <strong>clients</strong> son la otra cara. Cuando consumís la API de un proveedor estás usando HTTP, pero como consumidor, no como productor. La distinción es esa: cuando te llega un request y devolvés información, sos productor de información y los consumidores son los de afuera; cuando salís a pedirle algo a otro, sos consumidor, y esa salida la hace un client.</p>
+<p>Tenés client HTTP para hablar con otro microservicio o con un proveedor. Tenés client de base de datos, porque el backend es —casi siempre— consumidor de la base; si la base tuviera alguna rareza de stored procedure que llama al backend, igual termina siendo HTTP, así que asumí que la comunicación va en un solo sentido y que ese sentido lo cubre un client. Y tenés client de AMQP, porque además de escuchar eventos también los publicás: publicar no resuelve ningún request, simplemente emite información.</p>
+<p>El caso más raro es WebSockets: el client recibe y manda información, pero no resuelve requests. El de AMQP que además de consumir publica tiene la misma particularidad. Ahí no hay request-response, solo envío y recepción.</p>
+<p>Resumiendo:</p>
+<table>
+<thead>
+<tr>
+<th>Medio</th>
+<th>Punto de entrada (controller)</th>
+<th>Punto de salida (client)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP</td>
+<td>Sí, recibís requests</td>
+<td>Sí, consumís APIs</td>
+</tr>
+<tr>
+<td>Base de datos</td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>AMQP (Kafka, RabbitMQ, SQS)</td>
+<td>Sí, escuchás eventos</td>
+<td>Sí, publicás eventos</td>
+</tr>
+<tr>
+<td>WebSockets</td>
+<td>No</td>
+<td>Sí, sin resolución de requests</td>
+</tr>
+</tbody>
+</table>
+<p>Fijate el desbalance: para los cuatro medios podés tener un client si estás del lado del consumidor, pero solo en dos casos tenés controller, porque solo en dos casos sos el productor que resuelve requests. Esto no es un detalle cosmético: de acá sale cómo se estructuran las capas.</p>
+<h3 id="la-unica-responsabilidad-del-controller">La única responsabilidad del controller</h3>
+<p>Ahora que sabés qué es cada pieza, mirá lo que pasa cuando no se respeta. La peor práctica posible es un controller que hace todo: un solo archivo que recibe la información, hace los requests, contesta, se conecta a la base y habla con otras APIs. Si mañana cambiás la base, tenés que tocar el mismo código donde está el controller, el mismo donde está la lógica de negocio y el mismo donde está la comunicación con otras APIs. Es un desastre.</p>
+<p>Un controller con un service al lado está mejor, pero todavía le falta. Lo importante es que entiendas cuál es el límite. El controller se encarga de la comunicación para resolver requests, y de nada más. No le importa cómo se conecta a la base de datos ni qué consulta corre. Si es un API Gateway, le importa que la <em>authentication</em> esté bien; si es un microservicio normal, le importa que la API key o la forma de comunicarse sea la correcta, y que el request sea válido.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si encontrás lógica de negocio dentro del controller, o una consulta a la base, o un condicional que decide a qué proveedor llamar, no estás frente a un controller: estás frente a la peor práctica con otro nombre.</p>
+</blockquote>
+<h2 id="de-controller-service-a-repository-y-orm">De controller-service a repository y ORM</h2>
+<p>El controller ya validó el payload con <strong>JSON validators</strong>, expuso el contrato en <strong>swagger</strong> —la interfaz gráfica para probar el backend— y, cuando corresponde, autenticó al usuario. No consume una base de datos ni resuelve reglas de negocio: solo controla el punto de entrada. La pregunta es qué pasa con todo lo demás. Si el controller le pide la información al <strong>service</strong> y el service hace todo, la arquitectura parece ordenada por fuera, pero sigue acoplada por dentro.</p>
+<h3 id="el-service-hace-todo">El service hace todo</h3>
+<p>En el esquema más común, el service concentra la lógica de negocio y también la comunicación con la base de datos. Además queda muy acoplado a las librerías que usa. El controller le pide los datos, el service los resuelve, consulta la base y le contesta; recién entonces el controller responde al usuario. Esto desacopla la comunicación del resto, pero deja todo el resto junto. Por eso no se considera una arquitectura limpia, aunque sea lo que se suele hacer mucho y no sea lo que propone <strong>Clean Architecture</strong>. No hay una única arquitectura limpia: existen la <strong>diagonal</strong>, la <strong>onion</strong> y varios modelos más. Acá conviene una versión sencilla y fácil de entender, inspirada en todos esos modelos conocidos.</p>
+<h3 id="repository-una-capa-tonta">Repository: una capa tonta</h3>
+<p>¿Cómo se saca del service el acceso a los datos? Con un <strong>repository</strong>, que no tiene nada que ver con un repositorio de Git. El repository se encarga de guardar y traer información; no tiene lógica de negocio. Pensalo como una capa tonta que sabe cómo guardar y cómo traer, pero no tiene idea de para qué querés esa información ni qué vas a hacer con ella. El service, en cambio, se queda con las reglas: por ejemplo, chequear que un usuario sea mayor de edad y que, si hizo una compra, corresponda tal cosa. Si las cosas están bien armadas, el service le pregunta al repository y el repository le contesta.</p>
+<p>La gracia es que estén totalmente divorciados. Si al cambiar el service tenés que cambiar el repository, está mal; si al cambiar el repository tenés que cambiar el service, también está mal. Son lógicas separadas. El repository puede traer información vía HTTP o vía base de datos, y eso ya te acerca bastante a una arquitectura limpia. Pero todavía queda un problema: si el repository se comunica directamente con la base de datos o con la API, queda acoplado a esa base o a esa API. Si mañana cambiás de una base SQL a <strong>Mongo</strong> o a otra base SQL, según cómo lo hayas armado, podés tener problemas.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Que el repository hable directo con la base de datos no es gratis: sigue siendo un acoplamiento, aunque esté escondido detrás de una capa.</p>
+</blockquote>
+<h3 id="orm-y-cambio-de-base-de-datos">ORM y cambio de base de datos</h3>
+<p>¿Y si en el medio ponés un <strong>ORM</strong>? Si el repository apunta a un ORM, el cambio de una base de datos SQL a otra debería ser transparente. Al ORM le hacés el mismo pedido y solo cambiás la configuración para que, en vez de conectarse a <strong>MySQL</strong>, se conecte a <strong>Postgres</strong>. No tocás el service, ni el controller, ni el repository. Ahí aparecen la mantenibilidad y la flexibilidad: la forma de pedir la información es la misma, aunque el ORM internamente haga otra lógica. Eso sí, el ORM no resuelve cualquier cambio por arte de magia. Si el repository está atado a consultas específicas de una base, pasar a Mongo puede seguir doliendo. La abstracción funciona cuando el repository depende del ORM y no de los detalles de la base.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>La arquitectura se diseña eligiendo atributos de calidad; no se puede tener todo junto: escalabilidad, seguridad, consistencia, velocidad, mantenibilidad y flexibilidad compiten entre sí.</li>
+<li>Mantenibilidad es poder actualizar sin reescribir toda la aplicación; flexibilidad es soportar cambios de requerimientos sin tirar todo a la basura.</li>
+<li>El alto acoplamiento hace que cambiar un componente obligue a cambiar otros; la abstracción y el respeto del contrato permiten desacoplarse de la implementación interna.</li>
+<li>Los cuatro puntos habituales de comunicación externa son HTTP, base de datos, AMQP y WebSockets.</li>
+<li>El controller solo se ocupa de la comunicación para resolver requests: validación, swagger y autenticación según el caso; no consume base de datos ni contiene lógica de negocio.</li>
+<li>El client aparece cuando la aplicación consume servicios externos, base de datos o AMQP; el controller aparece cuando se reciben requests HTTP o eventos AMQP.</li>
+<li>El service debería tener lógica de negocio y el repository solo guardar y traer información, sin lógica; el ORM ayuda a abstraer el cambio de base de datos.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué atributos de calidad menciona el docente y cuál señala como el más importante?</li>
+<li>¿Por qué una aplicación de Big Data en real time probablemente prioriza escalabilidad y no mantenibilidad?</li>
+<li>¿Qué significan mantenibilidad y flexibilidad según la clase?</li>
+<li>¿Qué sucede con los componentes A, B y C si están altamente acoplados?</li>
+<li>¿Qué permite la abstracción respecto de la implementación interna de otro componente?</li>
+<li>¿Cuáles son los cuatro puntos habituales de entrada o salida de información de una aplicación?</li>
+<li>¿En qué casos hay controller y en qué casos no, según el tipo de comunicación?</li>
+<li>¿Cuál es la única responsabilidad que debe tener el controller?</li>
+<li>¿Qué hace el service en la arquitectura común y por qué no alcanza para Clean Architecture?</li>
+<li>¿De qué se encarga el repository y por qué se lo describe como una capa tonta?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="14-14-db-sp-vista-bulk-query.html"><small>← clase 14</small>Triggers, vistas materializadas, store procedures y métodos bulk de SQL</a>
+      
+      
+        <a href="16-16-clean-architecture-parte-2.html"><small>clase 16 →</small>Clean Architecture: repository, client y wrapper para desacoplar la arquitectura</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

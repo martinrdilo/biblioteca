@@ -1,0 +1,521 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docker, Kubernetes y Docker Compose para take home challenges · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>06 · Entrevistas técnicas: back</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 13 de 24</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>06 · Entrevistas técnicas: back</b>
+      clase 13 de 24
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#por-que-es-importante-docker" data-toc-target="por-que-es-importante-docker">
+          Por qué es importante Docker
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#maquinas-virtuales" data-toc-target="maquinas-virtuales">
+          Máquinas virtuales
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#beneficios-de-docker" data-toc-target="beneficios-de-docker">
+          Beneficios de Docker
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#kubernetes-cluster-load-balancer-y-el-problema-de-muchas-aplicaciones" data-toc-target="kubernetes-cluster-load-balancer-y-el-problema-de-muchas-aplicaciones">
+          Kubernetes: clúster, load balancer y el problema de muchas aplicaciones
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#escalar-verticalmente-tiene-un-techo" data-toc-target="escalar-verticalmente-tiene-un-techo">
+          Escalar verticalmente tiene un techo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-es-un-cluster-y-que-rol-cumple-el-load-balancer" data-toc-target="que-es-un-cluster-y-que-rol-cumple-el-load-balancer">
+          Qué es un clúster y qué rol cumple el load balancer
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#lo-mismo-pero-del-lado-de-la-aplicacion" data-toc-target="lo-mismo-pero-del-lado-de-la-aplicacion">
+          Lo mismo, pero del lado de la aplicación
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#lo-que-agrega-kubernetes" data-toc-target="lo-que-agrega-kubernetes">
+          Lo que agrega Kubernetes
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#donde-vive-kubernetes-alternativas-administradas-y-docker-compose" data-toc-target="donde-vive-kubernetes-alternativas-administradas-y-docker-compose">
+          Dónde vive Kubernetes, alternativas administradas y Docker Compose
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#alternativas-administradas" data-toc-target="alternativas-administradas">
+          Alternativas administradas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#docker-compose" data-toc-target="docker-compose">
+          Docker Compose
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#docker-compose-para-el-take-home-challenge-y-docker-hub" data-toc-target="docker-compose-para-el-take-home-challenge-y-docker-hub">
+          Docker Compose para el take home challenge y Docker Hub
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#dos-docker-compose-yaml-para-separar-ambientes" data-toc-target="dos-docker-compose-yaml-para-separar-ambientes">
+          Dos Docker Compose YAML para separar ambientes
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#docker-hub-de-donde-salen-las-imagenes" data-toc-target="docker-hub-de-donde-salen-las-imagenes">
+          Docker Hub: de dónde salen las imágenes
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#imagenes-minimas-docker-repositories-y-el-dockerfile" data-toc-target="imagenes-minimas-docker-repositories-y-el-dockerfile">
+          Imágenes mínimas, Docker repositories y el Dockerfile
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#docker-repositories-y-docker-hub" data-toc-target="docker-repositories-y-docker-hub">
+          Docker repositories y Docker Hub
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-from-del-dockerfile" data-toc-target="el-from-del-dockerfile">
+          El FROM del Dockerfile
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#el-orden-del-dockerfile-y-la-compilacion-dentro-de-docker" data-toc-target="el-orden-del-dockerfile-y-la-compilacion-dentro-de-docker">
+          El orden del Dockerfile y la compilación dentro de Docker
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-receta-paso-a-paso" data-toc-target="la-receta-paso-a-paso">
+          La receta, paso a paso
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-compilacion-va-adentro-no-en-tu-maquina" data-toc-target="la-compilacion-va-adentro-no-en-tu-maquina">
+          La compilación va adentro, no en tu máquina
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-caso-de-visual-studio" data-toc-target="el-caso-de-visual-studio">
+          El caso de Visual Studio
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#ejemplos-de-dockerfile-compilacion-y-receta" data-toc-target="ejemplos-de-dockerfile-compilacion-y-receta">
+          Ejemplos de Dockerfile, compilación y receta
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#un-dockerfile-de-net" data-toc-target="un-dockerfile-de-net">
+          Un Dockerfile de .NET
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#java-y-la-compilacion-en-multistage" data-toc-target="java-y-la-compilacion-en-multistage">
+          Java y la compilación en multistage
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#por-que-armar-tu-propio-dockerfile" data-toc-target="por-que-armar-tu-propio-dockerfile">
+          Por qué armar tu propio Dockerfile
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#compilar-adentro-o-subir-el-compilado" data-toc-target="compilar-adentro-o-subir-el-compilado">
+          Compilar adentro o subir el compilado
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-receta" data-toc-target="la-receta">
+          La receta
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#node-16-15-con-alpine-3-15" data-toc-target="node-16-15-con-alpine-3-15">
+          Node 16.15 con Alpine 3.15
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#del-dockerfile-a-docker-compose" data-toc-target="del-dockerfile-a-docker-compose">
+          Del Dockerfile a Docker Compose
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#docker-compose-para-base-de-datos-y-api-volumenes-y-repaso" data-toc-target="docker-compose-para-base-de-datos-y-api-volumenes-y-repaso">
+          Docker Compose para base de datos y API, volúmenes y repaso
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#volumenes-que-la-informacion-sobreviva-al-contenedor" data-toc-target="volumenes-que-la-informacion-sobreviva-al-contenedor">
+          Volúmenes: que la información sobreviva al contenedor
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#repaso-lo-que-tenes-que-tener-claro-de-devops" data-toc-target="repaso-lo-que-tenes-que-tener-claro-de-devops">
+          Repaso: lo que tenés que tener claro de DevOps
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#dockerfiles-en-distintos-sistemas-y-por-que-conviene-linux-o-mac" data-toc-target="dockerfiles-en-distintos-sistemas-y-por-que-conviene-linux-o-mac">
+          Dockerfiles en distintos sistemas y por qué conviene Linux o Mac
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#por-que-conviene-linux-o-mac" data-toc-target="por-que-conviene-linux-o-mac">
+          Por qué conviene Linux o Mac
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 06 · Entrevistas técnicas: back · 38 min de lectura</p>
+      <h1>Docker, Kubernetes y Docker Compose para take home challenges</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Entender por qué Docker resuelve la reproducibilidad y evita que un take home challenge dependa de lo que cada entrevistador tenga instalado.
+Comparar máquinas virtuales con containers y ubicar a Kubernetes, Docker Compose y los load balancers en el problema de escalar aplicaciones.
+Leer un Dockerfile como una receta por capas: imagen base, sistema/lenguaje/SDK, dependencias, copia del proyecto, compilación y ejecución.
+Usar imágenes mínimas, Docker Hub, repositorios privados y volúmenes para estandarizar entornos y conservar datos.</p>
+<hr />
+<h2 id="por-que-es-importante-docker">Por qué es importante Docker</h2>
+<p>Tenés una aplicación que funciona en tu computadora. Supongamos un ejemplo hipotético: instalaste Python 3 y la library pandas, y con eso tu app corre sin problemas. Entregás un take home challenge hecho con Python 3 y pandas, le das el código al entrevistador, se lo baja y lo quiere correr en su computadora. Falla. ¿Por qué? Porque tiene instalado Python 2 y pandas no está instalado. Ahí empieza el problema.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El entrevistador jamás tiene que hacer un gran esfuerzo para correr la aplicación. Es la ley fundamental de un take home challenge.</p>
+</blockquote>
+<p>Si el Readme no tiene información, el entrevistador tiene que adivinar qué instalar, leer los mensajes de error y descubrir por qué falla el proceso. &quot;Ah, me parece que necesita Python 3&quot;, se instala Python 3, pero sigue fallando; &quot;es porque le falta pandas&quot;, se instala pandas globalmente, y encima la versión de pandas que usó él no coincide con la que usaste vos. Cuando alguien tiene que hacer cosas extrañas para correr tu aplicación en su computadora, el take home challenge está mal. Nunca podemos entregar un desafío técnico en esas condiciones.</p>
+<p>Para eso existe Docker. Con Docker corrés tu aplicación en un entorno completamente separado, y por eso se le dice <strong>container</strong>. Ese container es como un cubo, una computadora separada de la tuya. El gran beneficio es que no lo estás corriendo ni en tu computadora ni en la del entrevistador: estás creando una computadora aparte, y en esa computadora aparte corre tu app.</p>
+<p>Así podés decirle: &quot;Mirá, quiero que crees una computadora virtual aparte que tenga Python 3 instalado y que tenga esta versión específica de pandas&quot;. Cada persona que usa la aplicación crea una computadora desde cero con esas instrucciones. Podés pedir una computadora con Linux, o la microversión de Linux, que es Alpine, con las libraries y sus versiones. Si sabés que tu versión funciona en Docker y el entrevistador tiene Docker, sí o sí va a poder correr tu aplicación con éxito.</p>
+<p>De esa forma, no importa qué tengas instalado en tu computadora: si corre en Docker, tenés la garantía del 100% de que el código va a andar en cualquier computadora de cualquier entrevistador. Las instrucciones se reducen a &quot;corré este comando de Docker&quot; o, si está en Docker Compose, simplemente que haga <code>Docker Compose app</code> y debería ser suficiente para que la aplicación corra correctamente.</p>
+<h3 id="maquinas-virtuales">Máquinas virtuales</h3>
+<p>Antes de Docker, el problema era el mismo pero sin una solución limpia. Hace muchos años, quizás el servidor no estaba configurado igual que tu computadora, o tu compu tenía instalado algo y el servidor otras cosas, y no funcionaba bien. Eso traía muchísimos problemas. Lo que se inventó fueron las computadoras virtuales, comúnmente llamadas <strong>VM</strong>. Hay mucho software conocido para esto: VMware, VirtualBox y muchos otros más.</p>
+<p>El problema con las virtual machines es que son muy pesadas. Tenés que crear toda una computadora virtual que tenga Windows o toda una versión de Linux, y eso usa mucho CPU, mucha RAM y mucho disco, porque básicamente estás creando una computadora dentro de tu computadora. Esta estructura sigue existiendo en los servicios de la nube, pero hoy una solución mucho mejor es Docker.</p>
+<p>Pensá en el caso de 5 aplicaciones. Con VMs tenés que hacer 5 computadoras virtuales con todos los recursos completos: las 5 tienen que tener instalado el sistema operativo. Si instalar Ubuntu o Windows son 5, 6 u 8 GB de disco rígido, y mínimamente para levantar el sistema son 5 o 6 GB de RAM, multiplicá eso por 5 y tenés algo súper ineficiente.</p>
+<p>Lo que hizo Docker fue decir: hagamos un solo sistema operativo que comparta los recursos entre varias aplicaciones. Es como si tuvieras una sola virtual machine con la aplicación 1 y la aplicación 2 adentro. Cada uno de esos segmentos es un container, una instancia de la aplicación diferente. Así se comparten recursos y se logra algo mucho más eficiente que las VMs.</p>
+<h3 id="beneficios-de-docker">Beneficios de Docker</h3>
+<p>En definitiva, Docker te da poder básico. Reduce el uso de recursos, hace que el código sea <strong>reproducible</strong> —esta palabra es importantísima— y lo vuelve estandarizable. Un enorme problema de no usar Docker es que las cosas no son reproducibles: funcionan en una máquina y en otra no.</p>
+<p>La estandarización viene de que tenés dos cosas: el <strong>Dockerfile</strong> y el <strong>Docker Compose YAML</strong>, entre otras que vas a ver más adelante. Son listas de instrucciones donde le indicás qué hacer, con un paso a paso totalmente estandarizado: primer paso, instalo el sistema operativo; segundo paso, instalo tal lenguaje de programación; tercer paso, instalo determinadas libraries; cuarto paso, me traigo el código del repositorio. Listo. Eso es lo que tenés reproducido.</p>
+<h2 id="kubernetes-cluster-load-balancer-y-el-problema-de-muchas-aplicaciones">Kubernetes: clúster, load balancer y el problema de muchas aplicaciones</h2>
+<p>Docker resuelve muy bien el empaquetado de una aplicación: es estandarizable y consume pocos recursos. Pero cuando tenés que manejar muchas aplicaciones al mismo tiempo, o muchas instancias de la misma aplicación, usarlo solo se vuelve realmente molesto. Ahí es donde aparece <strong>Kubernetes</strong> (también escrito K8S), la herramienta que inventó Google justamente para ese problema. Es una herramienta avanzada y, si sos developer, no necesariamente tiene sentido ahondar en todos sus detalles; sí conviene entender qué hace y qué conceptos hay detrás. Existen alternativas, como Docker Compose —del que vamos a hablar más adelante— y Docker Swarm, que se ve bastante poco; el más conocido de todos es Kubernetes.</p>
+<h3 id="escalar-verticalmente-tiene-un-techo">Escalar verticalmente tiene un techo</h3>
+<p>Para entender Kubernetes primero hay que entender el problema, y ese problema no es exclusivo de Docker. Suponé que tenés una base de datos y le llegan millones de <em>requests</em> al mismo tiempo. Podés optimizar todo lo optimizable: las <em>queries</em>, los índices, resetear las estadísticas, hacer <em>data partitioning</em>. Podés escalar verticalmente, que es asignarle más RAM, más CPU, más disco, más red. Pero llega un punto en que físicamente no hay más recursos para darle a esa instancia: ya no podés seguir escalando. Cuando una sola instancia no es suficiente, la salida es un clúster.</p>
+<h3 id="que-es-un-cluster-y-que-rol-cumple-el-load-balancer">Qué es un clúster y qué rol cumple el load balancer</h3>
+<p>Un <strong>clúster</strong> es un conjunto de instancias —generalmente iguales, aunque pueden ser diferentes— que se comportan como si fueran una sola. Tenés, por ejemplo, cuatro servidores con la base de datos y adelante les ponés un <strong>load balancer</strong>: un servidor que no hace un trabajo pesado, sino que recibe cada pedido y lo deriva a una de las instancias. Tu aplicación le habla al clúster como si fuera una única base de datos, se entera de nada: pide como si fuese una sola, en realidad responde el load balancer, que deriva el pedido y devuelve la respuesta cuando la tiene. Es la misma idea que un <em>API gateway</em> en una arquitectura de microservicios: el gateway deriva el pedido al microservicio que lo resuelve y quien consume no necesita saber qué hay atrás. Acá es igual, pero con distintas instancias de una misma cosa.</p>
+<p>Cómo distribuye la carga el load balancer es un universo en sí mismo, tan simple o complejo como quieras. Hay estrategias que hacen <em>round robin</em>, es decir, uno, uno, uno y uno por <em>request</em>. Hay otras que mandan las tareas cortas a unos servidores y las largas a otros. Hay otras que no le derivan nada a una instancia hasta que esté totalmente colapsada de recursos. Y hay otras que intentan mantener todo al 30%, así que si una está al 20% le mandan la petición a esa.</p>
+<h3 id="lo-mismo-pero-del-lado-de-la-aplicacion">Lo mismo, pero del lado de la aplicación</h3>
+<p>Exactamente lo mismo pasa con tu backend. Le llegan miles de millones de peticiones y ya no puede responder más: ya le pusiste caché, ya le asignaste más red, más memoria y más CPU, ya intentaste dividirlo en microservicios para ver si alguna parte la podía resolver otro. Hiciste todo lo que se podía hacer en una sola instancia y no alcanza. Necesitás, ponele, tres instancias de la aplicación. Y acá es donde Docker solo empieza a quedar corto: tener muchos containers de la misma aplicación, manejarlos y definir normas para levantarlos y bajarlos es complicado. Ese volumen de manejo es lo que justifica Kubernetes: lo que recién describimos con las bases de datos, pero aplicado a containers.</p>
+<h3 id="lo-que-agrega-kubernetes">Lo que agrega Kubernetes</h3>
+<p>Kubernetes no se limita a poner un load balancer con distintas estrategias de distribución de carga, que por supuesto podés configurar: también define qué política usar. Se ocupa además de lo que pasa cuando algo falla. Si una instancia se muere, se crashea o da error, deriva los próximos pedidos a las otras instancias y levanta una nueva. Y si hacés un <em>deployment</em> a una versión nueva, la B2, y esa versión rompe el código —el container no arranca—, Kubernetes intenta correrlo, detecta el error y hace un <strong>rollback</strong> a la versión anterior.</p>
+<p>La idea de fondo es la misma en los dos casos: seguir dando servicio. Hiciste un <em>deployment</em> que está mal, volvés atrás; se murió una instancia, mandás los pedidos a las que quedan y creás una nueva. Esa resistencia es lo que buscás cuando llegás a este nivel de volumen.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Todo esto está muy lejos de un <em>take home challenge</em>. Kubernetes tiene sentido cuando hay que manejar muchas instancias y querés que el sistema se recupere solo; para un proyecto chico o una prueba técnica agrega complejidad sin beneficio. No lo metas porque suena bien en el CV: entendé primero si el problema que tenés es el que Kubernetes resuelve.</p>
+</blockquote>
+<h2 id="donde-vive-kubernetes-alternativas-administradas-y-docker-compose">Dónde vive Kubernetes, alternativas administradas y Docker Compose</h2>
+<p>¿Dónde vive un clúster de Kubernetes? En un servidor, en definitiva: es un deployment que corre en una máquina, en la nube o en un servidor local, como vos lo montes. Y como cualquier sistema crítico, puede tener una instancia principal y una de reserva. Ahí entra el concepto de <strong>single point of failure</strong>: si tenés múltiples instancias de una aplicación Docker pero un solo load balancer, y ese load balancer falla, se cae todo. Es un único punto de falla que en general querés evitar, aunque a veces centralizar es una decisión deliberada.</p>
+<p>Kubernetes es un <strong>orquestador</strong>: es el que decide &quot;corre este Docker, corre este otro&quot;. Pero lo que corre no tiene por qué estar en la misma máquina. Podés tener el orquestador en el servidor 1, los containers de la aplicación 1 en el servidor 2 y los de la aplicación 2 en el servidor 3. Ese nivel de detalle ya es territorio de DevOps, mucho más de lo que se espera de un desarrollador full stack o backend, pero conviene saber que existe: explica por qué Kubernetes es una herramienta de infraestructura y no solo de aplicación.</p>
+<h3 id="alternativas-administradas">Alternativas administradas</h3>
+<p>Configurar un clúster de Kubernetes desde cero es difícil. Con los años se volvió más fácil, pero sigue siendo difícil, y por eso existen los servicios administrados: ya traen varias decisiones tomadas y te dejan tocar menos cosas. Si querés sobreescribir esas decisiones, podés; si no, quedan automanejadas.</p>
+<table>
+<thead>
+<tr>
+<th>Servicio</th>
+<th>Proveedor</th>
+<th>Qué aporta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>EKS</strong></td>
+<td>Amazon (AWS)</td>
+<td>Kubernetes semi-administrado: muchas decisiones ya resueltas y menos configuración a mano</td>
+</tr>
+<tr>
+<td><strong>OpenShift</strong></td>
+<td>Red Hat</td>
+<td>Una capa por encima de Kubernetes que simplifica su uso; corre en la nube o en servidores locales</td>
+</tr>
+<tr>
+<td><strong>AKS</strong></td>
+<td>Azure</td>
+<td>El equivalente de EKS en Azure: simplifica el uso de Kubernetes</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Ojo.</strong> Montar y mantener un Kubernetes propio no es gratis: aunque cada vez sea más fácil, sigue siendo difícil y consume recursos de DevOps que un equipo chico puede no tener.</p>
+</blockquote>
+<p>Kubernetes sirve para correr muchas aplicaciones al mismo tiempo de forma escalable: manejar el balanceo de carga, levantar una instancia nueva si se muere otra, dirigir el tráfico y definir cuántas instancias de cada container querés. Lo podés configurar de forma estática, con un archivo que indica cuántas instancias tiene cada microservicio y qué hacer si se muere uno, por ejemplo un rollback. Además podés manejar varias aplicaciones a la vez: la aplicación 1 con su clúster y la aplicación 2 con el suyo, redirigiendo el tráfico a cada uno. Así se manejan cientos de miles de containers de forma completamente escalable.</p>
+<p>Podés tener toda tu infraestructura de backend e incluso bases de datos, si así lo configurás, y también servidores NGINX que sirven una aplicación de React. Toda la información del backend y cómo se sirve el frontend conviven en el mismo clúster.</p>
+<h3 id="docker-compose">Docker Compose</h3>
+<p>Después hay una opción muy linda, porque se configura de forma parecida: <strong>Docker Compose</strong> es como una versión simplificada de Kubernetes, pero local. Con un archivo le decís: &quot;quiero un container para la base de datos y un container para la aplicación, y quiero que estén acá y acá&quot;. Ahí ya tenés, de forma local y mucho más fácil, varias instancias.</p>
+<p>Para el <strong>Take Home Challenge</strong>, lo que conviene es usar un Docker Compose YAML que separe ambientes. Podés tener la base de datos de aplicación por un lado, la base de datos de testing por otro y la aplicación por otro, cada una en su container y bien explicadas en el Compose. Incluso podés tener un container de aplicación, una base de datos de aplicación, un container de aplicación para testing y una base de datos para testing: cuatro containers que dejan los ambientes bien separados. Eso es lo que hace que el entrevistador tenga las cosas bien fáciles.</p>
+<h2 id="docker-compose-para-el-take-home-challenge-y-docker-hub">Docker Compose para el take home challenge y Docker Hub</h2>
+<p>Supongamos que te mandan un <em>take home challenge</em> que tiene base de datos. Volvés a lo mismo: con Docker y un Dockerfile podés armar un container para la aplicación, pero si además querés que tenga la base de datos y que esa base se conecte con la aplicación, solo con Docker se complica. Ahí entra <strong>Docker Compose</strong>: podés meter la base de datos también en un container y hacer que la aplicación se conecte a esa base dentro de otro container, todo desde un mismo archivo.</p>
+<p>Si no lo hacés así, ¿qué pasa? La aplicación no necesita instalar nada, pero le vas a tener que decir al entrevistador: &quot;ok, tenés que tener un servidor de Postgres instalado en tu computadora localmente y con el puerto 5032 libre&quot;. Y pedirle eso es bastante molesto, porque tiene que instalarse todo. Instalar un servidor de base de datos siempre trae problemas: siempre hay errores.</p>
+<p>En cambio, con Docker Compose literalmente terminás diciendo &quot;ejecutá Docker Compose App&quot; y listo, es súper fácil. La persona corre un simple comando y en el Docker Compose YAML —el archivo donde configurás todo— ya está definido que tiene que levantar una instancia de Python versión 3 con pandas en X versión, y aparte tiene que levantar la base de datos, con la versión a la que la aplicación se va a conectar. Se levanta todo el ambiente de forma local para el entrevistador, y el entrevistador solamente necesitó tener Docker y Docker Compose instalados y nada más.</p>
+<p>Y también podés tener otro Docker Compose YAML con las cosas de testing, para que pueda correr los tests sin instalar nada. Solamente necesita Docker y Docker Compose, y ahí tenés las cosas de test. Todo esto es súper reproducible.</p>
+<p>Si entregás algo así, estás mostrando que sabés Docker Compose y que sabés Docker; la experiencia de usuario para el entrevistador es buenísima porque no tiene que instalar nada. Cualquier entrevistador técnico tiene instalado Docker y Docker Compose. Esto ya suma muchos puntos. Es cierto que es algo de DevOps, pero bastante cercano al developer, por eso conviene saberlo. No requiere que seas experto en DevOps, pero sí que entiendas estos conceptos, y que sepas qué es Kubernetes al menos a este nivel.</p>
+<h3 id="dos-docker-compose-yaml-para-separar-ambientes">Dos Docker Compose YAML para separar ambientes</h3>
+<p>¿Por qué plantear dos Docker Compose YAML? Porque si usás la misma base de datos para todo en los tests, cada test tiene que ser completamente independiente y borrar toda la información de las tablas. Entonces, si en tu aplicación tenés usuarios cargados y estás probando cosas, después corrés los tests y vas a borrar toda la base de datos con los datos reales.</p>
+<p>Por eso lo ideal es tener una base de datos de test que puedas destruir y rearmar todas las veces que quieras sin problemas, y por otro lado una base de datos de aplicación que, si le cargás cierta información, quieras que después siga estando. Ambientes completamente separados.</p>
+<p>Y si podés hacer andar tu aplicación con Docker Compose, ya tenés la garantía del 100% de que el entrevistador también va a poder hacerla andar, igual que como la hacés andar vos. Nunca te va a pasar que en tu computadora funcione y en la del entrevistador no, porque si está en Docker ya sabés que funciona.</p>
+<h3 id="docker-hub-de-donde-salen-las-imagenes">Docker Hub: de dónde salen las imágenes</h3>
+<p>Para armar todo esto necesitás entender de dónde salen las imágenes. Hay algo en Docker que está muy, muy bueno, y es el <strong>Docker Hub</strong>. Es un repositorio público de <strong>Docker Images</strong>. Si entrás al Docker Hub tenés una sección de Docker Images donde podés buscar lo que quieras.</p>
+<p>Por ejemplo, buscás Postgres y ya te aparecen versiones. Podés encontrar una imagen <code>ubuntu/postgres</code>. Si te metés, hay un comando que podés correr: <code>docker pull ubuntu/postgres</code>. Eso te crea un container que ya tiene instalado Ubuntu, ya tiene instalado Postgres y ya está todo configurado. Te ahorra un montón de trabajo, porque no tenés que tomarte la molestia de instalar Linux a mano ni instalar Postgres a mano: ya partís con eso puesto.</p>
+<p>Hay algo que se critica mucho de las Docker Images y es la mamushka: una imagen se cuelga de otra, y de otra, y de otra. Por ejemplo, tenés Alpine, una versión súper livianita de Linux, porque Linux tiene un millón y medio de cosas que no son necesarias para que corra tu código. Después alguien hace Alpine Node, que es un Alpine que aparte te viene con Node; después otra persona se cuelga de esa y le suma otra library, y así la imagen va creciendo capa sobre capa. Por eso conviene saber bien qué estás bajando y, cuando hace falta, armar tu propia imagen con un Dockerfile en lugar de encadenar capas ajenas.</p>
+<h2 id="imagenes-minimas-docker-repositories-y-el-dockerfile">Imágenes mínimas, Docker repositories y el Dockerfile</h2>
+<p>Un container tiene que ser chico. Esa es la promesa, pero se rompe fácil cuando elegís una imagen que trae de todo. Arrancás con Alpine y Node, que ya es una base razonable. Después alguien le agrega lodash, otro PNPM —un gestor de paquetes de Node—, otro TypeScript y TSNode, y terminás con una imagen que instala la instalación de la instalación. Quizás solo necesitabas TypeScript, Alpine y Node. Todo lo demás ocupa lugar y no lo usás. Si después tenés muchos containers con esa imagen, el peso se multiplica.</p>
+<p>Por eso la recomendación general es instalar la versión mínima, mínima, mínima que te permita correr el código. Si en vez de Alpine usás Ubuntu, que es mucho más pesado, le sumás funcionalidades que no vas a usar. ¿De qué te sirve la interfaz gráfica de Ubuntu en un container? No la vas a ver. Sí te va a consumir recursos. Ubuntu además trae millones de procesos que no necesitás. Alpine, en cambio, ya tiene la shell instalada y nada más. Es la cosa mínima que te permite correr el código.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No se trata de que Ubuntu sea malo, sino de que en un container cargás interfaz gráfica y procesos que no vas a usar. Si no los necesitás, no los pagues en peso y recursos.</p>
+</blockquote>
+<p>Docker Hub tiene imágenes prearmadas, como recetas de cocina ya armadas. Es cómodo, pero tiene una parte negativa: la imagen puede traer cosas que no necesitás. Ahí entra tu criterio: cómo hacer para que tenga lo mínimo necesario y que corra tu código. Además, cada imagen tiene sus instrucciones. En Postgres, por ejemplo, probablemente quieras definir una contraseña y un puerto. La documentación te dice cómo pasarle esas instrucciones: el usuario de Postgres va con una variable de entorno, el nombre de la base de datos de una forma, el nombre y la contraseña del servidor de otra, el puerto de otra. También podés ver el Dockerfile de la imagen para entender el paso a paso de todo lo que tiene instalado. No hace falta que lo hagas siempre, pero saber que existe te permite auditar qué estás usando.</p>
+<h3 id="docker-repositories-y-docker-hub">Docker repositories y Docker Hub</h3>
+<p>Tenés dos opciones para organizar tus imágenes. Una son los <strong>Docker repositories</strong>: tus propias imágenes, como Git pero para imágenes. Supongamos que tu empresa es Apicanta LLC y tiene 50 equipos con 50 productos diferentes. No querés que cada equipo arme su propia versión de Alpine con Node. Como arquitecto definís una versión base, la subís a un repositorio privado y todos hacen <code>docker pull</code> de esa imagen. Si mañana hay un bug, lo corregís en la versión madre y todos replican. Estandarizás la imagen que usa toda la empresa.</p>
+<p>La otra alternativa es Docker Hub. Si no querés administrar un servidor con tus versiones privadas, le pagás a Docker y usás Docker Hub, que es básicamente la nube de Docker. Ya está todo configurado, es más fácil y podés publicar tus propias imágenes. Publicás, por ejemplo, Alpine-Node-Jose y cualquiera del equipo lo usa. Pagás todos los meses y listo.</p>
+<p>Recordá que muchas imágenes se basan en otra imagen. Cuando uses una, mirá cuál es la original. Puede estar en Docker Hub o en un Docker repository. La idea, en todos los casos, es estandarizar.</p>
+<h3 id="el-from-del-dockerfile">El FROM del Dockerfile</h3>
+<p>Cuando escribís <code>FROM</code> en un Dockerfile, estás diciendo: tomá esta imagen. Si ponés el <code>FROM</code> de una imagen que ya tiene Alpine y Python 3.8.0, ya no instalás el sistema operativo ni Python. Eso viene de base. Vos solo hacés las cosas propias de tu aplicación.</p>
+<p>¿Qué es propio de tu aplicación? Definir el directorio de trabajo, por ejemplo <code>/usr/src/app</code>; definir las variables de entorno que vas a usar y, a veces, instalar paquetes del sistema que necesitan tus librerías. En Python es común: querés instalar una library y falla porque el sistema operativo no tiene tal cosa. Probablemente no exista una imagen que ya tenga eso instalado, así que lo instalás vos. Pero ya probaste que lo mínimo que necesitás es eso; no instalás todo lo que existe en el mundo, solo esas cosas extras.</p>
+<p>Después actualizás pip, el manejador de dependencias, y copiás el <code>requirements.txt</code> desde tu computadora local al Docker. El <code>requirements.txt</code> es el archivo que lista todas las dependencias. En JavaScript sería el <code>package.json</code>; en Java, el archivo de Maven o Gradle. Cada lenguaje tiene el suyo. Cuando otra persona clona tu repositorio, tiene ese archivo en su máquina.</p>
+<p>El Docker es una computadora separada de la tuya. Si el archivo está solo en tu máquina, el container no lo ve. Por eso lo copiás al directorio de trabajo que definiste. Copiás solo ese archivo, no todo el proyecto, y después instalás las dependencias. Ahí ya tenés el esqueleto: una base mínima, un repositorio del que sale y un <code>FROM</code> que la trae.</p>
+<h2 id="el-orden-del-dockerfile-y-la-compilacion-dentro-de-docker">El orden del Dockerfile y la compilación dentro de Docker</h2>
+<p>La tentación es escribir un Dockerfile de dos líneas: copio todo el proyecto al container y después instalo las dependencias. Es lo más intuitivo y sin embargo es la peor forma de armarlo. Copiar el proyecto entero es pesado —muchos archivos, mucho peso—, y además tira abajo dos cosas que importan: saber con precisión dónde falló y no hacer esperar de más entre prueba y prueba. Por eso el Dockerfile se arma al revés de lo que sugiere la intuición: primero copia lo mínimo indispensable, un archivo con la lista de dependencias, y recién al final el código de la aplicación.</p>
+<h3 id="la-receta-paso-a-paso">La receta, paso a paso</h3>
+<p>El orden es siempre el mismo y conviene memorizarlo:</p>
+<ol>
+<li>Instalar el sistema operativo.</li>
+<li>Instalar el lenguaje.</li>
+<li>Instalar las librerías mínimas del lenguaje, que en Java sería el SDK y el gestor de builds —Maven, por ejemplo—, y en Python esas librerías del sistema sin las cuales después no se pueden instalar otras.</li>
+<li>Copiar el archivo de dependencias al container.</li>
+<li>Instalar las dependencias del proyecto.</li>
+<li>Copiar todos los archivos de la aplicación.</li>
+<li>Compilar, si el lenguaje lo requiere.</li>
+<li>Correr la aplicación.</li>
+</ol>
+<p>Fijate que todo lo que sea <em>instalar</em> cosas va antes de copiar el proyecto: el sistema operativo, el lenguaje, el SDK, el compilador, las librerías necesarias para poder instalar las próximas librerías. Recién cuando esa base está firme se copia el archivo de dependencias y se instalan las dependencias propias del proyecto: la que maneja el ORM, la que maneja fechas, la que sea. Si todo eso pasó sin errores, la computadora está en condiciones de correr tu aplicación. Ahí sí copiás los archivos, compilás y corrés.</p>
+<p>¿Por qué no copiar todo primero y después instalar? Porque querés que las cosas fallen, y querés que fallen temprano. Un Dockerfile te dice exactamente en qué punto se rompió: si falló al instalar el sistema operativo, si falló al instalar el lenguaje, si falló al bajar las dependencias o si falló al copiar la aplicación. Esa información es la que te permite corregir. Si el build llegó hasta las dependencias y salió bien, y después falló al copiar o al correr la app, ya sabés que todo lo anterior está sano y que el problema es de la aplicación. Si en cambio falló antes de ese punto, el problema está en el Dockerfile. Mezclando todo en un solo paso perdés esa segregación y te quedás adivinando.</p>
+<p>El segundo motivo es el tiempo. Con la mínima cantidad de cosas podés hacer que falle antes y que probar si anda o no anda sea mucho más rápido, en lugar de arrastrar la copia completa del proyecto en cada intento.</p>
+<h3 id="la-compilacion-va-adentro-no-en-tu-maquina">La compilación va adentro, no en tu máquina</h3>
+<p>Para lenguajes compilados aparece una pregunta que vale la pena hacerse en voz alta: ¿la compilación se hace en tu máquina o dentro de Docker? Se hace adentro. La forma de decidirlo es una sola pregunta, y conviene repetírsela todo el tiempo: si la persona que va a correr esto no tiene Java instalado, ¿puede compilar el código? No puede. Entonces la compilación no puede estar afuera, porque estarías dependiendo de algo que el otro no tiene.</p>
+<p>Pensá en el entrevistador. Del otro lado hay alguien con Linux —o el sistema operativo que sea— y, con suerte, Docker y Docker Compose. Nada más. No tiene el compilador, ni el SDK, ni el lenguaje, ni el manejador de paquetes, ni NPM, ni Gradle, ni Maven, ni PIP, ni el equivalente de .NET. Con esas dos herramientas tiene que poder levantar tu aplicación. Ese es el chip que hay que ponerse cuando se escribe el Dockerfile: todo lo que haga falta para compilar y correr tiene que vivir dentro del container.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Es facilísimo que esto se te escape si desarrollás con un IDE pesado. Mientras programás podés tener todo instalado en local sin ningún problema; esa es otra historia. El tema es que lo que te anda localmente tiene que andar igual dentro de Docker, y eso implica que los comandos de compilación sean reproducibles sin tu entorno.</p>
+</blockquote>
+<p>Un atajo válido para Java es no empezar de cero: hay imágenes que ya traen el sistema operativo, el lenguaje y el SDK instalados, así que al traerlas resolvés los primeros tres pasos de la receta. Lo único que te queda es copiar el archivo de Maven o Gradle, instalar las dependencias, verificar que eso no dé error, copiar el proyecto, compilar y correr.</p>
+<h3 id="el-caso-de-visual-studio">El caso de Visual Studio</h3>
+<p>Con Visual Studio pasa algo parecido, en versión más incómoda: hay que meter el build adentro del container aunque el proyecto se haya armado en la interfaz gráfica. Si solo sabés compilar haciendo clic en Visual Studio, el problema no es original y tiene salida: el mismo Visual Studio muestra en su salida los comandos que ejecuta por debajo. Esa salida es la receta que necesitás para escribir el paso de compilación del Dockerfile.</p>
+<h2 id="ejemplos-de-dockerfile-compilacion-y-receta">Ejemplos de Dockerfile, compilación y receta</h2>
+<p>¿Cómo se traduce la teoría a un Dockerfile real y cómo se encadena con Docker Compose? No hace falta inventar la rueda: hay Dockerfiles publicados para casi todos los lenguajes, y lo importante es entender qué hace cada paso para poder adaptarlos. La lógica se repite: una imagen base, dependencias, copia del código, compilación si hace falta y un comando que arranca la aplicación. Después, Docker Compose se encarga de levantarla con los puertos y las variables de entorno.</p>
+<h3 id="un-dockerfile-de-net">Un Dockerfile de .NET</h3>
+<p>En un Dockerfile de .NET ves que la imagen base se trae desde Docker Hub. Esa imagen ya tiene .NET y el SDK instalado, en la versión 8.0, una de las nuevas de ASP.NET Core. Las versiones viejas también existen y también tienen el SDK, pero conviene ir a lo nuevo. Más adelante aparece un <code>restore</code>, que es un paso específico de .NET: no instala nada, se apoya en lo que ya trae la imagen. Recién al final se copian los archivos y todo lo necesario para empezar a correr el código.</p>
+<p>Si el Dockerfile termina con un <code>dotnet run</code>, puede que esté compilando internamente; hay que ver el caso específico. Pero la imagen con SDK ya te resuelve el compilador. La estructura que tenés que reconocer es siempre parecida: preparar el entorno, resolver dependencias y copiar el proyecto.</p>
+<h3 id="java-y-la-compilacion-en-multistage">Java y la compilación en multistage</h3>
+<p>En Java el recorrido es distinto. Exportás el proyecto como si fuera un zip, que en realidad es un archivo JAR, y ese JAR lo podés montar en Docker: corre adentro de la imagen. En un Dockerfile de Java vas a ver una imagen con OpenJDK, es decir, con el JDK ya instalado. La compilación se resuelve con <strong>multistage</strong>: el builder compila y desde ahí se copia el JAR a la imagen final; el compilador no se incluye en la imagen final. Esa es la clave para no llevar herramientas de compilación a la imagen que después se ejecuta.</p>
+<p>En microservicios, lo que más tenés que mirar es la ruta desde donde se levanta el proyecto; después le das el comando <code>run</code> y arranca. En todos los lenguajes pasa algo parecido: cambia el comando y cambia la ruta, pero el concepto es el mismo. Por eso no hace falta que escribas un Dockerfile desde cero: podés tomar uno que ya funciona, entender qué hace en cada paso y modificarlo para tu proyecto. Cada lenguaje tiene su variante; lo que importa es buscar la receta específica y no perder de vista el patrón.</p>
+<h3 id="por-que-armar-tu-propio-dockerfile">Por qué armar tu propio Dockerfile</h3>
+<p>Si ya hay una imagen que tiene todo, ¿por qué querrías hacer tu propio Dockerfile? Porque esa imagen puede traer instaladas mil cosas que no necesitás. Lo que buscás siempre es la versión más chica, la mínima viable para que la aplicación corra. Eso evita conflictos y hace que todo funcione más rápido. Esa es la filosofía: quedarte con lo justo, no con una imagen gigante que arrastra dependencias de más.</p>
+<p>Una vez que la aplicación anda, lo importante es que ande con Docker. Podés desarrollar localmente con la interfaz gráfica, con Python o JavaScript instalado en tu máquina, no hay problema. El tema es que después en Docker tiene que andar. Si tenés eso como brújula y el entrevistador no necesita tener nada instalado en su computadora, ya está.</p>
+<h3 id="compilar-adentro-o-subir-el-compilado">Compilar adentro o subir el compilado</h3>
+<p>Lo que conviene investigar son las buenas prácticas del lenguaje que uses. Si subís directamente el compilado al repositorio de GitHub, no necesitás el compilador, porque ya tenés el archivo compilado. Pero no es buena práctica subir el archivo ya compilado al repositorio. Si no lo subís, el compilador tiene que estar adentro del container. Las imágenes de los lenguajes que requieren compilación ya lo tienen resuelto, porque es una problemática demasiado básica; no pueden no tenerlo contemplado. Así que no te preocupes: si el lenguaje compila, la imagen base suele traer el compilador o el SDK necesario.</p>
+<h3 id="la-receta">La receta</h3>
+<p>La receta de cocina es esa secuencia: una vez que tenés instaladas todas las dependencias, copiás todo lo que está en el repositorio de GitHub al repositorio funcional del proyecto y después corrés la aplicación. Así ya tenés tu aplicación corriendo en el container. El paso a paso importa porque cada capa cumple una función: instalar dependencias, copiar el código, compilar si hace falta y arrancar. Si te salteás un paso, el container puede arrancar pero fallar después.</p>
+<blockquote>
+<p><strong>Ojo.</strong> A veces Alpine no tiene Git instalado. Si tenés que traer código desde Git, puede que tengas que instalar Git adentro del container, no en tu máquina local. Es un detalle chico, pero te puede frenar el build si no lo tenés en cuenta.</p>
+</blockquote>
+<h3 id="node-16-15-con-alpine-3-15">Node 16.15 con Alpine 3.15</h3>
+<p>Un ejemplo concreto: un Dockerfile que se trae Node 16.15 con Alpine 3.15. Define el directorio desde el cual se va a trabajar, copia todos los archivos, hace <code>npm install</code> y hace el build. El <code>run</code> no va en el Dockerfile: se lo das desde Docker Compose. <code>Docker Compose Dev</code> directamente hace <code>npm start</code> y le da run al proyecto. Ahí ves la separación: el Dockerfile construye la imagen y Docker Compose se encarga de levantarla.</p>
+<h3 id="del-dockerfile-a-docker-compose">Del Dockerfile a Docker Compose</h3>
+<p>Docker Compose es otro mundo enorme, pero lo que tenés que saber es que define todo lo que sucede después del Dockerfile. Después de buildear hay que darle start, y eso se configura en el Compose. Ahí podés definir los puertos, las variables de entorno y los servicios. Las variables de entorno las podés pasar por línea de comandos o dejarlas escritas directamente en el YAML de Docker Compose: la variable A va a ser esta, la variable B va a ser esta. Docker Compose es un orquestador de containers; en <code>services</code> se declaran los containers que forman parte del proyecto.</p>
+<p>Con eso ya tenés el encadenado completo: el Dockerfile arma la imagen, la compilación se resuelve adentro si hace falta, y Docker Compose levanta el container con la configuración de ejecución.</p>
+<h2 id="docker-compose-para-base-de-datos-y-api-volumenes-y-repaso">Docker Compose para base de datos y API, volúmenes y repaso</h2>
+<p>¿Cómo levantás una API y una base de datos en un mismo entorno sin instalar Postgres a mano ni pedirle al entrevistador que arme media docena de pasos? La respuesta es <strong>Docker Compose</strong>. En un mismo archivo de Compose podés declarar dos servicios: uno para la base de datos y otro para la API. Compose los levanta juntos y los conecta: la aplicación queda apuntando a la base que definiste y el entorno se reproduce de punta a punta.</p>
+<p>La base de datos no siempre necesita un Dockerfile. Si solo necesitás Postgres sobre Alpine, con la imagen alcanza: declarás la imagen, el puerto y las variables de entorno, y listo. No hay que instalar nada ni correr un script de inicialización, porque la imagen ya trae lo necesario. Lo importante es que en ese mismo servicio también definís dónde se guarda la información; si no, Docker la pierde cuando el contenedor desaparece.</p>
+<p>La API es distinto. Ahí sí necesitás un Dockerfile porque tenés código propio, dependencias y una forma de arrancar el servidor. En el ejemplo hay un Docker Compose base que buildea el Dockerfile de la API y un Docker Compose Dev que amplía ese base y ejecuta la instalación de dependencias y el resto del código de desarrollo. No hace falta memorizar esa estructura ahora; lo que importa es que en un mismo Compose podés tener la base y la API, y hacer que una se conecte a la otra.</p>
+<h3 id="volumenes-que-la-informacion-sobreviva-al-contenedor">Volúmenes: que la información sobreviva al contenedor</h3>
+<p>Los contenedores tienen una propiedad central: son <strong>efímeros</strong>. Eso significa que no podés confiar en que un contenedor te va a guardar información. Si hacés un contenedor con una base de datos y después lo matás, no podés asumir que al volver a levantarlo va a estar todo ahí. Hoy el contenedor está, mañana puede no estar; el ciclo de vida del contenedor no es el ciclo de vida de tus datos.</p>
+<p>Para resolverlo usás un <strong>volumen</strong>. Un volumen es, en criollo, un archivito o directorio en tu máquina local que el contenedor referencia. El contenedor escribe la información de la base en ese volumen, y si mañana borrás el contenedor y creás otro, el nuevo apunta al mismo volumen y recupera los datos. El contenedor anterior no importa: lo que persiste es el volumen, no el contenedor. Podés referenciarlo desde el Dockerfile o desde Docker Compose; la idea es que la base no escriba solo en su capa efímera.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si no usás un volumen, los datos de la base viven dentro del contenedor y desaparecen cuando lo eliminás. Para una base de datos, eso no es una opción: siempre necesita persistencia.</p>
+</blockquote>
+<p>En la máquina del entrevistador el volumen no viaja con el proyecto, así que la base arranca vacía. Eso no es un problema: si el entrevistador crea usuarios, esos usuarios se guardan en el volumen de su computadora. Si después mata el contenedor y lo vuelve a crear, los usuarios siguen ahí. Es exactamente la diferencia entre una base descartable y una base que conserva el estado entre reinicios.</p>
+<h3 id="repaso-lo-que-tenes-que-tener-claro-de-devops">Repaso: lo que tenés que tener claro de DevOps</h3>
+<p>Kubernetes es lo importante: es la herramienta que aparece cuando necesitás orquestar contenedores en serio. Al lado está <strong>Docker Swarm</strong>, que es como un Kubernetes mucho más fácil de configurar: un Swarm se arma en un rato y un Kubernetes puede llevar días. La contracara es que Swarm tiene muchas menos configuraciones; como todo en la vida, cuanto más fácil es, menos específico es para tu necesidad. Si necesitás control fino, Kubernetes; si querés algo simple, Swarm puede alcanzar.</p>
+<p>También tenés que ubicar las alternativas autogestionadas de Kubernetes, como <strong>EKS</strong> y <strong>OpenShift</strong>, y entender que un proyecto necesita un ambiente de testing y un ambiente de aplicación. <strong>Docker Hub</strong> es el registro donde están subidas las imágenes: podés consumir imágenes públicas y también subir las tuyas. Y el Dockerfile se maneja por capas: cada capa que agregás suma carga a la imagen y al build, así que el orden y la estructura importan.</p>
+<p>El objetivo final es que el entrevistador solo tenga Docker y Docker Compose instalados y pueda correr tu aplicación de punta a punta. Eso incluye la compilación, la base de datos, la API y la conexión entre ambas. El repaso también incluye la diferencia entre una máquina virtual y un contenedor, y por qué se usan contenedores: esa decisión es la que hace que el entorno sea liviano y reproducible. Con eso cubrís la parte de DevOps que te incumbe como programador.</p>
+<h2 id="dockerfiles-en-distintos-sistemas-y-por-que-conviene-linux-o-mac">Dockerfiles en distintos sistemas y por qué conviene Linux o Mac</h2>
+<p>Docker corre en Linux, Mac y Windows, y en los tres podés construir y ejecutar el Dockerfile de tu aplicación. La pregunta es otra: ¿por qué el primer consejo cuando alguien arranca es pasarse a Linux o Mac? La respuesta corta es que el ecosistema de programación está pensado para esos sistemas, y Windows te obliga a una capa de adaptación donde aparecen problemas que después se pagan en el deployment. Tenés tres opciones: trabajar directamente en Linux o Mac, usar WSL2 —el subsistema de Windows que te simula un Linux adentro— o usar containers de Windows. La más simple, y la que menos dolores de cabeza da, es tener Linux o Mac localmente con una terminal bash. WSL2 es casi como tener Linux o Mac, pero puede requerir que aprendas a configurarlo. Los containers de Windows son, en principio, indistintos de los de Linux: instalás Docker localmente y debería andar; las veces que se usaron no dieron problemas, aunque puede aparecer algún problema muy específico por estar en containers de Windows. En las tres opciones deberías poder correr el código sin problemas.</p>
+<h3 id="por-que-conviene-linux-o-mac">Por qué conviene Linux o Mac</h3>
+<p>Casi todas las cosas de programación están pensadas primero para Linux o Mac, y después para el resto de los sistemas operativos. Git es nativo de Linux. Muchas libraries de Python no tienen soporte para Windows y directamente no funcionan ahí: en mi experiencia programando con Python me pasó varias veces, y también con Node.js. Hay además muchas cosas que son comandos de shell y en PowerShell no funcionan. Los cloud providers están todos en Linux: Azure, AWS y el resto casi siempre te disponibilizan instancias Linux. Y cuando dockerizás, lo que hacés es un container con una versión de Linux, con Alpine o con Ubuntu. Entonces, si desarrollás en Windows, estás haciendo una adaptación; y en esa adaptación puede haber un problema que no ves hasta que deployás.</p>
+<p>El caso más claro es el de las rutas. Estuve en una empresa donde muchos developers programaban con Windows y después deployábamos en Linux, como hace el 99% de la gente. En Windows podés tener un directorio que se llame User todo en mayúscula, otro que sea User con solamente la U mayúscula y otro todo en minúscula, y para Windows son el mismo directorio: las tres formas te van a andar bien. En Linux son tres directorios completamente diferentes. Si en el código referenciás uno que no es el correcto, localmente en tu computadora el código funciona, pero el deployment en el cloud falla. Y falla porque la ruta que escribiste no existe en el servidor. Eso es lo que se pierde cuando no trabajás en el mismo sistema donde después corre la aplicación.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Que en tu máquina ande no significa que vaya a andar en el servidor. Si desarrollás en Windows y deployás en Linux, las diferencias de mayúsculas y minúsculas en las rutas, y los comandos de shell que no existen en PowerShell, son la fuente más común de errores que solo aparecen en producción.</p>
+</blockquote>
+<p>Por eso, siempre que es desarrollo, priorizo Linux o Mac. Digo Linux o Mac porque nativamente soportan todo lo de shell y nunca tuve un problema con una library, ni con Docker, ni con algo que me dijera &quot;esto anda solamente en Windows&quot;. En Windows tuve miles de problemas y al principio no quería usar Linux o Mac, así que intenté adaptar Windows; terminé perdiendo mucho más tiempo del que me hubiera llevado acostumbrarme. También tuve muchos problemas de compatibilidad con las rutas. Sé que en otros lenguajes como Java o .NET esto no es tanto un problema, pero todo depende: si después vas a dockerizar en Linux, como se suele hacer, o a deployar en Linux, ahí podés tener el problema igual.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Explicar por qué Docker evita el “en mi computadora funciona” y por qué el entrevistador solo debería necesitar Docker y Docker Compose.</li>
+<li>Diferenciar una máquina virtual de un container: la VM es pesada y tiene sistema operativo completo; los containers comparten recursos sobre un solo sistema operativo.</li>
+<li>Definir clúster y load balancer, y explicar qué agrega Kubernetes: réplicas, redirección de tráfico, rollback y escalabilidad.</li>
+<li>Armar un Docker Compose para separar aplicación, base de datos de aplicación y base de datos de testing, y levantar todo con un comando.</li>
+<li>Leer un Dockerfile y justificar su orden: primero lo que instala sistema/lenguaje/SDK y dependencias, después copiar todo el proyecto, compilar y correr.</li>
+<li>Elegir imágenes mínimas desde Docker Hub y distinguir Docker Hub de un repositorio privado de imágenes.</li>
+<li>Explicar por qué un container es efímero, cómo lo resuelve un volumen y por qué conviene Linux/Mac o WSL2 para desarrollar.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué problema concreto del take home challenge ilustra el ejemplo de una aplicación hecha con Python 3 y pandas?</li>
+<li>¿Qué diferencia hay entre una máquina virtual y un container en cuanto a recursos y sistema operativo?</li>
+<li>¿Qué significa que Docker haga que el código sea reproducible y estandarizable?</li>
+<li>¿Qué es un clúster y qué papel cumple un load balancer?</li>
+<li>¿Qué funciones de Kubernetes se mencionan además de balancear la carga?</li>
+<li>¿Dónde puede vivir Kubernetes y qué servicios administrados se nombran para simplificarlo?</li>
+<li>¿Por qué conviene usar Docker Compose en un take home challenge que tiene base de datos y qué comando simplifica la ejecución?</li>
+<li>¿Por qué se recomienda separar la base de datos de aplicación de la base de datos de testing?</li>
+<li>¿Por qué el Dockerfile copia primero el archivo de dependencias y después todo el proyecto, y dónde debe ocurrir la compilación?</li>
+<li>¿Qué es un volumen y por qué se necesita si los containers son efímeros?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="12-12-docker-y-docker-compose.html"><small>← clase 12</small>Docker: containers, Docker Compose y entorno reproducible</a>
+      
+      
+        <a href="14-14-db-sp-vista-bulk-query.html"><small>clase 14 →</small>Triggers, vistas materializadas, store procedures y métodos bulk de SQL</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

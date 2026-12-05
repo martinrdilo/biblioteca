@@ -1,0 +1,482 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testing a fondo: React Testing Library, mocks, tests asíncronos y flaky tests · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>07 · Entrevistas técnicas: front</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 05 de 06</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>07 · Entrevistas técnicas: front</b>
+      clase 05 de 06
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#mas-a-fondo-con-el-testing-arrange-act-assert-y-el-checkbox" data-toc-target="mas-a-fondo-con-el-testing-arrange-act-assert-y-el-checkbox">
+          Más a fondo con el testing: arrange, act, assert y el checkbox
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#arrange-act-y-assert" data-toc-target="arrange-act-y-assert">
+          Arrange, act y assert
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-componente-un-checkbox" data-toc-target="el-componente-un-checkbox">
+          El componente: un checkbox
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#obtener-la-instancia-por-rol-y-nombre" data-toc-target="obtener-la-instancia-por-rol-y-nombre">
+          Obtener la instancia por rol y nombre
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#probar-el-checkbox-y-entender-el-hook-useuniqueid" data-toc-target="probar-el-checkbox-y-entender-el-hook-useuniqueid">
+          Probar el checkbox y entender el hook UseUniqueID
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-relacion-label-id" data-toc-target="la-relacion-label-id">
+          La relación label-ID
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-hook-useuniqueid-y-por-que-el-id-llega-despues-del-primer-render" data-toc-target="el-hook-useuniqueid-y-por-que-el-id-llega-despues-del-primer-render">
+          El hook UseUniqueID y por qué el ID llega después del primer render
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#mockear-el-uuid-probar-hooks-y-manejar-estados-intermedios-asincronos" data-toc-target="mockear-el-uuid-probar-hooks-y-manejar-estados-intermedios-asincronos">
+          Mockear el UUID, probar hooks y manejar estados intermedios asíncronos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#mock-stub-y-spy-la-diferencia-que-importa" data-toc-target="mock-stub-y-spy-la-diferencia-que-importa">
+          Mock, stub y spy: la diferencia que importa
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#mockear-el-uuid-con-un-spy-y-resetear-el-estado" data-toc-target="mockear-el-uuid-con-un-spy-y-resetear-el-estado">
+          Mockear el UUID con un spy y resetear el estado
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#probar-un-hook-a-traves-de-un-componente" data-toc-target="probar-un-hook-a-traves-de-un-componente">
+          Probar un hook a través de un componente
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#tests-con-variables-y-map" data-toc-target="tests-con-variables-y-map">
+          Tests con variables y `map`
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#resetear-en-beforeeach" data-toc-target="resetear-en-beforeeach">
+          Resetear en `beforeEach`
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#probar-un-estado-intermedio-asincrono" data-toc-target="probar-un-estado-intermedio-asincrono">
+          Probar un estado intermedio asíncrono
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#mocks-usarlos-lo-menos-posible-e-implementaciones-reales" data-toc-target="mocks-usarlos-lo-menos-posible-e-implementaciones-reales">
+          Mocks: usarlos lo menos posible e implementaciones reales
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-detalle-de-las-promesas" data-toc-target="el-detalle-de-las-promesas">
+          El detalle de las promesas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#quien-testea-los-tests" data-toc-target="quien-testea-los-tests">
+          ¿Quién testea los tests?
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#implementaciones-reales-y-localstack" data-toc-target="implementaciones-reales-y-localstack">
+          Implementaciones reales y LocalStack
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#probar-el-cambio-de-un-bono-frontend-api-y-fallo" data-toc-target="probar-el-cambio-de-un-bono-frontend-api-y-fallo">
+          Probar el cambio de un bono: frontend, API y fallo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#frontend-radio-group-clic-y-spy" data-toc-target="frontend-radio-group-clic-y-spy">
+          Frontend: radio group, clic y spy
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#backend-handler-204-y-base-mockeada" data-toc-target="backend-handler-204-y-base-mockeada">
+          Backend: handler, 204 y base mockeada
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#fallo-string-no-numerico-y-400" data-toc-target="fallo-string-no-numerico-y-400">
+          Fallo: string no numérico y 400
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#verifica-que-el-test-falle" data-toc-target="verifica-que-el-test-falle">
+          Verificá que el test falle
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#comparaciones-exactas-estado-compartido-y-mocks-en-jest" data-toc-target="comparaciones-exactas-estado-compartido-y-mocks-en-jest">
+          Comparaciones exactas, estado compartido y mocks en Jest
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-comparacion-tiene-que-ser-lo-mas-exacta-posible" data-toc-target="la-comparacion-tiene-que-ser-lo-mas-exacta-posible">
+          La comparación tiene que ser lo más exacta posible
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#race-conditions-y-tests-que-comparten-estado" data-toc-target="race-conditions-y-tests-que-comparten-estado">
+          Race conditions y tests que comparten estado
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#jest-tambien-tiene-estado" data-toc-target="jest-tambien-tiene-estado">
+          Jest también tiene estado
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#flaky-tests-causas-y-dependencia-del-entorno" data-toc-target="flaky-tests-causas-y-dependencia-del-entorno">
+          Flaky tests: causas y dependencia del entorno
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cuando-el-test-descubre-una-carrera-real" data-toc-target="cuando-el-test-descubre-una-carrera-real">
+          Cuando el test descubre una carrera real
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#relojes-random-y-fechas" data-toc-target="relojes-random-y-fechas">
+          Relojes, random y fechas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-computadora-y-el-pipeline" data-toc-target="la-computadora-y-el-pipeline">
+          La computadora y el pipeline
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#tests-independientes-y-condiciones-de-carrera-entre-tests" data-toc-target="tests-independientes-y-condiciones-de-carrera-entre-tests">
+          Tests independientes y condiciones de carrera entre tests
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#estado-compartido-entre-mocks" data-toc-target="estado-compartido-entre-mocks">
+          Estado compartido entre mocks
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#principio-lap-codigo-sorprendente-y-proxima-clase" data-toc-target="principio-lap-codigo-sorprendente-y-proxima-clase">
+          Principio LAP, código sorprendente y próxima clase
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#lo-que-queda-para-la-proxima" data-toc-target="lo-que-queda-para-la-proxima">
+          Lo que queda para la próxima
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 07 · Entrevistas técnicas: front · 40 min de lectura</p>
+      <h1>Testing a fondo: React Testing Library, mocks, tests asíncronos y flaky tests</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a pasar de una mirada superficial del testing a decisiones concretas con React Testing Library: cómo estructurar un test, obtener elementos por accesibilidad y probar estados iniciales y de interacción.
+Vas a ver cómo mockear una función importada, probar un hook dentro de un componente y generar casos parametrizados con it.each.
+Vas a aprender a manejar tests asíncronos con estados intermedios, locks, delays y cleanup, y cuándo conviene usar mocks frente a implementaciones reales.
+También vas a poder leer tests de frontend y backend, verificar llamadas, payloads y status codes, y reconocer tests vagos, dependientes o flaky.
+Finalmente, vas a llevarte criterios como el principio LAP y la independencia entre tests para que el test falle cuando tiene que fallar.</p>
+<hr />
+<h2 id="mas-a-fondo-con-el-testing-arrange-act-assert-y-el-checkbox">Más a fondo con el testing: arrange, act, assert y el checkbox</h2>
+<p>Un test de componentes no se escribe de una sola vez ni se entiende mirando solo la línea del assert. Para bajarlo a tierra conviene tomar un componente chico y ver qué decisiones hay detrás de cada parte. Eso es lo que permite React Testing Library: no probar el componente desde afuera con selectores de CSS, sino desde la accesibilidad, que es más parecida a cómo lo usa una persona. React Testing Library es la herramienta que usamos acá; si trabajás con otra tecnología, seguramente tengas algo equivalente, pero las decisiones de fondo son las mismas. La idea es pasar de la teoría general —qué tipos de test hay y cuándo conviene escribirlos— a un caso concreto donde se ven las decisiones finas.</p>
+<h3 id="arrange-act-y-assert">Arrange, act y assert</h3>
+<p>Todo test tiene, normalmente, tres partes. La primera es <strong>arrange</strong>: ahí se prepara todo lo que el test necesita, se renderiza el componente, se setean los datos y se dejan los mocks como corresponden. El arrange deja el terreno preparado para que el assert tenga sentido. La segunda es <strong>act</strong>: es la interacción, el clic, el cambio de estado, el evento que dispara el comportamiento que queremos probar. El act es el momento en que el test provoca el cambio que quiere observar. La tercera es <strong>assert</strong>: la comprobación de que la expectativa se cumple; es la parte donde el test pasa o falla. Si la expectativa no se cumple, el test falla.</p>
+<p>Hay tests que no tienen <code>act</code>, y no es un error. Si lo único que estás probando es que el estado inicial sea el correcto, no hay interacción que ejecutar: renderizás y verificás. A ese tipo de test se lo puede llamar <strong>smoke test</strong>: comprobar que el componente levanta y muestra lo que tiene que mostrar. No es un test de interacción: es un test de arranque. No prueba que el usuario pueda interactuar, pero sí que el componente no explota y que arranca en el estado esperado. Es especialmente útil cuando el componente puede recibir distintos tipos de datos y querés ver que se comporte como esperás en cada caso.</p>
+<p>Algunos tests tienen una cuarta parte, el <strong>cleanup</strong>, que es raro de ver pero importante. Por la independencia que tienen que tener los tests, el cleanup se suele hacer al principio, en un <code>beforeEach</code>: antes de cada test se limpia lo que haya quedado y se resetean los mocks, por la duda de que algo haya quedado sucio. El cleanup no es parte del test en sí, pero sí de la estrategia. También podría hacerse al final del test, pero hacerlo al principio es una forma de garantizar que cada test arranca desde cero.</p>
+<h3 id="el-componente-un-checkbox">El componente: un checkbox</h3>
+<p>El componente que vamos a testear es un checkbox, o mejor dicho un <code>check-button</code>: se pone verde cuando está chequeado y blanco cuando no lo está. Su estado es binario, chequeado o no chequeado, y esa es la cuestión central. El color es una consecuencia visual, no la fuente de verdad del test. Los primeros tests que tenemos son dos casos muy simples: si lo inicialicé como chequeado, después tiene que estar chequeado; si lo inicialicé como no chequeado, después no tiene que estarlo.</p>
+<p>Esos tests no miran cómo está implementado el componente por dentro. El test dice: «yo le paso esto» y lo que pase adentro no le importa, siempre que el resultado sea el esperado. Esa abstracción es justamente lo que hace el test: no necesita conocer las complejidades internas del componente, sino comprobar el resultado visible. Por eso, en estos casos, alcanza con renderizar y verificar el estado inicial.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Que un test no tenga <code>act</code> no significa que esté incompleto. Si no hay interacción, no hay nada que actuar. El <code>act</code> aparece cuando el test hace algo: un clic, un cambio de input, un evento.</p>
+</blockquote>
+<h3 id="obtener-la-instancia-por-rol-y-nombre">Obtener la instancia por rol y nombre</h3>
+<p>Ahora, ¿cómo se obtiene la instancia del componente renderizado? Ya renderizaste el <code>check-button</code>, pero no tenés todavía la instancia de ese <code>check-button</code>. React Testing Library se agarra de la accesibilidad para encontrarlo. Otras librerías se agarran de selectores de CSS y buscan, por ejemplo, un componente que tenga tal clase. Esta, en cambio, te pide el componente por <strong>rol</strong>. La gracia es que el test busque el componente como lo haría una persona con un lector de pantalla, no como lo haría una hoja de estilos.</p>
+<p>El rol es un concepto de accesibilidad: todos los componentes de la página tienen un rol. En este caso, el rol es el de un checkbox, aunque por debajo sea un botón que funciona como checkbox: si lo picás, cambia entre cliqueado y no cliqueado y lanza un evento <code>onChange</code>, donde el <code>onChange</code> dice si el estado nuevo es verdadero o falso.</p>
+<p>Además del rol, el checkbox tiene un <strong>name</strong>. Normalmente un checkbox tiene al lado un texto relacionado: «Tomatopopi», en este caso, o «aceptar los términos y condiciones», en un caso más real. Ese texto es el nombre del checkbox, lo que establece qué está activando o desactivando. El label es el texto que acompaña al checkbox y que le da sentido. Y es importante: ese texto no está separado del checkbox. Si bien pareciera que sí, ese texto no está aparte, sino que es una de las partes del componente, o al menos está relacionado con él. De ahí sale el nombre que usa la librería para encontrarlo.</p>
+<p>Con la instancia en mano, el assert es directo: fijate que ese checkbox esté chequeado. «Chequeado» es un estado de HTML, así que la comprobación se hace contra ese estado, no contra una clase CSS ni contra el color del componente. No se comprueba que el color sea verde, sino que el estado HTML sea chequeado. El test no necesita saber si se pinta verde o blanco; le alcanza con saber que, a nivel de HTML, el checkbox está chequeado o no lo está.</p>
+<h2 id="probar-el-checkbox-y-entender-el-hook-useuniqueid">Probar el checkbox y entender el hook UseUniqueID</h2>
+<p>¿Qué tiene que pasar cuando un checkbox todavía no tiene valor? El test de este componente se fija en dos cosas: que no esté chequeado y que, si el valor es <code>undefined</code>, esté deshabilitado. Esa relación no la inventa el test: la librería de componentes interpreta un <code>undefined</code> como “todavía no hay valor” y, mientras muestra el esqueleto de carga, deshabilita el control. Cuando alguien le setea un valor, deja de estar deshabilitado. Probar ese estado inicial es parte de entender el contrato del componente, no un detalle cosmético.</p>
+<p>Después están los tests de comportamiento. Uno verifica que se llame <code>onChange</code> con <code>true</code> cuando el checkbox no estaba chequeado y se lo cliquea. Otro verifica lo inverso: si estaba chequeado y se lo cliquea, <code>onChange</code> recibe <code>false</code>. La clave es que el callback siempre recibe el estado al que se pasa, no el estado que tenía. Si no estaba chequeado, el próximo estado es <code>true</code>; si estaba chequeado, el próximo es <code>false</code>.</p>
+<p>Para disparar ese click usás <code>fireEvent.click</code>, de React Testing Library. No es lo mismo que agarrar el elemento HTML y llamarle <code>.click()</code> directamente. <code>fireEvent.click</code> arma la secuencia de eventos del mouse que hay detrás de un click real —<code>mouseDown</code> y <code>mouseUp</code>, por ejemplo—, así que se parece más a una interacción de usuario que un click pelado sobre el nodo. Esa fidelidad importa cuando el componente reacciona a eventos intermedios y no solo al click final.</p>
+<p>Este test es casi ideal: no hay dependencias raras, solo hay que agarrar el checkbox y ya se sabe cómo hacerlo. Se prueban sus estados y sus eventos, pero no hay nada que mockear. El problema aparece cuando querés mirar adentro del checkbox y entender de dónde sale una pieza que lo hace accesible.</p>
+<h3 id="la-relacion-label-id">La relación label-ID</h3>
+<p>El checkbox visible es un cuadradito, pero el control real es otro: hay un checkbox a nivel componente y un label asociado por un ID. En el HTML ves el atributo <code>for</code> del label apuntando a ese ID. Esa asociación es la que permite que el texto del label y el checkbox funcionen juntos: por eso podés clickear el texto y el checkbox responde. Que el checkbox sea invisible es una decisión de accesibilidad, no una casualidad; aunque no se vea como una cajita, sigue siendo un checkbox y se comporta como tal. En el test no importa cuál sea el ID: lo que importa es que el checkbox exista y se pueda agarrar. Traiga el hook el valor que traiga, el componente va a usar el mismo ID en el label y en el checkbox, así que la prueba pasa igual.</p>
+<p>¿Y de dónde sale ese ID? De un hook llamado <code>UseUniqueID</code>. Recibe un texto y le agrega un UUID: un identificador único que no debería repetirse en la aplicación, generado con suficientes valores random como para asegurar que no colisione. Si no recibe texto, devuelve directamente el UUID. La parte random está ahí para que dos componentes con el mismo texto no terminen con el mismo ID; el texto solo no alcanza para garantizar unicidad.</p>
+<h3 id="el-hook-useuniqueid-y-por-que-el-id-llega-despues-del-primer-render">El hook UseUniqueID y por qué el ID llega después del primer render</h3>
+<p>Si mirás la implementación del hook, hay algo que parece innecesario: un <code>useState</code> que arranca en <code>undefined</code> y un <code>useEffect</code> que después le setea el texto. ¿Por qué no calcular el ID de una? Porque el hook está pensado para funcionar también en server-side render. Si el servidor y el cliente generan un UUID random cada uno, los IDs no coinciden entre la renderización inicial y la posterior, y los componentes cambian de ID en el medio. Para evitar ese desajuste, el hook arranca sin ID y recién después del primer render, cuando corre el <code>useEffect</code>, setea el valor. Durante ese primer render el ID es <code>undefined</code>; después existe. Idealmente no habría IDs random de este estilo: deberían ser hashes o algo precomputable. Pero la solución que se eligió fue esa, para bien o para mal.</p>
+<p>Ahora, si querés probar el hook, aparece el problema de siempre: todas las llamadas a UUID devuelven valores random, así que no podés afirmar un resultado exacto. Podés probar que, si le pasás un texto, efectivamente se llame a UUID y se traiga un valor, pero no el valor concreto. Para eso necesitás mockear. Y mockear <code>UseUniqueID</code> no es tan simple como reemplazar un <code>onChange</code> que llega por props: la función está importada directamente dentro del componente, no hay inyección de dependencia. Si el componente recibiera la función por argumento, le pasarías un mock desde el test y listo. Acá no: la dependencia está hardcodeada.</p>
+<p>La salida es un patrón de spy sobre el módulo importado. Importás todo desde el archivo de UID y espiás el export default. Un spy es un tipo de mock: sirve para observar si la función se llamó y también para reemplazar total o parcialmente su implementación. Así podés controlar qué devuelve el UUID y verificar que <code>UseUniqueID</code> lo esté usando. Es la forma de testear una función importada directamente cuando no tenés una inyección de dependencia limpia.</p>
+<h2 id="mockear-el-uuid-probar-hooks-y-manejar-estados-intermedios-asincronos">Mockear el UUID, probar hooks y manejar estados intermedios asíncronos</h2>
+<p>Cuando una función devuelve un valor aleatorio, como un UUID, el test pierde pie: no podés comparar contra un valor que cambia en cada ejecución. La solución no es adivinar el valor ni relajar la comparación, sino reemplazar ese valor por uno controlado. Ahí entran los <strong>spies</strong>, que permiten espiar una función, cambiar su comportamiento y también medir cuántas veces se llamó.</p>
+<h3 id="mock-stub-y-spy-la-diferencia-que-importa">Mock, stub y spy: la diferencia que importa</h3>
+<p>No vale la pena entrar en la discusión fina entre <em>mock</em>, <em>stub</em> y <em>spy</em>, porque en la práctica la mayoría de las veces son variantes de lo mismo: una simulación de la función real. Lo importante es entender qué podés hacer con cada uno. Un <strong>mock</strong> reemplaza la función por una implementación nueva. Un <strong>spy</strong>, en cambio, puede usar la función de fondo y envolverla con otro comportamiento arriba. Esa diferencia es la que te permite decirle: “si recibo tal parámetro, devolveme tal cosa; si no, usá la función normal”. También te deja medir cuántas veces se llamó una función sin modificar nada.</p>
+<p>La mayoría de las veces vas a terminar pisando la función completa con una implementación nueva, y está bien. Los casos de <em>wrapping</em> más complejos son detalles de <em>mock</em> que no hacen falta aprender de memoria. Pero conviene saber que existen, porque en algunos tests necesitás conservar parte del comportamiento real y cambiar solo una rama.</p>
+<h3 id="mockear-el-uuid-con-un-spy-y-resetear-el-estado">Mockear el UUID con un spy y resetear el estado</h3>
+<p>Para probar el hook <code>UseUniqueID</code> sin depender del UUID aleatorio, espiás la función <code>default</code> del módulo UUID y le decís que devuelva un valor fijo. Ya no te importa lo que haga por dentro: querés que devuelva ese UUID que le pasás. Así el test deja de lidiar con un valor impredecible y puede comparar contra algo estable.</p>
+<p>El reset del spy es clave. Al inicio del test, o en el <code>beforeEach</code>, reseteás el spy para volver a su función por defecto y limpiar las llamadas acumuladas. Si la función se llamó una, dos, tres o siete veces, el reset deja esa información en cero. Esto evita que un test arrastre estado del anterior. La misma idea aplica a otras dependencias externas: si tenés una función que devuelve la fecha de hoy, podés hacer algo parecido y devolver un día fijo para no pelear con el tiempo.</p>
+<h3 id="probar-un-hook-a-traves-de-un-componente">Probar un hook a través de un componente</h3>
+<p>Un hook no se puede probar verdaderamente en aislamiento. Depende del ciclo de vida de React: tiene <code>useEffect</code>, tiene <code>useState</code>, y no existe fuera de ese ciclo. Por eso lo probás dentro de un componente de React. El componente de prueba hace una sola cosa: llama al hook y muestra su valor. Tiene algún elemento mínimo, como un botón, que sirve de anclaje para la consulta.</p>
+<p>El test renderiza ese componente, busca el botón por su role, toma el texto y compara contra lo esperado. Como hay un solo botón, la consulta por role botón trae el único que existe. Si al hook le pasás <code>Marta</code> como texto e <code>Isabel</code> como UUID, esperás ver <code>Marta-Isabel</code>. Si no le pasás texto, esperás ver solamente el UUID, sin guión ni nada. Esa es la lógica del hook y eso es lo que el test verifica.</p>
+<h3 id="tests-con-variables-y-map">Tests con variables y <code>map</code></h3>
+<p>Los tests también son funciones. El <code>it</code> de Jest es una función, así que podés llamarlo como cualquier otra función de JavaScript o componerlo. Dentro de un <code>describe</code> lo que importa es que queden varios <code>it</code>, y podés generarlos con un <code>map</code>. Armás un array con los casos y lo mapeás a tests.</p>
+<p>Ese patrón es raro de ver al principio, pero muy útil cuando tenés varios tests similares con distintos parámetros. Por ejemplo, cuando probás que distintas URLs se formateen correctamente o cuando verificás formatos de texto. Cada elemento del array se deconstruye en parámetros como el texto de entrada, el UUID y la expectativa. El nombre del test se arma con esos mismos valores, así que se lee claro: “le pasé Marta, le pasé Isabel como UUID, y quiero que me muestre Marta-Isabel”.</p>
+<blockquote>
+<p><strong>Ojo.</strong> <code>map</code> no se lleva bien con lo asíncrono. Si dentro de los tests generados hay llamadas asíncronas, <code>map</code>, <code>filter</code> o <code>reduce</code> pueden darte problemas.</p>
+</blockquote>
+<p>Para eso existe <code>it.each</code>. Hace exactamente lo mismo que el <code>map</code>, pero recibe una lista de argumentos, los inserta como variables en cada test y también los usa en la descripción. Sirve cuando tenés mucha combinatoria: si probás tres argumentos y cada uno tiene tres variantes, tenés nueve tests y no querés escribirlos a mano. La ventaja frente al <code>map</code> es que no arrastra los problemas de <code>map</code> con lo asíncrono. Por eso conviene tenerlo en el repertorio cuando las variaciones son mínimas y los casos se multiplican.</p>
+<h3 id="resetear-en-beforeeach">Resetear en <code>beforeEach</code></h3>
+<p>En el <code>beforeEach</code> siempre conviene hacer un reset. No sabés qué estado dejó el test que corrió antes, y los tests tienen que ser independientes de su orden de ejecución. El reset se asegura de que ninguna cosa cargada por un test anterior interfiera con el actual. Es la misma disciplina que aplicás con el spy del UUID: limpiar antes de empezar para que el test mida solo lo que tiene que medir.</p>
+<h3 id="probar-un-estado-intermedio-asincrono">Probar un estado intermedio asíncrono</h3>
+<p>Hay un caso que aparece seguido y que mucha gente no sabe cómo encarar: probar un estado intermedio. Imaginá que hacés clic en un botón que dice “cliqueame”. Mientras se buscan los datos, el componente muestra un spinner. Cuando los datos vuelven, muestra “exitoso”. Con una sola acción viste tres estados: “cliqueame”, “spinner” y “exitoso”. Si querés testear el spinner, dependés de cuánto tarda en volver la información. Si esperás el tiempo real, el test se vuelve lento y frágil. Si dejás un timeout largo, el test puede pasar, pero después ese timeout va a dispararse cuando ya esté corriendo otro test y Jest te va a avisar de un timeout no capturado, aunque no te haga fallar el test que ya pasó.</p>
+<p>Jest te permite configurar un timeout general: si un test tarda más de 30 segundos, asumí que falló. Ese límite se puede subir, pero no conviene usarlo para tapar el problema. Si algo está fallando de verdad, un timeout enorme solo hace que tardes más en enterarte. Además, si mockeás una llamada para que tarde 10 segundos y el test termina antes, el timeout va a llegar después, fuera de su scope, y va a aparecer como una advertencia en un test que no tiene nada que ver. Por eso necesitás decidir de forma controlada cuándo termina el test asíncrono.</p>
+<p>La solución que conviene usar tiene un poco de <em>polling</em>, así que no es completamente determinística, pero es mucho más determinística que las alternativas. Inicializás una variable en un estado “sin sideEffect”, es decir, todavía no pasó nada. Lanzás una función asíncrona que va a cambiar ese estado más adelante, pero no la esperás. Después tenés dos variantes: una en la que aplicás el cambio de estado y otra en la que no. En la primera, la función todavía no volvió; en la segunda, le decís que se aplique ahora.</p>
+<p>Eso se apoya en un <em>lock</em> que arranca en <code>true</code>. Mientras esté bloqueado, un <code>delay while</code> sigue esperando. Ese delay revisa cuánto tiempo pasó: si se superó el tiempo tolerado, tira un timeout porque el test efectivamente falló; si no, sigue esperando. Así no dependés del timeout general de Jest. Después está lo que se llama un <em>synchronous delay</em>: aunque no es del todo sincrónico porque tiene <em>polling</em> por medio, se resuelve cuando vos le decís. Va preguntando frame a frame si el estado cambió, como si dijera “está bloqueado, está bloqueado, ahora se liberó”. En un caso se resuelve dentro del test y en el otro no. Por eso en un test podés esperar a que se aplique el <code>sideEffect</code>, y en el otro nunca se aplica porque nunca lo liberás.</p>
+<p>Es un poco de magia negra: estás manejando sincrónicamente el asincronismo de JavaScript. Pero es la forma más consistente de probar el estado intermedio sin quedar atado a tiempos reales. Si ves una advertencia clásica de React sobre que falta meter algo dentro de <code>act</code>, probablemente venga de un timeout que quedó fuera del scope del test. Por eso, además, conviene cerrar con un <code>afterEach</code>: una vez que validaste lo que querías validar, dejás las cosas en el estado que corresponde para que el próximo test no herede nada.</p>
+<h2 id="mocks-usarlos-lo-menos-posible-e-implementaciones-reales">Mocks: usarlos lo menos posible e implementaciones reales</h2>
+<p>Cuando empezás a escribir tests, la tentación es mockear todo lo que no controles. La pregunta que aparece enseguida es cuándo conviene mockear y cuándo no. La respuesta corta es: lo menos posible. No porque el mock esté mal, sino porque simular tiene un costo que al principio no ves, y el mock es un mundo en sí mismo.</p>
+<p>Antes de la filosofía, un detalle técnico. En lugar de usar <strong>mockReturnValue</strong>, que reemplaza la función por una que siempre devuelve el mismo valor, podés usar <strong>mockImplementation</strong>. Eso te deja reemplazar la función por una implementación completa, con la lógica que vos quieras: por ejemplo, hacer que un <em>timeout</em> ocurra en el momento que vos decidís. <code>mockReturnValue</code> sirve cuando querés un valor fijo y <code>mockImplementation</code> cuando necesitás que la función haga algo. Son dos formas distintas y tienen combinaciones.</p>
+<h3 id="el-detalle-de-las-promesas">El detalle de las promesas</h3>
+<p>Acá hay una trampa clásica que hace que mucha gente se vuelva loca. Si la función que mockeás es asíncrona, <code>mockReturnValue</code> no va a andar como esperás. Una función <code>async</code> que devuelve un <code>number</code> en realidad no devuelve un <code>number</code>: devuelve una <code>Promise&lt;number&gt;</code>. Entonces el <code>return</code> es la promesa, pero vos querés el valor después de que la promesa se resolvió.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si mockeás una función asíncrona y usás <code>mockReturnValue</code>, vas a estar devolviendo la promesa, no el valor. Para obtener el valor después de resuelta la promesa tenés que usar <code>mockResolvedValue</code>. Si te preguntás &quot;puse mock return value, ¿por qué no anda?&quot;, es por esto: mientras la función parece devolver un <code>number</code>, cuando la agarrás afuera devuelve un <code>promise</code> de <code>number</code>.</p>
+</blockquote>
+<h3 id="quien-testea-los-tests">¿Quién testea los tests?</h3>
+<p>La razón por la que conviene no meterse demasiado en los mocks es más de fondo. No hay que tenerles miedo: usarlos cuando hace falta no está mal, y decir &quot;usé un mock, algo estoy haciendo mal&quot; es tan equivocado como mockear todo. Pero hay escuelas de testing que simulan todos los comportamientos, y eso tampoco está del todo bueno. Llega un punto en el que tiene más sentido usar una implementación real, y cuando eso pasa conviene tener un test un poco menos unitario, que pruebe más cosas, antes que armarte mocks muy complejos. Sumale que tenés que saber la librería: qué es un mock, qué es un <code>instance</code>, qué es un <strong>spy</strong>, en qué se diferencian, cómo se comportan, qué funciones podés llamar de vuelta. Usalos en la medida en que los necesites. Si no tenés otra manera, mockeá; pero si se puede evitar y hay una opción más sencilla, preferí esa.</p>
+<p>El argumento que termina de cerrar la idea es que mockear no es gratis en código. Cuando armás una <code>mockImplementation</code> para replicar toda la funcionalidad de Redux, por ejemplo, en el fondo estás agregando código. Código que encima no está testeado, porque ¿quién testea los tests? Y si le corrés un test al mock, ya estás haciendo tests de los tests: se te va de las manos. Por eso no mockearía Redux. Usá Redux y seteá el estado que necesitás, pero no lo mockees completo. Es un <strong>overkill</strong> que no aporta nada y que a veces resta: si por no mockear Redux resulta que había un bug dentro de Redux o del estado, y vos asumiste que los valores iban a comportarse como funcionan en tu cabeza con los valores que les pasaste, te salteaste justamente el bug de verdad. Y hay un efecto final: si terminás mockeando todos los comportamientos de Redux porque no querías acoplarte a Redux, en algún momento te va a resultar más fácil rehacer un Redux funcional completo para testear. Suena irrisorio, pero lo he visto pasar: implementaciones de test que terminan simulando la real y haciendo efectivamente lo mismo, solo que con una versión casera, no testeada y no probada en producción.</p>
+<h3 id="implementaciones-reales-y-localstack">Implementaciones reales y LocalStack</h3>
+<p>La regla práctica es: siempre que puedas, y que no sea un problema de performance o que no te genere otro problema, usá la implementación real. Cuando empieza a doler —porque es lento, porque tiene una dependencia que depende de randomicidad o de lo que sea—, ahí evaluás qué hacer con esa parte. Si no, mockear no tiene mucho sentido.</p>
+<p>El problema se pone serio en el backend acoplado a la nube. Hay backends que usan Cognito para autenticación, S3 para archivos, un servicio de AWS para cada cosita. Ahí sí hay que mockear, pero replicar el comportamiento de todos esos servicios es agotador. Para eso existe <strong>LocalStack</strong>: en vez de programar tu propio mock de Cognito, usás una implementación local emulada y listo. No hace falta meterse a fondo, pero conviene saber que existe. Mi consejo para testing es ese: usá algo de ese estilo y fijate si ya no hay un mock armado para el servicio. Aunque el ejemplo sea de backend, en el front pasa algo parecido con mucha interacción con Firebase o con Vercel: todo lo que delegás en el <em>provider</em>, después de alguna forma vas a tener que mockearlo, porque no vas a poder pedirle al provider real que conteste en tus tests.</p>
+<h2 id="probar-el-cambio-de-un-bono-frontend-api-y-fallo">Probar el cambio de un bono: frontend, API y fallo</h2>
+<p>El cambio de un bono se prueba en dos capas que no se pisan: el componente de frontend que dispara la acción y el handler de API que la persiste. El componente puede parecer raro, pero se puede racionalizar como un <strong>radio group</strong>: un conjunto de radio buttons excluyentes, uno por cada valor posible, con una semántica de HTML y accesibilidad detrás. El test no necesita entender toda la maquinaria de render; le alcanza con interactuar como un usuario y observar dos cosas: qué llamada se disparó y en qué estado quedó la UI.</p>
+<h3 id="frontend-radio-group-clic-y-spy">Frontend: radio group, clic y spy</h3>
+<p>En el Arrange, el test fija el atributo <code>combat</code> y el valor inicial 1; el valor nuevo va a ser 2. Renderiza y deja todo listo. Es el mismo esqueleto de Arrange, Act, Assert: preparar el escenario, ejecutar la interacción y verificar.</p>
+<p>En el Act, busca el <strong>radio group</strong> por su nombre, <code>combat</code>, usando <code>screen</code>. Después usa <code>within</code> para buscar dentro de ese grupo, no en toda la pantalla: <code>within</code> limita la búsqueda al componente que ya agarraste. Dentro del grupo busca el radio button que representa el 2 y le hace clic. El nombre del radio y su valor coinciden con el número; por eso el test puede pedir el radio del 2. Ese clic dispara las acciones tal cual como si fuera un clic de usuario real.</p>
+<p>El primer Assert es sobre el <strong>spy</strong> de <code>UpdateCharacterApi</code>, que representa la llamada al backend. El spy permite ver cuántas veces se llamó. La expectativa es exactamente una: ni cero ni dos. Si no hubo llamadas, el test falla. Para eso usá <code>toHaveBeenCalledTimes(1)</code> en lugar de mirar a mano el largo de las llamadas; el mensaje de error es más claro y la intención se lee mejor. Si el framework te ofrece un matcher idiomático, conviene usarlo.</p>
+<p>El segundo Assert mira los argumentos de esa llamada. <code>calls[0]</code> es la primera llamada y <code>calls[0][0]</code> es su primer parámetro. La función tiene un solo parámetro, así que alcanza con comparar ese primer argumento contra el payload que el test parametriza. El resto de la llamada no importa para esta prueba, porque la función hace lo que tiene que hacer igual. Si quisieras mirar una segunda llamada, <code>calls[1]</code> no va a existir y el test fallaría; acá solo hay una.</p>
+<p>El tercer Assert vuelve al componente: busca otra vez el radio group <code>combat</code>, dentro agarra el radio del valor 2 y verifica que esté chequeado. Si está chequeado, el cambio se reflejó. No hace falta probar que el radio del 1 no esté chequeado: los radio buttons de un mismo grupo son excluyentes por HTML, cuando se chequea uno se deschequea el otro. Probar el negativo ahí sería ruido.</p>
+<p>Fijate que el test cubre dos estilos de verificación: que una acción se haya hecho, la llamada al backend, y que el estado final de la aplicación sea el esperado, el radio chequeado. Es una buena práctica tener uno de cada uno cuando el flujo lo permite.</p>
+<p>También existe el caso inverso: verificar que algo no se llamó. Se usa <code>not.toHaveBeenCalled</code>. Tiene sentido en flujos puntuales, por ejemplo una cola de acciones que se ejecutan en orden: si la segunda falla, la tercera no debe ejecutarse. Ahí la inacción es parte del negocio. Lo que no conviene es intentar probar todo lo que no debería pasar, porque eso es infinito.</p>
+<h3 id="backend-handler-204-y-base-mockeada">Backend: handler, 204 y base mockeada</h3>
+<p>Que el frontend haya llamado al spy no significa que el backend esté probado: el spy es un <strong>mock</strong> y la llamada real nunca salió. El backend se prueba aparte. En este proyecto, como Next unifica backend y frontend, conviven tests de API, de core y de web; los de API prueban el handler.</p>
+<p>El test de API llama directamente a <code>Update character</code> con un request formateado como le llega al handler del backend. No es una llamada HTTP real: se simula que el payload ya llegó. El test genera ese payload, ejecuta la función y después verifica el resultado. No es exactamente una REST API, es un poco más compleja, pero la forma de testear es la misma. La primera expectativa es que devuelva un status code 204, que significa que no hay contenido para mostrar: es como un 200 pero sin body.</p>
+<p>Después verifica que se haya llamado a la base de datos. La base también está mockeada en este test. La expectativa es que se le haya pasado tal property con tal value; en definitiva, que se haya armado el valor que corresponde. Así se cubre la persistencia sin tocar una base real.</p>
+<h3 id="fallo-string-no-numerico-y-400">Fallo: string no numérico y 400</h3>
+<p>El camino de error también se prueba. El endpoint espera un número; si le pasás un string o algo que no es un número, tiene que devolver 400. El test manda ese valor inválido y verifica el 400. No hace falta probar cada variante: con un valor que no es número alcanza para ver el 400. Podría mirar además el detalle del error que se le devuelve al usuario, pero lo mínimo es comprobar que falla y que no guarda.</p>
+<p>Esto importa más en el backend que en el frontend. En el frontend, si alguien manipula el HTML y mete un string, es difícil que un usuario llegue a ese estado y testearlo sería mucho trabajo para poco retorno. En el backend no puede pasar: cualquiera puede pegarle directo a la API y dejarla inconsistente. Por eso la validación se prueba del lado del servidor. Además de esperar el 400, el test verifica que la base no se haya llamado: podés usar <code>not.toHaveBeenCalled</code> o chequear que el largo de las llamadas sea 0. El character tiene que quedar como estaba. Ahí la inacción vuelve a ser parte del negocio.</p>
+<h3 id="verifica-que-el-test-falle">Verificá que el test falle</h3>
+<p>Un test es útil cuando falla; cuando pasa, solo tenés una luz verde. Por eso, cuando escribas un test, corrélo antes de cambiar nada y después hacele un cambio que sepas que lo tiene que romper. Si el test sigue pasando, el test está mal. Por ejemplo, si esperás que <code>UpdateCharacterApi</code> se haya llamado tres veces y en realidad se llamó cero, el test tiene que fallar. Si pasa, no está midiendo lo que creés.</p>
+<p>Para eso conviene usar los matchers idiomáticos del framework. <code>toHaveBeenCalledTimes(3)</code> te va a decir que esperaba 3 llamadas y recibió 0, y eso se entiende de inmediato. Un chequeo manual del largo puede fallar con un mensaje menos claro. No hace falta memorizar todos los matchers: si alguien te muestra uno mejor, cambialo; el autocompletado ayuda. Lo importante es que la intención del test quede semánticamente clara y que hayas verificado que puede fallar.</p>
+<h2 id="comparaciones-exactas-estado-compartido-y-mocks-en-jest">Comparaciones exactas, estado compartido y mocks en Jest</h2>
+<p>Cuando probás la respuesta de una función que devuelve un objeto, Jest te permite hacer una comparación parcial: le decís que si el objeto contiene las propiedades <code>a</code>, <code>b</code> y <code>c</code>, lo dé por válido. El problema es que esa comparación es ambigua. Puede estar trayendo más propiedades de las que necesitás, o puede estar validando tres propiedades cuando en realidad el contrato exige cuatro. El test pasa igual, y vos te quedás con la sensación de que todo anda bien cuando no necesariamente es así.</p>
+<h3 id="la-comparacion-tiene-que-ser-lo-mas-exacta-posible">La comparación tiene que ser lo más exacta posible</h3>
+<p>La recomendación es hacer la comparación lo más exacta posible. Si el valor es un string que sabés que va a cambiar en cada ejecución, aceptá que esa propiedad sea un string, no importa cuál; pero el resto del objeto tiene que estar bien definido. Incluso en ese caso, acotá lo máximo posible: esperá que esa parte sea un string o que esa otra sea un número, y no dejes el objeto librado a una comparación vaga.</p>
+<p>Para que la comparación sea perfecta habría que intervenir la función que genera el ID y hacer que devuelva exactamente el ID esperado, para después comparar del otro lado que llegó ese mismo ID. Eso sería lo ideal. No es lo que se hace siempre, pero marca el criterio: cuanto más exacta sea la expectativa, mejor.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Una comparación parcial no es un test más flexible: es un test que puede seguir en verde aunque cambie el contrato. No es un <em>flaky test</em> —no falla de forma intermitente—, pero envejece mal: con el tiempo se agregan propiedades, se sacan otras, se renombran, y el test sigue pasando sin probar lo que debería.</p>
+</blockquote>
+<p>Ese es el riesgo central. Si mañana la funcionalidad requiere dos propiedades nuevas, el test no va a fallar porque sigue encontrando las tres originales. Incluso puede pasar que una propiedad ya no se use y haya otra con otro nombre que haga lo mismo, y vos creas que todo está cubierto. Con una comparación exacta, en cambio, el fallo aparece instantáneamente y no tenés que ir a leer todo el test para descubrir qué cambió.</p>
+<p>Cuando los objetos son complejos y la comparación exacta se vuelve pesada, conviene comparar partes de a una. Y si esa parte se repite en varios tests, encapsulala: abstraé el fragmento que comparás para que, si hay que agregar una propiedad nueva a un payload o cambiar una expectativa, lo hagas en un solo lugar. Si la misma comparación está copiada en varios tests, cualquier cambio de contrato te obliga a tocar todos y te volvés loco.</p>
+<h3 id="race-conditions-y-tests-que-comparten-estado">Race conditions y tests que comparten estado</h3>
+<p>Hay otra fuente de problemas que no tiene que ver con la exactitud de la comparación sino con la independencia entre tests. Si corrés la misma suite cinco veces y tres veces pasan todos los tests y dos veces no, probablemente haya una <strong>race condition</strong>. Una race condition es, literalmente, dos o más procesos tocando la misma variable o el mismo recurso. En tests, eso aparece cuando los tests no son independientes entre sí.</p>
+<p>El orden de ejecución no lo controlás vos. Si los tests corren en el orden correcto, funcionan; si corren en otro orden, fallan. Por eso la recomendación es no compartir nada entre test y test. Generalmente la race condition aparece cuando compartís el <em>state manager</em>, y eso vale tanto para frontend como para backend.</p>
+<p>En backend, un caso típico es compartir la base de datos de test. Mientras un test está escribiendo, otro está leyendo, y eso genera una race condition. Ahí tenés dos caminos: mockeás la base para que cada test sea completamente independiente, o corrés los tests de uno en uno y usás un <code>beforeEach</code> que borre toda la base antes de cada test, de modo que cada uno arranque con un entorno limpio. Mockear la base no es lo que todos prefieren porque está muy pegado a la aplicación, pero compartirla sin limpiarla tampoco es gratis.</p>
+<p>En frontend pasa lo mismo con un state manager como Redux. Si un test modifica un estado y otro lo lee, se da la race condition. O mockeás todo Redux, o corrés los tests de uno en uno y te asegurás de dejar Redux completamente limpio después de cada test. Da igual si lo hacés en un <code>beforeEach</code> o en un <code>afterEach</code>; lo importante es que cada test parta de un entorno completamente limpio.</p>
+<h3 id="jest-tambien-tiene-estado">Jest también tiene estado</h3>
+<p>Hay un detalle que se pasa por alto: Jest también tiene estado. Si definís un mock y ese mock se llamó tres veces, y después no limpiás su estado, el test siguiente puede preguntar si el mock fue llamado y Jest va a responder que sí, tres veces. Vos mirás el test y decís “pero si no lo llamé”, y claro: quedó el estado del test anterior.</p>
+<p>Para eso existe <code>clearMocks</code>, que borra el estado de los mocks. Si no lo usás, un test puede pisar a otro y tenés una dependencia encubierta entre casos. Un <code>beforeEach</code> que haga un reset de los mocks al principio de cada test evita ese tipo de dependencia. No alcanza con limpiar Redux o la base: los mocks también son un recurso compartido que hay que dejar limpio.</p>
+<h2 id="flaky-tests-causas-y-dependencia-del-entorno">Flaky tests: causas y dependencia del entorno</h2>
+<p>Un <strong>test flaky</strong> es el que a veces pasa y a veces no sin que hayas cambiado nada. Ese comportamiento puede venir de dos lugares muy distintos: de una carrera real en la aplicación, que el test destapa, o de una dependencia del propio test con el entorno, con el orden de ejecución o con estado que quedó de otra prueba. La diferencia importa porque no se arregla igual: si el problema está en la app, el test te está avisando de un bug; si está en el test, lo que hay que corregir es el test.</p>
+<h3 id="cuando-el-test-descubre-una-carrera-real">Cuando el test descubre una carrera real</h3>
+<p>Desde la aplicación es muy difícil probar a mano el escenario en el que se responde primero una cosa y no la otra, porque normalmente una es muy lenta y la otra no. En testing, en cambio, podés forzar perfectamente qué pasa si sucede primero una y después la otra. Ahí quizás te das cuenta de que tenés un bug. Por eso los tests sirven para probar casos borde que directamente a mano serían dificilísimos: no necesitás esperar a que la aplicación real produzca ese orden, lo reproducís en el test y ves qué pasa.</p>
+<h3 id="relojes-random-y-fechas">Relojes, random y fechas</h3>
+<p>También hay flakiness cuando el test depende de algo que genera valores random o arbitrarios, no necesariamente random. La fecha es el caso típico. En una empresa había tests que pasaban todos los días menos el último de cada mes: ese día fallaban. El problema estaba en cómo calculaban el día del mes siguiente, alguna pavada de ese estilo. No era un problema urgente para la empresa porque, si no corrían ese test ese día, lo corrían al otro; rara vez necesitaban correr algo justo a fin de mes. El test estaba ahí y fallaba. Era un caso muy bruto, pero muestra que un test puede depender de una condición de calendario y volverse flaky.</p>
+<h3 id="la-computadora-y-el-pipeline">La computadora y el pipeline</h3>
+<p>Otro caso típico es depender de la computadora donde corrés los tests. Te puede pasar con un pipeline de Bitbucket: corrés los tests 25 veces en tu computadora y no falla ninguna; lo mandás al pipeline y falla, a veces sí y a veces no. Cuando lo mirás, ves que la computadora del pipeline era mucho menos potente que la tuya. Entonces hay cosas que localmente nunca te van a fallar, pero en el pipeline sí. Ahí tenés que asignarle más recursos al pipeline para que pueda correr bien el test o hacer el test más eficiente. Es medio difícil porque localmente no lo podés reproducir: localmente anda rápido.</p>
+<p>Pasa también con la memoria. Si tu computadora tiene 64 GB de RAM, nunca te vas a quedar sin RAM; en el pipeline, con 2 GB, te aparece “memoria excedida” porque no alcanza para correr todos esos tests. No está fallando nada de la lógica: es simplemente asignarle más RAM al Bitbucket. No está bueno que un test dependa de qué computadora lo corrés, pero a veces así funciona.</p>
+<h3 id="tests-independientes-y-condiciones-de-carrera-entre-tests">Tests independientes y condiciones de carrera entre tests</h3>
+<p>Otra fuente de flakiness es que los tests dependan entre sí. Nunca el test B debería necesitar que primero se haya corrido el test A para andar bien. Cada test tiene que ser completamente independiente porque tiene que probar una cosa. Probar el escenario B no puede depender de que hayas corrido el A: si mañana no existe más el escenario A, ¿qué hacés? El test B no tiene sentido, no funciona. Además, eso evita condiciones de carrera entre tests.</p>
+<p>Cuando falla el escenario A y tenés muchos tests que dependen de eso, de repente te fallan 5 o 6 tests y decís: “¿Por qué? ¿Qué falló?”. Hasta que te das cuenta de que todos dependen del A. Ese es otro gran motivo para que cada test sea independiente.</p>
+<h3 id="estado-compartido-entre-mocks">Estado compartido entre mocks</h3>
+<p>Supongamos que el test A, el B y el C comparten un mismo mock y no reseteás los mocks. Entonces el estado del A queda para el B y el del B queda para el C. Si además de alguna forma lográs que se corran en orden, podés terminar con cosas sin sentido. En el test A llamaste a una función dos veces; en el B la llamaste dos veces, pero en el <code>expect</code> de <code>toHaveBeenCalledTimes</code> ponés cuatro. Leés el test B y decís: “¿Por qué cuatro, si en el código esa función se tuvo que haber llamado dos veces?”. Y en el C esperás seis, si se llamó dos veces más.</p>
+<p>Cuando leés fino, te das cuenta de que hay una lógica escondida: el test B está esperando que ya se haya corrido el A. Eso no está escrito en ningún comentario ni en ninguna parte del código. Es una dependencia que no ves leyendo el test, y por eso el test se vuelve flaky: si cambia el orden o si el A no corrió, el B falla. La base para evitarlo es que cada test parta de un estado limpio y que los mocks no arrastren llamadas de una prueba a otra.</p>
+<p>La pregunta que tenés que hacerte frente a un test flaky es de dónde viene el fallo. Si aparece solo cuando cambiás el orden de los tests, cuando compartís estado entre mocks o cuando cambia el reloj o la máquina, es un problema del test. Si aparece cuando la aplicación recibe las respuestas en un orden que puede pasar de verdad, es una carrera real y el test te está mostrando un bug. Separar esas dos situaciones es lo que te permite arreglar lo que corresponde y no tapar el problema con un <code>setTimeout</code> o con más recursos.</p>
+<h2 id="principio-lap-codigo-sorprendente-y-proxima-clase">Principio LAP, código sorprendente y próxima clase</h2>
+<p>Un test que ayer pasaba y hoy falla sin que nadie haya tocado el código. Un mock que devuelve algo distinto de lo que su nombre promete. Una comparación que usa <code>toBe</code> donde hacía falta <code>toEqual</code>. Ninguno de esos casos rompe la compilación y, sin embargo, todos cuestan horas de debug. El criterio que los ordena a todos es el <strong>principio LAP</strong> (<em>Least Astonishment Principle</em>, o principio de menor sorpresa): el código y los tests tienen que hacer lo que el que los lee espera que hagan, sin obligarlo a adivinar.</p>
+<p>Aplicado al código, LAP explica por qué un hook como <code>useUniqueID</code> devuelve el mismo identificador entre renders en lugar de generar uno nuevo cada vez. Si lo hace bien, nadie lo nota; si lo hace mal, el checkbox cambia de <code>id</code>, el <code>label</code> deja de apuntarle y el test falla por un motivo que no tiene nada que ver con lo que estaba probando. Aplicado a los tests, LAP dice que un test llamado &quot;marca el checkbox&quot; tiene que fallar porque el checkbox no se marcó, y no porque el UUID salió distinto en cada corrida ni porque el entorno tenía otra versión de algo. Un test sorprendente es un test que hay que volver a leer cada vez que se rompe, y eso es deuda técnica igual que un <code>if</code> anidado diez niveles.</p>
+<p>Las tres formas típicas de romper el principio son mockear de más en lugar de usar la implementación real, comparar por identidad cuando lo que importa es el contenido, y dejar que un test dependa del entorno. Cada una de esas decisiones mete una sorpresa: algo que el que lee no puede predecir con solo mirar el código. La regla práctica es simple: si necesitás un comentario para explicar por qué el test hace lo que hace, el test está sorprendiendo.</p>
+<h3 id="lo-que-queda-para-la-proxima">Lo que queda para la próxima</h3>
+<p>Quedan dos temas. El primero es <strong>accesibilidad</strong>: qué tipos hay y cómo se encaran. El segundo es <strong>Storybook</strong>, que conviene ver aunque sea por arriba porque lo vas a cruzar en casi cualquier compañía. La idea detrás es siempre la misma: un catálogo donde los componentes se ven andando, separados de la aplicación. Sirve para que un <em>stakeholder</em> o un diseñador vea cómo funciona algo sin levantarse toda la app, y también para que otros desarrolladores descubran que el componente que necesitan ya existe y no se pongan a crear otro.</p>
+<p>Es relativamente sencillo por arriba, pero es una herramienta que se usa mucho, y muchas compañías terminan teniendo la suya propia para mostrar los componentes internamente. Con accesibilidad y Storybook alcanza para una clase más; si aparece algún tema extra que haga falta, se le destina otra.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Explicar arrange, act y assert, y reconocer cuándo un test es un smoke test sin interacción.</li>
+<li>Obtener elementos por rol y nombre accesible, entender la relación label-ID y usar fireEvent para simular clics.</li>
+<li>Usar spies, mock return value y mock implementation, resetear mocks y probar un hook dentro de un componente React.</li>
+<li>Escribir tests parametrizados con it.each y limpiar estado en beforeEach o afterEach para que cada test sea independiente.</li>
+<li>Resolver tests de estados intermedios asíncronos con lock, delay, polling y cleanup para no dejar timeouts sueltos.</li>
+<li>Preferir implementaciones reales y usar mocks lo mínimo posible; entender cuándo aparecen LocalStack y servicios externos.</li>
+<li>Verificar llamadas, payloads, status codes e inacción, hacer comparaciones exactas y evitar flaky tests por estado compartido, timeouts o race conditions.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Cuáles son las tres partes habituales de un test y qué se hace en cada una?</li>
+<li>¿Por qué los primeros tests del checkbox son smoke tests y por qué no tienen una parte de act?</li>
+<li>¿Cómo se obtiene el checkbox por rol y nombre, y qué papel cumple el ID que genera UseUniqueID?</li>
+<li>¿Por qué UseUniqueID usa useState y useEffect para generar el ID en vez de hacerlo directamente en el primer render?</li>
+<li>¿Qué diferencia hay entre un spy, un mock return value y un mock implementation?</li>
+<li>¿Por qué se resetean los mocks en beforeEach y qué puede pasar si Jest conserva estado de mocks entre tests?</li>
+<li>¿Qué ventaja tiene it.each sobre un map para tests parametrizados, sobre todo cuando hay casos asíncronos?</li>
+<li>¿Qué problema resuelve el test de estado intermedio con lock, delay y polling?</li>
+<li>En el test del cambio de bono, ¿qué se verifica sobre UpdateCharacterApi, el radio group y los status 204 y 400?</li>
+<li>¿Cuáles son causas frecuentes de flaky tests y qué dice el principio LAP sobre mocks compartidos o código sorprendente?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="04-4-testing-conceptos-ejemplos-avanzados.html"><small>← clase 04</small>Testing de frontend: por qué testear, qué tipos hay y cómo aplicar Jest, React Testing Library y Cypress</a>
+      
+      
+        <a href="06-6-accesibilidad-avanzada-y-storybook-desde-0.html"><small>clase 06 →</small>Accesibilidad, Storybook, testing y criterio para no sobreingenierizar</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

@@ -1,0 +1,314 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>String validation checker: corchetes, llaves y paréntesis con una pila · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>10 · Entrevistas de algoritmia</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 10 de 13</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>10 · Entrevistas de algoritmia</b>
+      clase 10 de 13
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#la-pila-en-su-estado-mas-puro" data-toc-target="la-pila-en-su-estado-mas-puro">
+          La pila en su estado más puro
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#chequear-cierres-y-evitar-falsos-positivos" data-toc-target="chequear-cierres-y-evitar-falsos-positivos">
+          Chequear cierres y evitar falsos positivos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#corchetes-y-llaves" data-toc-target="corchetes-y-llaves">
+          Corchetes y llaves
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#probamos" data-toc-target="probamos">
+          Probamos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#si-no-queres-el-truquito" data-toc-target="si-no-queres-el-truquito">
+          Si no querés el truquito
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#recorriendo-el-string-elemento-por-elemento" data-toc-target="recorriendo-el-string-elemento-por-elemento">
+          Recorriendo el string elemento por elemento
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-mirar-cuando-frenas" data-toc-target="que-mirar-cuando-frenas">
+          Qué mirar cuando frenás
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#un-solo-cierre-la-pila-vacia" data-toc-target="un-solo-cierre-la-pila-vacia">
+          Un solo cierre: la pila vacía
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-call-stack-no-es-tu-pila" data-toc-target="el-call-stack-no-es-tu-pila">
+          El call stack no es tu pila
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-caso-feliz" data-toc-target="el-caso-feliz">
+          El caso feliz: `&#34;()&#34;`
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#armar-un-string-map-para-simplificar" data-toc-target="armar-un-string-map-para-simplificar">
+          Armar un string map para simplificar
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#break-continue-y-return-inline" data-toc-target="break-continue-y-return-inline">
+          break, continue y return inline
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 10 · Entrevistas de algoritmia · 15 min de lectura</p>
+      <h1>String validation checker: corchetes, llaves y paréntesis con una pila</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a ver por qué validar corchetes, llaves y paréntesis es un caso de pila: lo último que se abre debe ser lo primero que se cierra.
+Vas a implementar un checker que recorre el string carácter por carácter, apila aperturas y desapila al cerrar.
+Vas a entender cómo controlar cierres inválidos, evitar falsos positivos y usar break/continue para cortar el recorrido.
+Vas a simplificar el código con listas de aperturas/cierres y un string map de equivalencias.
+Vas a reconocer por qué break, continue y return inline limitan separar la lógica en funciones.</p>
+<hr />
+<h2 id="la-pila-en-su-estado-mas-puro">La pila en su estado más puro</h2>
+<p>¿Cómo sabés si una expresión con paréntesis, corchetes y llaves está bien balanceada? Por ejemplo, <code>([4])</code> funciona, pero <code>([)]</code> no. La razón es que si abrís un paréntesis, después un corchete, y cerrás con un paréntesis, estás cerrando algo que no es lo último que abriste. La regla es una sola: el último delimitador abierto tiene que ser el primero en cerrarse. Es exactamente el comportamiento LIFO (<em>last in, first out</em>) de una <strong>pila</strong>.</p>
+<p>Entonces, la validación de delimitadores se modela con una pila. Cada vez que encontrás un símbolo de apertura —paréntesis, corchete o llave— lo apilás. No importa el orden en que los abras: podés abrir todos los que quieras, uno tras otro, sin restricción. Lo que sí importa es el momento de cerrar: cuando llega un símbolo de cierre, tiene que coincidir con el que está en el tope de la pila. Si coincide, lo desapilás; si no, la expresión es inválida.</p>
+<p>Por ejemplo, tomá <code>{[()]}</code>. Recorrés de izquierda a derecha: abrís llave (pila: <code>{</code>), abrís corchete (pila: <code>{ [</code>), abrís paréntesis (pila: <code>{ [ (</code>). Llega el cierre de paréntesis: el tope es <code>(</code>, coincide, lo sacás (pila: <code>{ [</code>). Llega el cierre de corchete: el tope es <code>[</code>, coincide, lo sacás (pila: <code>{</code>). Llega el cierre de llave: el tope es <code>{</code>, coincide, lo sacás (pila vacía). Al final, la pila quedó vacía, así que todo lo que abriste lo cerraste: la expresión es válida.</p>
+<p>No hace falta que los cierres vengan todos juntos. Podés abrir una llave, después un paréntesis, después un corchete; cerrar el corchete, cerrar el paréntesis; abrir otro paréntesis, otro corchete; cerrar el corchete, cerrar el paréntesis; y finalmente cerrar la llave. En cada paso, mientras el cierre coincida con el tope de la pila, la estructura se mantiene consistente. La pila te va marcando qué es lo último que quedó abierto y, por lo tanto, qué es lo único que puede cerrarse.</p>
+<p>Si al terminar de recorrer el string la pila no está vacía, significa que quedó algún delimitador abierto sin cerrar, y la expresión es inválida. Por ejemplo, <code>{[()]</code> deja la llave en la pila: falta un cierre. La pila vacía es la señal de que todo lo que apilaste lo desapilaste.</p>
+<h2 id="chequear-cierres-y-evitar-falsos-positivos">Chequear cierres y evitar falsos positivos</h2>
+<p>El punto delicado del algoritmo es el cierre. Cuando llega un carácter que cierra, no alcanza con mirarlo: tenés que sacar el último elemento de la pila con <code>stack.pop()</code> y comprobar que sea la apertura correspondiente. Si lo último que se abrió fue un paréntesis y llega un paréntesis que cierra, todo bien. Si llega un cierre y lo que sacaste de la pila no es su apertura, ya hay algo mal y no tiene sentido seguir analizando.</p>
+<p>Hay un caso que rompe todo antes de empezar: que el primer carácter del string sea un cierre. En ese momento la pila está vacía, <code>stack.pop()</code> devuelve <code>undefined</code> y no hay nada para desapilar. Si no lo anticipás, el código falla o —peor— puede terminar devolviendo <code>true</code> cuando debería devolver <code>false</code>. Un validador que dice “está todo bien” ante una entrada inválida es más peligroso que uno que explota: el error pasa desapercibido.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El objetivo no es solo que el programa no se caiga, sino que nunca dé un falso positivo.</p>
+</blockquote>
+<p>La solución es anticipar el vacío y, al mismo tiempo, no dejar la pila vacía después de un error. Hacés <code>stack.pop()</code> y, si el resultado es <code>undefined</code>, usás un string vacío por defecto. Después chequeás si ese valor es igual a la apertura que corresponde: como el string vacío no lo es, caés en el <code>else</code>, metés ese valor de vuelta en la pila con <code>stack.push()</code> y cortás con un <code>break</code>. Ese <code>break</code> frena todo el <code>for</code>: no analices más, esto ya está mal.</p>
+<p>Devolver el valor a la pila es clave. Pensá en <code>(]</code>: abrís un paréntesis, llega un corchete que cierra, sacás el <code>(</code> y no coincide. Si no lo devolvieras, la pila quedaría vacía y el chequeo final —que pregunta si la longitud es cero— daría <code>true</code> por accidente. Al reponer lo que sacaste, la pila conserva al menos un elemento y el resultado es <code>false</code>. Lo mismo pasa cuando el string arranca con un cierre: el <code>pop</code> no tiene nada que sacar, usás el string vacío, lo metés en la pila y el chequeo final tampoco da cero. Así nunca obtenés un falso positivo.</p>
+<p>El <code>continue</code>, en cambio, es para lo contrario: le dice al <code>for</code> que siga iterando porque está todo bien. Mientras el cierre coincide con su apertura, seguís recorriendo; cuando no coincide, <code>break</code> y listo. Es una optimización: no tiene sentido seguir analizando un string que ya sabés que está mal.</p>
+<h3 id="corchetes-y-llaves">Corchetes y llaves</h3>
+<p>Para los corchetes que cierran repetís la misma lógica, chequeando que lo último que haya entrado a la pila haya sido un corchete que abre. Y exactamente lo mismo para las llaves (<code>curly braces</code>): verificás que el último valor sea una llave que abre. El código queda bastante repetido, y en teoría podrías delegarlo en una función para que quede más lindo, pero el <code>break</code> y el <code>continue</code> están pensados para ejecutarse dentro del <code>for</code>; moverlos a una función aparte no es directo. Con este código, igual, ya funciona.</p>
+<h3 id="probamos">Probamos</h3>
+<p>Conviene probar los tres casos. Un ejercicio con paréntesis bien balanceados tiene que dar <code>true</code>. Después algo un poco más complicado, con corchetes y paréntesis mezclados, también <code>true</code>. Y el caso que sabés que está mal —un paréntesis de más que cierra— tiene que dar <code>false</code>. Da <code>false</code>, efectivamente.</p>
+<h3 id="si-no-queres-el-truquito">Si no querés el truquito</h3>
+<p>Si no te gusta esa magia de meter un string vacío en la pila, podés reemplazarla por algo más explícito: después del <code>pop</code>, si <code>last value</code> es <code>undefined</code>, retornás <code>false</code> directamente. Ese <code>return</code> interrumpe todo el bucle igual que el <code>break</code> y te ahorra el truco. Queda más claro y más fácil de leer, a costa de un chequeo extra. La lógica de fondo es la misma: detectar el cierre sin apertura antes de que se convierta en un falso positivo.</p>
+<h2 id="recorriendo-el-string-elemento-por-elemento">Recorriendo el string elemento por elemento</h2>
+<p>¿Cómo sabés que la pila está haciendo lo que creés que está haciendo? El código puede verse bien y, aun así, el índice, el <code>char</code> y el <code>stack</code> cambian de una forma que no ves a simple vista. La herramienta para responder esa pregunta es el <strong>debugger</strong>: te deja congelar la ejecución en un <code>breakpoint</code>, avanzar paso a paso y mirar el estado real de las variables. No es un adorno: en un desafío técnico en vivo, poder explicar qué pasa en cada iteración es la diferencia entre “creo que anda” y “sé por qué anda”.</p>
+<h3 id="que-mirar-cuando-frenas">Qué mirar cuando frenás</h3>
+<p>Antes de correr, poné breakpoints en lugares estratégicos: la condición que detecta aperturas, el <code>push</code>, el bloque de cierre, el <code>pop</code> y el <code>break</code>. Cuando la ejecución frena, mirá tres cosas: el valor de <code>i</code>, el valor de <code>char</code> y el contenido de <code>stack</code>. En el panel de scope vas a ver esas variables en el ámbito local; si la función está dentro de otra, también pueden aparecer en el closure. El <code>stack</code> es tu estructura de datos, la que armaste con el array, no la pila de llamadas de JavaScript.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si corrés el archivo con <code>npx ts-node</code> desde una terminal común, puede que los breakpoints no frenen. Necesitás el JavaScript Debug Terminal o lanzar el proceso con el inspector. Y si en la primera corrida ves que <code>i</code> arranca en 1 y el primer carácter no se procesa, no asumas que el <code>for</code> está mal: puede ser una primera ejecución del depurador o un archivo sin guardar. Reiniciá y confirmá que el índice arranca en 0.</p>
+</blockquote>
+<h3 id="un-solo-cierre-la-pila-vacia">Un solo cierre: la pila vacía</h3>
+<p>Probá con el string <code>&quot;)&quot;</code>. El <code>for</code> arranca en <code>i = 0</code>. La primera pregunta es si el carácter es una apertura; como es un cierre, no entra a esa rama y sigue hasta el bloque de cierre. Ahí hace <code>pop()</code> sobre <code>stack</code>. La pila está vacía, así que el último valor es <code>undefined</code>. La comparación contra <code>'('</code> da falso y el código corta: sale del <code>for</code> y la función devuelve <code>false</code>. Ese corte es importante: no se sigue recorriendo el string; el <code>return</code> termina la función. En el debugger lo ves como un salto directo al final, sin pasar por las iteraciones que hubieran seguido.</p>
+<p>Fijate en el orden: primero se intenta sacar el último elemento, después se pregunta si ese elemento es una apertura. Si la pila estaba vacía, no hay nada que sacar y el resultado ya es inválido. No hace falta seguir: un cierre sin apertura previa no puede cerrar nada.</p>
+<h3 id="el-call-stack-no-es-tu-pila">El call stack no es tu pila</h3>
+<p>Cuando el breakpoint está frenado, el panel de <strong>call stack</strong> muestra la pila de ejecución de JavaScript: la función actual arriba y el módulo o el runner abajo. Es el orden en el que el motor de JavaScript fue llamando funciones, no el orden de tus paréntesis. No confundas las dos pilas: el call stack te dice quién llamó a quién; tu <code>stack</code> es la estructura de datos que vive en el scope local y guarda las aperturas. Si mezclás las dos, el debugger se vuelve ruido.</p>
+<h3 id="el-caso-feliz">El caso feliz: <code>&quot;()&quot;</code></h3>
+<p>Ahora probá con <code>&quot;()&quot;</code>. En <code>i = 0</code> el carácter es <code>'('</code>: entra a la rama de apertura, hace <code>stack.push('(')</code> y ejecuta <code>continue</code>. Ese <code>continue</code> salta el resto del cuerpo del <code>for</code> y pasa al siguiente elemento; por eso el bloque de cierre no se ejecuta en esa iteración. En <code>i = 1</code> el carácter es <code>')'</code>: no es apertura, entra al bloque de cierre, hace <code>pop()</code> y obtiene <code>'('</code>. El último valor no es <code>undefined</code> y es una apertura, así que la comparación da bien y el recorrido sigue. Al terminar el string, si la pila quedó vacía, la función devuelve <code>true</code>.</p>
+<p>Ese ida y vuelta es todo el algoritmo: abrir apila, cerrar desapila y compara. El debugger te muestra que la pila sube y baja en el orden correcto, y que el <code>continue</code> evita ejecutar de más. En un desafío técnico en vivo no te piden la versión más elegante con buenas prácticas; te piden que sea performante y correcta. Este recorrido con pila lo es.</p>
+<h2 id="armar-un-string-map-para-simplificar">Armar un string map para simplificar</h2>
+<p>El checker ya funciona, pero a medida que sumás tipos de pares la lógica empieza a llenarse de condiciones. La pregunta es cómo evitar repetir un <code>if</code> por cada apertura y cada cierre. La respuesta es separar dos cosas: por un lado, qué caracteres abren y cuáles cierran; por otro, qué cierre corresponde a cada apertura. Con esas dos piezas, el cuerpo del loop queda mucho más chico.</p>
+<p>Definí dos listas: <code>openingChar</code> con <code>(</code>, <code>[</code>, <code>{</code>; y <code>closingChar</code> con <code>)</code>, <code>]</code>, <code>}</code>. Dentro del <code>for</code>, si <code>openingChar.includes(char)</code> es verdadero, el carácter abre y lo apilás con <code>push</code>. Si no, y <code>closingChar.includes(char)</code> es verdadero, el carácter cierra: sacás el último elemento de la pila con <code>pop</code>. Esa decisión reemplaza la cadena de condiciones que antes decía “si es paréntesis, si es corchete, si es llave”. Ahora agregás un tipo de par tocando las listas, no el flujo principal.</p>
+<p>Después aparece la parte que realmente simplifica: el <strong>string map</strong>. Se trata de un objeto que relaciona cada cierre con la apertura que le corresponde. Por ejemplo: <code>const stringMap = { ')': '(', ']': '[', '}': '{' }</code>. La clave es el carácter que cierra; el valor, el carácter que abre. Así, cuando llega un cierre, <code>stringMap[char]</code> te dice qué apertura esperabas encontrar en la pila. No necesitás hardcodear esa equivalencia dentro de un <code>if</code> gigante.</p>
+<p>El chequeo queda en tres pasos. Primero hacés <code>const lastValue = stack.pop()</code>. Si <code>lastValue</code> es <code>undefined</code>, no había nada para cerrar: <code>return false</code>. Si hay algo, comparás <code>lastValue === stringMap[char]</code>. Si coincide, el par está bien balanceado y seguís con el próximo carácter; si no coincide, cortás y devolvés <code>false</code>. Fijate que el <code>undefined</code> se ataja antes de comparar, así no arrastrás un falso positivo.</p>
+<p>Un ejemplo con corchetes. Llega <code>[</code>: está en <code>openingChar</code>, no en <code>closingChar</code>, así que va al <code>stack</code>. Llega <code>]</code>: está en <code>closingChar</code>, entonces hacés <code>pop</code> y sacás <code>[</code>. <code>lastValue</code> no es <code>undefined</code>; <code>stringMap[']']</code> devuelve <code>[</code>. Comparás <code>[</code> con <code>[</code> y coincide, así que el loop sigue. Al final, si llega un <code>)</code> cuando la pila está vacía, <code>pop</code> devuelve <code>undefined</code> y el checker devuelve <code>false</code>. Ese es el caso de un cierre sin apertura.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Es fácil armar el mapa al revés, de apertura a cierre (<code>'(' =&gt; ')'</code>). Si lo hacés así, cuando llega el cierre tenés que comparar al revés o buscar la clave por valor. Elegí una dirección y sé consistente: si la clave es el cierre, <code>stringMap[char]</code> te da la apertura esperada y la comparás con <code>lastValue</code>. Si la clave es la apertura, la comparación cambia. El error no está en una dirección u otra, sino en mezclarlas.</p>
+</blockquote>
+<p>La versión con listas y mapa es más limpia y repite mucho menos código. También es un nivel de abstracción más: la versión explícita, con un <code>if</code> por tipo de par, se lee de un vistazo; esta requiere que tengas claro qué guarda el mapa y en qué dirección. Para tres tipos de pares quizás no valga la pena; para una lista que va a crecer, escala mucho mejor. Esa es la decisión de diseño: ganás limpieza y extensibilidad, pagás con un poco más de indirección.</p>
+<h2 id="break-continue-y-return-inline">break, continue y return inline</h2>
+<p>Cuando ves el cuerpo del loop, aparece la tentación: dos funciones, <code>procesarApertura</code> y <code>procesarClausura</code>, y el <code>for</code> queda con dos líneas limpias. Ese es el código lindo, el que uno quiere escribir. Pero no se puede: adentro del loop hay un <code>break</code>, un <code>continue</code> y un <code>return</code>.</p>
+<p>El problema es que esas sentencias son <strong>control de flujo inline</strong>: afectan al loop en el que están escritas, no al loop de quien las llama. Si movés el <code>continue</code> a una función, la función solo puede continuar su propio loop (o directamente no tiene loop), y el <code>for</code> del caller sigue derecho. Lo mismo con el <code>break</code>: corta el loop del helper, no el tuyo. Y el <code>return</code> del chequeo de falsos positivos devuelve un resultado desde la función auxiliar, pero no aborta el chequeo general.</p>
+<p>Podrías hacerlo, sí, pero pagando un precio: que la función devuelva una señal (un enum, un booleano, algo del estilo &quot;hay que cortar&quot;) y que el caller la lea y decida si hace <code>break</code> o <code>continue</code>. Eso no es delegar la lógica: es mover el control de flujo a un contrato nuevo y agregar códigos de retorno que hay que interpretar en cada iteración. Terminás con más código y menos claro que si lo dejás inline.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Un <code>break</code> o un <code>continue</code> dentro de una función no &quot;sale hacia afuera&quot;: solo actúan sobre el loop más cercano de esa misma función. Si la función no tiene un loop adentro, la sentencia no tiene a dónde aplicarse.</p>
+</blockquote>
+<p>Por eso el código queda como queda: apertura y clausura procesadas en el mismo cuerpo, con el <code>break</code> y el <code>continue</code> a la vista. No es el más elegante en términos de separación de responsabilidades, pero se entiende: quien lee ve la pila, ve cuándo se corta y ve cuándo se sigue, todo en el mismo lugar. Ese es el trade-off que vale la pena acá, y la razón para valorar el código explícito cuando el control de flujo manda.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Abrir corchetes, llaves o paréntesis equivale a apilar; cerrar bien exige que lo último abierto sea lo primero cerrado.</li>
+<li>Una pila vacía al momento de cerrar indica error; también queda error si al final del recorrido la pila no queda vacía.</li>
+<li>El checker recorre el string carácter por carácter y usa push para aperturas y pop para cierres.</li>
+<li>continue salta el resto de la iteración y break corta el bucle cuando ya se detectó un error.</li>
+<li>Para evitar falsos positivos hay que controlar cierres sin apertura previa, por ejemplo retornando false si el pop devuelve undefined.</li>
+<li>Se puede simplificar con listas de aperturas/cierres y un string map que indique qué cierre corresponde a cada apertura.</li>
+<li>break, continue y return inline limitan delegar partes del chequeo en funciones externas.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué estructura de datos representa abrir corchetes, llaves y paréntesis, y por qué?</li>
+<li>Dado <code>([)]</code>, ¿por qué no es válido según la lógica de la pila?</li>
+<li>¿Qué debe cumplir lo último abierto respecto de lo primero cerrado?</li>
+<li>¿Qué significa que al terminar el recorrido <code>stack.length</code> sea 0?</li>
+<li>¿Qué hace <code>continue</code> dentro del <code>for</code> del checker?</li>
+<li>¿Qué hace <code>break</code> cuando se detecta un cierre inválido?</li>
+<li>¿Qué problema aparece si el primer carácter del string es un paréntesis que cierra y cómo se evita en el código?</li>
+<li>¿Cómo se modifica el código si en vez de hardcodear cada cierre se usa un <code>string map</code>?</li>
+<li>¿Qué representan <code>opening char</code> y <code>closing char</code> en la versión refactorizada?</li>
+<li>¿Por qué no se puede delegar toda la lógica de cierre en una función externa usando <code>break</code> y <code>continue</code>?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="09-8-stack-pila-fibonnaci.html"><small>← clase 09</small>Stacks y pilas: LIFO, stack de ejecución y Fibonacci</a>
+      
+      
+        <a href="11-10-primer-caracter-no-repetido.html"><small>clase 11 →</small>Primer carácter no repetido: HashMap, for old school y complejidad O(n)</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

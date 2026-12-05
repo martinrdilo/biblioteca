@@ -1,0 +1,317 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stacks y pilas: LIFO, stack de ejecución y Fibonacci · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>10 · Entrevistas de algoritmia</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 09 de 13</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>10 · Entrevistas de algoritmia</b>
+      clase 09 de 13
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#stacks-y-pilas-lifo-pila-de-platos-y-stack-de-ejecucion" data-toc-target="stacks-y-pilas-lifo-pila-de-platos-y-stack-de-ejecucion">
+          Stacks y pilas: LIFO, pila de platos y stack de ejecución
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#heap-y-stack-de-ejecucion" data-toc-target="heap-y-stack-de-ejecucion">
+          Heap y stack de ejecución
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#resolver-fibonacci-de-forma-recursiva-y-checker-de-corchetes-llaves-y-parentesis" data-toc-target="resolver-fibonacci-de-forma-recursiva-y-checker-de-corchetes-llaves-y-parentesis">
+          Resolver Fibonacci de forma recursiva y checker de corchetes, llaves y paréntesis
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#fibonacci-recursivo" data-toc-target="fibonacci-recursivo">
+          Fibonacci recursivo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#checker-de-sintaxis-de-corchetes-llaves-y-parentesis" data-toc-target="checker-de-sintaxis-de-corchetes-llaves-y-parentesis">
+          Checker de sintaxis de corchetes, llaves y paréntesis
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#push-pop-y-primer-intento-de-fibonacci-con-stack-manual" data-toc-target="push-pop-y-primer-intento-de-fibonacci-con-stack-manual">
+          Push, pop y primer intento de Fibonacci con stack manual
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#fibonacci-con-memoization-guardar-resultados-intermedios" data-toc-target="fibonacci-con-memoization-guardar-resultados-intermedios">
+          Fibonacci con memoization: guardar resultados intermedios
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#maximum-call-stack-size-exceeded-y-el-paso-a-fibonacci-iterativo" data-toc-target="maximum-call-stack-size-exceeded-y-el-paso-a-fibonacci-iterativo">
+          Maximum Call Stack Size Exceeded y el paso a Fibonacci iterativo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#construir-la-secuencia-desde-abajo" data-toc-target="construir-la-secuencia-desde-abajo">
+          Construir la secuencia desde abajo
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#fibonacci-iterativo-armar-la-secuencia-mirando-hacia-adelante" data-toc-target="fibonacci-iterativo-armar-la-secuencia-mirando-hacia-adelante">
+          Fibonacci iterativo: armar la secuencia mirando hacia adelante
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 10 · Entrevistas de algoritmia · 20 min de lectura</p>
+      <h1>Stacks y pilas: LIFO, stack de ejecución y Fibonacci</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Qué es un stack o pila y por qué obedece LIFO: lo último que entra es lo primero que sale.
+Cómo se relaciona con el stack de ejecución, el heap y el error de Maximum Call Stack Size Exceeded.
+Cómo resolver Fibonacci de forma recursiva, con memoization y de forma iterativa, comparando performance.
+Por qué la memoization guarda resultados intermedios y por qué la iteración es la solución más eficiente.</p>
+<hr />
+<h2 id="stacks-y-pilas-lifo-pila-de-platos-y-stack-de-ejecucion">Stacks y pilas: LIFO, pila de platos y stack de ejecución</h2>
+<p><strong>Stack</strong> es una de esas palabras que en informática tiene doscientos significados: se usa para un <em>fullstack</em>, para una pila de tecnologías, para un stack de red. Acá el stack del que hablamos es la estructura de datos, la que en español se llama <strong>pila</strong>. Conviene tenerla clara porque aparece seguido en ejercicios de algoritmia: a veces el enunciado te pide usarla directamente, a veces alcanza con que sepas explicar qué es y por qué ese problema la necesita.</p>
+<p>La pregunta de fondo es qué forma tiene el problema que estás resolviendo, porque hay problemas que obedecen la naturaleza de una <strong>cola</strong> y otros la de una pila. La fila del supermercado es el ejemplo canónico de cola: la primera persona que entra es la primera que sale. La pila de platos es el ejemplo canónico de pila: mientras lavás, el primer plato que apoyaste va a quedar abajo de todo y va a ser el último que saques, porque tenés todo el resto apilado encima. Eso es <strong>LIFO</strong>: <em>last in, first out</em>, el último que entró es el primero que sale.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Cola y pila se parecen en que son secuencias donde entrás y salís por el mismo lado, pero el orden de salida es inverso. Si confundís la naturaleza del problema, el ejercicio te va a dar bien en el caso trivial y mal en cuanto haya más de dos elementos.</p>
+</blockquote>
+<h3 id="heap-y-stack-de-ejecucion">Heap y stack de ejecución</h3>
+<p>Entender que una pila es esto abre la puerta al segundo significado de la palabra: el par de <strong>heap</strong> y <strong>stack de ejecución</strong>. El heap es básicamente la memoria RAM que manejás vos como programador; el stack de ejecución es la memoria que el lenguaje administra automáticamente por su cuenta. La diferencia práctica entre uno y otro es el tamaño: el heap suele ser enorme y el stack de ejecución tiene una limitación bastante chica. Por eso, cuando algo necesita veinte, treinta, cuarenta niveles, en algún momento te aparece el mensaje de que se alcanzó el límite del stack de ejecución.</p>
+<p>¿Qué se apila ahí exactamente? Todo lo que no es secuencial. Si ejecutás línea 1, línea 2, línea 3, el stack se queda en uno: apilás y desapilás cada línea sin acumular nada. El stack crece cuando una línea, en lugar de resolver el código ahí mismo, te lleva a una función; esa función te lleva a otra, y esa otra a una más. La primera línea no se puede resolver hasta que se resuelva la función que llamó, esa no se resuelve hasta la siguiente, y así hasta el fondo. Fijate el orden: la última función que entró en juego es la primera que se resuelve, y cuando se resuelve destraba a la anterior, que destraba a la anterior, hasta volver arriba. Es exactamente el comportamiento de una pila. Si fuera una cola, primero tendría que resolverse la de más arriba, y eso no es lo que pasa.</p>
+<p>La recursividad es el caso donde esto se ve más claro, y <strong>Fibonacci</strong> es el ejemplo típico. Para calcular Fibonacci de 3 no podés ejecutar nada directamente: necesitás Fibonacci de 2 y Fibonacci de 1, que por definición valen 1 y 1. Recién cuando esos dos se resuelven, en ese nivel hacés 1 + 1 y obtenés 2. Con Fibonacci de 4 la cosa se repite un nivel más abajo: tenés Fibonacci de 3 más Fibonacci de 2, y Fibonacci de 2 ya sabés que es 1, pero Fibonacci de 3 te obliga a bajar de nuevo a Fibonacci de 2 y Fibonacci de 1. No podés resolver el nivel de arriba hasta que se resuelva el de abajo, y el nivel de abajo no se resuelve hasta que se resuelva el de más abajo todavía.</p>
+<p>Y ahí está el problema que ordena todo lo que viene después: ese stack automático no es infinito. Cuando el lenguaje te corta porque no soporta más niveles, la salida no es insistir con la recursividad, sino dejar de usar la pila que te regala el lenguaje y gestionarte tu propia pila en el heap, a mano. Para eso sirve saber cómo funciona esta estructura por dentro. Si el stack de ejecución fuera infinito, ni te preocuparías; como no lo es, entender la mecánica LIFO deja de ser cultura general y pasa a ser la herramienta con la que resolvés el ejercicio.</p>
+<h2 id="resolver-fibonacci-de-forma-recursiva-y-checker-de-corchetes-llaves-y-parentesis">Resolver Fibonacci de forma recursiva y checker de corchetes, llaves y paréntesis</h2>
+<p>Con la naturaleza LIFO ya identificada, el paso siguiente es ponerla a prueba en dos problemas concretos. El primero es la sucesión de Fibonacci, el ejercicio de recursividad de manual. El segundo, menos obvio, es validar si una expresión con corchetes, llaves y paréntesis está bien balanceada. Los dos terminan apoyándose en la misma estructura.</p>
+<h3 id="fibonacci-recursivo">Fibonacci recursivo</h3>
+<p>El problema es simple de enunciar: dado un número <code>n</code>, devolver el valor correspondiente de la sucesión, que arranca 1, 1, 2, 3, 5, 8, 13. La solución clásica se escribe en dos ramas. Si <code>n</code> es menor a 3, devolvés 1, porque tanto el índice 1 como el 2 valen 1. Si no, devolvés la misma función invocada dos veces: <code>fibonacci(n - 1) + fibonacci(n - 2)</code>.</p>
+<p>La condición de corte se puede escribir como <code>n == 1 || n == 2</code>, pero es más abarcativo usar <code>n &lt; 3</code>. Falta la gestión de errores: un <code>n</code> menor a cero debería devolver un error, aunque para entender el mecanismo no hace falta contemplarlo.</p>
+<blockquote>
+<p><strong>Ojo.</strong> La primera vez que ves recursividad, ese <code>return fibonacci(n - 1) + fibonacci(n - 2)</code> desconcierta bastante. La clave está en confiar en que la función resuelve el caso más chico y combinarlo: no hace falta seguir mentalmente todas las invocaciones a la vez.</p>
+</blockquote>
+<p>Tomá <code>fibonacci(3)</code>. La función pregunta si 3 es menor a 3: no lo es. Entonces se invoca a sí misma con <code>fibonacci(2)</code> y con <code>fibonacci(1)</code>. Cada una de esas dos llamadas vuelve a entrar y ahora sí se topa con el caso base, así que devuelve 1 en ambas. En el camino de vuelta queda 1 + 1 = 2, que es el valor correcto para el índice 3. Cada llamada dejó un frame en el stack de ejecución y el retorno los va desapilando en orden inverso: la última en entrar es la primera en resolverse. Esa es la razón por la que la recursividad encaja con Fibonacci. Existe también una versión iterativa, considerablemente mejor, para el mismo problema.</p>
+<h3 id="checker-de-sintaxis-de-corchetes-llaves-y-parentesis">Checker de sintaxis de corchetes, llaves y paréntesis</h3>
+<p>Este ejercicio es más interesante todavía, y aparece mucho en entrevistas. La pregunta es cómo saber si una secuencia de símbolos de apertura y cierre está bien formada. Los nombres cambian según el país y según el idioma: <code>(</code> es paréntesis, <code>[</code> es corchete o <em>bracket</em>, <code>{</code> es llave o <em>curly braces</em>.</p>
+<p>La regla se ve rápido con ejemplos. <code>()</code> funciona. <code>([{}])</code> funciona. Pero <code>([)</code> da error, porque abriste un paréntesis, después un corchete y cerraste con un paréntesis: el cierre no coincide con lo último que abriste. La restricción de fondo es una sola: si lo último que abriste fue un corchete, lo primero que tenés que cerrar es un corchete. Podés abrir todo lo que quieras. El problema aparece cuando empezás a cerrar, porque en ese momento el cierre tiene que corresponder al último símbolo abierto que quedó pendiente.</p>
+<p>Un caso más largo muestra cómo se comporta el mecanismo: <code>{([])[]}</code>. Abrís la llave, el paréntesis, el corchete; cerrás el corchete y después el paréntesis. Hasta ahí la llave sigue abierta. Abrís otro paréntesis, abrís otro corchete, cerrás el corchete, cerrás el paréntesis, y recién al final cerrás la llave que había quedado pendiente desde el principio. Todo cierra en el orden correcto.</p>
+<p>Esto es una pila en estado puro. Al abrir un símbolo lo apilás; al cerrar, mirás el tope de la pila y lo desapilás, porque ese ciclo ya se cerró. Con <code>{([])}</code> la pila recorre: llave, paréntesis, corchete. Llega el cierre del corchete y sacás el corchete; llega el cierre del paréntesis y sacás el paréntesis; llega el cierre de la llave y sacás la llave. Cuando la pila queda vacía y no hay más símbolos, la expresión es válida.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si terminás de recorrer toda la expresión y todavía queda algo en la pila, hay un símbolo abierto que nunca se cerró, y eso es error. Lo mismo vale en el otro sentido: si llega un cierre y el tope no es el símbolo correspondiente —o la pila está vacía, porque no podés cerrar algo que nunca abriste—, el chequeo falla en ese mismo instante.</p>
+</blockquote>
+<p>Por eso la validación no es solo contar aperturas y cierres para ver si coinciden en cantidad: el orden importa, y la pila es la estructura que lo garantiza.</p>
+<h2 id="push-pop-y-primer-intento-de-fibonacci-con-stack-manual">Push, pop y primer intento de Fibonacci con stack manual</h2>
+<p>Para operar una pila necesitás dos operaciones básicas: <strong>push</strong> y <strong>pop</strong>. Push es cuando ponés algo en la pila; pop es cuando sacás algo de la pila. Son un clásico de todos los lenguajes de programación; en JavaScript, por ejemplo, los arrays ya traen métodos <code>push</code> y <code>pop</code>, así que podés usar un array como pila sin implementar nada. La pila no es el array en sí, sino la restricción de usar solo esas dos operaciones: si además accedés por índice, ya no estás trabajando con una pila.</p>
+<p>Con esas operaciones claras, el primer intento para resolver Fibonacci es usar un stack manual. La idea es simular lo que hace el stack de ejecución en la recursión, pero a mano. Entonces definís un stack vacío y empezás a hacer push de los cálculos pendientes. Sin embargo, a medida que avanzás aparece el problema: Fibonacci no necesita una pila, necesita una estructura que te permita guardar resultados intermedios y consultarlos por índice.</p>
+<p>Pensalo así: para calcular <code>fib(n)</code> querés saber si ya calculaste <code>fib(n-1)</code> o <code>fib(n-2)</code>. Con una pila solo podés acceder al último elemento que pusheaste; no podés preguntar por un índice arbitrario. Si guardás los resultados en una pila, para encontrar el resultado de <code>n-2</code> tendrías que desapilar todo hasta encontrarlo, y eso rompe la idea de reutilizar cálculos. Por eso, en lugar de un stack, conviene una lista común y corriente o un objeto.</p>
+<p>En el intento, igual definís los casos base: si <code>n &lt;= 0</code> devolvés 0; si <code>n &lt; 3</code> devolvés 1. Y podés inicializar una lista con <code>[0, 1, 1]</code> para tener las posiciones 0, 1 y 2. Pero cuando querés consultar si el resultado de <code>n</code> ya está calculado, necesitás <code>results[n]</code>, y eso es acceso por índice, no LIFO. De hecho, en el código aparece la duda de si usar un map o una lista. Un map también sirve, pero para Fibonacci los índices son números consecutivos, así que una lista es suficiente y más simple. La clave es que no necesitás una pila: necesitás una estructura de acceso directo.</p>
+<p>Ahí está la distinción: un stack sirve cuando el orden de procesamiento es LIFO, como en el chequeo de paréntesis o en la recursión. Para Fibonacci, en cambio, el orden no es lo importante; lo importante es guardar y recuperar resultados por clave. Una lista te da acceso por índice; un objeto te da acceso por clave. Podés usar un objeto o un map, pero una lista con índices es más directa.</p>
+<p>El primer intento con stack manual termina siendo un desvío: te sirve para entender que no todas las soluciones que usan una pila en la recursión se traducen a una pila manual. La recursión usa el stack de ejecución para gestionar las llamadas, pero la memoization necesita una estructura de datos persistente que puedas consultar. Aunque la solución más performante para Fibonacci es la iterativa, este ejercicio sirve para ver el tema. Eso te lleva a guardar los resultados intermedios en una lista o un objeto para no recalcular.</p>
+<h2 id="fibonacci-con-memoization-guardar-resultados-intermedios">Fibonacci con memoization: guardar resultados intermedios</h2>
+<p>El Fibonacci recursivo tiene un problema de fondo: para calcular un número grande, recalcula una y otra vez las mismas ramas del árbol. Para llegar a <code>fib(50)</code>, por ejemplo, <code>fib(3)</code> aparece muchísimas veces, <code>fib(2)</code> todavía más, y así hacia abajo. Ese trabajo repetido es lo que vuelve al algoritmo exponencial: no es que la recursión esté mal, es que no tiene memoria de lo que ya resolvió. La pregunta entonces es: si ya calculaste <code>fib(30)</code>, ¿por qué volver a calcularlo cuando otra rama lo necesita?</p>
+<p>La respuesta es <strong>memoization</strong> (o memorización): guardar los resultados de los subproblemas ya resueltos en una estructura —una lista, un array, un objeto— y consultarla antes de calcular. En Fibonacci, tenés una lista <code>results</code> donde en la posición <code>n</code> guardás <code>fib(n)</code>. Al entrar a la función, lo primero que hacés es chequear si <code>results[n]</code> ya existe. Si existe, retornás ese valor directamente. Si no existe, calculás <code>results[n-1] + results[n-2]</code>, lo asignás a <code>results[n]</code> y recién ahí lo retornás. Los casos base, <code>0</code> y <code>1</code>, también se resuelven y se pueden guardar para que el chequeo sea uniforme.</p>
+<p>Con esto, cada número se calcula una sola vez. El árbol de llamadas deja de ser un árbol y se convierte en una cadena: para calcular <code>50</code> necesitás <code>49</code> y <code>48</code>, pero cuando pedís <code>49</code> ya tenés <code>48</code> guardado, y cuando pedís <code>48</code> ya tenés <code>47</code>, y así. El tiempo pasa de exponencial a lineal. No es que el recursivo sea malo per se; sin memoria, cada rama se paga de nuevo.</p>
+<p>La diferencia se ve en la práctica. Si corrés <code>fib(50)</code>, la primera vez tarda un poco porque tiene que llenar la lista del <code>1</code> al <code>50</code>. Pero si después corrés <code>fib(51)</code>, sale casi instantáneo: solo suma <code>results[50]</code> y <code>results[49]</code>, guarda <code>results[51]</code> y listo. Lo mismo pasa con <code>30</code> y <code>31</code>: el <code>30</code> tarda lo suyo, el <code>31</code> vuela. Ese efecto depende de que la lista <code>results</code> persista entre llamadas: si la declarás fuera de la función, el <code>51</code> aprovecha todo lo que dejó el <code>50</code>. Si la declarás adentro, cada llamada arranca con la lista vacía, aunque dentro de esa misma llamada igual evita los recálculos.</p>
+<p>Con memoization podés calcular <code>fib(1000)</code> o <code>fib(1001)</code> y salen en notación científica, rapidísimo. El recursivo común con <code>100</code> no termina: se queda recalando ramas de abajo todo el tiempo. Ahí está la potencia de guardar los resultados intermedios y chequear si lo que buscás ya está precalculado. Le quitás lo exponencial y quedás cerca de lo iterativo. Igual, para Fibonacci no es la mejor solución ni de cerca: la iterativa es más directa y no usa pila. Pero el concepto de memoization se lo pueden llevar, porque en React se utiliza bastante.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Memoization elimina el recálculo, no la recursión. Con números muy grandes, como <code>10.000</code>, la profundidad de llamadas sigue siendo <code>n</code> y en algún momento aparece <code>Maximum Call Stack Size Exceeded</code>. Ese es el límite de la pila de ejecución, no de la memoization. La memoization resuelve el trabajo repetido; la profundidad de la pila es otro problema.</p>
+</blockquote>
+<h2 id="maximum-call-stack-size-exceeded-y-el-paso-a-fibonacci-iterativo">Maximum Call Stack Size Exceeded y el paso a Fibonacci iterativo</h2>
+<p>La memoization resuelve el problema de recalcular, pero no elimina la recursión. Cada llamada a <code>fibonacci(n)</code> abre un frame en el stack de ejecución, y ese stack tiene un tamaño finito. Aunque tengas guardado <code>fib(3)</code>, <code>fib(4)</code> y el resto, la primera llamada a <code>fibonacci(n)</code> baja por <code>n-1</code>, <code>n-2</code>, hasta el caso base. La profundidad máxima sigue siendo <code>n</code>. Si <code>n</code> crece lo suficiente, JavaScript tira <strong>Maximum Call Stack Size Exceeded</strong>: no es que falte memoria para los resultados, es que se acabaron los frames disponibles.</p>
+<p>Ese es el techo que aparece cuando probás números grandes. Con 50.000 la recursión no llega; bajás a 5.000 y el cálculo termina, pero el resultado ya es <code>Infinity</code> porque el número de Fibonacci supera el rango que JavaScript puede representar. Son dos límites distintos: el del stack, que depende de la profundidad de llamadas, y el de la representación numérica, que depende del tamaño del resultado. La recursión naive tardaba 2-3 minutos para <code>fib(50)</code> y una hora o más para <code>fib(100)</code>; la memoization mejora muchísimo ese tiempo, pero no te saca el límite del stack.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Guardar resultados intermedios no reduce la profundidad de la primera cadena de llamadas. Si <code>fib(n)</code> llama a <code>fib(n-1)</code> y así hasta el caso base, el stack crece igual. La memoization ahorra tiempo, no frames.</p>
+</blockquote>
+<p>Para entender por qué vale la pena memoizar, mirá <code>fib(5)</code>. Calculás <code>fib(4)</code>, que a su vez calcula <code>fib(3)</code> y <code>fib(2)</code>. Cuando volvés a necesitar <code>fib(3)</code> del lado derecho, ya lo tenés: no repetís toda la pirámide. En un <code>fib(50)</code>, te ahorrás recalcular los 48 niveles que ya calculaste a la izquierda. Pero incluso con esa mejora, la solución sigue siendo recursiva. La iterativa va un paso más allá: no necesita ni pila ni memoización.</p>
+<h3 id="construir-la-secuencia-desde-abajo">Construir la secuencia desde abajo</h3>
+<p>La idea del Fibonacci iterativo es invertir el recorrido. En vez de ir de <code>n</code> hacia atrás hasta el caso base, vas desde los primeros valores hacia adelante, sumando incrementalmente cuál es el número que sigue. No preguntás &quot;¿cuánto vale <code>fib(n-1)</code> y <code>fib(n-2)</code>?&quot;; mantenés los dos últimos valores y calculás el próximo. Así no hay llamadas anidadas ni frames que se acumulen.</p>
+<p>El código arranca con el caso base: si <code>n &lt; 3</code>, devolvés <code>1</code>. Eso cubre <code>fib(1) = 1</code> y <code>fib(2) = 1</code>. Después definís dos variables, <code>prev</code> y <code>current</code>, con los dos primeros unos. El loop empieza en <code>3</code>, porque las posiciones <code>1</code> y <code>2</code> ya están calculadas. En cada vuelta calculás <code>next = prev + current</code>, corrés <code>prev = current</code> y <code>current = next</code>. Al terminar, <code>current</code> es <code>fib(n)</code>. Para <code>fib(5)</code>: empezás con <code>prev = 1</code>, <code>current = 1</code>; <code>i = 3</code> da <code>next = 2</code>, quedan <code>prev = 1</code>, <code>current = 2</code>; <code>i = 4</code> da <code>next = 3</code>, quedan <code>prev = 2</code>, <code>current = 3</code>; <code>i = 5</code> da <code>next = 5</code>. Devolvés <code>5</code>.</p>
+<p>Esta versión no guarda resultados intermedios en un objeto ni en un array: con dos variables alcanza. Tampoco hay recursión, así que no existe Maximum Call Stack Size Exceeded por profundidad. El costo es lineal en <code>n</code> y la memoria es constante. Por eso es la mejor de las tres: la recursión naive es la peor, la memoization es una solución intermedia muy buena, y la iterativa es la que escala sin techo de pila.</p>
+<h2 id="fibonacci-iterativo-armar-la-secuencia-mirando-hacia-adelante">Fibonacci iterativo: armar la secuencia mirando hacia adelante</h2>
+<p>La recursión resuelve Fibonacci mirando hacia atrás: para calcular el número <code>n</code> pregunta cuánto dan <code>n-1</code> y <code>n-2</code>, y así hasta el fondo de la pila. El enfoque iterativo invierte la pregunta: en vez de ir hacia atrás, mira hacia adelante y se pregunta cuál es el próximo número en base a dónde está parado. Si conocés los dos últimos valores de la secuencia, el siguiente es simplemente la suma de ambos. Con eso alcanza, no hace falta ni memoization ni una pila manual.</p>
+<p>Las tres variables que sostienen el algoritmo son <strong>prev</strong>, <strong>current</strong> y <strong>next</strong>. Como los dos primeros valores de Fibonacci son 1 y 1, arrancás con <code>prev = 1</code> y <code>current = 1</code>, y el loop corre desde <code>i = 3</code> hasta <code>n</code>. En cada vuelta calculás <code>next = prev + current</code>, y después corrés las variables: <code>prev</code> pasa a valer lo que valía <code>current</code>, y <code>current</code> pasa a valer <code>next</code>. Al terminar, devolvés <code>current</code>.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El <code>return</code> va sobre <code>current</code>, no sobre <code>next</code>. Si devolvieras <code>next</code> estarías calculando un número hacia adelante de más y el resultado quedaría corrido un lugar en la secuencia.</p>
+</blockquote>
+<p>Conviene seguirlo con <code>n = 3</code>. Primero pregunta si <code>n</code> es menor a 3: no lo es, así que el loop arranca en <code>i = 3</code> y corre una sola vez. <code>next</code> es <code>1 + 1 = 2</code>, <code>prev</code> se queda en 1 y <code>current</code> pasa a valer 2. Se devuelve <code>current</code>, o sea 2, que es el tercer Fibonacci. Con <code>n = 2</code> ni siquiera entra al loop y devuelve 1, que también es correcto.</p>
+<p>La vuelta que realmente muestra el mecanismo es <code>n = 4</code>. En la primera pasada quedó <code>prev = 1</code> y <code>current = 2</code>. En la segunda, cuando <code>i</code> vale 4, <code>next</code> es <code>1 + 2 = 3</code>, <code>prev</code> pasa a 2 y <code>current</code> pasa a 3. Se devuelve 3. Una vuelta más y tenés <code>prev = 2</code> con <code>current = 3</code>, entonces <code>next = 5</code>; el retorno da 5. Siguiendo la misma lógica, <code>n = 6</code> devuelve 8, <code>n = 7</code> devuelve 13, y así.</p>
+<p>Esta es la mejor solución para el problema, y la razón es doble. Por un lado, la complejidad temporal es lineal: cada vuelta del loop hace una suma y dos asignaciones, y el loop corre una cantidad de veces proporcional a <code>n</code>. Por otro lado, la memoria es constante: lo único que guardás son esos dos valores (<code>prev</code> y <code>current</code>), sin importar qué tan grande sea <code>n</code>. La versión con memoization, en cambio, potencialmente acumula un montón de números en memoria para resolver el mismo problema y encima arrastra el paso recursivo al principio, que tiene una complejidad bastante más complicada. El código iterativo es más sencillo y más barato al mismo tiempo.</p>
+<p>La diferencia de rendimiento se vuelve evidente con números grandes. Calcular <code>fibonacci(1000)</code> de forma iterativa corre instantáneamente. Calcular ese mismo Fibonacci con la versión recursiva es algo que no alcanza el tiempo de la humanidad para terminar, para que te des una idea de la magnitud del salto. Con esto quedan cubiertas las tres aproximaciones: el recursivo simple, que es el más fácil de escribir y el menos performante; la memoization, que es una mejora considerable; y el iterativo, que es la optimización máxima.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Explicar qué es un stack o pila y por qué es LIFO, con el ejemplo de la pila de platos.</li>
+<li>Diferenciar una pila de una cola: en la cola el primero que entra es el primero que sale.</li>
+<li>Relacionar el stack de ejecución con llamadas a funciones y recursividad, y con el error Maximum Call Stack Size Exceeded.</li>
+<li>Nombrar push como poner en la pila y pop como sacar de la pila.</li>
+<li>Explicar Fibonacci recursivo, su problema de recálculo y cómo memoization guarda resultados intermedios.</li>
+<li>Describir Fibonacci iterativo con previo, current y next, y por qué es más eficiente en memoria y tiempo.</li>
+<li>Reconocer que el checker de paréntesis, corchetes y llaves obedece a una pila: lo último abierto debe cerrarse primero.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué significa LIFO y cómo se ve en una pila de platos?</li>
+<li>¿En qué se diferencia una pila de una cola usando la fila del supermercado?</li>
+<li>¿Qué es el stack de ejecución y cuándo se apilan llamadas?</li>
+<li>¿Qué relación hay entre recursividad y stack de ejecución?</li>
+<li>¿Qué indica el error Maximum Call Stack Size Exceeded?</li>
+<li>¿Qué operación es push y qué operación es pop?</li>
+<li>¿Por qué el checker de paréntesis, corchetes y llaves necesita una pila?</li>
+<li>¿Qué problema tiene el Fibonacci recursivo común y cómo lo mejora la memoization?</li>
+<li>¿Por qué después de calcular Fibonacci de 50 el de 51 puede salir mucho más rápido con memoization?</li>
+<li>¿Cómo funciona Fibonacci iterativo con previo, current y next, y por qué es la solución más eficiente?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="08-7-leetcode-easy-parentesis-apertura-y-clausura.html"><small>← clase 08</small>Valid paréntesis resuelto con una pila (stack)</a>
+      
+      
+        <a href="10-9-stack-pila-parentesis-v2-con-debugger.html"><small>clase 10 →</small>String validation checker: corchetes, llaves y paréntesis con una pila</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

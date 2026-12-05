@@ -1,0 +1,432 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Circuit breaker: estados, demo y código en Nest · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>06 · Entrevistas técnicas: back</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 22 de 24</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>06 · Entrevistas técnicas: back</b>
+      clase 22 de 24
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#el-circuit-breaker-y-la-nueva-realidad-del-mercado" data-toc-target="el-circuit-breaker-y-la-nueva-realidad-del-mercado">
+          El circuit breaker y la nueva realidad del mercado
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#los-tres-estados-y-las-libraries" data-toc-target="los-tres-estados-y-las-libraries">
+          Los tres estados y las libraries
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#los-tres-estados" data-toc-target="los-tres-estados">
+          Los tres estados
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-patron-es-agnostico-al-lenguaje" data-toc-target="el-patron-es-agnostico-al-lenguaje">
+          El patrón es agnóstico al lenguaje
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#libraries" data-toc-target="libraries">
+          Libraries
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#demo-abrir-semiabrir-y-cerrar-el-circuito-con-la-base-caida" data-toc-target="demo-abrir-semiabrir-y-cerrar-el-circuito-con-la-base-caida">
+          Demo: abrir, semiabrir y cerrar el circuito con la base caída
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-espera-y-el-sondeo" data-toc-target="la-espera-y-el-sondeo">
+          La espera y el sondeo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-recuperacion" data-toc-target="la-recuperacion">
+          La recuperación
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#la-library-el-api-gateway-y-el-live-checker" data-toc-target="la-library-el-api-gateway-y-el-live-checker">
+          La library, el API gateway y el live checker
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#quien-sostiene-el-estado" data-toc-target="quien-sostiene-el-estado">
+          Quién sostiene el estado
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#donde-vale-la-pena" data-toc-target="donde-vale-la-pena">
+          ¿Dónde vale la pena?
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-api-gateway-como-punto-de-corte" data-toc-target="el-api-gateway-como-punto-de-corte">
+          El API gateway como punto de corte
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-live-checker" data-toc-target="el-live-checker">
+          El live checker
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#el-codigo-en-nest-breaker-factory-fallback-y-fire" data-toc-target="el-codigo-en-nest-breaker-factory-fallback-y-fire">
+          El código en Nest: breaker factory, fallback y fire
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-breaker-factory-en-el-servicio" data-toc-target="el-breaker-factory-en-el-servicio">
+          El breaker factory en el servicio
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#fire-la-funcion-que-dispara" data-toc-target="fire-la-funcion-que-dispara">
+          Fire: la función que dispara
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-fallback-y-el-catch" data-toc-target="el-fallback-y-el-catch">
+          El fallback y el catch
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#los-eventos-quien-los-dispara-y-quien-los-escucha" data-toc-target="los-eventos-quien-los-dispara-y-quien-los-escucha">
+          Los eventos: quién los dispara y quién los escucha
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#costos-sobrecarga-y-feature-flags" data-toc-target="costos-sobrecarga-y-feature-flags">
+          Costos, sobrecarga y feature flags
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#feature-flags-y-circuit-breaker" data-toc-target="feature-flags-y-circuit-breaker">
+          Feature flags y circuit breaker
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 06 · Entrevistas técnicas: back · 27 min de lectura</p>
+      <h1>Circuit breaker: estados, demo y código en Nest</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a entender qué problema resuelve el circuit breaker y por qué se volvió relevante cuando un backend consume APIs que cobran por token. Vas a reconocer los estados cerrado, abierto y semiabierto/half-open, y cómo se combinan límite de errores, timeout y fallback. Vas a ver una demo con una base de datos pausada y el código en Nest usando una library y un breaker factory. También vas a poder decidir dónde aplicarlo: en un backend, en un API gateway o en una cadena de microservicios, diferenciándolo de un feature flag.</p>
+<hr />
+<h2 id="el-circuit-breaker-y-la-nueva-realidad-del-mercado">El circuit breaker y la nueva realidad del mercado</h2>
+<p>Un backend sano no desperdicia trabajo. El problema aparece cuando el sistema insiste una y otra vez contra algo que ya sabe que está caído, y cada uno de esos intentos cuesta. Ese es el problema que resuelve el <strong>circuit breaker</strong>, aunque la idea, contada con un mostrador de por medio, es bastante más vieja que la arquitectura de software.</p>
+<p>Imaginá que atendés un local de zapatillas Nike. Entra una persona y te pregunta: «¿Tenés estas zapatillas?». Vos vas al depósito, revolvés cajas, tardás media hora y volvés: «Mirá, no las tengo». Y la persona te dice: «Ah, ¿pero y ahora las tenés?». Es la misma pregunta sobre el mismo depósito que acabás de revisar. ¿Qué harías en la vida real? Le decís: «Flaco, acabo de revisar y te acabo de decir que no están. Volvé mañana». Ese «volvé mañana» es un <strong>timeout</strong>: el tiempo mínimo que tiene que pasar antes de que valga la pena que vuelvas a ir al depósito.</p>
+<p>Lo que querés evitar es exactamente eso: que cada vez que a alguien se le ocurre preguntar, vos tengas que ir al depósito y pasar media hora buscando para terminar diciendo que no hay. Por eso hay dos cosas: un timeout y un límite de requests. Si las fuiste a buscar una vez y no están, listo: no vas de nuevo hasta mañana, y mientras tanto el circuito queda <strong>abierto</strong>. Cuando la persona vuelve al día siguiente, el circuito pasa a <strong>semiabierto</strong>: hacés un único intento nuevo. Si encontrás un par, volvés a atender normal; si volvés a ir y no hay, ya al próximo que venga le decís directamente que no hay, y si insiste le recordás que ya te lo dijo.</p>
+<p>El timeout se puede hacer incremental. Si el cliente vino tres días seguidos y los tres días no estaban, tiene sentido decirle «volvé en quince días, que seguro ya va a estar». Es la misma lógica de los backoff exponenciales que se usan en reintentos: cuanta más evidencia hay de que el depósito está vacío, menos vale la pena ir a mirar. El circuit breaker no tiene más complejidad que esa.</p>
+<p>Ahora, ¿por qué aparece esto con fuerza justo ahora? Pensá en un backend tradicional. Hay una API, la API se conecta a la base de datos, un usuario desde el frontend hace un pedido y, si la base está caída, la consulta falla y el backend devuelve un error. Nada más. Ese error no te sale plata en el cloud, no hay una penalización económica por reintentar, y por eso arrastramos la costumbre de no prestarle demasiada atención: es un problema de performance y de experiencia, no de factura.</p>
+<p>La cosa cambia cuando en el medio aparece un LLM. Suponé que tenés un backend que arma un asistente personalizado de recetas médicas. Recibe el pedido del usuario, le pasa a OpenAI —o a Claude, o a Gemini, o a DeepSeek— un string con el caso, y el modelo te devuelve algo así como: «Buscá en la base de datos a quién hay que recetarle tal cosa». Con ese output hacés la query, la base contesta y recién ahí le devolvés la respuesta al usuario. El esquema es igual al de siempre, salvo por un detalle.</p>
+<p>Ese paso del medio te cuesta dinero. Los LLMs cobran por <strong>token</strong>, y un token es, a grandes rasgos, cada palabrita que entra y cada palabrita que sale. Entonces imaginá que la base de datos está caída, sea en AWS o en un servidor on-premise. El usuario hace el request, el backend le pregunta a OpenAI, consumís tokens… y el resultado es un error, porque la query nunca se pudo ejecutar. Pagaste igual. Y el próximo usuario que llegue, con la base todavía caída, va a gatillar otra llamada al modelo y otra parte de la factura, para volver a fallar en el mismo punto.</p>
+<blockquote>
+<p><strong>Ojo.</strong> En esa arquitectura el orden importa. Si consultás al LLM antes de saber si la base está viva, cada intento fallido deja un costo hundido que no recuperás. El circuit breaker no evita que la base se caiga: evita que sigas pagando por descubrir que está caída.</p>
+</blockquote>
+<p>Ahí está la diferencia radical con los backends de antes. Cuando el paso caro no existía, insistir no costaba nada. Cuando el paso del medio es una API que factura por token, cada reintento es gasto real, y el patrón deja de ser una cuestión de elegancia arquitectónica para volverse una decisión económica.</p>
+<h2 id="los-tres-estados-y-las-libraries">Los tres estados y las libraries</h2>
+<p>Para resolver una consulta, el servicio se comunica con la base y la base está caída. Al usuario le devolvés un error. Hasta ahí es un fallo normal. El problema aparece cuando ese usuario reintenta cinco mil veces: cada reintento que falla te cuesta plata, porque si en el medio hay una llamada a OpenAI o al proveedor de turno, estás pagando por procesar algo que ya sabés que va a terminar mal. Con la base caída no querés que te sigan llegando <em>retries</em>: querés cortar el flujo.</p>
+<p>Eso es lo que resuelve el <strong>circuit breaker</strong>. La idea es definir un límite de error: por ejemplo, si cinco <em>requests</em> seguidos fallan, frenás. A partir de ahí, el próximo <em>request</em> que llegue no ejecuta la consulta a la base ni la llamada al modelo; lo interceptás en el <em>controller</em> o en un <em>middleware</em> —en todos los lenguajes existe esa noción de capa que ataja el problema antes de que se ejecute la lógica— y le respondés que espere y reintente en un rato. Los primeros cinco <em>requests</em> pasaron y fallaron; los siguientes ni siquiera entran al flujo caro. Ese es el ahorro.</p>
+<p>La nomenclatura viene de la electrónica. Si querés que se prenda una luz, tenés que cerrar el circuito bajando la palanquita: ahí circula la electricidad y la luz funciona. Si lo abrís, no pasa nada. Trasladado al software, si querés que el <em>request</em> funcione, el circuito tiene que estar cerrado; cuando lo interrumpís, decís que abriste el circuito. De ahí salen los tres estados.</p>
+<h3 id="los-tres-estados">Los tres estados</h3>
+<p>El <strong>circuito cerrado</strong> es el estado normal, el que tenés si no hacés nada: cada <em>request</em> se comunica con la base, vuelve sin error y sigue de largo. Es la situación deseable y no requiere ninguna intervención.</p>
+<p>El <strong>circuito abierto</strong> es el que frena. Mientras está abierto, los <em>requests</em> no pasan: todo falla rápido, sin tocar la base ni gastar en el proveedor. Acá entra el <strong>timeout</strong>, que es simplemente esperar: cinco minutos, unos segundos, lo que definas. Pasado ese tiempo, el circuito no vuelve directo a cerrado.</p>
+<p>El tercer estado es el <strong>semiabierto</strong> (a veces lo vas a ver como &quot;semicerrado&quot;). Es la fase de prueba: en lugar de dejar pasar los cincuenta <em>requests</em> que llegan, dejás pasar uno, dos, tres para ver si las cosas volvieron a funcionar. Si esos pasan bien, cerrás el circuito y volvés a aceptar todo con normalidad. Si vuelven a fallar, el circuito regresa a abierto y arranca otro timeout.</p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Qué pasa con los <em>requests</em></th>
+<th>Cuándo se pasa al siguiente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cerrado</td>
+<td>Pasan todos y se ejecuta la lógica normal</td>
+<td>Al alcanzar el umbral de errores (por ejemplo, 5 fallos) pasa a abierto</td>
+</tr>
+<tr>
+<td>Abierto</td>
+<td>Se bloquean todos, sin costo, hasta cumplirse el timeout</td>
+<td>Cumplido el timeout pasa a semiabierto</td>
+</tr>
+<tr>
+<td>Semiabierto</td>
+<td>Pasan unos pocos de prueba</td>
+<td>Si funcionan, vuelve a cerrado; si fallan, vuelve a abierto con nuevo timeout</td>
+</tr>
+</tbody>
+</table>
+<p>La dinámica completa, entonces, es un ciclo: cerrado, errores, abierto, timeout, semiabierto, prueba, y de ahí a cerrado o de vuelta a abierto. En la practice el timeout de la demo es bastante más corto que cinco minutos, pero el mecanismo es exactamente ese.</p>
+<blockquote>
+<p><strong>Ojo.</strong> La nomenclatura es contraintuitiva: &quot;abrir&quot; el circuito no habilita el paso, lo corta. Si te confundís, pensá en la palanquita de la luz: circuito cerrado es luz encendida, circuito abierto es luz apagada.</p>
+</blockquote>
+<h3 id="el-patron-es-agnostico-al-lenguaje">El patrón es agnóstico al lenguaje</h3>
+<p>Una pregunta razonable es si esto es exclusivo de Java. No lo es: como cualquier patrón de diseño o de arquitectura, aplica a cualquier lenguaje de programación. Cualquiera puede decir &quot;si fallaron X <em>requests</em>, de ahora en adelante pongo un timeout y después empiezo a dejar pasar de a poco&quot;. Esa lógica la podés escribir vos mismo en tu propio <em>middleware</em>, sin depender de nada.</p>
+<p>Ahora, ¿conviene? Salvo que estés haciendo un ejercicio de algoritmia, donde tiene sentido mostrar el <em>low level</em> de cómo se hacen las cosas, esta problemática no tiene nada de original. No es un problema específico de tu empresa que justifique una solución a medida: es un problema ultra cotidiano, igual que los <em>retries</em>. Y cuando un problema es tan cotidiano, existen soluciones ya empaquetadas.</p>
+<h3 id="libraries">Libraries</h3>
+<p>Por eso el patrón se resuelve con <strong>libraries</strong>: no hace falta que escribas toda la máquina de estados. Implementás una library que ya la trae y le pasás los argumentos —a cuántos <em>requests</em> tiene que fallar para abrirse, cuál es el timeout, cuántos dejar pasar en semiabierto— y listo. Lo único que queda de tu lado es interceptar el pedido para que pase por el breaker; a nivel código puede costar un poquito la primera vez, pero es de esas cosas que hacés una vez y te quedan resueltas. Y que la pregunta aparezca cada vez más seguido en entrevistas técnicas es síntoma de lo mismo: el patrón dejó de ser un lujo y pasó a ser parte del repertorio básico.</p>
+<h2 id="demo-abrir-semiabrir-y-cerrar-el-circuito-con-la-base-caida">Demo: abrir, semiabrir y cerrar el circuito con la base caída</h2>
+<p>¿Cómo saber si el breaker hace de verdad lo que promete? La única manera es verlo actuar con una dependencia caída. Para eso montás un backend con un swagger para probar tu propia API y una base de datos en Docker sobre la misma máquina: en el momento que querés, pausás el contenedor y simulás que la base se cayó por el motivo que sea. No necesitás saber Docker para seguir la demo; alcanza con entender que frenar el contenedor equivale a que la base deje de responder.</p>
+<p>La base tiene guardados dos usuarios, John Doe con el mail John Example y Shane Doe con Shane Example —más un Bob Smith que aparece al ejecutar—. Sobre el endpoint de get all users está puesto el <strong>circuit breaker</strong>. Lo ejecutás con todo arriba y responde bien, sin ningún problema: el breaker registra un <em>success</em> y sigue cerrado, dejando pasar cada pedido. Y la aplicación va avisando por consola cada transición: cuándo empieza a frenar pedidos, cuándo está en half open y cuándo volvió a cerrarse.</p>
+<p>Ahora frenás la base. El primer request que llega al backend devuelve un error desconocido: es la lógica de <strong>fallback</strong> que devolvés cuando algo no sale bien, y es opcional, la podés sacar. Lo importante es lo que pasa después. Si seguís haciendo requests uno atrás del otro, todos fallan internamente, y en algún punto la consola deja de mostrar errores y empieza a decir <em>open</em>. Ahí el circuito está abierto: ya no ejecuta lógica, no hay query a la base. Con la configuración de la demo se abre a los 10 requests fallidos.</p>
+<h3 id="la-espera-y-el-sondeo">La espera y el sondeo</h3>
+<p>Dejás de hacer clic y aparece <em>half open</em>, que en castellano se traduce como semiabierto; semi cerrado se escucha también y es lo mismo. Pasado el <strong>reset timeout</strong> —un segundo en la configuración original— el próximo request ya no se rechaza: atraviesa el breaker y vuelve a intentar contra la base. Falla, porque la base sigue abajo, y el breaker vuelve a <em>open</em>. Otra vez el timeout, otra vez <em>half open</em>, otra vez el intento que falla. El ciclo se repite mientras la dependencia siga caída, y cada vuelta deja el registro correspondiente en la consola.</p>
+<p>Para poder explicar ese ciclo sin apuro, el reset timeout se puede subir cinco veces, a cinco segundos. Ahí aparece un detalle práctico: si reiniciás el backend con la base pausada, no arranca, porque necesita conectarse. Levantás el contenedor, arranca el backend, y recién ahí volvés a frenar la base. Con el timeout ampliado, los 10 fallos tardan lo suyo y el paso a <em>half open</em> se hace esperar bastante más: es exactamente el efecto que se busca al agrandar la ventana.</p>
+<h3 id="la-recuperacion">La recuperación</h3>
+<p>El momento interesante llega cuando la base vuelve. Levantás el contenedor y hacés un request: sigue fallando. No es un bug. El breaker todavía está en <em>open</em> y hasta que no transcurra el reset timeout no va a dejar pasar nada, ni siquiera con la base sana. Cuando el timeout se cumple y el estado pasa a <em>half open</em>, el siguiente execute devuelve <em>success</em>, el circuito se cierra y los pedidos que vienen después pasan directo, uno atrás del otro, sin ningún problema.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Que la dependencia se haya recuperado no alcanza para que el tráfico vuelva: el breaker tiene que salir de <em>open</em> por timeout y el request de prueba tiene que salir bien. Mientras eso no ocurra, todo lo que llegue se rechaza, incluso con la base funcionando.</p>
+</blockquote>
+<p>Ese request de prueba es la clave del medio abierto: deja pasar exactamente uno. Si sale mal, vuelve a <em>open</em> y recomienza la espera; si sale bien, cierra el circuito y el flujo se restablece. Y si después de recuperado volvés a romper la base, el contador arranca de nuevo: vas a necesitar otros 10 fallos para que el breaker se abra otra vez.</p>
+<p>Todo esto que se lee en la consola es lo mismo que se explicó en palabras, solo que en ejecución. Cambia el lenguaje, cambia el framework, cambia la library, pero el comportamiento es idéntico: si entendés este ciclo, pasar a Python con FastAPI, a Java con Spring o a Elixir con Phoenix es averiguar cómo se configura el circuit breaker ahí y listo.</p>
+<h2 id="la-library-el-api-gateway-y-el-live-checker">La library, el API gateway y el live checker</h2>
+<h3 id="quien-sostiene-el-estado">Quién sostiene el estado</h3>
+<p>Con los tres estados claros aparece la pregunta que no se ve en el diagrama: ¿quién guarda los contadores? Alguien tiene que mantener en memoria cuántos requests fallaron, en qué momento se abrió el circuito y cuánto falta para volver a probar. Ese alguien es el proceso del backend, y sostener ese dato entre request y request es justo lo que no querés escribir a mano: un contador que no se resetea o un timer mal puesto te dejan el circuito abierto para siempre o, peor, abriéndose y cerrándose sin criterio.</p>
+<p>Para eso existen las <strong>libraries</strong> de circuit breaker. Te abstraen del manejo del estado y te dejan solamente los parámetros: cuántos requests tienen que fallar para que el circuito abra, cuál es el timeout que esperás antes de pasar a semiabierto. El conteo, los timers y las transiciones los resuelve la library por vos.</p>
+<p>En Nest la que se usa es <strong>OppoZoom</strong>, aunque no tiene nada de particular: hay muchas y probablemente sean todas bastante parecidas. En Java el equivalente es Spring Cloud Break, circuit breaker, la misma idea con otro nombre. Lo valioso no es la library en sí sino lo que habilita: una capa intermedia que evita seguir ejecutando la lógica interna del backend hasta que se resuelva el problema de fondo.</p>
+<blockquote>
+<p><strong>Ojo.</strong> La library no es un microservicio ni un proxy aparte. Corre dentro del mismo backend, en el mismo proceso. Cuando el servicio empieza a fallar, es él mismo el que decide: “cuando me mandes un pedido, te devuelvo error sin procesar nada”. No hay un servicio intermedio que haya que levantar, desplegar y mantener.</p>
+</blockquote>
+<h3 id="donde-vale-la-pena">¿Dónde vale la pena?</h3>
+<p>La pregunta que sigue es si tiene sentido en arquitecturas chicas. Si tu backend consume un solo servicio externo, por ejemplo un Postgres, probablemente no. Todo depende de si fallar te cuesta plata: hay cloud providers que te cobran por los datos guardados, otros por las lecturas, otros por lectoescrituras. En general la lectura de una base de datos no se cobra, así que con un backend y una base no tenés un costo monetario porque algo ande mal. Ahí el circuit breaker te ahorra errores, no plata.</p>
+<p>El cálculo cambia cuando hay algo de inteligencia artificial en el medio, porque la API se cobra por token. Si el servicio está fallando y vos seguís mandando requests, cada intento fallido es plata, y bastante. En ese caso el circuit breaker deja de ser una cuestión de elegancia y pasa a ser una cuestión de costos.</p>
+<p>¿Y en el front? No tiene mucho sentido. Para que el front hiciera circuit breaker tendría que estar consumiendo directamente la API de OpenAI, y eso no se hace: el pedido va a tu backend, y el backend se lo pide a OpenAI. Si el front no habla con el servicio que falla, no hay nada que abrir ni cerrar de ese lado.</p>
+<h3 id="el-api-gateway-como-punto-de-corte">El API gateway como punto de corte</h3>
+<p>Tampoco hace falta inventar un microservicio intermediario que haga de circuit breaker: el patrón vive dentro del backend que consume, en el mismo código que ya tenés. Dicho eso, en una arquitectura de microservicios hay otro lugar natural para cortar, y es el <strong>API gateway</strong>.</p>
+<p>Imaginate el esquema clásico: el front le pega al gateway, y el gateway enruta hacia los microservicios. El microservicio 1 anda bien, el 2 está fallando. En vez de seguir mandándole requests a un servicio que ya sabemos que está roto, el gateway cuenta los errores y, después de diez, corta: cualquier pedido que venga para ese microservicio se frena ahí. El mecanismo es el mismo que ya conocés; lo que cambia es la API que dejás de consumir. En lugar de la API de OpenAI, dejás de consumir tu propio backend.</p>
+<p>La razón para cortar en el gateway aparece cuando hay cadenas. En una empresa tipo Mercado Libre o PedidosYa, el microservicio 1 consume al 3 y al 4, y alguno de esos consume una API externa y pega contra una base. Si el que falla está en el fondo de la cadena, todo lo de arriba igual hizo su trabajo: gastó cómputo, procesó, armó la respuesta, y al final va a fallar porque el de abajo no contesta. Frenar en el gateway evita que un error en el último eslabón se propague como trabajo inútil por toda la cadena. En vez de mandar infinitos requests y sobrecargar todo, frenás y después probás de a uno; cuando ves que funcionó, cerrás el circuito y vuelve todo a la normalidad.</p>
+<p>Y hay un detalle que ordena la discusión: en el fondo siempre es interno de un solo backend. Antes el backend era el monolito; ahora el backend puede ser el gateway. Puede estar en el gateway, puede estar en cada microservicio mirando hacia las APIs externas, puede estar en varios lugares a la vez. Lo que importa es entender para qué sirve y después decidir en tu caso qué te conviene frenar: todo el enrutado de un endpoint a través del gateway, o solamente la cadena de llamadas de un servicio puntual.</p>
+<h3 id="el-live-checker">El live checker</h3>
+<p>En microservicios hay una práctica que se llama <strong>live checker</strong> y que tiene todo que ver con el circuit breaker. Es, ni más ni menos, lo que hace el estado semiabierto: cuando el circuito deja pasar un request de prueba y ese request responde bien, el servicio volvió a estar vivo y el circuito puede cerrarse. Si sigue fallando, se vuelve a esperar. El semiabierto es un chequeo de vida del servicio, hecho por el propio consumidor, sin necesidad de un health check separado ni de intervención manual.</p>
+<p>Pensalo como un retry más avanzado. Un retry común reintenta a lo tonto: si el servicio está caído, cada reintento agrega carga sobre algo que ya no puede responder y encima multiplica los intentos por todos los clientes que están reintentando al mismo tiempo. El circuit breaker reintenta con esperas más espaciadas: deja pasar uno, espera, deja pasar otro, y va abriendo de a poquito. Cuando la situación se normaliza, vuelve todo a la normalidad sin que nadie haya tenido que hacer nada.</p>
+<h2 id="el-codigo-en-nest-breaker-factory-fallback-y-fire">El código en Nest: breaker factory, fallback y fire</h2>
+<p>Con el circuito ya entendido y probado, queda la pregunta que importa cuando pasás de la demo al repo: ¿dónde vive el breaker? La respuesta corta es que no vive en el controller. El controller no es lugar para lógica de resiliencia: su trabajo es recibir el request y devolver una respuesta. Si el breaker se queda ahí, cada endpoint nuevo necesita su copia del mismo código y la política de reintentos termina desparramada por toda la capa HTTP. Por eso el primer movimiento es traerte el <strong>breaker factory</strong> al servicio.</p>
+<h3 id="el-breaker-factory-en-el-servicio">El breaker factory en el servicio</h3>
+<p>En el servicio creás una función que se llama <code>getUsers</code> y esa función se la pasás por parámetro al breaker factory. Es una forma de inversión de dependencias: el breaker no sabe qué hace <code>getUsers</code>, solo sabe que tiene que ejecutarla y qué hacer si falla. Vos le entregás el trabajo y él se encarga del gobierno del circuito. El resultado es que en la lógica de negocio casi no cambia nada: en lugar de decir “tengo la función <code>getUsers</code> y <code>getUsers</code> me busca los usuarios”, ahora tenés una especie de circuit breaker <code>getUsers</code> que envuelve esa función y le agrega toda la lógica de estados, eventos y conteos que ya conocés. El pseudocódigo es literalmente ese: “intentá <code>getUsers</code>; si falla, aplicá la lógica del circuit breaker”.</p>
+<p>La consecuencia práctica es que el error, cuando el circuito está abierto, se produce a nivel de servicio. El controller no tiene que saber nada del breaker: simplemente llama, recibe la excepción y la propaga. En la demo eso se ve como una sucesión de errores 500 mientras la base está caída: falla, falla, falla y listo, porque el breaker está <em>open</em>.</p>
+<h3 id="fire-la-funcion-que-dispara">Fire: la función que dispara</h3>
+<p>Al breaker <code>users</code> lo acompaña una función interna de la library que se llama <strong>fire</strong>. Cuando hacés <code>circuitBreaker.getUsers.fire()</code>, le estás diciendo: intentá ejecutar esta lógica. Si funciona, bárbaro, te devuelve el resultado. Si no funcionó, ejecutá la lógica del circuit breaker y devolvé lo que corresponda. Le podés pasar parámetros a la función y el breaker se los hace llegar. No hay mucho más que eso: el <code>fire</code> es el punto de entrada único, el lugar donde se decide si la llamada sale hacia el servicio o si la corta el circuito.</p>
+<h3 id="el-fallback-y-el-catch">El fallback y el catch</h3>
+<p>El <strong>fallback</strong> es la respuesta de reemplazo cuando las cosas fallan: “si algo sale mal, devolvé esto otro”. En la demo el fallback devolvía un <code>&quot;desconocido&quot;</code>, una respuesta medio básica pero suficiente para mostrar el mecanismo. Ahora bien, el fallback no es obligatorio, porque el endpoint igual tiene un <code>try</code> alrededor del servicio: intenta correr la lógica original y, si falla, responde con un error. Si le sacás el fallback, el breaker sigue funcionando, pero en vez de la respuesta de reemplazo vas a ver un error 500 y un <code>connection refused</code> en el log.</p>
+<p>Vale la pena probar ese camino. Al quitar el fallback y volver a levantar todo con <code>npm start</code>, con la base caída, el endpoint no devuelve <code>&quot;desconocido&quot;</code>: devuelve error. Para muchos casos eso tiene más sentido que inventar una respuesta vacía, porque el cliente se entera de que la operación no se hizo en lugar de recibir datos falsos. Y el circuito sigue igual: después de suficientes fallos queda <em>open</em>, y cuando revivís la base el breaker pasa a <em>half open</em>, dejás correr un request de prueba y vuelve a <code>closed</code> con todo andando de nuevo.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El fallback y el <code>catch</code> cubren cosas distintas. El fallback define qué dato devolvés cuando el circuito corta; el <code>catch</code> define qué error devolvés cuando la llamada efectivamente falla. Podés tener uno, el otro, o los dos, pero conviene decidirlo explícitamente y no dejar que la decisión la tome el framework por vos.</p>
+</blockquote>
+<h3 id="los-eventos-quien-los-dispara-y-quien-los-escucha">Los eventos: quién los dispara y quién los escucha</h3>
+<p>Lo que en la demo aparece como “cuando el evento es <em>open</em> pasa esto, cuando es <em>half open</em> pasa esto” es simplemente eso: qué pasa momento a momento. Ahí hay bastante JavaScript de por medio, de enviar un evento y capturar ese mismo evento, pero la parte importante es que la library te resuelve el disparo. Vos no creás los eventos ni los emitís: los escuchás. Toda la mecánica de emitir, contar fallos, cambiar de estado y avisar quedó adentro de la dependencia.</p>
+<p>JavaScript trae esto innato, y no solo en el backend: en el frontend también podés estar parado en un lugar, disparar un evento como “usuario creado” y que cualquier otro punto de la aplicación que esté escuchando ejecute su propia lógica (“si se creó un usuario, entonces hago A, B, C, D”). Otros lenguajes necesitan apoyarse en librerías o en herramientas externas para conseguir lo mismo: en Python tenés <code>asyncio</code>, y también están Kafka o SQS, donde te mandás un mensaje a vos mismo para que otra parte del backend, que está escuchando ese evento, ejecute su lógica.</p>
+<p>El punto que conviene llevarse es que nada de esto es exclusivo de Nest ni de Node. Todo lo que viste se puede hacer en cualquier lenguaje y en cualquier framework. Lo que hay que entender es el mecanismo: una función que se pasa como parámetro, un <code>fire</code> que la dispara, un fallback que define la respuesta de reemplazo y unos eventos que te avisan en qué estado está el circuito. Si entendés eso, implementarlo en .NET o en PHP con Laravel pasa a ser un detalle de sintaxis.</p>
+<h2 id="costos-sobrecarga-y-feature-flags">Costos, sobrecarga y feature flags</h2>
+<p>Pensá en dos cadenas de microservicios encadenadas: la primera llama a la segunda y la segunda está caída. Si del lado de la primera tenés <em>retry</em>, <em>retry</em>, <em>retry</em>, <em>retry</em>, cada reintento vuelve a recorrer todos los servicios de la cadena. Aunque no te salga un peso, cada request consume memoria RAM y procesador, y sobre todo deja a esos servicios ocupados atendiendo pedidos que ya sabés que van a terminar en la nada, porque cuando lleguen al paso 2 van a fallar igual. Ese trabajo no produce ningún valor: es carga pura sobre infraestructura que ya está sufriendo.</p>
+<p>Por eso lo que tiene sentido es dejar de mandar el torrente de requests y probar de a uno cada tanto. Cuando esa segunda parte empieza a responder bien, ahí sí volvés a consumir todo el resto. Eso es exactamente lo que hace el circuito en estado semiabierto: pasa un request de prueba, y si sale bien, cierra y libera el tráfico. Además de ahorrar recursos, el patrón aliviana la carga y evita terminar de matar a servidores que ya están colapsados.</p>
+<p>El otro motivo, y muchas veces el más caro, es la plata. Cuando la dependencia es una API que te cobra por token, por consulta o por lo que sea, cada reintento es una factura. Hay un caso real para tener a mano: un <em>retry</em> infinito contra OpenAI que terminó costando dos mil dólares a la empresa, por consultas que en su enorme mayoría fueron reintentos fallidos de algo que ya se sabía roto. Un circuit breaker bien configurado hubiera cortado después de los primeros errores y ese gasto no existía. Por eso se implementan estas cosas.</p>
+<p>Vale aclarar el alcance: ¿es una buena práctica en cualquier API REST o solo en casos específicos? Sirve en los dos frentes, que en el fondo son el mismo: para no sobrecargar cadenas de servicios y para no quemar presupuesto en APIs que te cobran por uso. Y la library con la que lo implementás es agnóstica de la tecnología de atrás. No le importa si del otro lado hay Mongo, Postgres o un servicio cualquiera: lo único que mira es si el endpoint dio error. Si dio error, frena todo a nivel <em>controller</em>, sin importar qué lógica haya detrás, y lo vuelve a habilitar cuando un request de prueba pasa bien.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El circuit breaker no reemplaza a un buen manejo de errores ni a los timeouts. Si el endpoint tarda cuarenta segundos en fallar, el circuito tarda cuarenta segundos en enterarse.</p>
+</blockquote>
+<h3 id="feature-flags-y-circuit-breaker">Feature flags y circuit breaker</h3>
+<p>Un <strong>feature flag</strong> es, más o menos, una forma manual de hacer este patrón, pero no es lo mismo. La diferencia más grande es quién lo acciona: el feature flag lo cambia una persona, el circuit breaker se ejecuta solo, es automático. Si nadie mira el tablero, el flag sigue como estaba; el circuito, en cambio, reacciona al primer error sin que nadie intervenga.</p>
+<p>El segundo uso típico de un feature flag tiene poco que ver con la disponibilidad: querés mandar a producción una funcionalidad nueva pero no activarla todavía, la dejás apagada y la prendés cuando estés listo. También sirve para propósitos que cambian muy rápido, y ahí el ejemplo argentino es imbatible: el presidente anuncia una medida un domingo a las once de la noche y el lunes a las nueve de la mañana el banco ya no puede vender dólares. No reescribís el sistema en diez horas: apagás el flag de compra de dólares y listo.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Circuit breaker</th>
+<th>Feature flag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quién lo acciona</td>
+<td>Automático, según los errores</td>
+<td>Manual, alguien lo prende o apaga</td>
+</tr>
+<tr>
+<td>Para qué sirve</td>
+<td>Proteger de una dependencia caída y ahorrar costos</td>
+<td>Ocultar una funcionalidad nueva o desactivar algo puntual</td>
+</tr>
+<tr>
+<td>Ejemplo</td>
+<td>La segunda cadena de microservicios dejó de responder</td>
+<td>Apagar la compra de dólares de un día para el otro</td>
+</tr>
+</tbody>
+</table>
+<p>Los dos conviven sin problema, pero resolven cosas distintas. El feature flag te da control discrecional sobre qué se ejecuta; el circuit breaker te protege solo, en el momento en que la dependencia falla, sin depender de que alguien esté mirando.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Explicar con la analogía del local de zapatillas qué trabajo y costo evita el circuit breaker.</li>
+<li>Comparar un backend clásico con base de datos frente a uno que consume LLMs y cobra por token.</li>
+<li>Nombrar y describir los estados cerrado, abierto y semiabierto/half-open.</li>
+<li>Explicar el límite de errores, el timeout/reset timeout y el fallback.</li>
+<li>Justificar que es un patrón agnóstico al lenguaje y que se implementa con libraries.</li>
+<li>Ubicar el circuit breaker en un backend, en un API gateway o en una cadena de microservicios.</li>
+<li>Diferenciar feature flag manual de circuit breaker automático y mencionar el beneficio de aliviar carga.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué representa “volvé mañana” en la analogía del local de zapatillas y con qué concepto del circuit breaker se corresponde?</li>
+<li>¿Por qué un backend que consulta a OpenAI puede perder dinero si la base de datos está caída y el frontend reintenta muchas veces?</li>
+<li>¿Cuáles son los tres estados del circuit breaker y qué comportamiento tiene cada uno?</li>
+<li>¿Qué condiciones hacen que el circuito pase de cerrado a abierto y de abierto a semiabierto?</li>
+<li>¿Qué ocurre en semiabierto/half-open cuando el request de prueba falla y qué ocurre si funciona?</li>
+<li>¿Por qué el docente dice que el circuit breaker no es exclusivo de Java y que conviene usar una library?</li>
+<li>¿Qué parámetros principales se le pasan a la library y qué rol cumple el fallback?</li>
+<li>¿En qué casos el docente dice que probablemente no tendría sentido implementarlo con un solo Postgres y en qué casos sí?</li>
+<li>¿Qué diferencia hay entre un feature flag y un circuit breaker según la clase?</li>
+<li>¿Qué beneficios extra trae además de ahorrar dinero, por ejemplo frente a un microservicio sobrecargado?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="21-21-aws-conocimientos-de-la-nube-para-entrevistas.html"><small>← clase 21</small>Hasta dónde saber de cloud y cómo defender AWS en una entrevista</a>
+      
+      
+        <a href="23-23-seguridad-contrasena.html"><small>clase 23 →</small>Persistir usuario y contraseña: errores comunes, hash con sal y pepper, y qué estamos protegiendo</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

@@ -1,0 +1,556 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP: darle superpoderes a la inteligencia artificial · Midudev</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../curso-Jose/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../midudev/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="index.html">Midudev</a>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 01 de 01</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>Midudev</b>
+      clase 01 de 01
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#que-es-el-mcp-model-context-protocol" data-toc-target="que-es-el-mcp-model-context-protocol">
+          Qué es el MCP, Model Context Protocol
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-flujo-cliente-servidor-y-accion" data-toc-target="el-flujo-cliente-servidor-y-accion">
+          El flujo: cliente, servidor y acción
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-analogia-del-usb" data-toc-target="la-analogia-del-usb">
+          La analogía del USB
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#de-donde-sale-el-mcp" data-toc-target="de-donde-sale-el-mcp">
+          ¿De dónde sale el MCP?
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#por-que-deberias-aprender-mcps" data-toc-target="por-que-deberias-aprender-mcps">
+          ¿Por qué deberías aprender MCPs?
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#flexibilidad-estandar-y-primer-mcp-de-sistema-de-archivos" data-toc-target="flexibilidad-estandar-y-primer-mcp-de-sistema-de-archivos">
+          Flexibilidad, estándar y primer MCP de sistema de archivos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#primer-mcp-sistema-de-archivos" data-toc-target="primer-mcp-sistema-de-archivos">
+          Primer MCP: sistema de archivos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#configuracion-en-claude" data-toc-target="configuracion-en-claude">
+          Configuración en Claude
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#permisos-y-operaciones-reales" data-toc-target="permisos-y-operaciones-reales">
+          Permisos y operaciones reales
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#generar-y-guardar-desde-el-sistema-de-archivos" data-toc-target="generar-y-guardar-desde-el-sistema-de-archivos">
+          Generar y guardar desde el sistema de archivos
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#hablar-con-una-base-de-datos-y-con-apis" data-toc-target="hablar-con-una-base-de-datos-y-con-apis">
+          Hablar con una base de datos y con APIs
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#combinar-mcps-la-base-de-datos-y-el-sistema-de-archivos" data-toc-target="combinar-mcps-la-base-de-datos-y-el-sistema-de-archivos">
+          Combinar MCPs: la base de datos y el sistema de archivos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#rag-no-es-lo-mismo-que-mcp" data-toc-target="rag-no-es-lo-mismo-que-mcp">
+          RAG no es lo mismo que MCP
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#apis-el-tercer-tipo-de-mcp" data-toc-target="apis-el-tercer-tipo-de-mcp">
+          APIs: el tercer tipo de MCP
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#github-token-issues-y-pull-request" data-toc-target="github-token-issues-y-pull-request">
+          GitHub: token, issues y pull request
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#npx-node-y-el-problema-de-las-instalaciones-locales" data-toc-target="npx-node-y-el-problema-de-las-instalaciones-locales">
+          `npx`, Node y el problema de las instalaciones locales
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#anadir-el-mcp-de-github-y-crear-el-token" data-toc-target="anadir-el-mcp-de-github-y-crear-el-token">
+          Añadir el MCP de GitHub y crear el token
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#consultar-un-usuario-y-sus-issues" data-toc-target="consultar-un-usuario-y-sus-issues">
+          Consultar un usuario y sus issues
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#automatizar-una-pull-request" data-toc-target="automatizar-una-pull-request">
+          Automatizar una pull request
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#datos-en-tiempo-real-y-nuestro-primer-mcp" data-toc-target="datos-en-tiempo-real-y-nuestro-primer-mcp">
+          Datos en tiempo real y nuestro primer MCP
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-pull-request-que-prometia-todo" data-toc-target="la-pull-request-que-prometia-todo">
+          La pull request que prometía todo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#nuestro-primer-mcp" data-toc-target="nuestro-primer-mcp">
+          Nuestro primer MCP
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#las-dependencias" data-toc-target="las-dependencias">
+          Las dependencias
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#crear-el-servidor" data-toc-target="crear-el-servidor">
+          Crear el servidor
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-herramienta-fetch-weather" data-toc-target="la-herramienta-fetch-weather">
+          La herramienta `fetch weather`
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-transporte-stdio" data-toc-target="el-transporte-stdio">
+          El transporte stdio
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#crear-probar-y-conectar-el-mcp-del-clima" data-toc-target="crear-probar-y-conectar-el-mcp-del-clima">
+          Crear, probar y conectar el MCP del clima
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#ejecutar-el-servidor-con-tsx" data-toc-target="ejecutar-el-servidor-con-tsx">
+          Ejecutar el servidor con TSX
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#anadir-el-mcp-weather-en-claude" data-toc-target="anadir-el-mcp-weather-en-claude">
+          Añadir el MCP weather en Claude
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#probar-con-mcp-inspector" data-toc-target="probar-con-mcp-inspector">
+          Probar con MCP Inspector
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#conectar-el-mcp-a-una-api" data-toc-target="conectar-el-mcp-a-una-api">
+          Conectar el MCP a una API
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#de-open-meteo-a-visual-studio-code" data-toc-target="de-open-meteo-a-visual-studio-code">
+          De Open Meteo a Visual Studio Code
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#probar-en-el-inspector-el-error-de-results" data-toc-target="probar-en-el-inspector-el-error-de-results">
+          Probar en el inspector: el error de `results`
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#claude-interpreta-el-json" data-toc-target="claude-interpreta-el-json">
+          Claude interpreta el JSON
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#visual-studio-code-y-el-modo-agente" data-toc-target="visual-studio-code-y-el-modo-agente">
+          Visual Studio Code y el modo agente
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-importacion-automatica-de-mcps" data-toc-target="la-importacion-automatica-de-mcps">
+          La importación automática de MCPs
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#agregar-el-servidor-y-usarlo-en-el-agente" data-toc-target="agregar-el-servidor-y-usarlo-en-el-agente">
+          Agregar el servidor y usarlo en el agente
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#anadir-mcps-desde-la-terminal" data-toc-target="anadir-mcps-desde-la-terminal">
+          Añadir MCPs desde la terminal
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#playwright-navegar-extraer-y-actualizar-archivos" data-toc-target="playwright-navegar-extraer-y-actualizar-archivos">
+          Playwright: navegar, extraer y actualizar archivos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#comparar-lo-que-hay-en-la-web-con-lo-que-hay-en-tu-proyecto" data-toc-target="comparar-lo-que-hay-en-la-web-con-lo-que-hay-en-tu-proyecto">
+          Comparar lo que hay en la web con lo que hay en tu proyecto
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#actualizar-el-archivo-no-solo-leerlo" data-toc-target="actualizar-el-archivo-no-solo-leerlo">
+          Actualizar el archivo, no solo leerlo
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Midudev · 44 min de lectura</p>
+      <h1>MCP: darle superpoderes a la inteligencia artificial</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Qué es MCP, qué problema resuelve y cómo funciona como un USB entre modelos y herramientas externas.
+Cómo conectar y usar MCPs de sistema de archivos, bases de datos, GitHub y APIs.
+Cómo crear un servidor MCP propio con TypeScript, el SDK oficial y Zod.
+Cómo probarlo con MCP Inspector y usarlo en Claude y Visual Studio Code.
+Cómo aplicar Playwright MCP para navegar, extraer información y actualizar archivos.</p>
+<hr />
+<h2 id="que-es-el-mcp-model-context-protocol">Qué es el MCP, Model Context Protocol</h2>
+<p>Tenés ChatGPT, tenés Claude, tenés cualquiera de estas inteligencias artificiales. El conocimiento que manejan puede ser enorme, pero lo que pueden llegar a hacer es más bien limitado. A tu ChatGPT no le podés pedir que te cree un repositorio o una <em>pull request</em> directamente en GitHub: te puede explicar cómo hacerlo, te puede dar los pasos, pero no lo hace. No es que no sepa, es que su campo de acción está acotado a devolverte texto. Esa limitación es el punto de partida de todo lo que viene después.</p>
+<p><strong>Model Context Protocol</strong>, o MCP, es un protocolo de contextos de modelo: un protocolo de comunicación que permite a los modelos de lenguaje interactuar con el mundo exterior. Viene a resolver justamente ese problema. La idea es que el modelo deje de ser una caja que solo responde preguntas y pase a poder ejecutar acciones sobre sistemas que están fuera de él: APIs, bases de datos, servicios externos, el sistema de archivos de tu computadora.</p>
+<h3 id="el-flujo-cliente-servidor-y-accion">El flujo: cliente, servidor y acción</h3>
+<p>Para entender cómo funciona, conviene ordenar las piezas. De un lado tenés al <strong>cliente</strong>: ChatGPT, Claude, GitHub Copilot, Windsurf, Cursor, Visual Studio Code. Se lo llama cliente porque es la parte que está pendiente de consumir, la interfaz con la que hablás y desde la que sale el pedido. Cuando le hacés una pregunta, el cliente te devuelve lo que el modelo sabe y listo. Eso funciona bien y es fácil, pero solo cubre el caso de pregunta-respuesta.</p>
+<p>El problema aparece cuando en lugar de una pregunta querés una acción: &quot;creame un repositorio&quot;, &quot;creá una <em>pull request</em> con esta solución&quot;, &quot;¿qué tiempo hace hoy en mi ciudad?&quot;, &quot;¿hay sol?&quot;. Ahí el modelo no tiene forma de resolverlo solo, porque no sabe cómo crear el repositorio y, en el caso del clima, directamente necesita un dato en tiempo real que no tiene. Podría buscar en internet —de hecho, un MCP que busque en internet ya es un MCP—, pero lo que querés es que tenga muchas más acciones disponibles.</p>
+<p>Ahí entra la pieza del medio: el <strong>MCP</strong>, que es el <strong>servidor</strong>. El cliente ya no le pasa el pedido al modelo para que improvise, sino que identifica cuál es el MCP que tiene que usar y le pasa la información. El servidor recibe ese pedido, hace el trabajo real —conectarse a la API de GitHub, consultar una base de datos, leer el sistema de archivos, pegarle a un servicio externo— y devuelve el resultado. El modelo, finalmente, toma esa respuesta, la interpreta y se la entrega al usuario ya tratada.</p>
+<p>Ordenado en pasos, el recorrido es este:</p>
+<ol>
+<li>Vos disparás la acción desde el cliente.</li>
+<li>El cliente mira cuál es el MCP que corresponde y le pasa la información.</li>
+<li>El servidor ejecuta y devuelve la respuesta.</li>
+<li>El modelo trata esa respuesta y te la entrega de forma entendible.</li>
+</ol>
+<p>Un detalle que vale la pena marcar: el servidor puede devolver un JSON crudo, un volcado, lo que sea. No hace falta programar nada del lado del modelo para que lo entienda. La inteligencia artificial lee ese JSON y deduce qué significa: &quot;si me está devolviendo esto, entonces pasó tal cosa&quot;. Esa capacidad de interpretar la respuesta del servidor es lo que hace que el flujo cierre sin escribir código de traducción entre una punta y la otra.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El MCP es el protocolo de comunicación entre cliente y servidor, no un modelo ni una librería que se instala adentro del modelo. Si mezclás las piezas y pensás que el MCP &quot;es&quot; el modelo, después no vas a entender por qué la misma lógica funciona igual en Claude y en Visual Studio Code.</p>
+</blockquote>
+<h3 id="la-analogia-del-usb">La analogía del USB</h3>
+<p>La forma más rápida de fijar el concepto es pensar en un USB. El USB es una forma estandarizada de conectar dispositivos a periféricos y accesorios: no importa demasiado qué enchufás, mientras respete el estándar, funciona. El MCP hace lo mismo, pero entre modelos de inteligencia artificial y fuentes de datos o herramientas externas. Con un estándar común, el mismo servidor sirve para cualquier cliente que hable MCP, y cualquier cliente puede consumir servidores que hicieron otras personas sin tener que reescribir nada.</p>
+<p>Eso abre una puerta interesante: como el protocolo es abierto, la gente puede publicar sus propios MCP y otros pueden usarlos. No estás obligado a construir todo desde cero; podés consumir servidores que ya existen y dedicar tu esfuerzo a los que te faltan.</p>
+<h3 id="de-donde-sale-el-mcp">¿De dónde sale el MCP?</h3>
+<p>Lo creó Anthropic, la gente de Claude. Al principio solo se podía usar con Claude, pero el protocolo se abrió y con el tiempo se convirtió en un estándar que usa todo el mundo. Lo vas a poder usar con Claude y también con Visual Studio Code, y vas a ver que la mecánica es exactamente la misma.</p>
+<p>Del lado del desarrollo hay <strong>SDKs</strong> oficiales mantenidos por el proyecto en TypeScript, Python, Java, Kotlin y C#. Con esos cinco podés crear MCPs. También existen implementaciones en otros lenguajes, como Rust y Go, que no están en la lista oficial: funcionan más o menos bien, pero todavía les falta algún detalle. Si vas a arrancar, conviene quedarse con los oficiales, que además tienen documentación muy buena, bien explicada, con guías para empezar desde cero.</p>
+<p>Dentro de la documentación vas a encontrar dos caminos separados: <em>server developers</em> y <em>client developers</em>. Los clientes son ChatGPT, Windsurf, Cursor, Visual Studio Code, Claude; son los que consumen. Los servidores son los MCP que alguien construye. Lo interesante está del lado del servidor: los clientes ya existen y no tiene mucho sentido rehacerlos, mientras que los servidores son los que definen qué puede hacer tu modelo.</p>
+<h3 id="por-que-deberias-aprender-mcps">¿Por qué deberías aprender MCPs?</h3>
+<p>Porque son la pieza que hace posible que un modelo pase de contestar a actuar. Y eso se vuelve crítico cuando hablamos de agentes de inteligencia artificial: para que un agente funcione de forma independiente, tiene que poder hacer cosas solo, y para hacer cosas solo necesita herramientas. Las herramientas son los MCPs. Un agente sin MCPs es un agente que solo puede conversar.</p>
+<p>Hay una segunda razón, más práctica: cada vez hay más integraciones. Aun si tu trabajo no es escribir servidores, necesitás saber qué es y cómo funciona para entender qué puede y qué no puede hacer la herramienta que estás usando. La diferencia entre pedirle algo que el modelo resuelve con su conocimiento y pedirle algo que requiere un servidor es exactamente la diferencia entre un chatbot y un sistema que opera sobre tus datos.</p>
+<h2 id="flexibilidad-estandar-y-primer-mcp-de-sistema-de-archivos">Flexibilidad, estándar y primer MCP de sistema de archivos</h2>
+<p>¿Por qué conviene un protocolo abierto como MCP en lugar de atarse a un proveedor? La flexibilidad es la primera respuesta. Con un MCP en el medio podés cambiar de ChatGPT a Claude, porque el servidor actúa como puente entre los dos y es compatible con ambos: no tenés que ser específico de ninguno.</p>
+<p>Hay un segundo motivo que pesa tanto como el primero: la privacidad y las mejores prácticas para asegurar los datos dentro de tu infraestructura. Los MCPs los mantenés vos, y eso te da control: podés llamar a APIs, hacer las operaciones que necesites, sin depender de un servicio ajeno que procese todo.</p>
+<p>MCP es, además, un <strong>estándar abierto</strong> y un estándar de facto. La comunidad no deja de crecer: en sitios como MCP.so hay un catálogo enorme de servidores que la gente ya construyó. Hay MCPs para conectarte con los servicios de Cloudflare, para consultar directamente una base de datos en Neon, o para preguntarle a Perplexity desde la inteligencia artificial. Cada vez hay más, y con ellos aparece un mercado: ya se habla de MCPs de pago, de suscripciones y hasta de iniciar sesión dentro del propio servidor.</p>
+<p>La mejor noticia es que OpenAI, la gente de ChatGPT, aceptó este protocolo como la forma correcta de proveer contexto y herramientas a los LLM. El SDK de agentes oficial de OpenAI ya utiliza MCPs, así que no es una cosa de un solo sitio: se convirtió en el estándar de facto y te tiene que sonar.</p>
+<h3 id="primer-mcp-sistema-de-archivos">Primer MCP: sistema de archivos</h3>
+<p>Ya está claro el qué; ahora toca ver para qué sirve de verdad. ¿Para qué se usan los MCPs en la práctica? En el repositorio de servidores del Model Context Protocol hay un listado enorme, con servidores de referencia para Google Maps, Google Drive, CircleCI y muchos más. Podés elegir cualquiera, pero para empezar conviene uno sencillo que muestre el potencial sin complicaciones.</p>
+<p>El primero que vamos a probar es el de <strong>data and file system</strong>: un MCP que te permite operar sobre tu sistema de archivos. Imaginá que le hablás a la inteligencia artificial y le decís &quot;leeme este archivo&quot;, &quot;eliminá este otro&quot;, &quot;moveme este fichero acá&quot;, &quot;recuperá los metadatos&quot;. Todo eso lo puede hacer un servidor de archivos. La buena noticia es que no hace falta programarlo: ya está hecho, y solo queda configurarlo. Hay dos formas habituales de usar MCPs: con Docker o con <code>npx</code>, que suele ser la más sencilla.</p>
+<h3 id="configuracion-en-claude">Configuración en Claude</h3>
+<p>Abrimos Claude, que a pesar de ser el producto de Anthropic es un poco complicado de configurar al principio. Vas a <em>Settings</em>, entrás a <em>Developer</em> y ahí aparece la opción de servidores especializados con el Model Context Protocol. Te ofrece <em>get started</em> o <em>edit config</em>. Si elegís <em>edit config</em>, te indica directamente el archivo de configuración en formato JSON. Lo abrimos con Visual Studio Code y vemos que hay un archivo de <em>MCP Servers</em> con un objeto vacío: justo ahí va el filesystem que queremos agregar.</p>
+<p>Dentro de <em>MCP Servers</em> ponés el nombre del MCP, que es decorativo pero conviene que tenga sentido. El bloque usa el comando <code>npx</code>, un argumento para aceptar la instalación de lo que haga falta, y el paquete <code>model context protocol server filesystem</code>, que es el servidor oficial que te da acceso al sistema de archivos de tu computadora. Lo importante es el parámetro de los directorios: le pasás la lista de carpetas a las que le das permiso. El servidor no va a tener acceso a todo tu disco de golpe; vos decidís a qué directorios puede entrar. En el ejemplo le damos permiso solo al escritorio. Guardás los cambios.</p>
+<p>Claude todavía no está muy bien armado para esto; más adelante vas a ver que Visual Studio Code lo resuelve mejor. Por ahora, cerralo y volvé a abrirlo. Cuando lo hacés, aparece un pequeño cambio: una caja de herramientas con un número once, y el texto &quot;11 herramientas MCP disponibles&quot;. Si hacés clic, ves todas las herramientas que cargó el servidor: crear directorios, ver la lista de directorios, editar un archivo, tomar la información de un archivo, listar un directorio, mover un archivo. Esas son las operaciones que el MCP expone. Más adelante vamos a crear nuestro propio MCP y vas a ver de dónde sale esa información.</p>
+<h3 id="permisos-y-operaciones-reales">Permisos y operaciones reales</h3>
+<p>Con el MCP cargado, ya podés pedirle cosas en lenguaje natural. Por ejemplo: &quot;¿Qué archivos tengo en mi escritorio?&quot;. La inteligencia artificial entiende automáticamente que tiene un MCP con contexto del sistema de archivos y lo va a usar para responder. Antes de ejecutar la herramienta, te va a pedir permiso. Ese paso es clave y conviene tomárselo en serio.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Tengan mucho cuidado con los MCPs que instalan. Hay muchos que roban tokens, roban información o intentan enviar el contenido de la conversación a otro lado. Con el hype que hay alrededor de esto, cada vez más gente instala servidores sin revisar. Instalá siempre MCPs de confianza y revisá qué permisos les das.</p>
+</blockquote>
+<p>El permiso se puede conceder una sola vez o para todo el chat. Si elegís para todo el chat, dentro de esa misma conversación no te vuelve a preguntar por esa herramienta, aunque sí te va a pedir permiso cuando el modelo tenga que ejecutar otra distinta. Una vez concedido, el MCP devuelve la lista de archivos y te los muestra. Es la integración de algo externo, tu computadora, con el cliente que estés usando, sea Claude, ChatGPT o Visual Studio Code. Si vas al escritorio, vas a ver que los archivos que lista son exactamente los que tenés ahí.</p>
+<p>Podés ir más lejos. Le pedís: &quot;Creá una carpeta vídeos y meté ahí todos los ficheros .mp4&quot;. Acá se ve la potencia real: el modelo ya no te está respondiendo con texto, está controlando tu computadora. Como son varias herramientas distintas las que tiene que ejecutar, te va a pedir permiso para cada una. No va rápido, pero va moviendo cada archivo a la carpeta vídeos, tal como se lo pediste. Y esto es importante: se lo estás pidiendo hablando, en lenguaje natural. Cuando crees tu propio MCP vas a ver que no le indicás paso a paso cómo hacerlo; el modelo decide qué herramienta usar de forma declarativa, y el MCP se encarga del resto.</p>
+<h3 id="generar-y-guardar-desde-el-sistema-de-archivos">Generar y guardar desde el sistema de archivos</h3>
+<p>El acceso al sistema de archivos permite algo todavía más interesante: combinar generación con persistencia. Imaginá que le decís: &quot;Creá el guion de un curso para explicar los MCPs, Model Context Protocol, en formato raw Markdown y guardalo en el desktop con el nombre de guion.md&quot;. En una sola instrucción le estás pidiendo dos cosas: que genere contenido con la inteligencia artificial y que lo escriba directamente en tu sistema de archivos.</p>
+<p>Ahí está el salto de nivel. Ya no se trata de copiar y pegar lo que el modelo responde en un chat, sino de que el resultado quede donde vos querés, con el nombre que vos querés, listo para usar. Esa integración entre el modelo y tu entorno es lo que eleva la utilidad de la inteligencia artificial. Y todo eso empieza con un MCP y un archivo de configuración de pocas líneas.</p>
+<h2 id="hablar-con-una-base-de-datos-y-con-apis">Hablar con una base de datos y con APIs</h2>
+<p>¿Qué pasa cuando la información que necesita la IA no está en un archivo, sino en una base de datos? En ChatGPT, Claude y herramientas parecidas, muchas veces lo que hacemos es pasarle los datos directamente, porque no podemos decirle “conectate a la base y extraé la información”. Con un <strong>MCP</strong> sí. El servidor MCP de Postgres se conecta a una base de datos y le da a la IA una herramienta para consultarla. No hace falta que la base sea local: también puede ser una base que esté en producción, con el connection string correspondiente.</p>
+<p>Para probarlo, en Claude vas a Settings, Edit config —el archivo se abre en Visual Studio Code— y agregás el servidor de Postgres. Necesitás el <strong>connection string</strong> de la base. En el ejemplo se levanta una demo database en DB Engine y se copia la cadena desde ahí; también se puede abrir con Outerbase Studio, un cliente de bases de datos gratuito que funciona con SQL, MySQL y PostgreSQL. En esa base hay una tabla de videos. El connection string normalmente incluye protocolo, usuario y password; en el caso de la demo el usuario es <code>Postgres</code>, que es el nombre por defecto, y no tiene password. Lo importante es que el protocolo sea el correcto y que la cadena apunte a la base que querés consultar. El servidor se lanza con <code>npx -y</code> y el paquete <code>server-postgres</code>, pasándole esa cadena. El <code>-y</code> es clave: acepta que se instalen las dependencias que hagan falta sin preguntar, porque si no el proceso se quedaría esperando una respuesta y no podría seguir ejecutándose.</p>
+<blockquote>
+<p><strong>Ojo.</strong> La base de datos tiene que estar levantada. Si está caída, el MCP no funciona, por más que la configuración esté bien.</p>
+</blockquote>
+<p>Después de reiniciar Claude, aparece una herramienta nueva: <code>query run a read only SQL query</code>. Es una sola herramienta y bastante limitada: permite ejecutar consultas de lectura, no inserts. Eso no significa que no se pueda hacer otra cosa: podrías crear tu propio MCP que sí permita insertar. Pero para empezar, alcanza para consultar. Le podés pedir en lenguaje natural que muestre todos los usuarios de la tabla. Claude dice qué query va a usar, se conecta a través del MCP y devuelve los usuarios. Si abrís el cliente de base de datos y mirás la tabla <code>users</code>, vas a ver exactamente la misma información. La diferencia es que ahora podés hacer preguntas más interesantes: “¿hay algún Miguel entre los usuarios?”, “decime las tablas disponibles”. A veces se equivoca con las tablas porque no las conoce de antemano; cuando eso pasa, intenta ejecutar un comando, se da cuenta de que está mal y reintenta con otra sentencia. Esa capacidad de corregirse en el camino es parte de lo que aporta la IA.</p>
+<p>La integración se vuelve más potente cuando combinás la consulta con la generación de texto. Podés pedirle: “Buscá en la tabla videos el video más reciente, dame la URL y sugerí una descripción para subir a YouTube”. El MCP se usa para sacar la información y la IA para redactar. En el ejemplo, el video más reciente es “Introducción a Python”, la URL sale de la base y la descripción la sugiere el modelo. Ahí ya no estás solo consultando datos: estás reutilizando la inteligencia artificial sobre datos que viven en otro sistema.</p>
+<h3 id="combinar-mcps-la-base-de-datos-y-el-sistema-de-archivos">Combinar MCPs: la base de datos y el sistema de archivos</h3>
+<p>Una de las cosas más interesantes de los MCP es que se pueden encadenar. No estás obligado a usar uno solo: podés tener conectado el de Postgres y el del sistema de archivos al mismo tiempo. Si le pedís “pasá la tabla videos a CSV y guardalo como <code>videos.csv</code> en el desktop”, Claude puede usar el MCP de Postgres para leer la tabla, convertir el resultado a CSV y después usar el MCP de filesystem para escribir el archivo. En el medio te va a pedir permiso para escribir, porque en esa conversación todavía no lo había hecho. El resultado es un archivo CSV real en el escritorio, con la información que salió de la base. Lo hizo conectando dos MCP distintos: uno leyó los datos y el otro escribió el archivo. Eso es lo que se gana cuando la IA deja de estar encerrada en el chat y empieza a tener herramientas.</p>
+<h3 id="rag-no-es-lo-mismo-que-mcp">RAG no es lo mismo que MCP</h3>
+<p>Acá aparece una pregunta clave: ¿qué diferencia hay entre un <strong>RAG</strong> y un MCP? Un RAG sirve para darle información a la IA: le pasás documentos, texto, referencias, y el modelo usa eso como contexto para responder. Un MCP sirve para darle capacidades: le permitís interactuar con una base de datos, con el sistema de archivos o con una API. Con un RAG no podés armar una herramienta que lea o escriba en una base de datos o en tu disco. Podés, sí, darle información para que responda mejor, pero no lo estás conectando a un sistema para que actúe. La diferencia se ve en el ejemplo anterior: el MCP no solo le dice a la IA qué hay en la tabla, sino que le permite consultarla, transformar el resultado y escribir un archivo. Un RAG te acerca contexto; un MCP te da superpoderes.</p>
+<p>Dicho de otro modo, el RAG trabaja con el contenido que le das, mientras que el MCP trabaja con herramientas que la IA puede ejecutar. Por eso, cuando querés que la IA consulte una base de datos, no tiene sentido copiarle todos los datos: le das un MCP de Postgres y dejás que consulte lo que necesita. Es más limpio, más escalable y permite preguntas que no estaban previstas en el texto que le pasaste.</p>
+<h3 id="apis-el-tercer-tipo-de-mcp">APIs: el tercer tipo de MCP</h3>
+<p>Ya hay dos tipos de MCP en juego: uno que se conecta a tu computadora, como filesystem, y otro que se conecta a una base de datos, que puede estar local o remota. El tercer tipo es el que envuelve una <strong>API</strong>. Una API es una interfaz para interactuar con un servicio externo; el MCP la envuelve y expone acciones concretas para que la IA las use. En vez de que el modelo improvise una llamada, el servidor MCP le dice qué puede hacer y con qué parámetros. Hay servidores MCP para Slack, para GitHub y para muchos otros servicios.</p>
+<p>GitHub es uno de los casos más interesantes. Con el MCP de GitHub podés crear repositorios, crear pull requests y hacer un montón de operaciones sobre tus proyectos. Es un ejemplo claro de que un MCP no solo lee datos: también puede ejecutar acciones sobre un servicio. Antes de crear uno desde cero, conviene mirar cómo funciona el de GitHub, porque muestra el patrón: un servidor MCP que expone herramientas, una API detrás y una IA que decide cuándo usar cada herramienta. Después vas a poder construir el tuyo propio con ese mismo esquema.</p>
+<h2 id="github-token-issues-y-pull-request">GitHub: token, issues y pull request</h2>
+<p>Para que un MCP pueda operar sobre GitHub no alcanza con copiar una configuración: GitHub exige un <strong>token</strong> y permisos explícitos. Esa es la primera decisión. El MCP de GitHub que usamos se levanta con <code>npx</code>, no con Docker, y una vez conectado permite consultar usuarios, leer repositorios, revisar issues y crear pull requests. La potencia está en que el modelo encadena varias llamadas a la API en lugar de hacer una sola: busca el usuario, lista sus repositorios, entra a leer archivos y arma una respuesta con todo eso.</p>
+<h3 id="npx-node-y-el-problema-de-las-instalaciones-locales"><code>npx</code>, Node y el problema de las instalaciones locales</h3>
+<p>El MCP de GitHub se ejecuta con <code>npx</code>, que es un comando de Node. Si instalaste Node con FNM o NVM, ese comando queda disponible solo para tu usuario y no para Claude o para ciertas herramientas que corren en otro contexto. Entonces aparece un error del tipo «no consigo el comando <code>npx</code>», aunque en tu terminal sí funcione. La solución es instalar Node de forma global: descargás el instalador, ejecutás el package y queda disponible en todo el sistema.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si usás FNM o NVM y el cliente MCP no encuentra <code>npx</code>, no es que <code>npx</code> esté roto: está instalado solo para tu usuario. Instalá Node global si querés evitar ese problema.</p>
+</blockquote>
+<h3 id="anadir-el-mcp-de-github-y-crear-el-token">Añadir el MCP de GitHub y crear el token</h3>
+<p>Para añadir el MCP vas a <em>settings</em>, a <em>developer</em>, y agregás un tercer servidor: ya tenés el de <em>file system</em> y el de Postgres, así que ahora sumás el de GitHub. Conviene abrir Zed para configurarlo y evitar conflictos con Visual Studio Code. En la configuración del MCP hay un campo para el <strong>GitHub personal access token</strong>. Ese token es obligatorio: sin él, el MCP no puede controlar tus repositorios.</p>
+<p>Para crearlo, andá a <code>github.com/settings/personal-access/new</code> o, desde <em>settings</em>, a <em>personal access tokens</em>, dentro de los <em>fine-grained tokens</em>. Te conviene este tipo y no el clásico: el clásico te da acceso a todo sin ningún tipo de control, y eso no tiene mucho sentido. En el token nuevo podés ponerle un nombre, por ejemplo <code>MCP token</code>, una descripción, el <em>owner</em> y la fecha de expiración. Podés hacer que no expire nunca, pero no es recomendable. También elegís a qué repositorios le das acceso: repositorios en concreto, todos los repositorios o solo los públicos.</p>
+<p>Después vienen los permisos. GitHub permite hacer de todo, así que cuidado con esto. Lo que más vas a querer es que el MCP pueda trabajar con <em>pull requests</em>: le das acceso de escritura en las <em>pull requests</em>. Para <em>issues</em> también le podés dar permisos, por ejemplo para cerrar issues. Y en los permisos de cuenta podés habilitar cosas como bloquear usuarios. La idea es darle solo lo que necesita el flujo que vas a automatizar. Una vez creado el token, lo pegás en el campo <em>GitHub personal access token</em>, guardás, cerrás y volvés a abrir el cliente. En Claude, después de eso, aparecen 38 herramientas del MCP de GitHub.</p>
+<h3 id="consultar-un-usuario-y-sus-issues">Consultar un usuario y sus issues</h3>
+<p>La primera prueba es pedirle información de un usuario: «dame toda la información del usuario de GitHub midudev». El MCP no hace una sola llamada: busca el usuario, busca 1000 repositorios, intenta leer el <code>README.md</code> con <code>get file contents from GitHub</code> y, aunque en un momento da un error, igual devuelve un montón de información. Aparecen sus repositorios, su especialidad, actividad en la comunidad, presencia en redes, actividad reciente y contribuciones. Todo eso sale de la API de GitHub y no tiene ningún costo: es gratis.</p>
+<p>La segunda prueba es más interesante: «¿Cuántas tengo por revisar del proyecto de la web oficial de la velada 5?». Fijate que no le estás dando el nombre exacto del repositorio. El modelo lo deduce por el contexto: ya había listado los repositorios antes y con esa memoria entiende que te referís a ese proyecto. La respuesta es que hay 25 issues por revisar, seguramente paginadas. Entre los ejemplos aparecen «Soporte para múltiples vídeos de entrenamiento por luchador» y issues de corrección como mejoras visuales y de accesibilidad. Ahí ya se ve el valor de conectar GitHub: no estás consultando a mano, el MCP recorre la API y resume.</p>
+<h3 id="automatizar-una-pull-request">Automatizar una pull request</h3>
+<p>El salto grande llega cuando le pedís que modifique el repositorio. En el <code>package.json</code> de la web oficial de la velada, Astro está en la versión 5.6.0, y Astro acaba de sacar la 5.7. Entonces le decís: «crea una pull request en el repositorio de la web oficial de la velada para actualizar Astro a su última versión disponible y haz todos los cambios que sean necesarios». Esto es lo que puede volar la cabeza: como tiene la integración con GitHub, no solo crea la pull request, también hace los cambios de código y genera una descripción para la pull request.</p>
+<p>El MCP recupera el contenido del <code>package.json</code>, intenta hacer un <em>fork</em> del repositorio —aunque no lo necesita—, falla, y entonces crea una rama directamente en el repositorio original. En el medio también consulta Postgres, porque el MCP de Postgres sigue activo y el modelo intenta usarlo. Después empieza a editar archivos. Ahí aparece un límite importante: no tiene permisos para editar archivos directamente en el repositorio, así que el camino correcto es crear la pull request. El token y sus permisos están funcionando como una barrera.</p>
+<p>También aparece el riesgo de la automatización sin supervisión. El modelo afirma que la última versión de Astro es la 5.8, cuando la última es la 5.7: se lo inventa. En cambio, acierta en algo real: detecta que en la última versión de Astro lo de SVG ya no es experimental. Pero además de tocar el <code>package.json</code>, se pone a actualizar el <code>README</code> cuando no sería necesario, genera todo el README otra vez y crea un archivo <em>changelog</em> con notas de la versión de abril de 2025, la actualización a Astro 5.8, el sitemap 3.5 y Vercel. Es lo que pasa cuando le dejás los mandos: hace más de lo que pediste y mezcla datos correctos con una versión inventada.</p>
+<p>La secuencia termina en la creación de la pull request, con todos los cambios y una descripción generada. Lo importante es entender qué habilitó eso: un token <em>fine-grained</em> con permisos acotados, un MCP que puede leer el repositorio y una instrucción en lenguaje natural. La automatización es real, pero el resultado hay que revisarlo: el mismo modelo que detecta un cambio válido en Astro también puede inventar un número de versión y tocar archivos que no hacía falta tocar.</p>
+<h2 id="datos-en-tiempo-real-y-nuestro-primer-mcp">Datos en tiempo real y nuestro primer MCP</h2>
+<h3 id="la-pull-request-que-prometia-todo">La pull request que prometía todo</h3>
+<p>Pedile a un agente que actualice una dependencia y escriba la pull request. Devin la escribe completa: título, una descripción que explica que la PR actualiza Astro y sus dependencias a las últimas versiones disponibles para mejorar rendimiento, seguridad y agregar nuevas funcionalidades, cambios principales, mejoras técnicas, beneficios, tipo de cambio, captura de pantalla, checklist y todos los commits. Tiene la forma exacta que uno espera de una PR de manual.</p>
+<p>El problema aparece cuando la abrís y la leés en serio. Marcó un check que nadie le pidió. Tocó un archivo que no tenía por qué tocar. Agregó una imagen que no se solicitó. Y el detalle que lo delata: dice Astro <strong>5.8.0</strong> cuando la última versión publicada es <strong>5.7.2</strong>. Astro 5.8 no existe.</p>
+<p>Ahí está el punto de toda esta sección. El agente no inventa por vago: inventa porque no tiene el dato. No puede saber cuál es la última versión de Astro, no tiene forma de consultarlo, y entonces completa el hueco con lo que le parece plausible. Escribió una descripción impecable sobre una premisa falsa.</p>
+<p>¿Y si hubiera tenido un MCP para preguntarle a NPM cuál es la última versión de Astro? Con eso alcanzaba para cerrar el problema. Eso es exactamente lo que viene a resolver el MCP: <strong>datos en tiempo real que la inteligencia artificial no puede tener</strong>. Buscarlos por su cuenta le resulta muy difícil o directamente imposible, pero un MCP concreto que lo conecte con ese servicio ya lo tiene resuelto.</p>
+<p>Lo interesante es que el agente algo intuyó. En un momento dijo “no sé cuál es la última versión de Astro” y se fue a buscar esa información a la base de datos, usando el MCP de Postgres que tenía conectado. Obviamente no la encontró. Ahí ves dos cosas a la vez: que no es perfecto y que la base de datos no es el lugar donde vive ese dato.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Conectar un MCP a NPM no es peligroso si es solo para leer información. Lo que siempre tenés que hacer, en cualquier caso, es revisar cómo quedaron las cosas antes de dar por buena una tarea.</p>
+</blockquote>
+<h3 id="nuestro-primer-mcp">Nuestro primer MCP</h3>
+<p>Ahora vamos a crear el nuestro. Le pongo <code>start</code>, por decir algo. Arrancamos con <code>pnpm init</code> para que genere el <code>package.json</code>, y en ese <code>package.json</code> vamos a poner que el tipo sea <code>module</code>. El código va en un <code>main.ts</code>, así que usamos TypeScript. Se pueden hacer MCPs con TypeScript, con JavaScript, con Python, con lo que quieras, pero con TypeScript no hay ningún tipo de problema.</p>
+<p>Lo vamos a cargar no solo en Claude sino también en Visual Studio Code, que es lo interesante: vas a ver cómo se conecta un mismo servidor en dos clientes distintos.</p>
+<h3 id="las-dependencias">Las dependencias</h3>
+<p>Necesitás dos. La primera es el <strong>SDK oficial de TypeScript</strong> del Model Context Protocol, la dependencia que aparece en la instalación de la documentación. La agregás con <code>pnpm add</code> y queda en el <code>package.json</code>.</p>
+<p>La segunda es <strong>Zod</strong>, que nos va a permitir validar la entrada del usuario: sirve para validar entradas y salidas, o para validar esquemas de datos. Con las dos instaladas, en el <code>main.ts</code> importás <code>MCP server</code> desde <code>@modelcontextprotocol/sdk/server/mcp.js</code> y <code>z</code> desde Zod.</p>
+<h3 id="crear-el-servidor">Crear el servidor</h3>
+<p>Lo primero es crear el servidor. El servidor es la interfaz principal con el protocolo MCP y maneja la comunicación entre cliente y servidor. Le pasás dos cosas: el nombre del MCP —ahora le pongo <code>demo</code>, después lo haremos un poco más complicado— y la versión <code>1</code>. Eso es lo mínimo necesario para poder usarlo; más adelante vas a ver que se le pueden pasar más opciones.</p>
+<p>Creado el servidor, hay tres cosas que puede exponer un MCP: <strong>prompts</strong>, <strong>recursos</strong> y <strong>herramientas</strong>. Los prompts son prompts reutilizables que además pueden hacerte preguntas. Los recursos son de solo lectura, pensados para devolver una configuración o un dato concreto. Y las herramientas le permiten al LLM realizar acciones a través de tu servidor. Cuando abrís Claude y ves un MCP con sus 38 herramientas, lo que estás mirando es ese listado de tools.</p>
+<p>¿Cuándo conviene una herramienta? No solo cuando hay escritura: también cuando hay algún tipo de estado, cuando la respuesta depende de algo externo o cuando hace falta un cálculo. Por eso en la práctica vas a usar herramientas casi todo el tiempo.</p>
+<h3 id="la-herramienta-fetch-weather">La herramienta <code>fetch weather</code></h3>
+<p>Se define con <code>server.tool</code>. Lo primero es el nombre; en este caso <code>fetch weather</code>, una herramienta sencilla pero potente para recuperar el tiempo. Después va la descripción: <code>tool to fetch the weather of a city</code>. Después, los parámetros que necesita para funcionar: un objeto con una ciudad, que es una cadena de texto con el nombre de la ciudad. Podés describir el parámetro o no, es opcional, pero cuanto más información le des, mejor contexto va a tener la inteligencia artificial para entenderlo. Y por último, el callback, que recibe la ciudad que introduce el usuario y hace lo que vos quieras que haga.</p>
+<p>Lo más simple por ahora —después lo mejoramos con llamadas a APIs— es devolver un objeto con la propiedad <code>content</code>. Ese <code>content</code> tiene que tener todos los mensajes que devuelve la herramienta: le decís que el tipo es texto y que el texto es “el clima de <code>city</code> es soleado”.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El error típico acá es poner el array afuera. El array va adentro de <code>content</code>: primero el objeto, y dentro de ese objeto la propiedad con la lista de mensajes. Si lo armás al revés, TypeScript te va a rechazar la asignación con un error de promesa que no parece tener nada que ver.</p>
+</blockquote>
+<p>Cada herramienta tiene además un título. El título es lo que vas a ver en el cliente, junto con la descripción y los parámetros que puede recibir. Y fijate algo: no tenés que hacer absolutamente nada para que la IA sepa dónde está la ciudad cuando el usuario la pasa. El esquema lo dice por vos. Con describir el parámetro y decir qué querés hacer con esa información, alcanza.</p>
+<h3 id="el-transporte-stdio">El transporte stdio</h3>
+<p>Lo último que queda es escuchar las conexiones del cliente, y eso se hace con un transporte. Ahora mismo usamos <code>StdioServerTransport</code>: el estándar de entrada y de salida, porque este MCP corre en local. Lo que le decís es que use el stdin y el stdout de tu máquina y que transporte la información por ahí. No se tiene que conectar a internet, no tiene que hacer nada más, porque el servidor vive en tu computadora. Y sobre ese transporte, el servidor se conecta.</p>
+<h2 id="crear-probar-y-conectar-el-mcp-del-clima">Crear, probar y conectar el MCP del clima</h2>
+<p>Ya tenés el código del servidor del clima: las importaciones de las dependencias, la creación del servidor, la definición de las herramientas y el <code>listen</code> que queda esperando las conexiones del cliente. El servidor se va a conectar a un <strong>transporte</strong> de datos, y esa es toda la estructura que necesitás. Pero una cosa es tenerlo escrito y otra es hacerlo andar: primero lo ejecutás, después lo probás con una herramienta de desarrollo y recién al final lo conectás a un cliente. La pregunta es cómo lo ejecutás, cómo lo probás sin depender de un cliente y cómo terminás conectándolo a una API real en vez de devolver un dato fijo.</p>
+<h3 id="ejecutar-el-servidor-con-tsx">Ejecutar el servidor con TSX</h3>
+<p>El archivo es TypeScript, y para ejecutar TypeScript en Node sin compilar nada podés usar <code>npx tsx</code>. <code>npx</code> ejecuta <code>tsx</code> al vuelo, sin necesidad de instalarlo como dependencia; <code>tsx</code> se encarga de correr el archivo directamente, sin que tengas que hacer ningún paso de build. El comando completo es <code>npx -y tsx main.ts</code>, y la <code>-y</code> evita que te pregunte si querés instalarlo.</p>
+<p>Si lo ejecutás, la terminal se queda quieta. Eso no es un error: es la señal de que está funcionando. El servidor se levantó y está escuchando conexiones, pero nadie se está conectando.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No hace falta levantar el servidor a mano cada vez. Con MCP no se trabaja así: el cliente se encarga de lanzar el proceso por vos.</p>
+</blockquote>
+<h3 id="anadir-el-mcp-weather-en-claude">Añadir el MCP weather en Claude</h3>
+<p>La forma correcta es agregar el servidor a un cliente. En Claude vas a <em>settings</em>, después a <em>developer</em>, donde ya tenés el File System, Postgres o GitHub. Ahí sumás uno nuevo al que llamás <code>weather</code>. En el comando ponés <code>npx</code>, en los argumentos <code>-y tsx</code> y a continuación la ruta a tu <code>main.ts</code>. Para obtener esa ruta absoluta ejecutás <code>pwd</code> y la copiás: Claude no sabe dónde está tu archivo, así que necesita la ruta entera, no un nombre relativo.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Si en la configuración te quedó un personal access token a la vista, quitalo antes de guardar. Un token expuesto en un archivo de settings es una credencial regalada.</p>
+</blockquote>
+<p>Una vez guardado, cerrás el panel y volvés a Claude: si el servidor cargó bien, aparece la herramienta nueva. Le preguntás: «¿Qué tiempo hace en Barcelona?». Te va a pedir permiso, le das <em>allow</em>, y responde: «Actualmente el clima en Barcelona es soleado». Te dice eso porque en la herramienta está <em>hard codeado</em> que está soleado. Si cambiaras ese valor en el código, la respuesta cambiaría. Sirve para ver el circuito completo, pero como prueba de desarrollo es incómodo: cada cambio obliga a volver al cliente.</p>
+<h3 id="probar-con-mcp-inspector">Probar con MCP Inspector</h3>
+<p>Acá aparece la pregunta del millón: ¿tengo que ir a Claude, refrescar y volver cada vez que toco el código? No. <strong>MCP Inspector</strong> es una herramienta pensada para testear y depurar servidores de Model Context Protocol sin pasar por el cliente.</p>
+<p>En Visual Studio Code ejecutás <code>npx @modelcontextprotocol/inspector</code>. Después le indicás cómo tiene que levantar tu MCP, que ya sabés que es <code>npx tsx main.ts</code>. En este caso no hace falta la ruta completa porque estás en la misma carpeta. Le das Enter y el inspector se levanta en el puerto 6274. Ahí ves el transporte —<code>stdio</code>, o standard input/output—, el comando <code>npx</code> y los argumentos <code>tsx</code>. Te conectás y ya quedás conectado. Aparecen las herramientas activadas: como solo definiste herramientas, esa es la única sección con contenido. Listeás, elegís <code>fetch weather</code>, escribís la ciudad y ejecutás. Ves la llamada y la respuesta: «el clima de Barcelona es soleado». Si ponés México, ves «el clima de México es soleado». También hay un <em>restart</em> que es muy útil para reiniciar el servidor cuando cambiás algo, sin cerrar todo.</p>
+<h3 id="conectar-el-mcp-a-una-api">Conectar el MCP a una API</h3>
+<p>Hasta acá la herramienta devuelve un valor fijo. Para que sea interesante, conectala a una API. Una opción es <strong>Open Meteo</strong>, que no requiere API key y tiene cierto límite de uso, pero sobra para lo que querés hacer. El problema es que no acepta el nombre de una ciudad: trabaja con latitud y longitud. Eso a primera vista parece una traba, pero se resuelve en dos llamadas.</p>
+<p>Por eso Open Meteo tiene también una API de geolocalización. Le pasás el nombre de la ciudad —incluso podés pasarle el idioma— y te devuelve la latitud y la longitud. Con esos dos datos, después consultás el <em>forecast</em>, que te da temperatura, precipitación y si es de día o de noche, entre otras cosas.</p>
+<p>El flujo es: hacés un <em>fetch</em> a la API de geolocalización con el nombre de la ciudad, esperás la respuesta de la promesa y la transformás a JSON. Lo que vuelve es un array. Si su largo es cero, significa que no hay coincidencias, y ahí la herramienta devuelve un <code>content</code> diciendo que no se encontró información para la ciudad.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Informarle eso a la inteligencia artificial es parte del trabajo. Si la búsqueda no encuentra la ciudad, la herramienta tiene que devolver un <code>content</code> que diga que no hay información. Así el modelo sabe que no hay respuesta y no se queda adivinando.</p>
+</blockquote>
+<p>Con la latitud y longitud del primer resultado, hacés la segunda llamada al <em>forecast</em>. Le pasás las coordenadas, cuántos días querés y qué datos te interesan: <em>current weather</em>, precipitación, si es de día o de noche, si está lloviendo. Y acá aparece el punto importante: no hace falta que trates esos datos. Normalmente uno pensaría en escribir lógica para decidir si hace frío o calor, pero no te tenés que preocupar por eso. El modelo interpreta los valores crudos y arma la respuesta. La herramienta solo le acerca el dato.</p>
+<h2 id="de-open-meteo-a-visual-studio-code">De Open Meteo a Visual Studio Code</h2>
+<p>La herramienta del clima ya tiene el esquema y la conexión, pero todavía no trae datos reales. El paso que falta es completar el cuerpo de <code>fetchWeather</code>: hacer el <code>fetch</code> contra la API de Open Meteo, pasarle la latitud y la longitud que vienen de la geocodificación, esperar la respuesta y transformarla a JSON. Ahí aparece una decisión de diseño: podrías extraer temperatura, lluvia y pronóstico, armar un texto prolijo y devolverlo. No lo hagas. Devolvé el JSON entero.</p>
+<p>¿Por qué conviene devolver todo crudo? Porque el modelo es perfectamente capaz de leer las propiedades y entender qué significan. No hace falta que le expliques que <code>temperature_2m</code> es la temperatura o que <code>precipitation</code> indica lluvia: con el contexto del objeto alcanza. Le estás diciendo, en efecto, “buscá la vida y entendé lo que te devuelvo”. Si no se encontró información, devolvés un mensaje claro del tipo “No se ha encontrado información”. Pero si la respuesta existe, recuperás latitud, longitud, temperatura por horas, temperatura actual y datos de lluvia, y devolvés el JSON completo, sin resumir. Eso es lo que después permite que un agente responda preguntas que ni siquiera formulaste como consulta estructurada.</p>
+<h3 id="probar-en-el-inspector-el-error-de-results">Probar en el inspector: el error de <code>results</code></h3>
+<p>Antes de conectar nada, probá la herramienta en el inspector del MCP. Reiniciás el servidor, limpiás la consola, hacés un <code>list tools</code> y ejecutás <code>fetch_weather</code> con Barcelona, que se supone que está lloviendo. La herramienta falla: no puede estructurar la propiedad latitud de cero. El error no viene de Open Meteo ni del inspector, viene de tu código. En la respuesta de geocodificación olvidaste un nivel: el objeto trae una propiedad <code>results</code>, y la primera coincidencia está en <code>data.results[0]</code>, no en <code>data[0]</code>. Es un error clásico de depuración y una buena muestra de por qué conviene probar cada paso.</p>
+<p>Corregís esa ruta, volvés al inspector, reiniciás y ejecutás otra vez <code>fetch_weather</code> con Barcelona. Ahora sí devuelve datos. Ves la respuesta completa: todo el JSON que le estás pasando a la herramienta. Y acá hay algo importante para no confundirse.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El inspector del MCP no tiene inteligencia artificial. Solo muestra lo que le pasás y lo que devuelve. No interpreta el JSON, no resume, no deduce si llueve. Que la salida se vea cruda es lo esperado.</p>
+</blockquote>
+<h3 id="claude-interpreta-el-json">Claude interpreta el JSON</h3>
+<p>Para ver el efecto real, abrís Claude, que ya tiene el MCP configurado, y le preguntás: “¿Qué tiempo hace hoy en Barcelona?”. Claude detecta que necesita consultar una fuente externa y pide permiso. Le permitís el uso para ese chat. Entonces llama a la API, recibe el JSON y responde con lenguaje natural: en Barcelona hay 14.3 grados, con una ligera precipitación de 0.2 y algo de lluvia; es de día y la temperatura fue moderada durante la jornada, con un máximo determinado. Además, mirando el arreglo de temperaturas por horas, anticipa que para el resto del día la temperatura va a bajar gradualmente hasta llegar a unos 10 ºC a medianoche.</p>
+<p>Fijate lo que pasó: no le explicaste nada. Le entregaste un objeto JSON con nombres de propiedades y el modelo entendió el contexto, lo interpretó y armó una respuesta mejor que cualquier texto que hubieras escrito a mano. Ahí se ve para qué sirve devolver los datos completos en lugar de un resumen precocinado.</p>
+<h3 id="visual-studio-code-y-el-modo-agente">Visual Studio Code y el modo agente</h3>
+<p>Claude no es el único cliente. Podés usar el mismo MCP en Visual Studio Code, y el procedimiento tiene un requisito que no es obvio: para utilizar MCPs en VS Code tenés que activar el <strong>modo agente</strong>. No viene activado por defecto. Abrís el chat, vas a la configuración del usuario, buscás <code>agent</code> y encontrás la opción <code>chat agent enable</code>. La activás. Es gratuito: no tiene ningún pago extra. Copilot ahora es gratuito, así que podés usarlo sin problema.</p>
+<p>Con el modo agente activo aparecen las herramientas en el chat. Al principio puede que no veas tu MCP, pero VS Code detecta los cambios de configuración y muestra que hay nuevas herramientas disponibles. Ahí empieza la parte más interesante.</p>
+<h3 id="la-importacion-automatica-de-mcps">La importación automática de MCPs</h3>
+<p>Visual Studio Code recupera automáticamente la configuración de los MCPs que tenés en otros clientes: Cursor, Windsurf, Claude y compañía. Cuando eso pasa, el contador de herramientas sube, por ejemplo, a 18. Si abrís la lista, ves Console Ninja, un servidor MCP desde Windsurf, un servidor MCP desde Claude y el file system desde Claude. No los configuraste en VS Code: los importó solo.</p>
+<p>Esa comodidad tiene un costo. Si dejás todos los MCPs activos, podés terminar con herramientas que no querés usar, permisos de más o comportamientos difíciles de rastrear. Lo recomendable es desactivar los que no vas a usar y dejar únicamente el que te interesa. En este caso, el MCP del clima que creaste. Así el agente tiene menos ruido y vos sabés exactamente qué está disponible.</p>
+<h3 id="agregar-el-servidor-y-usarlo-en-el-agente">Agregar el servidor y usarlo en el agente</h3>
+<p>VS Code no tiene una interfaz demasiado cómoda para agregar servidores. Existe la opción de agregar servidor, que te muestra un formulario con un input, pero no es la vía más práctica. Conviene hacerlo desde el <code>settings.json</code>: vas a la configuración, abrís el JSON y buscás la sección <code>mcp servers</code>. Ahí agregás la entrada del servidor que quieras usar. En este caso, el del clima.</p>
+<p>Una vez agregado, VS Code detecta que es un MCP y te muestra controles para iniciarlo, detenerlo y reiniciarlo si hiciste algún cambio. También te indica cuántas herramientas trajo. El contador puede marcar 19 porque está activando además la configuración global de Code. Tené en cuenta ese detalle cuando revises qué está corriendo.</p>
+<p>Ahora probá en el chat: “¿Qué tiempo hace en Madrid?”. El agente responde que va a consultar el tiempo en Madrid, ejecuta la herramienta con la ciudad <code>Madrid</code>, te pide continuar y llama a tu API. Después contesta con los datos. Es exactamente el mismo comportamiento que en Claude, pero dentro de VS Code y gracias a tu MCP.</p>
+<h3 id="anadir-mcps-desde-la-terminal">Añadir MCPs desde la terminal</h3>
+<p>También podés agregar un MCP desde la línea de comandos. En la terminal ejecutás <code>code --add-mcp</code> y le pasás un objeto JSON con la configuración del servidor. Es una forma práctica de instalar MCPs sin pasar por el formulario, y muchos proyectos la documentan para que solo tengas que copiar y pegar. Algunos servidores, como Playwright, publican ese objeto listo para usar y así evitás configurar a mano cada propiedad.</p>
+<p>Con esto ya recorriste el circuito completo: completaste la API real, viste el JSON crudo en el inspector, comprobaste cómo lo interpreta un modelo y lo usaste desde otro cliente con modo agente. El mismo MCP que creaste para el clima funciona en Claude y en Visual Studio Code sin cambiar una línea de la herramienta.</p>
+<h2 id="playwright-navegar-extraer-y-actualizar-archivos">Playwright: navegar, extraer y actualizar archivos</h2>
+<p>Un MCP puede leer datos de una API, de una base o de un archivo. Pero buena parte de la información que te interesa vive en páginas web que no ofrecen una API, y ahí es donde entra <strong>Playwright</strong>, un MCP que controla un navegador real: lo abre, navega, hace clic, extrae texto y vuelve con la información. La gracia es que no escribís una línea de código: le pedís en lenguaje natural que visite una página y te traiga lo que necesitás. Playwright se encarga del <strong>scraping</strong> por vos.</p>
+<p>Antes de usarlo hay un detalle que te puede volver loco: en Visual Studio Code tenés que poner el <strong>modo agente</strong>. Si no lo activás, las herramientas del MCP no aparecen y vas a pensar que algo está roto. Una vez que lo activás, conviene desactivar las herramientas que no vas a usar y dejar solo Playwright, para que el modelo no se disperse y sepa con qué cuenta. Con eso listo, el primer pedido es una frase: «Visitá la web de MiduDev y decime el H1 que tiene la página y los últimos cursos que publicó». El agente abre un navegador, navega el sitio, busca y responde. El H1 es «Conviértete en desarrollador full stack», entre los últimos cursos aparece «Iniciación en scrapping con Python» y además detecta un curso marcado como disponible próximamente. Todo eso salió de una instrucción hablada, sin programar nada.</p>
+<h3 id="comparar-lo-que-hay-en-la-web-con-lo-que-hay-en-tu-proyecto">Comparar lo que hay en la web con lo que hay en tu proyecto</h3>
+<p>Extraer información está bien; el salto de calidad aparece cuando el agente contrasta esa información con la de tu repositorio. El pedido puede ser: «Entrá a infolavelada.com, resumí los patrocinadores que aparecen en la página y comparalos con los que tenemos en <code>sponsors.ts</code>». Para eso le das el archivo como contexto: lo tenés abierto en el editor y el agente lo lee. Playwright navega, extrae la lista de patrocinadores de la página y el modelo la compara con la del archivo. El resultado es que los patrocinadores son exactamente los mismos y en el mismo orden: todos los que aparecen en infolavelada están correctamente representados en <code>sponsors.ts</code>. También nota que la página tiene información adicional que el archivo no tiene. Esa comparación, que a mano te llevaría un rato y sería propensa a errores, la hace en segundos.</p>
+<h3 id="actualizar-el-archivo-no-solo-leerlo">Actualizar el archivo, no solo leerlo</h3>
+<p>El paso siguiente es pedirle que no se limite a comparar, sino que corrija. «Entrá a la página, revisá y, si falta alguno, agregalo a <code>sponsors.ts</code> con la información que puedas extraer de la página». Ahí el agente vuelve a navegar, detecta diferencias —un cambio de orden, una URL distinta, un patrocinador que falta— y escribe en el archivo. En una prueba se quitó Grefusa del archivo y el agente lo volvió a agregar, dejando <code>sponsors.ts</code> actualizado con las correcciones. Fijate lo que ocurrió: no solo fue a la web y trajo información, sino que la volcó en tu proyecto. Ese ciclo —navegar, extraer, comparar y escribir— es lo que convierte a Playwright en una herramienta muy potente.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El agente puede quedarse pensando un momento y parecer que se congeló. No siempre es un error: a veces está procesando o la latencia del modelo lo demora. Dale un momento antes de cortar.</p>
+</blockquote>
+<p>También podés apuntarlo a tu propio entorno: en lugar de decirle que vaya a infolavelada, le decís que vaya a <code>localhost</code> y pruebe tu app. Así podés hacer que inicie sesión, recorra un flujo y controle que todo funcione, sin salir del navegador.</p>
+<p>Un MCP como Playwright amplía muchísimo lo que podés hacer con tu asistente: ya no solo lee datos, también actúa sobre la web y sobre tus archivos. Con las herramientas conectadas en Visual Studio Code, las posibilidades son las que se te ocurran.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Explicar qué es MCP, qué problema resuelve y cómo se diferencia de un RAG.</li>
+<li>Describir el flujo cliente-servidor: petición, selección del MCP, llamada al servidor y respuesta tratada por el modelo.</li>
+<li>Configurar MCPs de sistema de archivos, Postgres y GitHub con permisos y tokens.</li>
+<li>Crear un servidor MCP en TypeScript con el SDK oficial, Zod y transporte stdio.</li>
+<li>Probar y depurar un MCP con MCP Inspector antes de conectarlo a un cliente.</li>
+<li>Conectar el MCP propio a Claude y Visual Studio Code, activando el modo agente cuando corresponda.</li>
+<li>Usar Playwright MCP para navegar, extraer información y modificar archivos.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué significa MCP y qué tipo de comunicación habilita?</li>
+<li>¿Qué problema tiene un modelo que solo responde preguntas frente a uno que ejecuta acciones?</li>
+<li>¿Cuál es el papel del cliente y del servidor en el flujo MCP?</li>
+<li>¿A qué se compara el MCP en la clase y por qué?</li>
+<li>¿Qué SDKs oficiales se mencionan y quién creó el protocolo?</li>
+<li>¿Qué debés indicar al configurar el MCP de sistema de archivos para limitar su acceso?</li>
+<li>¿Qué diferencia plantea la clase entre un RAG y un MCP?</li>
+<li>¿Qué tipo de token de GitHub recomienda el docente y por qué?</li>
+<li>¿Qué error apareció al probar la API del clima en Inspector y cómo se corrigió?</li>
+<li>¿Qué permite hacer el MCP de Playwright en el ejemplo de la clase?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      <span></span>
+      
+    </nav>
+
+    
+      <div class="vref">
+        <h2>Video original</h2>
+        <a class="vref__row" href="https://www.youtube.com/watch?v=wnHczxwukYY&amp;list=PLOhWjiue13v7OB_Vzv0al9AzeoOdcE6tJ&amp;index=1" target="_blank" rel="noopener noreferrer">
+          <span class="vref__thumb" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1l8 5-8 5z" fill="currentColor"/></svg></span>
+          <span>
+            <b>Ver el video original</b>
+            <small>1 h 15 min · de consulta, se abre aparte</small>
+          </span>
+        </a>
+      </div>
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>

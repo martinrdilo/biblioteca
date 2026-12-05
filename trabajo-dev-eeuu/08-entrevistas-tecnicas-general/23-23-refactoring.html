@@ -1,0 +1,517 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Refactoring con metodología y foco en el negocio · Conseguir trabajo dev para EEUU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/app.css?v=46f22ca7a9">
+  <link rel="stylesheet" href="../../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../curso-Jose/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../nuevos-santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="../index.html">Conseguir trabajo dev para EEUU</a>
+  
+    <span aria-hidden="true">›</span>
+    <span>08 · Entrevistas técnicas: general</span>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 23 de 25</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>08 · Entrevistas técnicas: general</b>
+      clase 23 de 25
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#antes-de-refactorizar-por-que-y-cuando-si" data-toc-target="antes-de-refactorizar-por-que-y-cuando-si">
+          Antes de refactorizar: ¿por qué y cuándo sí?
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cuando-si-es-un-buen-momento" data-toc-target="cuando-si-es-un-buen-momento">
+          ¿Cuándo sí es un buen momento?
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-purismo-que-no-aporta-nada" data-toc-target="el-purismo-que-no-aporta-nada">
+          El purismo que no aporta nada
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#vender-el-valor-y-arrancar-con-una-metodologia-codigo-que-funciona-tests-y-un-so" data-toc-target="vender-el-valor-y-arrancar-con-una-metodologia-codigo-que-funciona-tests-y-un-so">
+          Vender el valor y arrancar con una metodología: código que funciona, tests y un solo cambio a la vez
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-metodologia-para-refactorizar" data-toc-target="la-metodologia-para-refactorizar">
+          La metodología para refactorizar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#chequear-que-el-codigo-funcione-antes-de-refactorizar" data-toc-target="chequear-que-el-codigo-funcione-antes-de-refactorizar">
+          Chequear que el código funcione antes de refactorizar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#los-tests-como-red-de-seguridad" data-toc-target="los-tests-como-red-de-seguridad">
+          Los tests como red de seguridad
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#hacer-un-solo-cambio-a-la-vez" data-toc-target="hacer-un-solo-cambio-a-la-vez">
+          Hacer un solo cambio a la vez
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#cuidar-el-scope-nombres-descriptivos-y-codigo-autoexplicativo" data-toc-target="cuidar-el-scope-nombres-descriptivos-y-codigo-autoexplicativo">
+          Cuidar el scope, nombres descriptivos y código autoexplicativo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cuidar-el-scope" data-toc-target="cuidar-el-scope">
+          Cuidar el scope
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#nombres-descriptivos" data-toc-target="nombres-descriptivos">
+          Nombres descriptivos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#programacion-verbosa" data-toc-target="programacion-verbosa">
+          Programación verbosa
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-claridad-pesa-mas-que-ahorrarte-una-variable" data-toc-target="la-claridad-pesa-mas-que-ahorrarte-una-variable">
+          La claridad pesa más que ahorrarte una variable
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#codigo-autoexplicativo-y-comentarios" data-toc-target="codigo-autoexplicativo-y-comentarios">
+          Código autoexplicativo y comentarios
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#eliminar-duplicacion-dividir-funciones-largas-y-simplificar-condicionales" data-toc-target="eliminar-duplicacion-dividir-funciones-largas-y-simplificar-condicionales">
+          Eliminar duplicación, dividir funciones largas y simplificar condicionales
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#duplicacion-la-regla-de-las-tres-veces" data-toc-target="duplicacion-la-regla-de-las-tres-veces">
+          Duplicación: la regla de las tres veces
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#dividir-funciones-largas" data-toc-target="dividir-funciones-largas">
+          Dividir funciones largas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#condicionales-anidados" data-toc-target="condicionales-anidados">
+          Condicionales anidados
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#simplificar-condicionales-guard-clauses" data-toc-target="simplificar-condicionales-guard-clauses">
+          Simplificar condicionales: guard clauses
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#eliminar-dependencias-innecesarias-agrupar-responsabilidades-y-verificar-cada-ca" data-toc-target="eliminar-dependencias-innecesarias-agrupar-responsabilidades-y-verificar-cada-ca">
+          Eliminar dependencias innecesarias, agrupar responsabilidades y verificar cada cambio
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#eliminar-dependencias-innecesarias" data-toc-target="eliminar-dependencias-innecesarias">
+          Eliminar dependencias innecesarias
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#agrupar-lo-que-pertenece-al-mismo-dominio" data-toc-target="agrupar-lo-que-pertenece-al-mismo-dominio">
+          Agrupar lo que pertenece al mismo dominio
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#usar-estructuras-en-lugar-de-comentarios" data-toc-target="usar-estructuras-en-lugar-de-comentarios">
+          Usar estructuras en lugar de comentarios
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#reducir-el-tamano-de-las-clases" data-toc-target="reducir-el-tamano-de-las-clases">
+          Reducir el tamaño de las clases
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#verificar-el-impacto-de-cada-cambio" data-toc-target="verificar-el-impacto-de-cada-cambio">
+          Verificar el impacto de cada cambio
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-riesgo-de-la-funcion-demasiado-generica" data-toc-target="el-riesgo-de-la-funcion-demasiado-generica">
+          El riesgo de la función demasiado genérica
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#consejos-finales-diccionario-y-argumentos-encapsulados" data-toc-target="consejos-finales-diccionario-y-argumentos-encapsulados">
+          Consejos finales: diccionario y argumentos encapsulados
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#vender-el-refactor-y-distinguirlo-de-optimizar" data-toc-target="vender-el-refactor-y-distinguirlo-de-optimizar">
+          Vender el refactor y distinguirlo de optimizar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#ponerse-el-sombrero-de-vendedor" data-toc-target="ponerse-el-sombrero-de-vendedor">
+          Ponerse el sombrero de vendedor
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#refactor-no-es-lo-mismo-que-optimizar" data-toc-target="refactor-no-es-lo-mismo-que-optimizar">
+          Refactor no es lo mismo que optimizar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#como-lo-contas-en-una-entrevista" data-toc-target="como-lo-contas-en-una-entrevista">
+          Cómo lo contás en una entrevista
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#performance-trade-offs-y-cuando-conviene-priorizar-ingenieria-o-infraestructura" data-toc-target="performance-trade-offs-y-cuando-conviene-priorizar-ingenieria-o-infraestructura">
+          Performance, trade-offs y cuándo conviene priorizar ingeniería o infraestructura
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#poner-los-numeros-en-la-misma-balanza" data-toc-target="poner-los-numeros-en-la-misma-balanza">
+          Poner los números en la misma balanza
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#cuando-la-computadora-sale-mas-cara-que-la-gente" data-toc-target="cuando-la-computadora-sale-mas-cara-que-la-gente">
+          Cuándo la computadora sale más cara que la gente
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#buenas-practicas-el-ahorro-que-no-se-ve-en-el-corto-plazo" data-toc-target="buenas-practicas-el-ahorro-que-no-se-ve-en-el-corto-plazo">
+          Buenas prácticas: el ahorro que no se ve en el corto plazo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-umbral-donde-la-performance-pasa-al-frente" data-toc-target="el-umbral-donde-la-performance-pasa-al-frente">
+          El umbral donde la performance pasa al frente
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#la-urgencia-de-vender-el-refactor-el-ejemplo-del-iphone-17" data-toc-target="la-urgencia-de-vender-el-refactor-el-ejemplo-del-iphone-17">
+          La urgencia de vender el refactor: el ejemplo del iPhone 17
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Conseguir trabajo dev para EEUU · Módulo 08 · Entrevistas técnicas: general · 46 min de lectura</p>
+      <h1>Refactoring con metodología y foco en el negocio</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Vas a aprender a decidir cuándo un refactor aporta valor real al negocio y cuándo es solo gusto técnico.
+También vas a ver una metodología paso a paso para refactorizar sin romper funcionalidad: verificar que el código funcione, escribir tests, cambiar de a una cosa y cuidar el scope.
+Y vas a llevarte criterios concretos sobre nombres, duplicación, funciones largas, condicionales, dependencias y responsabilidades.
+Por último, vas a practicar cómo vender el refactor al negocio en términos de urgencia, impacto y trade-offs de performance.</p>
+<hr />
+<h2 id="antes-de-refactorizar-por-que-y-cuando-si">Antes de refactorizar: ¿por qué y cuándo sí?</h2>
+<p>Antes de tocar una línea de código, la pregunta que tenés que hacerte es por qué querés refactorizar. No es una formalidad: la respuesta define si el trabajo que vas a hacer tiene sentido o no. Ahí es donde aparece la eterna problemática del programador sin <strong>big picture</strong>.</p>
+<p>Para quienes no estén familiarizados con el concepto: el big picture es entender que, más allá de ser programador, estás inmerso en una empresa que es mucho más grande que vos y que la programación es apenas un pedacito de lo que esa empresa es. Lo que importa, en definitiva, es lo que la haga vender más y funcionar mejor.</p>
+<p>Supongamos que tu experiencia como programador no está siendo buena y que la empresa tiene un problema de rentabilidad porque le faltan funcionalidades. Vos decís: &quot;estamos programando con malas prácticas, deberíamos programar con mejores prácticas&quot;. La realidad es que, en lugar de mirar lo importante, estás mirando lo que a vos te importa: como sos programador, querés que todo se haga de acuerdo a tu librito de buenas prácticas. Cuando nos falta entender eso, mucha gente se da cuenta de que no somos senior. Un senior no mira su cuadradito: mira la empresa completa, y si entiende que lo que más valor entrega en este momento es otra cosa, se pone a trabajar en eso.</p>
+<h3 id="cuando-si-es-un-buen-momento">¿Cuándo sí es un buen momento?</h3>
+<p>Hay dos buenos momentos para refactorizar. Uno es cuando hay tiempo libre: se suele hablar de una proporción de 20% del tiempo para mejorar el producto y 80% para nuevas funcionalidades, y ese 20% es un momento válido.</p>
+<p>El otro es cuando no refactorizar te está demorando las <em>features</em> nuevas o te está generando problemas de soporte. Pensá en una billetera como Mercado Pago: querés agregar la funcionalidad de pagar servicios y te lleva ocho meses, porque toda la infraestructura que tenés hoy implica casi programar la aplicación desde cero. Implementás el pago de servicios, ahora querés agregar otra cosa y de nuevo es básicamente reescribir toda la aplicación. En algún punto, dejar de hacer el refactor se vuelve el cuello de botella.</p>
+<p>El otro síntoma es el soporte. Si no puedo programar <em>features</em> nuevas porque estoy todo el tiempo parchando problemas que me reportan, hay algo que resolver. Esto es muy habitual con un <strong>MVP</strong>: un producto mínimo viable, el que se saca al mercado y se pone en producción. Muchas veces se hace con malas prácticas, porque se prioriza entregar rápido por sobre entregar bien, y después de lanzarlo te reportan un problema, y otro, y otro, y otro.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Una cosa es uno: problemas siempre nos van a reportar. El tema es la cantidad.</p>
+</blockquote>
+<p>Si todos los días te reportan un problema nuevo y resolverlos es urgente —literalmente urgente—, la empresa empieza a impactar en las ventas: puede haber un cliente que decida avanzar con otra empresa porque ve que tenemos muchos problemas y no los solucionamos. Ahí es donde nosotros, como programadores, tenemos que enfocarnos, porque afecta las ventas y, por ende, la rentabilidad.</p>
+<p>También puede pasar que los problemas se reparen, pero que, por estar gastando el tiempo en repararlos, no se entreguen nuevas funcionalidades. Y sin nuevas funcionalidades quizás no se puede levantar una ronda de inversión que permitiría crecer más rápido o salir a la bolsa. De nuevo, el negocio está pagando el costo de que los programadores estén poniendo parches en lugar de construir.</p>
+<h3 id="el-purismo-que-no-aporta-nada">El purismo que no aporta nada</h3>
+<p>Con todo esto sobre la mesa, el error más común es el purismo: &quot;esto en el ideal debería ser así, esto otro debería ser así&quot;, y por más que no tenga nada que ver con el negocio, hago un refactor total. El aporte de valor va a ser cero, porque no impacta en las ventas ni en levantar inversión, y tampoco lo estás haciendo en tiempo libre. Literalmente dedicás ese tiempo a dejarlo lindo como a vos te gusta, para satisfacer tu ego de programador, mientras la empresa te paga un sueldo y recibe 0% de valor. Ese no es un buen punto para aplicar un refactor.</p>
+<p>Detectar la situación contraria también es parte del trabajo: si ves que por estar parchando cosas no se entregan nuevas <em>features</em>, que se están perdiendo clientes o que el objetivo de levantar inversión se aleja, es tu tarea venderle el valor del refactor a quien decide, sea el management o el dueño. Mucha gente que no es técnica cree que lo pedimos por gusto; explicar que es una necesidad, y no un gusto, es tan importante como saber programar.</p>
+<h2 id="vender-el-valor-y-arrancar-con-una-metodologia-codigo-que-funciona-tests-y-un-so">Vender el valor y arrancar con una metodología: código que funciona, tests y un solo cambio a la vez</h2>
+<p>Refactorizar impacta directamente en la empresa, y eso hay que saber comunicarlo. Va a haber empresas que entiendan el mensaje y tomen cartas en el asunto, y otras que lo ignoren. Una empresa a la que le estás avisando que está perdiendo ventas por un problema técnico y aun así decide no hacer nada es una empresa que, tarde o temprano, va a fracasar. Nosotros tenemos que tratar de vender el refactor lo mejor posible, pero si la empresa no quiere entender razones, magia no se puede hacer.</p>
+<p>Hay una forma útil de encarar la conversación: imaginate que sos <em>freelancer</em> y que esta empresa es tu cliente. Como <em>freelancer</em> querés mostrarle qué es lo que más valor le puede aportar a esa empresa y actuar en consecuencia. No vas a decir solamente “yo programo lo que vos me digas” y listo: eso es lo que haría un <em>junior</em>. Justamente, como <em>senior</em>, la tarea es comunicar qué es lo que más valor aporta y actuar en consecuencia. Y si te lo niegan, harás lo que te digan.</p>
+<p>Estar en una mala empresa no te justifica para hacer las cosas mal. Con “hacer las cosas mal” me refiero a ver una oportunidad de mejora y no comunicarla. Vos vas a comunicar todo como si estuvieras trabajando en la mejor empresa del mundo. Como <em>senior developer</em> vas a hacer tu tarea, vas a comunicar qué es lo que más valor aporta y vas a armar un plan de acción proponiendo qué se puede llegar a hacer y qué beneficios va a traer. Si después la empresa decide ignorarlo, bueno, listo: en tu camino laboral buscarás otra empresa donde sí tomen en cuenta estas opiniones. Pero no se trata de “me dijeron que no lo haga, entonces lo hago igual”. Se trata de trabajar con excelencia aunque estés en la peor empresa del mundo.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Vos podés cambiar de empresa, pero si te volvés un programador mediocre porque trabajás en una empresa mediocre, después nunca vas a poder trabajar en una buena empresa. Tu calidad de servicio no se negocia.</p>
+</blockquote>
+<p>Después se verá si el refactor sucede o no, pero esa responsabilidad no la soltás porque trabajaste en una mala empresa. Cuando pases a una buena, te va a servir haberlo hecho. Tomalo como una práctica aunque donde estés ahora no te lo permitan.</p>
+<p>Más allá de esto, asumí que por el motivo que sea —porque lo vendiste correctamente, porque estás dentro del 20 por ciento de tiempo libre o lo que sea— te dieron luz verde para refactorizar. Hay una metodología para hacerlo, y en las entrevistas te la van a preguntar, así que está bueno saber contestarla bien.</p>
+<h3 id="la-metodologia-para-refactorizar">La metodología para refactorizar</h3>
+<p>Hay un libro muy famoso, aburrido pero bueno, que se llama <em>Refactoring</em>, de Martin Fowler, que justamente explica una metodología. Repito: metodología, no “hoy me desperté con ganas de hacerlo así y mañana de esta otra forma”. Es un paso a paso específico que se sigue para resolver el problema, y consiste en aproximadamente 15 pasos.</p>
+<h3 id="chequear-que-el-codigo-funcione-antes-de-refactorizar">Chequear que el código funcione antes de refactorizar</h3>
+<p>Lo primero que hay que chequear es que el código funcione antes de refactorizar. Muchas veces nos embarcamos directamente a refactorizar algo que ahora no funciona. Quizás es una funcionalidad que se empezó a programar en algún momento y se abandonó, y creemos que hay que refactorizarla cuando en realidad nunca anduvo. O quizás anduvo en el pasado, se rompió y ahora no anda. Si en ese proceso de refactorizar te embarcás en solucionar un <em>bug</em> súper largo, eso ya excede refactorizar, porque refactorizar no es solucionar <em>bugs</em>: eso es <em>bug fixing</em>.</p>
+<p>Refactorizar es rehacer el código que ya funciona con mejores prácticas. No significa ponerte a arreglar un <em>bug</em> si el código que te mandaron a refactorizar, te das cuenta, no anda. Este es el primerísimo primer paso, y puede pasar que más de un refactor se frene porque “esto que me mandaste a refactorizar no anda en primer lugar”. Puede parecer obvio, pero no lo es para nada: muchas veces en el proceso de refactorizar nos ponemos a solucionar un <em>bug</em> que nunca tendríamos que haber solucionado y que nos lleva mucho más tiempo del estimado, porque excedió lo que es un refactor.</p>
+<h3 id="los-tests-como-red-de-seguridad">Los tests como red de seguridad</h3>
+<p>Si no hay tests —lo más probable, si estás refactorizando algo—, hay que escribirlos antes de tocar nada. ¿Por qué? Porque necesitás una red de seguridad. La gracia es que si tenés un test escrito que ya sabés que funciona bien antes de tocar la funcionalidad, cuando apliques el refactor tenés que poder ejecutar ese test y que siga funcionando de la misma forma. Así te vas a dar cuenta si rompiste algo de la funcionalidad que estás modificando.</p>
+<p>Los tests son absolutamente fundamentales. Ya es el paso dos, y mucha gente dice “no hay tiempo para testing”. Si no hay tiempo para testing, tampoco lo hay para refactor, porque un refactor sin testing es más peligroso que ni siquiera hacer el refactor: potencialmente estás rompiendo muchas más cosas de las que estás arreglando, y podés estar afectando lógica de negocio totalmente crítica. Por eso hay que hacer tests, y tests de calidad, que prueben todas las combinaciones de cosas que pueden pasar. Si hay varios <em>ifs</em>, si hay varias validaciones, todas tendrían que tener un test asociado, justamente para asegurarte de no saltarte ninguna validación durante el refactor.</p>
+<h3 id="hacer-un-solo-cambio-a-la-vez">Hacer un solo cambio a la vez</h3>
+<p>Otra cosa fundamental de la metodología es hacer un solo cambio a la vez. Muchas veces lo que sucede es que queremos refactorizar muchas cosas juntas, y eso es el plan perfecto para que todo fracase. Siempre hay que tratar de refactorizar una sola cosa específica, hacer los tests para esa cosa específica y listo.</p>
+<p>Un ejemplo hipotético: tu refactor consiste en modificar la estructura de permisos que afecta a toda la aplicación, y probablemente eso represente tener que testear la aplicación completa. Ese refactor va a ser enorme. Una forma más incremental de hacerlo sería, en vez de tirar todo un sistema de permisos a la basura y poner uno nuevo, poner en paralelo un nuevo sistema de permisos que solamente se use en una funcionalidad específica. Ahora testeás esa funcionalidad específica y ves si se sigue comportando igual que con el sistema de permisos viejo, ese que está programado con malas prácticas. Si es así, listo: ya migraste una funcionalidad al nuevo sistema de permisos.</p>
+<p>Aplica lo mismo si tenés un monolito y lo querés pasar a microservicios. En vez de partir la aplicación completa de una en microservicios, tomás una funcionalidad específica del monolito y tratás de sacarla a un microservicio. De ahora en adelante, en vez de que esa funcionalidad se resuelva en el monolito, se lo preguntás al microservicio. Así tenés un monolito y un microservicio, y le quitás una parte de la funcionalidad. Y de a poquito, atómicamente, de a un cambio a la vez, le vas quitando responsabilidades. Esa es la forma prolija de hacerlo.</p>
+<h2 id="cuidar-el-scope-nombres-descriptivos-y-codigo-autoexplicativo">Cuidar el scope, nombres descriptivos y código autoexplicativo</h2>
+<h3 id="cuidar-el-scope">Cuidar el scope</h3>
+<p>El primer riesgo de un refactor no es técnico, es de alcance. En el medio del trabajo aparece la tentación de decir &quot;ya que estoy cambiando esto, también podría hacer esto otro&quot;, y con ese movimiento te fuiste del <strong>scope</strong>. Es facilísimo hacerlo, por eso conviene fijar el límite antes de abrir el editor y no después.</p>
+<p>Hay tres formas concretas de salirse. La primera es embarcarte en el bug fixing cuando no corresponde: ya en el primer paso podés estar haciendo trabajo que no estaba planificado. La segunda es saltar directo al refactor cuando todavía no hay tests; los tests van primero, porque son la red que te avisa si rompiste algo. La tercera, y la más peligrosa, es no pensar un solo cambio a la vez.</p>
+<p>Cuando cambiás todas las cosas juntas creás el escenario perfecto para que falle todo en masa. Si rearmaste toda la estructura de permisos, o partiste el monolito entero en microservicios, pasaste de cero a cien de un solo golpe; si algo salió mal, no tenés forma de aislar qué fue, así que probablemente tengas que volver al monolito y tirar a la basura toda la estructura nueva. Peor todavía: si el cambio es tan grande que no lo podés entregar rápido, el negocio te va a decir &quot;tenemos que salir resolviendo&quot;, vas a salir con el monolito y vas a seguir parchando problemas. Por eso el refactor se hace de forma incremental.</p>
+<p>Cuidar el scope también es resistir la tentación de generalizar. &quot;Ya que estoy con esto, hago algo más genérico que después me permita agregar funcionalidades nuevas&quot; suena razonable y es, otra vez, trabajo fuera de alcance. Cuidar el scope es hacer estrictamente aquello a lo que te comprometiste, y nada más.</p>
+<p>La herramienta para lograrlo son los pasos chicos: cambios mínimos, atómicos y fáciles de revertir. Si implementás el nuevo sistema de permisos en una sola funcionalidad y no lográs que ande, revertís ese cambio y listo, volvés atrás sin drama. Si en cambio reescribiste toda la estructura de permisos y tenés que volver atrás, perdiste un montón de esfuerzo y encima tuviste que deshacerlo. Un solo cambio a la vez, y no mezclar cambio de funcionalidad con refactor.</p>
+<h3 id="nombres-descriptivos">Nombres descriptivos</h3>
+<p>Renombrar variables, clases y funciones para que expliquen lo que hacen es de las mejoras más baratas que existen, y hoy podés apoyarte en inteligencia artificial para encontrar buenos nombres. Pero la decisión de qué nombre va es tuya, y el criterio es simple: que el nombre diga la verdad sobre lo que hace el código.</p>
+<p>Pensá en una función <code>create_user</code> en Python. En el cuerpo valida si el usuario existe, valida que sea un usuario válido, manda un mail. Son varias responsabilidades metidas ahí adentro, y quizás esa función amerite dividirse en funciones más chicas que <code>create_user</code> se encargue de llamar. La regla práctica: cada paso que la función tiene que ejecutar debería estar en una función aparte si es lo suficientemente grande como para justificar estar afuera.</p>
+<p>El problema de fondo no es solo el tamaño, es que el nombre miente. Si <code>create_user</code> resulta que, cuando el usuario ya existe, no lo crea pero te devuelve el que existe, entonces no siempre estás creando. En los ORM existen funciones que se llaman algo así como <em>get or create</em>, y ese nombre es mucho más claro porque dice exactamente lo que pasa: intentá tomarlo si ya existe y, si no, creálo. Con <code>create_user</code> estás asumiendo que siempre hay una creación, cuando en algunos casos solo vas a buscar el registro a la base de datos. Por eso los nombres tienen que ser descriptivos.</p>
+<p>Los casos feos son reconocibles: una función <code>say user</code> que en realidad lo que hace es <code>create_user</code>; un <code>const u</code> para referirte a un user; un <code>const resp</code> donde guardás la respuesta de una API; una <code>R</code> de respuesta metida en un diccionario. Todos esos nombres están mal por la misma razón: quien lee no sabe qué es eso.</p>
+<p>Para eso te podés apalancar en la inteligencia artificial. Le pasás un código escrito medio feo y le pedís que te explique qué es cada variable o qué está haciendo exactamente la función, y hasta que te sugiera buenos nombres. Sirve para destrabar, pero la claridad sigue siendo prioridad. Lo más importante de una función es que se entienda perfecto qué hace, ya sea leyendo su título o leyendo lo que hace paso a paso.</p>
+<h3 id="programacion-verbosa">Programación verbosa</h3>
+<p>Otra fuente de oscuridad es el código ninja. Por querer meter todo en una sola línea, con paréntesis anidados, terminamos escribiendo cosas como <code>const u = get u</code> que no dicen nada sobre lo que está pasando. La reacción típica frente a tres líneas claras es &quot;uy, pero estas tres las podría poner en una&quot;. Al revés: es preferible una <strong>programación verbosa</strong>, que explique bien qué se hace paso a paso, a un código ninja que resuelve todo en una línea y queda ilegible.</p>
+<p>Mirá un caso concreto. En lugar de la línea enrevesada, escribís <code>const id_user</code>, que viene de aplicar <code>format_user</code> —ese id más un prefijo que va siempre—. El prefijo puede venir de una variable de entorno o, si es el único lugar donde se usa, quedar declarado ahí mismo. Después <code>const user</code> y <code>await get_user(id_user)</code>. Tres o cuatro líneas que se leen como una receta de cocina.</p>
+<h3 id="la-claridad-pesa-mas-que-ahorrarte-una-variable">La claridad pesa más que ahorrarte una variable</h3>
+<p>Sí, el ejemplo verboso usa una parte microscópica más de memoria. Es despreciable frente al costo de pagarle a alguien horas de trabajo para que entienda código enrevesado. La cuenta es esa: el procesamiento que te puede dar una variable más o una variable menos no se compara con el tiempo de gente que consume descifrar una línea.</p>
+<p>Aparece siempre el argumento de performance: &quot;el de arriba es más performante porque me ahorro dos variables y llamo todo junto&quot;. No vas a hacer ninguna diferencia relevante por dividirlo en más líneas. Si al dividirlo te queda como una receta, cualquier modificación va a ser clara y fácil, y ese es el objetivo. Lo mismo con &quot;si la función se llama con una letra usa menos memoria que si le pongo una palabra&quot;: ninguna diferencia relevante.</p>
+<p>El otro caso donde la verbosidad gana es cuando aparece un valor suelto. Suponé que tenés un <code>const user</code> que hace un spread de <code>user</code> y le agrega la edad, y le ponés 44 a todo el mundo. Si es una aplicación exclusiva para gente de 44 años y ese valor no va a ir en una variable de entorno porque es el único lugar donde aparece, poné <code>general_age = 44</code> y listo. Lo peor que podés hacer son los <strong>magic numbers</strong> del tipo &quot;si es mayor a 18&quot;: ¿qué es 18? El límite de edad. Entonces guardá una variable que se llame así y usala. Lo mismo con los <strong>magic strings</strong>: ¿de dónde salieron? Salvo un espacio en blanco, nunca debería haber un string suelto o un número suelto cuyo significado no se entienda. Es lo mismo con <code>if user.edad &gt; 23</code>, con <code>user.prefix &lt; 32</code>, con <code>userid != 303</code>: ¿por qué 23, por qué 32, por qué 303? ¿De dónde salieron? Van en una variable.</p>
+<blockquote>
+<p><strong>Ojo.</strong> La objeción típica es &quot;¿para qué la variable, si pongo <code>44 // general age</code> y me ahorro la memoria?&quot;. Eso es un comentario reflejando un comportamiento. Si mañana la edad general pasa a 45 y actualizás el número pero no el comentario, tenés el comentario diciendo una cosa y el código diciendo otra. Actualizar en dos lugares es molesto y es mala práctica.</p>
+</blockquote>
+<h3 id="codigo-autoexplicativo-y-comentarios">Código autoexplicativo y comentarios</h3>
+<p>La conclusión de todo esto es que el código sea <strong>autoexplicativo</strong>. En el ideal del clean code, en el 99% de las ocasiones no necesitás un comentario que diga qué es la variable o qué hace la función: el nombre de la función y el de las funciones que llama adentro ya lo explican. Si podés guardar un valor con cualquier nombre, ¿por qué no le ponés el nombre de lo que estás guardando? Si podés ponerle cualquier nombre a una función, ¿por qué no le ponés el que describe lo que hace?</p>
+<p>La ventaja práctica es que no tenés que mantener comentarios: el código se autodocumenta y siempre está actualizado. ¿Puede haber casos en los que algo sea demasiado complejo y necesite un comentario? Sí, y está bien. Muchas veces ese caso es, en realidad, un indicador de que conviene partir esa función en varias. Si no lo es, un comentario cada tanto no molesta.</p>
+<p>Lo que sí es una señal de alarma es tener que estar poniendo comentarios todo el tiempo. Eso es un <strong>code smell</strong>, un olor de código: algo que debería llamarte la atención para que te des cuenta de que no tenés que seguir haciendo las cosas así y busques otro camino.</p>
+<h2 id="eliminar-duplicacion-dividir-funciones-largas-y-simplificar-condicionales">Eliminar duplicación, dividir funciones largas y simplificar condicionales</h2>
+<h3 id="duplicacion-la-regla-de-las-tres-veces">Duplicación: la regla de las tres veces</h3>
+<p>Todo lo que sea duplicación de código conviene revisarlo a fondo y delegar lo máximo posible. El motivo es simple: cada copia es un lugar más donde hay que acordarse de aplicar el mismo cambio cuando la regla cambie, y el día que te olvidás de una, el bug aparece en un camino y no en el otro. Por eso la regla de pulgar que conviene adoptar: si un pedazo de código está más de tres veces en la función, es candidato a extraerse.</p>
+<p>No hace falta que las copias sean idénticas. Alcanza con que tengan un mínimo cambio para que valga la pena mirarlas. El caso típico es <code>validar usuario</code> llamada cuatro veces donde lo único que varía es el número que recibe: acá un 2, acá un 3, acá un 1. La primera reacción es &quot;no es exactamente lo mismo&quot;, y es cierto, pero si ese número lo podés recibir por parámetro, hacés una función que englobe las cuatro y reciba el numerito. Ya está, se puede gestionar.</p>
+<p>La pregunta que destraba el caso es siempre la misma: ¿cuál es la diferencia entre estas cuatro llamadas? ¿Solamente un argumento? ¿Solamente un string? ¿Solamente un número? ¿Solamente un objeto? Si la variación se reduce a eso, se pasa por argumento a la función que agrupa y listo.</p>
+<p>Una alternativa orientada a objetos es el <strong>template method</strong>: una clase general resuelve el esqueleto y la subclase específica aporta el detalle. Acá lo resolvemos de forma procedural porque se ve más claro, pero el principio es idéntico: lo común en un solo lugar, la variación por parámetro o por subclase.</p>
+<h3 id="dividir-funciones-largas">Dividir funciones largas</h3>
+<p>Mirá <code>procesar orden</code>: una sola función que imprime &quot;procesando pedido&quot;, chequea que el pedido tenga un cliente válido y avisa si no, chequea que tenga ítems y da error si no, calcula el total, aplica descuentos si hay, genera la factura y la imprime, y manda un mail. Todo el cuerpo de la función, de principio a fin, es un gran pedazo de código con seis responsabilidades distintas apiladas una atrás de la otra.</p>
+<p>Lo que corresponde ahí es partirla: una función que valide los datos, una que calcule el total, una que aplique descuentos, una que genere la factura, una que envíe el mail. <code>procesar orden</code> pasa a ser la lista de esas llamadas y nada más. La diferencia es abismal: la versión nueva se lee como una receta de cocina —primero valido los datos, después calculo el total, aplico el descuento, genero la factura y envío el mail— y la puede leer un contador sin saber programar.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Con la versión larga eso solo funciona si hay comentarios que digan qué hace cada bloque. Y los comentarios no están: si el código está mal escrito, no hay ningún comentario, y alguien que no es técnico no puede entenderlo. La versión dividida no necesita comentarios porque los nombres de las funciones ya dicen todo.</p>
+</blockquote>
+<p>Para entender una función grande hay una técnica que nunca falla: a medida que la leés, cada pedazo que lográs comprender lo pasás a una función aparte con un buen nombre. El problema real es que si entendés el bloque de abajo te olvidaste del de arriba, y así no se puede sostener el hilo de la lectura. Delegando, cada paso queda simplificado y la función se vuelve legible de a poco en lugar de exigirte que la entiendas entera de una.</p>
+<h3 id="condicionales-anidados">Condicionales anidados</h3>
+<p>Con los <code>if</code> anidados el problema es todavía más grave. Tenés un <code>if</code>, adentro otro <code>if</code>, un <code>else</code>, y dentro de ese <code>else</code> otro <code>if</code> con su propio <code>else</code>, y otro <code>if</code> más. Rastrear en qué rama estás exige un esfuerzo mental enorme: estoy adentro de este <code>if</code>, adentro de este otro, y en este caso caí en el <code>else</code>. Es casi imposible de entender, de debuggear y de tocar sin romper algo.</p>
+<p>Dos movimientos lo mejoran muchísimo. El primero: si dos <code>if</code> anidados pueden sintetizarse en una sola condición con <code>and</code>, hacelo. En vez de meter toda la expresión pegada en el <code>if</code>, guardá <code>const condicion1</code> —por ejemplo, que la edad del usuario sea mayor a 18— y <code>const condicion2</code> —por ejemplo, que el <code>country</code> sea Estados Unidos—, y después <code>if (condicion1 &amp;&amp; condicion2)</code>. Quitaste un nivel de anidación y encima queda más legible que un <code>if</code> enorme con todo pegado adentro.</p>
+<p>El segundo: llevá cada par <code>if</code>/<code>else</code> a su propia función. Si el bloque más interno es un <code>if</code>/<code>else</code>, eso es <code>funcionalidad1</code> y listo; el siguiente nivel es <code>funcionalidad2</code>. Arrancá por lo más adentro y andá saliendo capa por capa. Terminás con un solo <code>if</code> y un solo <code>else</code> en el cuerpo principal, en lugar de un <code>main</code> con <code>if else, if else, if else</code> encadenados que nadie puede seguir.</p>
+<p>Para darte cuenta de cuánta anidación tenés hay una métrica visual muy útil: acostá el código y mirá la silueta. Si aparece una montaña que baja y después otra montaña, tenés condicionales anidados de más. Ese escalonamiento que empuja el código hacia la derecha es exactamente lo que aumenta la <strong>complejidad ciclomática</strong>, y lo que querés es todo lo contrario: código lo más llano posible.</p>
+<h3 id="simplificar-condicionales-guard-clauses">Simplificar condicionales: guard clauses</h3>
+<p>Además de <code>and</code>/<code>or</code> y de extraer funciones, hay tres recursos para bajar la anidación. El primero son los métodos descriptivos: en lugar de una cadena de <code>if</code>/<code>else</code>, un método con un nombre que explique la condición. El segundo es el polimorfismo: con herencia, el comportamiento común queda en un solo lugar y la subclase aporta lo único, en el punto donde corresponda. El tercero, y el que más sirve, son las <strong>guard clauses</strong>.</p>
+<p>La idea es dar vuelta la pregunta. En vez de preguntar si el usuario es mayor de 18 para envolver todo el cuerpo de la función dentro de ese <code>if</code>, preguntá por lo que te preocupa: si la edad es menor de 18, <code>throw error</code>. Si no lo es, el flujo sigue de largo. Después viene la instrucción 1, la instrucción 2, y más adelante otra validación —la cuenta, por ejemplo—: si la cuenta no es válida, <code>throw error</code>. Y así con cada chequeo.</p>
+<p>El resultado es que el camino feliz queda en anidación cero. Cada validación se resuelve en el momento y no arrastra al resto del código hacia la derecha. Cuando dos validaciones no interfieren, incluso podés juntarlas en un solo <code>if (validateUser &amp;&amp; validateAccount)</code>, pero eso no siempre es posible; las guard clauses cubren el caso general. Lo que sí es siempre cierto es que si tenés que ir a buscar la instrucción importante al fondo de cuatro niveles de indentación, algo falló.</p>
+<h2 id="eliminar-dependencias-innecesarias-agrupar-responsabilidades-y-verificar-cada-ca">Eliminar dependencias innecesarias, agrupar responsabilidades y verificar cada cambio</h2>
+<p>Después de dividir funciones y simplificar condicionales, el refactor puede dejarte un código que funciona pero que sigue dependiendo de demasiadas cosas, mezcla responsabilidades y avanza a ciegas. La pregunta ya no es solo si una función se lee mejor, sino de qué depende, dónde vive la lógica que usa y cómo sabés que el cambio no rompió nada. Tres movimientos resuelven buena parte de eso: eliminar dependencias innecesarias, agrupar responsabilidades en el lugar correcto y verificar el impacto de cada cambio antes de pasar al siguiente.</p>
+<h3 id="eliminar-dependencias-innecesarias">Eliminar dependencias innecesarias</h3>
+<p>El primer problema es el <strong>acoplamiento</strong>. Suponé que tenés una clase <code>Factura</code> y que adentro tiene un <code>validarUsuario</code>, o que <code>Factura</code> importa estáticamente la clase <code>Usuario</code> para llamar a esa validación. La factura no debería saber cómo se valida un usuario: eso la ata a una decisión que no le pertenece. Si mañana cambia la forma de validar, tenés que tocar <code>Factura</code>, copiar código o reimportar cosas que no tienen nada que ver con facturar.</p>
+<p>Con <strong>inyección de dependencias</strong> podés dar vuelta esa situación. En vez de que <code>Factura</code> traiga la lógica de usuario, hacés que reciba por constructor un objeto de tipo <code>Usuario</code> y lo use para ejecutar <code>validarUsuario</code>. No importás estáticamente el código: lo recibís desde afuera. Así, el día que cambie la validación, <code>Factura</code> sigue igual. Y hay un segundo beneficio: para el <strong>testing</strong> podés inyectar un <strong>mock</strong> de usuario en lugar de un usuario real. Te sirve para desacoplar y también para probar.</p>
+<p>Esto se relaciona con <strong>Clean Architecture</strong> y con SOLID, pero no hace falta meterse de lleno en toda la arquitectura para aplicar la idea. Alcanza con preguntarte qué necesita realmente la clase y pasarle esa dependencia desde afuera, en vez de importarla o crearla adentro. La clase queda lo más desacoplada posible y el cambio futuro deja de propagarse por lugares donde no debería.</p>
+<h3 id="agrupar-lo-que-pertenece-al-mismo-dominio">Agrupar lo que pertenece al mismo dominio</h3>
+<p>También es común que funciones que pertenecen a un mismo tema queden dispersas. Imaginá que en <code>Factura</code> programaste un <code>validarFechaCompleta</code> porque necesitabas validar una fecha con un formato, y que después en <code>Usuario</code> tuviste que hacer un <code>validarFechaSinHora</code>. Más tarde, en <code>ProcesarOrden</code>, necesitás <code>validarFechaCompleta</code> y terminás importándola desde el archivo de la clase <code>Usuario</code>. ¿Por qué <code>ProcesarOrden</code> está importando una validación de fechas desde <code>Usuario</code>? Está todo mezclado.</p>
+<p>Si siempre estás validando días, horarios, meses o qué día del mes cae, y no podés resolverlo con una library porque es demasiado específico de tu negocio, quizás convenga agrupar esas funciones en un objeto <code>Fecha</code>. Lo mismo pasa con un objeto <code>Moneda</code>: cuántos decimales lleva, cómo se convierte, qué reglas propias tiene. En lugar de dejar métodos sueltos dentro de <code>Usuario</code> o de <code>Factura</code>, delegás en una clase <code>Fecha</code> o en un archivo llamado, por ejemplo, <strong>utils</strong>, que tenga todas esas funciones juntas.</p>
+<p>Lo importante es que cualquier parte del código pueda importar un validador de fechas, un <code>date validator</code>, y traerse todas las validaciones juntas. Que no tenga que importar la clase <code>Usuario</code> para acceder a una función que en realidad no pertenece a usuario. Eso ordena el código y evita que una dependencia arrastre a otra sin motivo.</p>
+<h3 id="usar-estructuras-en-lugar-de-comentarios">Usar estructuras en lugar de comentarios</h3>
+<p>Hay comentarios que no deberían existir porque el código puede explicarse solo. Si tenés tres pasos y necesitás un comentario para contar qué hacen, probá convertirlos en una función con un nombre claro. Aunque esa función se use una sola vez y no se repita en ninguna otra parte, no importa: no la creás para reutilizar, la creás para explicar. <code>validarUsuario</code>, <code>revisarStock</code>, <code>calcularTotal</code>: el nombre dice qué está pasando.</p>
+<p>Así el código explica lo que hace en vez de pedirle al comentario que traduzca una secuencia de instrucciones. El comentario queda para lo que el código no puede decir, no para narrar lo que ya está escrito. Y cuando alguien vuelve al archivo, no tiene que reconstruir mentalmente qué hacían esos tres pasos: lee el nombre de la función y sigue.</p>
+<h3 id="reducir-el-tamano-de-las-clases">Reducir el tamaño de las clases</h3>
+<p>El mismo criterio que aplicás a las funciones se aplica a las clases. Siempre conviene seguir el <strong>single responsibility principle</strong>: una clase debería tener un solo motivo para cambiar, ligado a una funcionalidad específica. Si una clase está haciendo demasiadas cosas, es un síntoma de que probablemente tenés que dividirla en más clases. No se trata de partir por partir, sino de que cada clase tenga una responsabilidad reconocible.</p>
+<p>La metodología de Martin Fowler puede parecer redundante en algunos puntos, y en cierto modo lo es a propósito. La gracia de repetir el paso a paso es no saltearse ninguno. El problema de estos procesos, que pueden parecer aburridos o largos, es que cuando ya te sentís confiado empezás a ignorar pasos, a olvidarte cosas y ahí te equivocás.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No te saltes pasos porque “ya te los acordás”. Leelos y aplicalos sin excepción cada vez que refactorizás, porque el día que dejás de hacerlo empezás a olvidarte justo de lo que te parecía obvio.</p>
+</blockquote>
+<h3 id="verificar-el-impacto-de-cada-cambio">Verificar el impacto de cada cambio</h3>
+<p>Verificar el impacto de cada cambio significa correr los tests después de cada modificación. No podés confiar en que porque pusiste tests al principio y aplicaste un cambio, ya está todo funcionando. Tampoco podés aventurarte a hacer un segundo cambio si en el primero no verificaste que los tests pasen. El objetivo es no avanzar nunca dando pasos en falso.</p>
+<p>Puede parecer obvio, pero muchas veces no lo es. Es habitual que después de correr los tests alguien quiera cambiar cinco cosas juntas. No: cambiá una, volvé a correr los tests y fijate que pasen todos; después cambiá la otra, corré los tests y verificá que pasen todos; y así, de una en una. Cada paso verificado es una base firme para el siguiente.</p>
+<h3 id="el-riesgo-de-la-funcion-demasiado-generica">El riesgo de la función demasiado genérica</h3>
+<p>En el afán de hacer un refactor, a veces terminás con algo más complejo que como empezaste. ¿A quién no le pasó querer hacer una función demasiado genérica y descubrir que, para que todo calce, necesita un montón de funciones auxiliares? Una señal clara es la función con demasiados argumentos: argumento 1, argumento 2, argumento 3, argumento 4, argumento 5, argumento 6. Si le mandás un <code>1</code> crea un usuario, si le mandás un <code>2</code> crea una cuenta; el argumento 2 tiene el payload, que puede ser de tipo usuario o de tipo cuenta, y si es cuenta debería llegar en <code>undefined</code>.</p>
+<p>Ahí te das cuenta de que la función está quedando demasiado compleja y no debería estar así. Trataste de no repetir código, pero creaste una mega función más difícil de leer que antes. Ahí también hace falta tener el ego lo suficientemente bajo como para decir: “Quizás mi cambio no mejoró el código. Listo, lo suelto”. Por orgullo no deberías dejar una función que no corresponde. Si no va, no va; quizás el refactor se tenía que encarar de otra manera.</p>
+<p>El peligro de no soltar a tiempo es que, si encarás todos los refactors de esa forma, después tenés que dar marcha atrás con cambios enormes. En cambio, si el cambio está acotado a una sola función, podés decir: “OK, el resto de los cambios no los voy a hacer así porque me van a afectar”. Ese es el valor de verificar y de mantener cada paso pequeño.</p>
+<h3 id="consejos-finales-diccionario-y-argumentos-encapsulados">Consejos finales: diccionario y argumentos encapsulados</h3>
+<p>Hay algunos truquitos que pueden simplificar el resultado. Si tenés un <code>switch</code> con muchas condiciones, o una serie de <code>if</code> como <code>if user is corporate</code>, <code>if user is business</code>, podés reemplazarlos por un <strong>diccionario</strong>, un objeto o un <strong>hash map</strong>, según el lenguaje. Armás un objeto con una función para cada tipo: <code>processCorporate</code>, <code>processBusiness</code>, y después ejecutás <code>functions[user.type]()</code>. Los paréntesis hacen que se ejecute la función que encontró el índice. Así te ahorrás un <code>switch</code> enorme y lo cambiás por una estructura que indexa directamente.</p>
+<p>Otra mejora posible es encapsular argumentos en un solo objeto. Si una función empezó recibiendo la edad, después le agregaste el email, después el país, después el teléfono, el tipo y la ciudad, es una buena idea recibir un solo argumento <code>user</code> que ya incluya todas esas propiedades. En vez de tener muchos argumentos sueltos, recibís un objeto de tipo <code>user</code> y controlás todo en un solo lugar. Eso sí: encapsular argumentos no salva una función que es demasiado genérica. Si el problema es que la función hace cosas de más, encapsular no alcanza; primero tenés que resolver el diseño.</p>
+<h2 id="vender-el-refactor-y-distinguirlo-de-optimizar">Vender el refactor y distinguirlo de optimizar</h2>
+<p>Levantás la mano en una retro y avisás que el código legado necesita un refactor. Al cliente le gusta la idea, pero como la carga de trabajo es grande, se deja para más adelante y queda anotado como un punto de mejora y nada más. Si eso te pasa una y otra vez, el problema no es la idea: es cómo la comunicás. La propuesta de <strong>refactor</strong> siempre corre el riesgo de quedar como un lindo plan a futuro, y el cliente no lo va a hacer mientras no sienta la urgencia. La tarea es comunicar el impacto que tiene hacerlo ahora.</p>
+<h3 id="ponerse-el-sombrero-de-vendedor">Ponerse el sombrero de vendedor</h3>
+<p>Sácate el sombrero de programador y ponete el de vendedor. Suponé que no sos empleado: sos un programador que le tiene que vender a ese cliente que necesita solucionar un problema, y una parte fundamental de vender es dejar muy en claro qué pasa si no se hace. En la curso pasa igual: una parte importante de que alguien entre al programa es hacerle entender la consecuencia de no avanzar. Si hace tres años está en un trabajo que no le gusta, si fue a entrevistas que no pudo pasar o directamente no consigue, si siente que está estancado técnicamente y ya intentó de todo, la conversación de venta tiene que mostrarle que no tomar acción tiene consecuencias: si lo deja para después, quizás tenga cinco años más de esa misma situación. La procrastinación por excelencia. El rol del vendedor es hacer entender la consecuencia de no tomar acción.</p>
+<p>Con el refactor pasa lo mismo: tenés que hacerle entender a la empresa la consecuencia de procrastinar la decisión. Porque si te vas con la sensación de que lo proponés solo porque querés código más lindo para tu satisfacción de programador, al dueño de la empresa eso no le interpela. Si quiere más funcionalidad, ¿qué le importa tu placer visual al programar? No le importa. En cambio, si se lo vendés en términos de negocio, la conversación cambia: hubo 50 reclamos la semana pasada y se produjeron porque esto está programado con malas prácticas y es muy difícil de mantener; ahora hay que cambiar de proveedor y, como está programado así, hay que reescribir todo el código, lo que abre el panorama a más errores, más reclamos y pérdida de clientes, y eso afecta el <strong>lifetime value</strong>, que es el tiempo que un cliente te va a estar pagando. Si le explicás el impacto en términos de marketing, quizás igual decida procrastinar, pero muy probablemente piense: «qué pedazo de profesional». Lo contrataron para que programe y les dio mucho más de lo que esperaban.</p>
+<p>Ese «mucho más de lo que esperaban» es la clave. En la curso, la idea es que lo que comprás sea 10x lo que esperabas: entraste esperando ayuda con entrevistas técnicas y te encontraste con mentalidad, creencias, acompañamiento, un montón de contenido que te mejora. Cuando sos el producto, cuando sos el empleado, pasa lo mismo: se espera que vengas, hagas caso y programes lo que te pidieron. Pero de repente proponés cosas, analizás el negocio, te preocupás, hacés entender el impacto de lo que programás y hablás en los términos que le permiten al negocio vender más. Si hay despidos masivos, al último que se despide es al que aporta ese valor, no al que obedece órdenes y hace solamente lo que le dice el Product Owner o el Scrum Master. Porque el que entiende el negocio y le importa el negocio no está mirando su satisfacción de programador.</p>
+<p>Para ver esa <em>big picture</em> y entender el impacto del refactor en cada momento hace falta involucrarte en el negocio: entender cómo gana dinero, estar atento en las reuniones donde el CEO explica los puntos que se van a tratar y tener comunicación con el Product Owner, con tu jefe o con alguien conectado al negocio que te diga qué es prioritario. Si no, sos una persona que sabe traducir instrucciones a código, y un <strong>senior developer</strong> es mucho más que eso. Pensalo como un contador: el mediocre te dice «decime qué querés que haga y te armo una empresa, ni te pregunto para qué la querés»; el bueno te dice «vos decime qué problema tenés y yo te digo cuáles son las opciones, pero no me digas qué hacer». O como un médico: el malo te receta paracetamol y listo; el bueno te pregunta los síntomas y en base a eso te da opciones y te receta. Eso es lo que hace un buen profesional.</p>
+<p>Y aunque fracases en la venta, igual ganás. Si la empresa decide procrastinar el refactor de todos modos, ya comunicaste un valor altísimo como programador: la sensación que queda es positiva. Es todo ganancia manejarse así. Eso sí: ponete también el sombrero del empresario. El tiempo que pasás refactorizando es tiempo que te están pagando y que no estás dedicando a nueva funcionalidad. Cuesta entenderlo, y justamente por eso hay que vender muy bien el valor de lo que hacés.</p>
+<h3 id="refactor-no-es-lo-mismo-que-optimizar">Refactor no es lo mismo que optimizar</h3>
+<p><strong>Optimizar</strong> es hacer que algo que ya funcionaba funcione más eficientemente. ¿Y qué significa más eficientemente? Que use menos memoria, menos CPU o GPU, menos red. Es lo mismo, pero con menos recursos. Puede ser mejorar la complejidad algorítmica de algo; usar un <em>generator</em> en vez de tener en memoria una lista de mil elementos; en vez de traerte mil resultados de SQL para filtrarlos en el código —que es una pésima práctica— hacer que el servidor de base de datos los filtre con un <code>select</code> y un <code>where</code> y que llegue solo lo que tiene que llegar; usar una caché para algo que calculás todo el tiempo; o, en el frontend, un <code>useMemo</code>, un <code>useCallback</code>, un <code>useState</code> que evite recalcular todo el tiempo, ponerle la <code>key</code> a cada elemento de una lista para evitar re-renders, o hacer <strong>server-side pagination</strong>. Es acotar el alcance: quizás con las primeras tres transacciones del banco el usuario ya tiene lo que necesita, y vos te estás trayendo todas las transacciones desde que se inventó el usuario. Eso es optimizar.</p>
+<p>El refactor, en cambio, es la misma funcionalidad que estaba antes, pero con mejores prácticas. La relación entre los dos tiene una asimetría que conviene tener clara: una optimización es un caso de uso de un refactor, porque estás haciendo el mismo código que cumple la misma funcionalidad pero usando menos recursos. Entonces sí, una optimización es un refactor.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Toda optimización es un refactor, pero no todo refactor es una optimización.</p>
+</blockquote>
+<p>De hecho, muchos refactors son de las cosas menos performantes que hay. Si hacés más funciones y más clases, muy probablemente el tiempo de ejecución sea más largo y uses un poco más de memoria, pero el código queda mucho más legible: ganaste eficiencia a la hora de programar, quizás a costa de un poco de memoria. Es la frase de Martin Fowler: refactorizar es como limpiar la cocina mientras cocinás; no es el objetivo, pero hace todo más fácil. Y ese es el punto: el objetivo del refactor no es la performance, es que el código sea más fácil de mantener y de cambiar.</p>
+<h3 id="como-lo-contas-en-una-entrevista">Cómo lo contás en una entrevista</h3>
+<p>Cuando en una entrevista te preguntan por refactoring, esperan que sepas el paso a paso de cómo lo harías. Lo que más quieren escuchar es qué harías primero: verificar que el código funciona, después testearlo, después ir cambiando de a una funcionalidad. Si es partir un monolito en microservicios, que lo harías de a funcionalidades, lo más atómico posible. Y con foco en arreglar nombres, desacoplar cosas, delegar funciones, repetir lo menos posible y quitar niveles de anidación. Después, ver si el código quedó más fácil de leer y si siguen pasando los tests, y recién ahí pasar a lo próximo. Con eso ya entienden que sabés hacer un refactor como Dios manda.</p>
+<p>Y si te preguntan si firmarías un refactor que mejore la mantenibilidad a costa de un detrimento de performance, por ejemplo del 10%, la respuesta es la de la ingeniería: depende, siempre depende. No hay una receta única; depende del caso concreto.</p>
+<h2 id="performance-trade-offs-y-cuando-conviene-priorizar-ingenieria-o-infraestructura">Performance, trade-offs y cuándo conviene priorizar ingeniería o infraestructura</h2>
+<p>¿Conviene resignar un 10% de performance para entregar más rápido? No hay un manual que tenga la respuesta: la decisión se deduce con sentido común y, sobre todo, planteando el <strong>trade-off</strong>, qué gano y qué pierdo. La pregunta correcta no es si la performance importa, sino cuánto cuesta cada punto que resignás y cuánto cuesta no resignarlo.</p>
+<h3 id="poner-los-numeros-en-la-misma-balanza">Poner los números en la misma balanza</h3>
+<p>En una aplicación como Mercado Libre, un 5% de performance implica atender a 50 mil usuarios más. Ahí no hay margen: un detrimento del 10% no se acepta y se aprovecha cada porcentaje posible. Pero aun en ese caso el análisis no termina en el porcentaje. Ese 10% son 50.000 usuarios, y la pregunta es qué es más grave: esos 50.000 usuarios o la tasa de errores reportados que arrastrás. Si tenés mil errores reportados, 50 juicios y 400 usuarios que no pueden comprar, podés llegar a pensar que te conviene quedarte con esos mil conflictos, porque 50 juicios salen un determinado número y 400 usuarios que no compran es una cosa; pero 50.000 usuarios valen mucho más que esos mil errores. En un escenario así no firmás el detrimento.</p>
+<p>El otro lado de la balanza es el tiempo de ingeniería. Si cada funcionalidad nueva te lleva un mes porque todo es lentísimo, y ese mes de sueldos equivale a lo que te costaría atender a 500.000 usuarios, la mejora del 10% se compensa sola: podés permitirte el detrimento porque en sueldos de programadores te estás ahorrando el equivalente a 500.000 usuarios de atención. La comparación es siempre entre costos que se miden en unidades distintas, y el ejercicio consiste en traducirlos a una misma moneda.</p>
+<h3 id="cuando-la-computadora-sale-mas-cara-que-la-gente">Cuándo la computadora sale más cara que la gente</h3>
+<p>Cuando el problema de performance se puede resolver con equipos más potentes, aparece el costo de infraestructura. Ahí hay que ver si ese costo es más barato que el costo de los programadores: si tenés más gasto de ingeniería, gastás más en AWS y menos en ingeniería; si te sale más barato pagarle a ingenieros para optimizar el proceso y bajar el gasto de nube, optimizás AWS y contratás más programadores. La pregunta concreta es qué sale más caro: AWS con un 10% más, o que los programadores se vuelvan locos cada vez que quieren hacer una funcionalidad nueva y gasten el triple de tiempo.</p>
+<p>En la enorme mayoría de las empresas lo más caro siempre es el personal, la gente. Para que la computadora te salga más cara que las personas tenés que ser un Mercado Libre, un Amazon o un Netflix. En esos casos cada cambio que hacés tiene impacto en millones de usuarios, y ahorrar en AWS puede significar ahorrarte 4 millones de dólares por mes; con 4 millones le pagás a 5 mil ingenieros. Ahí compensa mucho más la performance que la ingeniería. En el resto de las empresas, lo que más rinde es ahorrar en ingeniería.</p>
+<h3 id="buenas-practicas-el-ahorro-que-no-se-ve-en-el-corto-plazo">Buenas prácticas: el ahorro que no se ve en el corto plazo</h3>
+<p>Conviene tener claro para qué se hace todo este lío: para entregar funcionalidad más rápido. Si podés entregar más rápido o adaptarte más rápido a los cambios porque las cosas están hechas con buenas prácticas, la empresa saca funcionalidad con menos errores y antes. La percepción al principio es la contraria, porque hay que programar los tests y sostener un proceso de calidad. Con malas prácticas entregás la funcionalidad en un día y con buenas prácticas tardás dos. En el camino corto ganás con las malas, pero en el mediano y largo plazo las malas prácticas se vuelven imposibles de mantener y terminás tardando muchísimo más; lo que ganaste al principio lo perdiste después.</p>
+<p>El costo de no hacerlo bien se ve en la dotación. Si el equipo está todo el tiempo solucionando bugs porque se sigue programando con malas prácticas, vas a necesitar contratar más y más empleados. Cada vez que arreglás una cosa se rompe otra, nunca sabés si estás entregando algo confiable, no sabés qué errores tenés ni qué tan confiable es tu producto, y terminás teniendo gente contratada haciendo guardia los fines de semana porque todo el tiempo fallan cosas. Lo que más conviene es hacer las cosas bien y que eso te permita contratar la menor cantidad de empleados posible: tardar al principio un poquito más y a la larga muchísimo menos.</p>
+<blockquote>
+<p><strong>Ojo.</strong> El atajo de evaluar solo el corto plazo es el error más caro de esta cuenta. La funcionalidad que entregás en un día con malas prácticas esconde el mes que vas a perder después, y ese costo no aparece en la comparación hasta que ya lo pagaste.</p>
+</blockquote>
+<h3 id="el-umbral-donde-la-performance-pasa-al-frente">El umbral donde la performance pasa al frente</h3>
+<p>Con buenas prácticas probablemente llegues muy lejos. Cuando llegás muy lejos, cuando tenés 5 millones de usuarios simultáneos, ahí sí aparece el problema de preocuparte por la performance. En ese punto la discusión cambia: ya no se trata de si conviene refactorizar, sino de ver cómo, dentro de lo que son las buenas prácticas, mejorás al máximo la eficiencia del procesamiento en la nube y la velocidad de respuesta. Antes de ese umbral la prioridad es la ingeniería; después, la infraestructura y la performance empiezan a pesar tanto como cualquier otra decisión.</p>
+<h2 id="la-urgencia-de-vender-el-refactor-el-ejemplo-del-iphone-17">La urgencia de vender el refactor: el ejemplo del iPhone 17</h2>
+<p>El refactor tiene un problema que no es técnico: si podés hacerlo en cualquier momento, la pregunta que flota siempre es la misma. ¿Por qué ahora y no en tres meses, en un año, en tres años? Si el mensaje que llevás no transmite urgencia, el refactor queda en la lista de pendientes para siempre. Se posterga indefinidamente porque, en la cabeza del que decide, hacerlo hoy o hacerlo después da prácticamente igual. Y si da igual, no se hace.</p>
+<p>Hay que entender cómo piensa el que paga. A un dueño de empresa no lo contratás para que te ponga a reescribir código que ya funciona: te contrata para que programes funcionalidades nuevas, para que automaticen cosas, para que le des algo que pueda percibir a nivel negocio. Si le decís «voy a rehacer la funcionalidad que ya está andando», la respuesta natural es para qué. ¿Para qué poner a alguien a programar algo que ya está programado y que ya funciona, si el negocio no percibe ninguna funcionalidad nueva? El esfuerzo no se ve, el resultado tampoco.</p>
+<p>Ahí es donde conviene sacarse el sombrero de programador y ponerse el de vendedor. Pensalo con un teléfono, ponele un iPhone 17. Si salís a venderlo diciendo «está todo programado con súper buenas prácticas, cuando tengamos que hacer un cambio lo vamos a poder implementar mucho más rápido y vamos a necesitar menos programadores en Apple», el cliente te mira y dice «¿y a mí qué?». A nivel usuario final, lo que se quiere son nuevas funcionalidades: hacer con el teléfono más cosas que antes, o hacerlas mejor, o más eficientes. Que Apple necesite menos programadores no le dice nada a nadie, y vendido así el refactor no convence.</p>
+<p>El mismo cambio, contado de otra forma, sí funciona. En vez de hablar de buenas prácticas, hablás de lo que el otro teme —esos influencers que salen a decir que el nuevo iPhone es horrible, que tiene mil errores, las demandas, las vulnerabilidades— y le decís «todo eso no lo vas a tener si seguís este proceso». Le estás vendiendo tranquilidad. La conversación cambia: «¿Querés lanzar un nuevo iPhone tranquilo? Lo mínimo que vamos a tener que hacer es garantizar que no tenga errores graves, y para eso hay que seguir este proceso». No entrega funcionalidad nueva, pero entrega estabilidad y te ahorra millones de dólares en juicios.</p>
+<blockquote>
+<p><strong>Ojo.</strong> La tentación es justificar el refactor solo con argumentos de ingeniería —menos deuda técnica, código más limpio, cambios más rápidos— y esperar que eso alcance. No alcanza. Si el argumento no se traduce en algo que le importe al negocio, no genera urgencia y el trabajo no arranca nunca.</p>
+</blockquote>
+<p>Y hay una segunda capa que cierra el círculo. Si el proceso se hace con buenas prácticas, también vas a poder entregar funcionalidades nuevas más rápido, que es lo que más les interesa a los usuarios finales. Con lo cual le estás hablando de cosas que le interesan a la empresa —estabilidad, menos juicios, menos errores— y de cosas que le interesan a los usuarios —funcionalidades mejores y más rápidas—, y las dos salen del mismo lugar. Ese es el mensaje que vende el refactor: urgencia por lo que cuesta no hacerlo, estabilidad por lo que evita, y valor de negocio por lo que habilita.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>La diferencia entre refactorizar, hacer bug fixing y optimizar.</li>
+<li>Los dos momentos en que suele justificarse un refactor: tiempo libre asignado o impacto real en features, soporte y ventas.</li>
+<li>Que un refactor metodológico empieza verificando que el código funcione y escribiendo tests de red de seguridad.</li>
+<li>Que hay que hacer un cambio atómico a la vez, cuidar el scope y no mezclar refactor con nuevas funcionalidades.</li>
+<li>Que nombres descriptivos, código autoexplicativo, eliminación de duplicación y funciones pequeñas son claves para la claridad.</li>
+<li>Que los condicionales se simplifican con guard clauses o early returns para mantener el camino feliz con poca anidación.</li>
+<li>Que hay que vender el refactor al negocio en términos de consecuencias y urgencia, no de gusto personal.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Cuál es la diferencia entre refactorizar y hacer bug fixing según la clase?</li>
+<li>¿Qué dos momentos menciona el docente como buenos para refactorizar?</li>
+<li>¿Por qué hay que verificar que el código funcione antes de refactorizar?</li>
+<li>¿Por qué se escriben tests antes de tocar el código y qué pasa si no hay tiempo para testing?</li>
+<li>¿Por qué conviene hacer un solo cambio a la vez y qué ejemplos se dan con permisos o con monolito y microservicios?</li>
+<li>¿Qué significa cuidar el scope y no mezclar refactor con cambios de funcionalidad?</li>
+<li>¿Qué problema tienen los magic numbers y magic strings, y qué se recomienda en su lugar?</li>
+<li>¿Qué es DRY y qué regla práctica menciona el docente para detectar duplicación?</li>
+<li>¿Qué son las guard clauses o early returns y cómo ayudan a aplanar la anidación?</li>
+<li>¿Por qué el refactor no es lo mismo que optimizar y qué ejemplo se da con performance?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      
+        <a href="22-22-que-patrones-de-diseno-usan-las-tecnologias-que-usas.html"><small>← clase 22</small>Qué patrones de diseño usa la tecnología que usás todos los días</a>
+      
+      
+        <a href="24-24-git-flow-y-work-flow.html"><small>clase 24 →</small>GitFlow y un workflow prolijo: de mandar todo a master a tener dev, testing y producción</a>
+      
+    </nav>
+
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>
