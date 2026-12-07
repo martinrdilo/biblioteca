@@ -29,7 +29,7 @@
           <span class="ico" aria-hidden="true">▤</span>Biblioteca
         </a>
         
-          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          <h2 class="tree__h">Colecciones <span class="k">6</span></h2>
           
             <div class="node-group">
               <a class="node node--collection"
@@ -37,15 +37,6 @@
                 <span class="chev" aria-hidden="true">▸</span>
                 <span class="node__name">Lauren Tan</span>
                 <span class="n">1</span>
-              </a>
-            </div>
-          
-            <div class="node-group">
-              <a class="node node--collection is-sel"
-                 href="../../curso-Jose/index.html" aria-current="page">
-                <span class="chev" aria-hidden="true">▸</span>
-                <span class="node__name">Conseguir trabajo dev para EEUU</span>
-                <span class="n">135</span>
               </a>
             </div>
           
@@ -69,9 +60,27 @@
           
             <div class="node-group">
               <a class="node node--collection"
-                 href="../../nuevos-santiago-bilinkis/index.html">
+                 href="../../santiago-bilinkis/index.html">
                 <span class="chev" aria-hidden="true">▸</span>
                 <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../trabajo-dev-eeuu/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../uso-de-ia/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Uso de IA</span>
                 <span class="n">1</span>
               </a>
             </div>
@@ -306,7 +315,7 @@ Vas a poder explicar medidas básicas contra robo de sesión, ataques comunes y 
 <li><strong>Archivos <code>.env</code></strong>, accediendo después de forma directa con <code>process.env.NOMBRE_DE_LA_VARIABLE</code>.</li>
 <li><strong>Libraries de config</strong>, parecidas a los <code>.env</code> pero más sofisticadas. En lugar de leer variable por variable, tenés una carpeta <code>config</code> donde definís <em>custom environment variables</em> y declarás, por ejemplo, que cuando alguien llame a <code>port</code> en realidad se está refiriendo a tal valor. Convertís las env vars en algo así como un JSON y accedés a la config en vez de a <code>process.env</code>; en TypeScript directamente entrás por la variable del JSON de configuración.</li>
 <li><strong>En el sistema operativo a través del deployment.</strong> Así se configuran los deployments: en Heroku vas al apartado de <em>config variables</em> y cargás todo ahí —el GitHub username, la contraseña, lo que necesites— y después la aplicación accede.</li>
-<li><strong>Variables del sistema operativo directamente.</strong> En Linux podés hacer <code>Jose=55</code> y después imprimir <code>$Jose</code> por consola: la variable quedó guardada, y de ahí en adelante cualquier lugar que llame a <code>$Jose</code> la encuentra.</li>
+<li><strong>Variables del sistema operativo directamente.</strong> En Linux podés hacer <code>JOSE=55</code> y después imprimir <code>$JOSE</code> por consola: la variable quedó guardada, y de ahí en adelante cualquier lugar que llame a <code>$JOSE</code> la encuentra.</li>
 </ol>
 <p>Lo que hacen Heroku o Lens al configurar esto es exactamente lo mismo que la cuarta forma: por debajo escriben variables en el sistema operativo. Si usás Kubernetes directamente, vas a encontrar un apartado con el nombre de la env var y abajo el valor, donde podés cambiar la contraseña o ajustar cada cosa que quieras configurar. Todo depende del proyecto que estés manejando: por eso estas decisiones de seguridad varían de proyecto en proyecto.</p>
 <h2 id="configuracion-para-testing-y-para-la-aplicacion">Configuración para testing y para la aplicación</h2>

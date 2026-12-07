@@ -29,7 +29,7 @@
           <span class="ico" aria-hidden="true">▤</span>Biblioteca
         </a>
         
-          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          <h2 class="tree__h">Colecciones <span class="k">6</span></h2>
           
             <div class="node-group">
               <a class="node node--collection"
@@ -37,15 +37,6 @@
                 <span class="chev" aria-hidden="true">▸</span>
                 <span class="node__name">Lauren Tan</span>
                 <span class="n">1</span>
-              </a>
-            </div>
-          
-            <div class="node-group">
-              <a class="node node--collection is-sel"
-                 href="../../curso-Jose/index.html" aria-current="page">
-                <span class="chev" aria-hidden="true">▸</span>
-                <span class="node__name">Conseguir trabajo dev para EEUU</span>
-                <span class="n">135</span>
               </a>
             </div>
           
@@ -69,9 +60,27 @@
           
             <div class="node-group">
               <a class="node node--collection"
-                 href="../../nuevos-santiago-bilinkis/index.html">
+                 href="../../santiago-bilinkis/index.html">
                 <span class="chev" aria-hidden="true">▸</span>
                 <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../trabajo-dev-eeuu/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../uso-de-ia/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Uso de IA</span>
                 <span class="n">1</span>
               </a>
             </div>
@@ -407,7 +416,7 @@ Vas a entender que la pregunta de entrevista busca conectar conceptos, no recita
 <p>La conclusión práctica es que React y JavaScript esconden patrones en el día a día. El virtual DOM se apoya en una lógica de observer: observar cambios y actualizar solo la diferencia. Los eventos permiten publicar y suscribirse sin acoplar cada componente con cada interesado. Los middlewares arman una cadena de responsabilidad donde cada pieza intenta resolver y, si no puede, delega. Si podés explicar esos tres mecanismos con un ejemplo concreto, no estás recitando nombres: estás mostrando que entendés por qué están ahí.</p>
 <h2 id="decorator-funcional-funciones-de-orden-superior">Decorator funcional: funciones de orden superior</h2>
 <p>¿Un decorator necesita objetos? No. El <strong>decorator funcional</strong> toma una función base y la envuelve con otra función que agrega comportamiento, sin tocar el código original. La función que envuelve es una <strong>función de orden superior</strong>, porque recibe una función como argumento o devuelve una función como resultado. En JavaScript y en React aparecen todo el tiempo, aunque no las llames así.</p>
-<p><code>map</code> es el caso más conocido. Recibe una función y la aplica a cada elemento de una colección; no modifica el array original ni el código de la función que le pasás. Si tenés una función que transforma un componente y la usás con <code>map</code>, esa función sigue siendo la misma. Podés crear otra función de orden superior, <code>map shari</code>, que además de aplicar algo a cada componente lo imprime en consola y manda un request al backend diciendo si imprimió tal componente. La función original sigue funcionando: la nueva la utiliza, no la reemplaza. Eso ya es decorator: comportamiento extra alrededor de una función que ya existía.</p>
+<p><code>map</code> es el caso más conocido. Recibe una función y la aplica a cada elemento de una colección; no modifica el array original ni el código de la función que le pasás. Si tenés una función que transforma un componente y la usás con <code>map</code>, esa función sigue siendo la misma. Podés crear otra función de orden superior, <code>map Jose</code>, que además de aplicar algo a cada componente lo imprime en consola y manda un request al backend diciendo si imprimió tal componente. La función original sigue funcionando: la nueva la utiliza, no la reemplaza. Eso ya es decorator: comportamiento extra alrededor de una función que ya existía.</p>
 <h3 id="una-funcion-decoradora-que-recibe-una-funcion">Una función decoradora que recibe una función</h3>
 <p>Imaginá una función <code>decoradora</code> que recibe por argumento una función y sus argumentos. Hace <code>print hola</code>, ejecuta la función que le pasaste con esos argumentos y después hace <code>print chau</code>. La usás así: <code>decoradora(sumar, 2, 4)</code>. <code>args</code> puede ser cualquier cosa que la función original espere. No estás cambiando <code>sumar</code>; estás envolviendo su ejecución. Ese es el decorator.</p>
 <p>El problema de esa forma es que cada vez tenés que pasar la función y los argumentos juntos. Para el uso diario es más cómodo que <code>decoradora</code> reciba solo la función y devuelva otra función. Entonces hacés <code>const sumarDecorado = decoradora(sumar)</code>. <code>sumarDecorado</code> es una función nueva que recibe los argumentos, imprime <code>hola</code>, ejecuta <code>sumar</code> con esos argumentos e imprime <code>chau</code>. Ahora llamás <code>sumarDecorado(2, 4)</code> en lugar de <code>sumar(2, 4)</code>. Eso es <strong>aplicación parcial</strong>: fijás la función que querés decorar y obtenés una función lista para recibir el resto.</p>
@@ -421,7 +430,7 @@ Vas a entender que la pregunta de entrevista busca conectar conceptos, no recita
 <h3 id="el-formulario-decorador">El formulario decorador</h3>
 <p>El mismo razonamiento aplica a la UI. Pensá en un formulario que todos los formularios comparten: el botón de submit al final, que envía el payload al backend. Ese formulario puede ser la función decoradora. Recibe por argumento unos botones o el contenido interno. En una parte de la app recibe unos botones y en otra parte recibe otros, pero el formulario decorador es el mismo. Lo que cambia es el hijo; el envoltorio queda igual. El formulario decorador no decide qué botones mostrar: eso lo decide la función hija.</p>
 <p>Con las páginas pasa lo mismo. Tenés una página 1 y una página 2. Una sirve para registrar un usuario y la otra para cargar un nuevo producto en el e-commerce. Las dos comparten header, footer y navbar; lo que cambia es el cuerpo. Envolvés cada cuerpo con el decorador de página. Tenés muchos cuerpos y un solo decorador que les pone el header y el footer. La estructura común no se duplica en cada página: se escribe una vez en el decorador. Si abrís la documentación de React, vas a ver ese patrón: el header y el footer se mantienen, el cuerpo cambia según la página. Eso es decorar el cuerpo: la página base no se modifica, se envuelve.</p>
-<p>El decorator funcional es eso: una función base, una función que la envuelve y un comportamiento extra que queda en el borde. <code>map</code>, <code>map shari</code>, <code>sumarDecorado</code>, <code>restarDecorado</code> y el formulario decorador son la misma idea con distinta ropa. No necesitás objetos para aplicar el patrón; necesitás funciones que reciban o devuelvan funciones.</p>
+<p>El decorator funcional es eso: una función base, una función que la envuelve y un comportamiento extra que queda en el borde. <code>map</code>, <code>map Jose</code>, <code>sumarDecorado</code>, <code>restarDecorado</code> y el formulario decorador son la misma idea con distinta ropa. No necesitás objetos para aplicar el patrón; necesitás funciones que reciban o devuelvan funciones.</p>
 <h2 id="hooks-de-react-y-lifecycle-observer-en-accion">Hooks de React y lifecycle: observer en acción</h2>
 <p>Pensá en cómo hace React para saber que tiene que volver a ejecutar cierta lógica cuando cambia un dato. No lo adivina: se lo decís vos. Y esa forma de decírselo —el array de dependencias— es, ni más ni menos, un observer.</p>
 <h3 id="el-array-de-dependencias-como-lista-de-observados">El array de dependencias como lista de observados</h3>
@@ -499,7 +508,7 @@ Vas a entender que la pregunta de entrevista busca conectar conceptos, no recita
 <p>¿Qué te da esa separación? Que si mañana, en vez de traer la información de una base SQL, la traés de Mongo o de otro lado, o directamente cambiás el ORM, no te importa. Si hiciste las cosas bien, tu lógica de negocio sigue sirviendo tal cual: todas tus validaciones, tus cálculos, tus mezclas de información siguen en pie. Lo único que cambiás es el ORM, que es justamente la pieza que se encarga de guardar y recuperar la información de la base. Si en cambio mezclaste la lógica de negocio con las consultas, cambiar la base te obliga a reescribir la mitad del sistema. Nest te empuja hacia esta separación y hasta su propia documentación menciona el patrón. Si querés profundizar, el taller de Clean Architecture lo trabaja de lleno.</p>
 <p>Para mí esto está muy bueno, porque Nest tiene muchas cosas que te llevan a usar buenas prácticas: muchos patrones de diseño, mucho SOLID, mucha Clean Architecture que te va guiando hacia una solución prolija. Después, con Nest podés programar súper mal y hacer un desastre. Pero la intención del framework es que no lo hagas. Acá ya tenemos un cuarto patrón de diseño.</p>
 <h3 id="model-view-controller-el-patron-de-arquitectura">Model view controller: el patrón de arquitectura</h3>
-<p>Tomá un endpoint <code>post user</code>. Muy burdamente, ahí hay tres capas. La capa de <strong>model</strong> es básicamente todo lo que tiene el usuario: el usuario en cuestión. La capa de <strong>view</strong> es cómo se ve la respuesta ante el dato que estás dando; es la más difícil de ver cuando hablás de una API, pero está: si ante un <code>post user</code> respondés con el <code>ID user 123</code>, ese <code>ID user 123</code> es el view. Y el model es el modelo del usuario con sus campos: un nombre, digamos Shari, una edad, digamos 4.</p>
+<p>Tomá un endpoint <code>post user</code>. Muy burdamente, ahí hay tres capas. La capa de <strong>model</strong> es básicamente todo lo que tiene el usuario: el usuario en cuestión. La capa de <strong>view</strong> es cómo se ve la respuesta ante el dato que estás dando; es la más difícil de ver cuando hablás de una API, pero está: si ante un <code>post user</code> respondés con el <code>ID user 123</code>, ese <code>ID user 123</code> es el view. Y el model es el modelo del usuario con sus campos: un nombre, digamos Jose, una edad, digamos 4.</p>
 <p>La capa de <strong>controller</strong> es la que tenés que mirar con cuidado, porque no es el controller de Nest. El controller de Nest es algo más acotado, es la clase que maneja una ruta. En este patrón de arquitectura, lo que se entiende por controller es toda la lógica de negocio y la lógica de comunicación: me llega esto por HTTP, me llega por un request, me llega por una cola de mensajería, no importa por dónde me llega; lo importante es que me llega, y yo aplico la lógica de negocio para terminar dándote esta respuesta sobre este modelo.</p>
 <p>Así se relacionan los tres conceptos, y por eso casi todos los frameworks conocidos —Spring, .NET, Nest y compañía— usan Model View Controller: es lo más habitual que vas a encontrar. Aclaración importante: MVC es un patrón de arquitectura, no un patrón de diseño. No viene mal tenerlo claro cuando discutís decisiones de estructura, porque la pregunta que responde no es cómo resuelvo una colaboración entre objetos, sino cómo divido el sistema en capas y quién habla con quién.</p>
 <h3 id="cuando-la-base-de-datos-avisa">Cuando la base de datos avisa</h3>

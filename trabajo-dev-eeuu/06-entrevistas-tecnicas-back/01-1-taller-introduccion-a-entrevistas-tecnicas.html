@@ -29,7 +29,7 @@
           <span class="ico" aria-hidden="true">▤</span>Biblioteca
         </a>
         
-          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          <h2 class="tree__h">Colecciones <span class="k">6</span></h2>
           
             <div class="node-group">
               <a class="node node--collection"
@@ -37,15 +37,6 @@
                 <span class="chev" aria-hidden="true">▸</span>
                 <span class="node__name">Lauren Tan</span>
                 <span class="n">1</span>
-              </a>
-            </div>
-          
-            <div class="node-group">
-              <a class="node node--collection is-sel"
-                 href="../../curso-Jose/index.html" aria-current="page">
-                <span class="chev" aria-hidden="true">▸</span>
-                <span class="node__name">Conseguir trabajo dev para EEUU</span>
-                <span class="n">135</span>
               </a>
             </div>
           
@@ -69,9 +60,27 @@
           
             <div class="node-group">
               <a class="node node--collection"
-                 href="../../nuevos-santiago-bilinkis/index.html">
+                 href="../../santiago-bilinkis/index.html">
                 <span class="chev" aria-hidden="true">▸</span>
                 <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../trabajo-dev-eeuu/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../uso-de-ia/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Uso de IA</span>
                 <span class="n">1</span>
               </a>
             </div>
@@ -457,7 +466,7 @@ Vas a poder justificar decisiones de arquitectura y comunicación según el prob
 <p><strong>Ojo.</strong> Dejar Synchronize activo en producción es peligroso: un cambio de modelo puede borrar datos sin aviso. Las migrations existen justamente para evitar eso.</p>
 </blockquote>
 <h3 id="como-encarar-algoritmia">Cómo encarar algoritmia</h3>
-<p>En las entrevistas de algoritmia no alcanza con que el código funcione: se evalúa que sea eficiente. Hay cuatro o cinco cosas para tener en cuenta. La primera es conocer las estructuras de datos básicas: <strong>hash maps</strong>, diccionarios, listas enlazadas, pilas, colas, entre otras. Sin eso, es difícil elegir la herramienta correcta para cada problema. La segunda es apuntar a la eficiencia, que no es lo mismo que la belleza. Un error típico es lo que llamo <strong>receta de cocina</strong>: hacer varios recorridos sobre la misma lista porque cada paso se lee claro. Por ejemplo, filtrar depósitos, después filtrar los mayores a mil, después mapear para calcular un ID y después recorrer para revisar el ID. A nivel algoritmia estás revisando la lista completa tres o cuatro veces, lo cual es poco performante. Un solo <code>for</code> con varios <code>if</code> adentro puede ser más feo y más <em>old school</em>, pero recorre la lista una sola vez. La legibilidad importa, pero en algoritmia la eficiencia pesa más. Este tema da para una curso entera; acá van los puntos principales y después vas a encontrar más recursos para profundizar.</p>
+<p>En las entrevistas de algoritmia no alcanza con que el código funcione: se evalúa que sea eficiente. Hay cuatro o cinco cosas para tener en cuenta. La primera es conocer las estructuras de datos básicas: <strong>hash maps</strong>, diccionarios, listas enlazadas, pilas, colas, entre otras. Sin eso, es difícil elegir la herramienta correcta para cada problema. La segunda es apuntar a la eficiencia, que no es lo mismo que la belleza. Un error típico es lo que llamo <strong>receta de cocina</strong>: hacer varios recorridos sobre la misma lista porque cada paso se lee claro. Por ejemplo, filtrar depósitos, después filtrar los mayores a mil, después mapear para calcular un ID y después recorrer para revisar el ID. A nivel algoritmia estás revisando la lista completa tres o cuatro veces, lo cual es poco performante. Un solo <code>for</code> con varios <code>if</code> adentro puede ser más feo y más <em>old school</em>, pero recorre la lista una sola vez. La legibilidad importa, pero en algoritmia la eficiencia pesa más. Este tema da para un curso entero; acá van los puntos principales y después vas a encontrar más recursos para profundizar.</p>
 <h2 id="receta-de-cocina-ejercicios-que-mas-se-toman-y-la-trampa-de-la-palabra-barca">Receta de cocina, ejercicios que más se toman y la trampa de la palabra barca</h2>
 <p>La pregunta que todo el mundo hace antes de una entrevista técnica es qué le van a tomar. La respuesta es bastante tranquilizadora: el menú es corto y se repite. Salvo contadísimas excepciones, los ejercicios de algoritmia son los mismos cuatro o cinco de siempre, con alguna variante más grande o más chica. No importa si la búsqueda es para un puesto junior, semi senior o senior: el repertorio es acotado. Eso significa que se puede entrenar como se entrena una receta de cocina, con los mismos pasos repetidos hasta que salen de memoria, en vez de esperar a que en la entrevista te toque un problema que nunca viste.</p>
 <h3 id="los-ejercicios-que-mas-se-toman">Los ejercicios que más se toman</h3>

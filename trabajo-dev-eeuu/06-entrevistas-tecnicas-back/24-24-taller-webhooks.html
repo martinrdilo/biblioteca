@@ -29,7 +29,7 @@
           <span class="ico" aria-hidden="true">▤</span>Biblioteca
         </a>
         
-          <h2 class="tree__h">Colecciones <span class="k">5</span></h2>
+          <h2 class="tree__h">Colecciones <span class="k">6</span></h2>
           
             <div class="node-group">
               <a class="node node--collection"
@@ -37,15 +37,6 @@
                 <span class="chev" aria-hidden="true">▸</span>
                 <span class="node__name">Lauren Tan</span>
                 <span class="n">1</span>
-              </a>
-            </div>
-          
-            <div class="node-group">
-              <a class="node node--collection is-sel"
-                 href="../../curso-Jose/index.html" aria-current="page">
-                <span class="chev" aria-hidden="true">▸</span>
-                <span class="node__name">Conseguir trabajo dev para EEUU</span>
-                <span class="n">135</span>
               </a>
             </div>
           
@@ -69,9 +60,27 @@
           
             <div class="node-group">
               <a class="node node--collection"
-                 href="../../nuevos-santiago-bilinkis/index.html">
+                 href="../../santiago-bilinkis/index.html">
                 <span class="chev" aria-hidden="true">▸</span>
                 <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../../trabajo-dev-eeuu/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../../uso-de-ia/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Uso de IA</span>
                 <span class="n">1</span>
               </a>
             </div>
@@ -309,7 +318,7 @@ Distinguir webhooks de alternativas del frontend como long polling, server-sent 
 <p>Ese mismo mecanismo del microondas es el que se aplica con webhooks. Si no querés estar todo el tiempo yendo a fijarte si hay novedades, y solo querés ir cuando ya sabés que las hay, para eso existen.</p>
 <h3 id="el-webhook">El webhook</h3>
 <p>Un <strong>webhook</strong> es un mecanismo que te provee otra API externa para informarte de novedades. Vos le decís al proveedor: «Mirá, te voy a disponibilizar un endpoint para que me envíes las novedades cuando las tengas». Y te sacás de encima la tarea de preguntar cada X cantidad de tiempo. Cuando hay algo nuevo, la API te avisa por ese canal y vos procesás lo que llega; para volver al microondas, le dijiste que te informe por el canal auditivo y seguís con otra cosa hasta que suena la alarma.</p>
-<p>Es lo mismo que pasa con la curso. Yo no les pregunto todos los días «¿hay novedades?, ¿hay novedades?». Cuando ustedes tienen algo para contarme, me hablan por WhatsApp o lo traen a la sesión de los jueves, y ahí me entero y les digo qué hay que hacer. Eso es un webhook: un acuerdo de que el otro lado avisa cuando corresponde.</p>
+<p>Es lo mismo que pasa con el curso. Yo no les pregunto todos los días «¿hay novedades?, ¿hay novedades?». Cuando ustedes tienen algo para contarme, me hablan por WhatsApp o lo traen a la sesión de los jueves, y ahí me entero y les digo qué hay que hacer. Eso es un webhook: un acuerdo de que el otro lado avisa cuando corresponde.</p>
 <p>La diferencia entre polling y webhook no es de estilo, es de recursos. Con polling te evitás... bueno, no te evitás nada: te comés el cronjob y todos los requestings que hagas, la mayoría de las veces para recibir la misma respuesta de siempre, que todavía no hay nada. Con webhooks, en cambio, solo hay tráfico cuando efectivamente hay una novedad, y eso lo vuelve mucho más eficiente.</p>
 <h2 id="el-ida-y-vuelta-registrar-el-endpoint-y-confirmar-que-procesaste">El ida y vuelta: registrar el endpoint y confirmar que procesaste</h2>
 <p>¿Qué tiene que pasar para que el proveedor te avise cuando hay novedades y, al mismo tiempo, vos no te quedes con datos viejos? El ida y vuelta entre una API externa y tu backend se entiende mejor como un diagrama de secuencia entre dos sistemas. Del lado tuyo, el consumidor, creás un <strong>endpoint de updates</strong> de tipo POST: es la dirección donde la API proveedora va a postear las novedades. Una vez que existe ese endpoint, le avisás a la API externa que querés que te registre; a ese endpoint de registro se lo suele llamar <strong>register</strong>. Le estás diciendo “cuando tengas algo para informarme, mandalo ahí”, y la API te contesta que ya registró el endpoint y que va a mandarte las novedades a esa dirección.</p>
