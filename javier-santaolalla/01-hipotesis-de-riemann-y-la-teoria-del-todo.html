@@ -1,0 +1,466 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La hipótesis de Riemann: de Riemann y los números primos a la prueba con IA · Javier Santaolalla</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0f11'/%3E%3Crect x='3' y='3' width='3' height='10' fill='%23f0b44c'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ebe8e2' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/app.css?v=2aac4b3f19">
+  <link rel="stylesheet" href="../assets/site.css?v=6a450e9183">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="shell shell--reading">
+    
+      <nav class="mini-rail" aria-label="Biblioteca (plegada)">
+        <button class="logo-i" type="button" data-rail-toggle aria-controls="rail" aria-expanded="false" aria-label="Mostrar la biblioteca" title="Mostrar la biblioteca">▍</button>
+        <a class="mini-rail__link" href="../index.html" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">▤</span></a>
+        <a class="mini-rail__link" href="../buscar.html" aria-label="Buscar (/)" title="Buscar (/)"><span aria-hidden="true">⌕</span></a>
+      </nav>
+    
+    <nav class="rail" id="rail" aria-label="Biblioteca">
+      <div class="rail__head">
+        <a class="logo" href="../index.html">thub<b aria-hidden="true">▍</b>biblioteca</a>
+        <button class="rail__close" type="button" data-rail-close aria-label="Cerrar la navegación">✕</button>
+      </div>
+      <div class="tree">
+        <a class="node node--shelf" href="../index.html">
+          <span class="ico" aria-hidden="true">▤</span>Biblioteca
+        </a>
+        
+          <h2 class="tree__h">Colecciones <span class="k">9</span></h2>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../canal-abierto/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Canal Abierto</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../dot-csv/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Dot CSV</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection is-sel"
+                 href="../javier-santaolalla/index.html" aria-current="page">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Javier Santaolalla</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../lauren-tan/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Lauren Tan</span>
+                <span class="n">2</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../midudev/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Midudev</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../platzi/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Platzi</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../santiago-bilinkis/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Santiago Bilinkis</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../trabajo-dev-eeuu/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Conseguir trabajo dev para EEUU</span>
+                <span class="n">135</span>
+              </a>
+            </div>
+          
+            <div class="node-group">
+              <a class="node node--collection"
+                 href="../uso-de-ia/index.html">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span class="node__name">Uso de IA</span>
+                <span class="n">1</span>
+              </a>
+            </div>
+          
+        
+        <h2 class="tree__h">Herramientas</h2>
+        <a class="node" href="../buscar.html">Buscar</a>
+      </div>
+    </nav>
+
+    <div class="rail-scrim" data-rail-scrim hidden></div>
+
+    <div class="main">
+      <div class="top">
+        
+        <nav class="top__crumbs" aria-label="Ubicación">
+          
+  <a href="../index.html">biblioteca</a>
+  <span aria-hidden="true">›</span>
+  <a href="index.html">Javier Santaolalla</a>
+  
+  <span aria-hidden="true">›</span>
+  <span class="here">clase 01 de 01</span>
+
+        </nav>
+        <div class="top__acts">
+          
+  <span class="type" aria-label="Tamaño del texto">
+    <span class="type__k">Texto</span>
+    <button type="button" class="type__btn" data-text-size="small" aria-pressed="false">A−</button>
+    <button type="button" class="type__btn" data-text-size="normal" aria-pressed="true">A</button>
+    <button type="button" class="type__btn" data-text-size="large" aria-pressed="false">A+</button>
+  </span>
+
+          
+<form class="scope" action="../buscar.html" method="get" role="search">
+  <span aria-hidden="true">⌕</span>
+  <label class="visually-hidden" for="q-top">Buscar en la biblioteca</label>
+  <input id="q-top" type="search" name="q" placeholder="Buscar en la biblioteca"
+         autocomplete="off" spellcheck="false" data-header-search>
+  <kbd>/</kbd>
+</form>
+
+        </div>
+      </div>
+
+      <main id="main" class="page page--doc">
+        
+<div class="lect">
+  <nav class="toc lect__toc" aria-label="Índice de la clase" data-toc>
+    <p class="mod">
+      <b>Javier Santaolalla</b>
+      clase 01 de 01
+    </p>
+    
+      <h2>En esta clase</h2>
+      
+        <a class="toc__item toc__item--2" href="#que-vas-a-aprender" data-toc-target="que-vas-a-aprender">
+          Qué vas a aprender
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#riemann-gauss-y-la-geometria-curva" data-toc-target="riemann-gauss-y-la-geometria-curva">
+          Riemann, Gauss y la geometría curva
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#de-la-teologia-a-las-matematicas" data-toc-target="de-la-teologia-a-las-matematicas">
+          De la teología a las matemáticas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-herejia-geometrica" data-toc-target="la-herejia-geometrica">
+          La herejía geométrica
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#einstein-y-el-espacio-curvo" data-toc-target="einstein-y-el-espacio-curvo">
+          Einstein y el espacio curvo
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#la-hipotesis-de-riemann-el-problema-mas-importante-de-las-matematicas" data-toc-target="la-hipotesis-de-riemann-el-problema-mas-importante-de-las-matematicas">
+          La hipótesis de Riemann: el problema más importante de las matemáticas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#un-articulo-de-ocho-paginas" data-toc-target="un-articulo-de-ocho-paginas">
+          Un artículo de ocho páginas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#las-dos-listas" data-toc-target="las-dos-listas">
+          Las dos listas
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-aura-de-leyenda" data-toc-target="el-aura-de-leyenda">
+          El aura de leyenda
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#numeros-primos-series-y-la-funcion-zeta-de-riemann" data-toc-target="numeros-primos-series-y-la-funcion-zeta-de-riemann">
+          Números primos, series y la función zeta de Riemann
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#que-es-un-numero-complejo" data-toc-target="que-es-un-numero-complejo">
+          Qué es un número complejo
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-serie-y-los-numeros-primos" data-toc-target="la-serie-y-los-numeros-primos">
+          La serie y los números primos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-funcion-zeta-de-riemann" data-toc-target="la-funcion-zeta-de-riemann">
+          La función zeta de Riemann
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#la-banda-critica-y-el-enunciado-de-la-hipotesis-de-riemann" data-toc-target="la-banda-critica-y-el-enunciado-de-la-hipotesis-de-riemann">
+          La banda crítica y el enunciado de la hipótesis de Riemann
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#de-los-ceros-triviales-a-la-banda-critica" data-toc-target="de-los-ceros-triviales-a-la-banda-critica">
+          De los ceros triviales a la banda crítica
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-hipotesis-de-riemann" data-toc-target="la-hipotesis-de-riemann">
+          La hipótesis de Riemann
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#caos-cuantico-hilbert-polya-y-agujeros-negros" data-toc-target="caos-cuantico-hilbert-polya-y-agujeros-negros">
+          Caos cuántico, Hilbert-Pólya y agujeros negros
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#de-los-primos-a-los-ceros" data-toc-target="de-los-primos-a-los-ceros">
+          De los primos a los ceros
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#caos-cuantico" data-toc-target="caos-cuantico">
+          Caos cuántico
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-conjetura-de-hilbert-polya" data-toc-target="la-conjetura-de-hilbert-polya">
+          La conjetura de Hilbert-Pólya
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#montgomery-dyson-y-los-nucleos-atomicos" data-toc-target="montgomery-dyson-y-los-nucleos-atomicos">
+          Montgomery, Dyson y los núcleos atómicos
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#agujeros-negros-y-gravedad-cuantica" data-toc-target="agujeros-negros-y-gravedad-cuantica">
+          Agujeros negros y gravedad cuántica
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#por-que-esto-es-capital" data-toc-target="por-que-esto-es-capital">
+          Por qué esto es capital
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#la-prueba-con-ia-la-verificacion-y-la-reaccion-humana" data-toc-target="la-prueba-con-ia-la-verificacion-y-la-reaccion-humana">
+          La prueba con IA, la verificación y la reacción humana
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-noticia-una-prueba-de-la-hipotesis-de-riemann" data-toc-target="la-noticia-una-prueba-de-la-hipotesis-de-riemann">
+          La noticia: una prueba de la hipótesis de Riemann
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#un-documento-ilegible-y-el-problema-de-verificar" data-toc-target="un-documento-ilegible-y-el-problema-de-verificar">
+          Un documento ilegible y el problema de verificar
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-precedente-de-septiembre-navier-stokes-y-la-queja-de-tao" data-toc-target="el-precedente-de-septiembre-navier-stokes-y-la-queja-de-tao">
+          El precedente de septiembre: Navier-Stokes y la queja de Tao
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#el-contexto-la-salida-a-bolsa-y-la-burbuja-de-la-ia" data-toc-target="el-contexto-la-salida-a-bolsa-y-la-burbuja-de-la-ia">
+          El contexto: la salida a bolsa y la burbuja de la IA
+        </a>
+      
+        <a class="toc__item toc__item--3" href="#la-reaccion-humana-el-borrador-de-massulo" data-toc-target="la-reaccion-humana-el-borrador-de-massulo">
+          La reacción humana: el borrador de Massulo
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#para-llevarte" data-toc-target="para-llevarte">
+          Para llevarte
+        </a>
+      
+        <a class="toc__item toc__item--2" href="#autoevaluacion" data-toc-target="autoevaluacion">
+          Autoevaluación
+        </a>
+      
+    
+  </nav>
+
+  <article class="sheet" id="doc">
+    <div class="measure">
+      <p class="kick">Javier Santaolalla · 37 min de lectura</p>
+      <h1>La hipótesis de Riemann: de Riemann y los números primos a la prueba con IA</h1>
+      <h2 id="que-vas-a-aprender">Qué vas a aprender</h2>
+<p>Qué es la hipótesis de Riemann y por qué se considera el problema más importante de las matemáticas.
+Cómo se conectan los números primos con la función zeta y sus ceros no triviales.
+Por qué esa conexión aparece en el caos cuántico, los agujeros negros y la gravedad cuántica.
+Cómo leer críticamente el anuncio de una prueba generada con IA y qué falta para verificarla.</p>
+<hr />
+<h2 id="riemann-gauss-y-la-geometria-curva">Riemann, Gauss y la geometría curva</h2>
+<p>Un matemático asegura haber resuelto la hipótesis de Riemann, el problema más importante de las matemáticas, 160 años después de que se formulara. La noticia da la vuelta al mundo. Y ese problema, además, está relacionado con la mecánica cuántica, los agujeros negros y el fundamento de la física. Pero para entender por qué el anuncio conmueve a la comunidad matemática —y hasta a los físicos— no alcanza con leer el titular: hay que retroceder en el tiempo y conocer al hombre que está detrás del nombre. Ese hombre es Georg Friedrich Bernhard Riemann, y su historia empieza en la Alemania del siglo XIX, en una familia muy humilde.</p>
+<h3 id="de-la-teologia-a-las-matematicas">De la teología a las matemáticas</h3>
+<p>Riemann nació el 17 de septiembre de 1826. No parecía destinado a las matemáticas: iba para teólogo, y ese era su objetivo en la vida cuando entró en la famosa universidad de Gotinga. Sin embargo, su tutor vio algo muy especial en él, un talento único para las matemáticas, y lo orientó hacia otra carrera. Ese tutor no era cualquier persona: era Carl Friedrich Gauss, el príncipe de las matemáticas, considerado unánimemente por los matemáticos el más importante de todos los tiempos, el Newton de las matemáticas. Bajo su protección, Riemann consiguió completar sus estudios de matemáticas e incluso doctorarse. Que Gauss haya visto en él un talento excepcional no es un detalle menor: fue el respaldo de alguien que marcaba el rumbo de la disciplina, y eso le abrió a Riemann un camino que de otro modo quizá no habría tenido. La figura de Gauss es central: no solo lo formó, sino que le dio el espaldarazo institucional que necesitaba para quedarse en la universidad.</p>
+<p>Si te gusta la física, el apellido Riemann te va a sonar por otro motivo: es el héroe detrás de las matemáticas de la relatividad de Einstein. Pero antes de llegar a eso hay que detenerse en el episodio que lo puso en ese lugar.</p>
+<h3 id="la-herejia-geometrica">La herejía geométrica</h3>
+<p>Para su habilitación en Gotinga —ese examen que te convierte en profesor de la universidad y que exige una exposición pública frente a toda la universidad sobre un tema—, Riemann eligió algo muy atrevido. Haría esa exposición sobre geometría, y no sobre cualquier geometría: sobre la geometría de Euclides, un cuerpo de conocimiento con más de 2000 años de antigüedad. No era un tema cualquiera: era la geometría que se enseñaba como verdad establecida desde la Antigüedad, el marco en el que se había pensado el espacio durante siglos.</p>
+<p>La propuesta de Riemann no podría haber sido más arriesgada. Sería algo muy cercano a una herejía: negar uno de los axiomas del gran matemático griego para crear, con ello, una nueva geometría. Para dimensionarlo, pensá en lo que significaba Euclides en ese momento. Su geometría no era una teoría más entre otras: era el modelo mismo del conocimiento cierto, la referencia de lo que se podía demostrar con rigor desde la Antigüedad. Los axiomas eran el punto de partida incuestionable, las verdades sobre las que se construía todo lo demás. Cuestionar uno de esos axiomas equivalía a decir que el edificio entero podía levantarse sobre otras bases. En ese contexto, negar un axioma no era un ejercicio académico: era poner en duda la idea misma de que la geometría describía el espacio real. Eso es lo que hizo Riemann: no se limitó a corregir un detalle, sino que abrió la posibilidad de una geometría distinta. Y lo hizo en el marco más formal posible: una exposición pública, ante la universidad, para convertirse en profesor. La audacia no era solo intelectual; también era académica.</p>
+<p>De ese trabajo salieron varios conceptos que hoy son el lenguaje estándar de la geometría diferencial. Riemann dio con el concepto de <strong>variedad multidimensional</strong>, la idea de métricas en todas las bases del <strong>tensor de curvatura</strong>, la fórmula general para la <strong>curvatura</strong> y las ecuaciones generales que determinan las <strong>geodésicas</strong>. Dicho en términos simples: una variedad es un espacio que puede tener cualquier número de dimensiones, no solo las dos o tres de la intuición; una métrica es la regla que permite medir distancias en ese espacio; el tensor de curvatura describe cómo se dobla el espacio en cada punto; y las geodésicas son las trayectorias que hacen de &quot;rectas&quot; en un espacio curvo, los caminos más cortos entre dos puntos. Con todo eso, Riemann creó los fundamentos de una nueva geometría: una <strong>geometría curva</strong>. Lo que hizo fue darle a la geometría la capacidad de describir espacios que no son planos, y hacerlo con un formalismo que funciona en cualquier número de dimensiones.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Una geometría curva no invalida la geometría de Euclides en todos los casos. La geometría euclídea sigue describiendo bien el espacio plano; lo que Riemann mostró es que existen otras geometrías posibles y que la elección depende de cómo sea el espacio que querés describir.</p>
+</blockquote>
+<h3 id="einstein-y-el-espacio-curvo">Einstein y el espacio curvo</h3>
+<p>Casi 60 años después, cuando Einstein iba detrás de la teoría de la relatividad general —la teoría de la relatividad para la gravedad—, se encontró con un problema matemático. Necesitaba matemáticas de espacios curvos, y la geometría de Euclides no le alcanzaba. Su intuición sobre la gravedad requería una herramienta que no dominaba. Fue un amigo matemático quien lo puso sobre la pista correcta: le habló de unas matemáticas bastante desconocidas en esa época, desarrolladas por un genio alemán. Eran las matemáticas de Riemann, justo lo que Einstein necesitaba para formular su relatividad general, para entender cómo la gravedad se produce como una distorsión del espacio y del tiempo, como una curvatura.</p>
+<p>El espacio de Einstein no sigue una geometría euclídea, sino una geometría riemanniana. Ahí está la conexión profunda: en la relatividad general, la gravedad no es una fuerza que tira de los cuerpos a través de un espacio plano, sino una curvatura de ese espacio-tiempo. Fue un éxito total, y por eso los físicos queremos tanto a Riemann: sin su geometría, la relatividad general no habría tenido el lenguaje matemático que necesitaba. Einstein encontró en Riemann el lenguaje que le permitió convertir una intuición física en una teoría formal.</p>
+<p>Pero la geometría curva no fue lo único que Riemann hizo en su vida. Todo esto ocurre, además, en el terreno de las matemáticas más famosas que llevan su nombre: la hipótesis de Riemann, el problema que hoy copa las portadas. Esa es la historia que viene después, pero conviene retener algo de este recorrido: el mismo hombre que imaginó espacios curvos cuando nadie los necesitaba también planteó, en 1859, una conjetura sobre los números primos que hoy sigue sin resolverse. La geometría y la aritmética, dos ramas que parecen lejanas, se cruzan en su biografía y en la historia de un problema que lleva más de un siglo y medio abierto.</p>
+<h2 id="la-hipotesis-de-riemann-el-problema-mas-importante-de-las-matematicas">La hipótesis de Riemann: el problema más importante de las matemáticas</h2>
+<p>Ocurría hace dos días. Un matemático, Lepent Alpo, publica un texto donde anuncia haber resuelto un gran problema de las matemáticas, la hipótesis de Riemann, y consigue que el tema salga en todas las portadas: es noticia mundial. Finalmente, 160 años después, se habría resuelto el problema más importante de las matemáticas, y eso no es cualquier cosa: es histórico. Cuando un problema así se anuncia resuelto, la noticia no queda entre especialistas: se vuelve un acontecimiento público. Y de inmediato aparecen las preguntas: ¿en qué consiste la hipótesis de Riemann?, ¿por qué es tan importante? Sin esas dos respuestas no hay manera de medir el tamaño del anuncio.</p>
+<p>Hay algo más, porque esta vez no es solo una cuestión matemática. Detrás del descubrimiento vuelve a estar la IA: otra vez Antropic aparece en escena, pocos días después de su explosiva salida en bolsa. Con eso se instala la pregunta de si este es el fin de las matemáticas tal y como las conocemos, y si tiene sentido esta nueva forma de hacer matemáticas. Y todavía hay más: el problema también está relacionado con la mecánica cuántica, con los agujeros negros y con el fundamento de la física. Un problema milenario que hoy podríamos estar más cerca de haber resuelto, y que vuelve a mostrar la conexión increíble entre las matemáticas y la física.</p>
+<h3 id="un-articulo-de-ocho-paginas">Un artículo de ocho páginas</h3>
+<p>Para entender la magnitud del supuesto hito conviene mirar atrás. Ocurre en 1859, cuando Riemann publica un artículo de solo ocho páginas sobre el número de primos menores que una magnitud dada. Es el único trabajo de su vida sobre teoría de números, sobre aritmética, y es revolucionario: allí, entre otras cosas, se atreve a formular una hipótesis muy audaz relacionada con una función que lleva su nombre, la función zeta de Riemann. Esa función es la principal protagonista de esta historia, y todo lo demás se arma a su alrededor. Ocho páginas, ni una más, y adentro está un problema que se va a sostener durante más de siglo y medio.</p>
+<p>La hipótesis es razonable, pero Riemann no la demuestra, y por eso queda abierta como conjetura. Una conjetura es una afirmación que se cree cierta pero que nadie probó todavía: el problema queda vivo hasta que alguien lo cierre. Pasan los años y los mayores matemáticos del mundo no consiguen una prueba, ni para demostrarla ni para refutarla. Conviene detenerse en ese punto, porque suele pasarse por alto: resolverla no significa únicamente demostrarla; una refutación también cerraría la pregunta, y tampoco aparece. Su dificultad, su complejidad y también su importancia la hicieron legendaria.</p>
+<h3 id="las-dos-listas">Las dos listas</h3>
+<p>La primera medida de esa importancia la da David Hilbert. En 1900, el matemático más importante de su era, con motivo del Congreso de Matemáticas de París, presenta una lista de 23 problemas por resolver, los más importantes de las matemáticas. Una lista así no es un trámite: es la agenda que una disciplina se fija para el siglo que empieza, y en este caso la firma la figura más grande del momento. Entre esos 23 problemas está la hipótesis de Riemann.</p>
+<p>De aquellos 23, hoy solo tres siguen sin resolver, y la hipótesis de Riemann es uno de ellos. En más de un siglo, la matemática mundial avanzó lo suficiente como para dejar atrás veinte de esos problemas, pero no este. No hace falta conocer los otros dos para entender lo que ese dato implica: el problema que Riemann dejó abierto en ocho páginas sigue desafiando a la matemática del siglo XXI. Ese balance, por sí solo, dice bastante sobre la dureza del asunto.</p>
+<p>Cien años después, en el año 2000, el Instituto Clay renueva la lista. Son los siete famosos problemas del milenio, cada uno con un premio de 1 millón de dólares a quien consiga resolverlo. La hipótesis de Riemann es el único problema que está en las dos listas: en la de Hilbert y en la del Instituto Clay. Ahí está el argumento más fuerte de quienes la consideran el problema más importante de las matemáticas. No es una dificultad heredada del siglo XIX que sobrevive por inercia: es un problema que la comunidad volvió a poner en el centro cien años más tarde, ahora con un premio de por medio.</p>
+<p>Las dos listas no dicen lo mismo. La de Hilbert es un mapa de lo que la matemática de 1900 consideraba pendiente, trazado por una sola persona con una autoridad enorme. La del Instituto Clay es una iniciativa institucional que, cien años más tarde, vuelve a elegir un puñado de problemas y le pone un premio en dólares a cada uno. Que la hipótesis de Riemann aparezca en las dos es lo que la separa del resto: cambian los matemáticos, cambian las instituciones, cambia el siglo, y el problema sigue ahí.</p>
+<h3 id="el-aura-de-leyenda">El aura de leyenda</h3>
+<p>Sobre esa base se entiende la frase que mejor resume el lugar que ocupa el problema. David Hilbert decía que si quedara dormido y lo despertaran 500 años después, lo primero que preguntaría al despertar sería si ya se resolvió la hipótesis de Riemann. No pregunta por ninguna otra cosa: no pregunta qué pasó en cinco siglos de matemática, de física ni de historia. Pregunta por esto. La elección no es caprichosa: la respuesta le diría si la disciplina avanzó de verdad o si estuvo cinco siglos dando vueltas alrededor de su problema central.</p>
+<p>Ese es el aura de leyenda que envuelve al enigma, y por eso una publicación de dos días atrás llega a las portadas. Cuando Alpo anuncia haberlo resuelto, las preguntas aparecen solas: ¿cómo lo hizo?, ¿realmente lo ha resuelto?, ¿qué implicancias tiene? Son preguntas muy importantes y llevan a conclusiones tremendas. Pero ninguna se puede contestar sin adentrarse antes en la gran pregunta que quedó planteada al principio: qué es la hipótesis de Riemann y por qué es tan importante. Para eso hay que empezar por los números primos, por las series y por la función zeta que Riemann puso en el centro de la historia.</p>
+<h2 id="numeros-primos-series-y-la-funcion-zeta-de-riemann">Números primos, series y la función zeta de Riemann</h2>
+<p>Entender cómo se distribuyen los números primos es una de las obsesiones más antiguas de la matemática. Riemann no fue el primero en obsesionarse, pero sí quien encontró una herramienta nueva para atacarla. Esa herramienta es una serie infinita: una suma con infinitos términos. La idea es tomar expresiones como (1 + 1/2^2 + 1/3^2 + \dots), después (1 + 1/2^3 + 1/3^3 + \dots), y generalizar para cualquier número natural (n): (1 + 1/2^n + 1/3^n + \dots). A los matemáticos les gusta convertir esas sumas en una función que, para cada (n), devuelve el valor de la serie correspondiente. Esa función es el punto de partida. Pero no hay razón para quedarse en los naturales: se puede ampliar a los reales y también a los complejos.</p>
+<h3 id="que-es-un-numero-complejo">Qué es un número complejo</h3>
+<p>Un <strong>número complejo</strong> combina dos números: una parte real y una parte imaginaria. La parte real es un número de los de siempre; la parte imaginaria está formada por la unidad imaginaria (i) multiplicada por otro número. La importancia de estos números aparece cuando querés resolver ecuaciones que con los reales no tienen solución. Por ejemplo, (x^2 + 4 = 0) pide un número que elevado al cuadrado dé (-4). Con naturales, enteros y racionales es imposible: todo número elevado al cuadrado da positivo, porque menos por menos es más. Por eso hacen falta los imaginarios. Si definís (i = \sqrt{-1}), la ecuación ya tiene solución: una solución es (2i), porque ((2i)^2 = -4). Esto no es un capricho: ecuaciones de ese tipo aparecen en física e ingeniería, así que los complejos tienen aplicaciones por todas partes.</p>
+<p>Operar con complejos no tiene misterio. Como son una combinación de dos términos, se opera con la parte real y la parte imaginaria de forma independiente. Se puede sumar, multiplicar, dividir e incluso tomar exponentes de manera rutinaria; no hay drama. Eso sí, al trabajar con complejos trabajás con dos números, no con uno, y por eso conviene representarlos en un <strong>plano complejo</strong>: un eje para la parte real y otro para la imaginaria. El complejo (2+2i) cae en un punto del plano, (4-2i) en otro, (-3) sobre el eje real y (8i) sobre el eje imaginario. Con esta representación, la serie anterior se puede ampliar: ahora el exponente no tiene por qué ser un número real, puede ser complejo. Así definís una función (S(s)) que asigna a cada punto del plano complejo una serie infinita. Al punto (3) le corresponde una serie; a (2i), otra; y así para cada punto. Esa es la materia prima de la función zeta.</p>
+<h3 id="la-serie-y-los-numeros-primos">La serie y los números primos</h3>
+<p>¿Por qué tanta obsesión con esta serie? Porque el trabajo de Riemann estaba motivado por el problema de los números primos. Hay una relación muy estrecha entre los primos y esta serie. Cuarenta años antes de que Riemann naciera, Leonard Euler había demostrado una identidad que conecta la serie con una sucesión de primos. Por eso, para entender el problema de los primos tiene sentido mirar esta serie. Esa conexión es la que convierte una suma infinita en una herramienta para estudiar algo que, en principio, parece de otra área: la distribución de los primos.</p>
+<p>Pero aparece un problema evidente. Si sumás infinitos términos, ¿no dará infinito? La serie (1+1+1+1+\dots) diverge: tiende a infinito. No siempre pasa. Si los términos sucesivos se hacen cada vez más chicos, la suma no tiene por qué tender a infinito. Tomá (1 + 1/2^2 + 1/3^2 + \dots), que es (1 + 1/4 + 1/9 + \dots). Cada término es más pequeño que el anterior. Si lo probás con la calculadora, vas a ver que el resultado parece estancarse en un valor al que se aproxima cada vez más; aunque los términos sean infinitos, la suma no se va a infinito. En ese caso decimos que la serie <strong>converge</strong>.</p>
+<p>Ese ejemplo es conocido como el <strong>problema de Basilea</strong>, resuelto por Euler en 1734. Su valor es (\pi^2/6), aproximadamente (1,64493). Para el valor (3), la serie converge a la constante de Apéry; para el valor (4), a (\pi^4/90). En general, para cualquier número complejo con parte real mayor que (1), la serie converge. En toda esa región del plano complejo la función tiene un valor concreto y controlado: no hay problema, todas esas series convergen. Para el resto del plano sí aparece un problema: las series ya no son convergentes, su valor tiende a infinito. Se dice que son <strong>divergentes</strong>. Si (s=1) sale la famosa serie armónica, que da problemas; para valores de (s) con parte real negativa, por ejemplo (-1), la serie también es claramente divergente.</p>
+<p>¿Qué se hace en ese punto? Hay formas alternativas de operar con estas series para que la suma tenga un valor sensato y, además, tenga sentido matemático. Con esas formas se puede asignar, por ejemplo, el valor (-1/12) a la suma (1+2+3+\dots). Estamos extendiendo el concepto de suma para obtener un resultado en regiones donde la suma diverge. Lo importante es que esas versiones divergentes de la serie armónica ya tienen un valor, se puede tratar con ellas, y esos valores son únicos y tienen las propiedades adecuadas. Extender una función desde la zona donde funciona bien hacia el resto del plano complejo se llama <strong>prolongación analítica</strong> o <strong>extensión analítica</strong>.</p>
+<h3 id="la-funcion-zeta-de-riemann">La función zeta de Riemann</h3>
+<p>Con eso ya se puede definir la función más importante de todo este recorrido: la <strong>función zeta de Riemann</strong>, (\zeta(s)). Es la prolongación analítica de aquella serie a todo el plano complejo. En la región donde la serie converge, coincide con ella; para el resto, se extiende la asignación con esas sumas alternativas. Esta función surge motivada por la relación que encontró Euler entre la serie y los números primos, y es la gran idea de Riemann: la clave para entender mejor la distribución de los primos está en (\zeta(s)), y en particular en los valores donde la función se hace cero.</p>
+<p>Hasta acá resolvimos una parte del problema: encontramos la función. Ahora viene la segunda parte: encontrar dónde se anula. En la región donde la serie converge no hay ceros, porque hay un (1) sumando y la suma no puede ser cero. En el resto del plano el cálculo es mucho más complicado, pero Riemann encontró una propiedad que le facilitaba las cuentas: una conexión entre la región donde la suma converge y la otra parte del plano. Esa conexión involucra una constante, la función gamma y una función seno. La función seno vale cero para múltiplos de (\pi), y de ahí salen los primeros ceros: (-2, -4, -6, \dots), los enteros pares negativos. Riemann los llamó <strong>ceros triviales</strong>, justamente porque son fáciles de encontrar. Eso muestra que en esa región no hay nada interesante, y que todo el problema se reduce a una franja del plano complejo: la <strong>banda crítica</strong>. Ahí están los ceros no triviales, y ahí se juega el corazón de la hipótesis de Riemann.</p>
+<h2 id="la-banda-critica-y-el-enunciado-de-la-hipotesis-de-riemann">La banda crítica y el enunciado de la hipótesis de Riemann</h2>
+<p>La función zeta de Riemann, ζ(s), está definida en todo el plano complejo por prolongación analítica. La serie original solo converge para los complejos con parte real mayor que 1; en el resto del plano, ζ(s) se define extendiendo la función de manera única. Esa extensión es la que permite hablar de ceros en regiones donde la suma directa divergiría. Y para Riemann, los ceros de ζ(s) son la clave para entender la distribución de los números primos. La conexión entre la función zeta y los primos viene del producto de Euler, que ya había descubierto Euler un siglo antes. Por eso, si queremos entender los primos, tenemos que entender dónde se anula ζ(s). La pregunta central es: ¿para qué valores de s se cumple ζ(s) = 0? Es importante tener claro que estos ceros no son los de la serie original, que solo tiene sentido para Re(s) &gt; 1, sino los de la función extendida.</p>
+<h3 id="de-los-ceros-triviales-a-la-banda-critica">De los ceros triviales a la banda crítica</h3>
+<p>Primero, una región queda descartada de entrada. Donde la serie original converge, es decir, para Re(s) &gt; 1, la función nunca se anula. La serie tiene un 1 sumando y el resto de los términos no alcanza para cancelarlo. El producto de Euler, que es una igualdad entre la serie y un producto infinito sobre los primos, muestra que cada factor es de la forma (1 - p^{-s})^{-1}, que nunca es cero porque el denominador nunca se anula. Por eso ζ(s) no tiene ceros en Re(s) &gt; 1. Eso reduce bastante el terreno: los ceros, si existen, tienen que estar en otra parte.</p>
+<p>Para el resto del plano, Riemann se apoyó en una ecuación funcional que relaciona ζ(s) con ζ(1-s). Esa relación no es arbitraria: involucra una constante, la función gamma y una función seno. La ecuación funcional es una simetría alrededor de la recta Re(s) = 1/2: conecta el valor de la función en un punto s con el valor en 1-s. Precisamente, el seno que aparece en la fórmula se anula en los múltiplos de π, y eso arrastra ceros de la función zeta en los enteros pares negativos: -2, -4, -6, y así hasta el infinito. Riemann los llamó <strong>ceros triviales</strong>. Son triviales porque se encuentran de forma directa a partir de la ecuación funcional, sin necesidad de hacer cuentas finas. No aportan información sobre los primos; son una consecuencia mecánica de la simetría. Riemann no les prestó mayor atención porque aparecen de forma automática y no dependen de la parte difícil del problema.</p>
+<p>La ecuación funcional también permite ver que en la región con parte real negativa no hay otros ceros aparte de esos pares negativos. La razón es la simetría: si hubiera un cero en Re(s) &lt; 0, su reflejado 1-s estaría en Re(s) &gt; 1, donde ya sabemos que no hay ceros. Por lo tanto, todos los ceros que quedan por encontrar —los que sí interesan— tienen que estar en la franja del plano complejo donde la parte real está entre 0 y 1. Esa franja se conoce como la <strong>banda crítica</strong>. Es una banda vertical de ancho 1, y dentro de ella está la <strong>recta crítica</strong>, que es la línea vertical con parte real igual a 1/2. La banda crítica es, por lo tanto, el único lugar del plano donde pueden vivir los ceros no triviales. Todo lo demás ya está descartado.</p>
+<p>La ecuación funcional impone una simetría exacta sobre los ceros no triviales: si ζ(s) = 0, entonces ζ(1-s) también se anula. Por eso los ceros vienen en pares espejados respecto de la recta Re(s) = 1/2. Si hubiera un cero en la banda crítica pero fuera de la recta, su compañero estaría en el otro lado de la recta, a la misma distancia. La hipótesis de Riemann afirma que eso nunca pasa: que todos los ceros no triviales son puntos fijos de esa simetría, es decir, que están justo sobre la recta. La hipótesis no restringe la parte imaginaria; solo dice que la parte real es 1/2. Los ceros pueden tener cualquier parte imaginaria, pero su parte real debe ser exactamente 1/2. En el plano complejo, la banda crítica es una franja vertical de ancho 1, limitada por las rectas Re(s) = 0 y Re(s) = 1. La recta crítica la parte al medio, en Re(s) = 1/2. Esa recta es el eje de simetría de la ecuación funcional, y por eso es el lugar natural donde buscar los ceros no triviales.</p>
+<p>Los ceros triviales están fuera de la banda crítica, en los enteros pares negativos. La hipótesis no dice nada sobre ellos; solo se ocupa de los no triviales, que son los que están en la banda.</p>
+<blockquote>
+<p><strong>Ojo.</strong> No confundas la banda crítica con la recta crítica. La banda es la franja 0 &lt; Re(s) &lt; 1; la recta es la línea Re(s) = 1/2, que la atraviesa por el medio. La hipótesis de Riemann habla de la recta, no de toda la banda.</p>
+</blockquote>
+<h3 id="la-hipotesis-de-riemann">La hipótesis de Riemann</h3>
+<p>Riemann se puso a buscar los ceros no triviales dentro de la banda crítica. Calculó los primeros y se llevó una sorpresa: todos los que encontraba caían exactamente sobre la recta crítica. Encontró tres ceros, y los tres tenían parte real 1/2. Ante eso, formuló la conjetura que hoy conocemos como la <strong>hipótesis de Riemann</strong>: todos los ceros no triviales de la función zeta de Riemann tienen parte real igual a 1/2. Dicho de otro modo, si ζ(s) = 0 y s no es uno de los enteros pares negativos, entonces Re(s) = 1/2. No hay ceros no triviales fuera de esa recta; ni siquiera uno. La hipótesis no afirma que todo punto de la recta sea un cero, sino que todo cero no trivial cae en la recta. Los ceros están distribuidos a lo largo de ella, pero todos pertenecen a ella. No se conoce una fórmula sencilla que diga dónde está el enésimo cero; aparecen de forma aparentemente irregular, aunque todos sobre la misma línea.</p>
+<p>La posición de cada cero no trivial determina detalles finos de la distribución de los primos. Por eso, demostrar que todos están en la misma línea equivale a demostrar que esa distribución tiene una regularidad muy fuerte. El enunciado es engañosamente simple. La dificultad no está en calcular ceros —de hecho, se han verificado miles, y todos están en la línea—, sino en demostrar que todos los infinitos ceros caen ahí. En matemática, encontrar muchos casos que cumplen una propiedad no prueba nada: hace falta una demostración para todos y cada uno. Y la cosa es peor porque los ceros no siguen un patrón sencillo; aparecen distribuidos de forma aparentemente caótica a lo largo de la recta. Un solo cero fuera de la recta tiraría la hipótesis por tierra, pero hasta hoy no se encontró ninguno. La hipótesis sigue abierta: no se sabe si es verdadera o falsa.</p>
+<p>Esa es la razón por la que la hipótesis de Riemann es tan esquiva. No alcanza con la evidencia numérica, por abrumadora que sea. Hay que entender por qué el infinito se comporta así. Y de eso depende nada menos que el control fino de la distribución de los números primos. Los ceros triviales son fáciles de encontrar y no dicen nada; los no triviales, todos en la banda crítica, son los que guardan el secreto. La hipótesis de Riemann es la afirmación de que ese secreto está ordenado en una sola línea.</p>
+<p>La hipótesis de Riemann es, en el fondo, una afirmación sobre la regularidad del caos: los ceros no triviales parecen distribuidos al azar, pero la conjetura dice que todos comparten la misma parte real. Esa tensión entre aparente desorden y orden oculto es lo que la hace tan atractiva.</p>
+<h2 id="caos-cuantico-hilbert-polya-y-agujeros-negros">Caos cuántico, Hilbert-Pólya y agujeros negros</h2>
+<h3 id="de-los-primos-a-los-ceros">De los primos a los ceros</h3>
+<p>Ya tenés el enunciado de la hipótesis y sabés por qué es tan difícil de resolver. Queda la pregunta que importa: ¿por qué nos debería importar? La respuesta arranca en el mismo lugar donde arrancó Riemann: los números primos. La relación entre los primos y la función zeta no es un detalle anecdótico, es el corazón del asunto, y se vuelve cada vez más estrecha a medida que uno estudia cómo se distribuyen los primos.</p>
+<p>Una manera de atacar el problema es contar. En vez de buscar primos uno por uno, preguntate cuántos primos hay por debajo de una cantidad dada. Si la cantidad es 10, la respuesta es cuatro: el dos, el tres, el cinco y el siete. Si es 20, son ocho. Y lo mismo podés hacer para 100, para 1000, para un millón. A cada número le corresponde otro: la cantidad de primos menores que él. Eso define una función famosísima, la <strong>función π(x)</strong>. Tiene sentido que crezca como un escalón, porque cada vez que aparece un primo da un saltito y su valor suma uno.</p>
+<p>Con una función tan importante en teoría de números, era inevitable que hubiera intentos analíticos de escribirla de forma exacta. El primero es el <strong>teorema de los números primos</strong>, de Legendre y Gauss, que establece que π(x) crece como x sobre el logaritmo de x cuando x tiende a infinito. Encaja bastante bien, pero hay mejores aproximaciones. Una propuesta superadora es <strong>li(x)</strong>, el logaritmo integral. Funciona genial en el límite, pero todavía se puede hacer mejor.</p>
+<p>Y ahí aparece la fórmula que realmente importa: una expresión para π(x) que combina un término con esa integral logarítmica y un sumatorio que recorre todos los valores de ρ, que no son otra cosa que los <strong>ceros no triviales de la función ζ de Riemann</strong>. Lo maravilloso es ver cómo funciona: a medida que agregás más y más ceros a ese sumatorio, la función se va aproximando cada vez mejor a π(x), de una forma asombrosa. Es la conexión entre la hipótesis de Riemann y los primos puesta delante de tus ojos, sin interpretaciones.</p>
+<p>Por eso la hipótesis es importante, y por muchísimo más. Hay una enorme cantidad de resultados matemáticos que dependen de que sea cierta: si se validara, habría aplicación directa en un montón de problemas, y hay muchos matemáticos deseando que sea correcta. Lo que se ha visto es que aparece en ramas muy diferentes entre sí: teoría algorítmica de números y complejidad, ecuaciones diofánticas, funciones aritméticas. Y lo más llamativo: también en física matemática.</p>
+<h3 id="caos-cuantico">Caos cuántico</h3>
+<p>El puente con la física empieza en la mecánica cuántica, en un terreno que se llama <strong>caos cuántico</strong>. El nombre asusta porque junta dos términos que ya asustan por separado, pero la idea no es tan loca: se toma un sistema clásico que es caótico, como el clásico sistema de dos péndulos que sigue las propiedades del caos matemático, y se lo relaciona con la mecánica cuántica.</p>
+<p>Lo interesante aparece cuando a ese sistema caótico le agregás las propiedades de la cuántica. A diferencia de la física clásica, en mecánica cuántica trabajamos con ondas para representar las partículas, y magnitudes que a nivel clásico son centrales, como la posición o la velocidad, dejan de estar bien definidas. Cuando tenés una onda ya no tenés una trayectoria fija, así que el concepto de posición pierde sentido. En estos sistemas caóticos llevados al mundo cuántico el comportamiento cambia: desaparecen las divergencias exponenciales de órbitas, como las del efecto mariposa clásico. En el caos cuántico la evolución es lineal y unitaria, y eso se observa en patrones estadísticos de los niveles de energía, en la dispersión de la información y en la sensibilidad ante pequeñas perturbaciones.</p>
+<p>Y acá llega lo que te va a volar la cabeza: se ha visto que la distribución de los ceros de la función zeta de Riemann coincide matemáticamente con los niveles de energía de sistemas cuánticos caóticos. Eso sugiere que detrás de patrones como los ceros podría haber un trasfondo real, algo que esté operando en las bases mismas del mundo físico. De ahí salen trabajos que relacionan la hipótesis con la mecánica cuántica, y el más famoso de todos es la conjetura de Hilbert-Pólya.</p>
+<h3 id="la-conjetura-de-hilbert-polya">La conjetura de Hilbert-Pólya</h3>
+<p>En física cuántica no podés hablar de la posición o la velocidad de una partícula: no tiene sentido, no se pueden establecer de forma definida. Trabajás con otras magnitudes, y la energía es mucho más apropiada para el estudio atómico. De hecho, de ahí viene el nombre de la teoría. En el dominio atómico y molecular la energía no se comporta de forma suave y continua, sino a saltos, a cuantos. Eso da lugar a líneas de energía, que es lo que se usa para describir un átomo o una molécula: son esos niveles que estudiaste en el colegio, 1s2, 2s2, 2p6. Con esas líneas se arma un espectro, el espectro de saltos de energía de un átomo o una molécula.</p>
+<p>En jerga física se trabaja con el <strong>operador hamiltoniano</strong>, una matriz que define el estado de energía del sistema. Resolver un sistema, en ese lenguaje, es encontrar los autovalores de ese hamiltoniano. Y acá viene la conexión: la <strong>conjetura de Hilbert-Pólya</strong> propone encontrar un sistema físico real cuyo espectro atómico de energía siga la secuencia exacta de los ceros no triviales de la función de Riemann, esos que aparecen en la línea de valor real igual a 1/2. Dicho de otro modo, y quizás se entienda mejor así: ese sistema de líneas aparece junto con los números primos.</p>
+<p>Podrías pensar que es casualidad, que dos cosas coinciden por azar. Pero no parece. Quizás detrás hay una conexión muy profunda entre las matemáticas y nuestro universo: si la conjetura es cierta, la función de Riemann tendría un trasfondo físico real y podría ayudar a entender mejor ciertas peculiaridades de la mecánica cuántica.</p>
+<h3 id="montgomery-dyson-y-los-nucleos-atomicos">Montgomery, Dyson y los núcleos atómicos</h3>
+<p>Estas ideas no andan desencaminadas. En 1972, el matemático <strong>Hugh Montgomery</strong> estudiaba la separación estadística entre los ceros de la función zeta y se le ocurrió compartir lo que tenía con un amigo en Princeton, el gran físico teórico <strong>Freeman Dyson</strong>. Dyson lo miró y se quedó atónito, boquiabierto: lo que veía era exactamente la misma ecuación que describe la distribución de los niveles de energía en núcleos atómicos pesados, como el uranio, modelados mediante la teoría de matrices aleatorias.</p>
+<p>Eso muestra que la conexión puede ser mucho más firme de lo que sonaba al principio, y que puede llevarnos más lejos todavía: a los agujeros negros y a la gravedad cuántica.</p>
+<h3 id="agujeros-negros-y-gravedad-cuantica">Agujeros negros y gravedad cuántica</h3>
+<p>Los agujeros negros son sistemas físicos extremos: lugares donde las leyes de la física se retuercen por una gravedad tan intensa que llevan a la singularidad, y ahí perdemos directamente cualquier capacidad de predicción. Hay una región que los define, el <strong>horizonte de sucesos</strong>, la frontera que separa el exterior del interior y desde donde nada puede escapar.</p>
+<p>Bueno: los agujeros negros son sistemas altamente caóticos, y ciertos operadores cuánticos que describen el comportamiento de partículas cerca del horizonte de sucesos tienen espectros de energía que corresponden directamente, sí, lo adivinaste, a los ceros de la función ζ de Riemann. Para calcular propiedades cuánticas y termodinámicas de los agujeros negros, como la <strong>radiación de Hawking</strong> o su entropía, los físicos se topan con sumas infinitas, y en ese contexto la función zeta aparece como herramienta estándar para asignar valores finitos y físicamente coherentes a esas series.</p>
+<p>La relación no se detiene ahí: podría extenderse a cosas de física de frontera, como la gravedad cuántica o los modelos holográficos.</p>
+<h3 id="por-que-esto-es-capital">Por qué esto es capital</h3>
+<p>Vale la pena parar un segundo para absorber la magnitud de lo que estás leyendo. Que los números primos estén relacionados con la mecánica cuántica, que es nuestra mejor teoría sobre el fundamento a pequeña escala del cosmos, suena verdaderamente significativo. Que además estén asociados a los agujeros negros, a la holografía y a la gravedad cuántica —sistemas extremos donde la física de hoy se queda corta— ya es otra cosa. Ahí es donde la hipótesis de Riemann deja de ser un problema de matemáticos y se vuelve una pregunta sobre la estructura del universo.</p>
+<h2 id="la-prueba-con-ia-la-verificacion-y-la-reaccion-humana">La prueba con IA, la verificación y la reacción humana</h2>
+<p>La hipótesis de Riemann deja de ser una curiosidad de teoría de números en el momento en que alguien anuncia que la demostró. Eso es lo que pasa: aparece una carta pública que sostiene que el problema del milenio quedó resuelto, que Riemann tenía razón. Es un notición. Pero justamente por eso conviene frenar antes de festejar, porque los detalles esconden sutilezas que dicen bastante sobre el estado de las matemáticas hoy y sobre quién las produce.</p>
+<h3 id="la-noticia-una-prueba-de-la-hipotesis-de-riemann">La noticia: una prueba de la hipótesis de Riemann</h3>
+<p>El autor de la carta es <strong>Leven Alpok</strong>, que declara haber resuelto el problema del milenio, lo cual sería un hito histórico. Alpok es matemático, pero no es un matemático cualquiera: trabaja en <strong>Anthropic</strong>, la compañía de inteligencia artificial. Y eso pone los pelos de punta. Explica que lo resolvió usando <strong>Claude</strong>, y suma comentarios que personalizan y humanizan a la IA, lo cual resulta raro viniendo de alguien que acaba de firmar un resultado de esa magnitud.</p>
+<p>Lo que asusta no es solo el quién, sino el cómo. Fueron 41 días de trabajo conjunto, del 6 de octubre al 16 de noviembre de 2026. No se sabe cuánta capacidad de cómputo se usó, pero seguramente fue algo desorbitado: en un experimento previo similar se emplearon 31 millones de tokens de salida a lo largo de dos sesiones de Claude y 60 subagentes. Una locura, en términos de cualquier parámetro humano de producción matemática.</p>
+<h3 id="un-documento-ilegible-y-el-problema-de-verificar">Un documento ilegible y el problema de verificar</h3>
+<p>El resultado de todo eso no es un paper. Es un documento de más de 250.000 páginas en formato código, con 17 millones de líneas, totalmente ilegible para un humano. Ahí aparece el primer problema, y es de fondo: un trabajo ilegible para humanos, ¿qué sentido tiene? ¿Acaso esto son matemáticas? Podés conceder que un análisis detallado y pormenorizado de ese código permita sacar conclusiones matemáticas importantes, pero 250.000 páginas de código parecen inasumibles como punto de partida.</p>
+<p>El segundo problema es la verificación, y es el que decide todo. El código se subió a <strong>Alin</strong>, una plataforma que hace un primer análisis matemático buscando fallos, y por ahora todo bien: parece coherente. Pero eso está lejos de ser una verificación completa. Hasta que se pueda decir efectivamente que la hipótesis de Riemann quedó resuelta podrían pasar meses, incluso años, y no hay manera de saber cuándo. Mientras tanto no se puede afirmar gran cosa: que se haya resuelto o no sigue siendo una cuestión abierta, pendiente de verificar.</p>
+<blockquote>
+<p><strong>Ojo.</strong> Que un análisis automático no encuentre fallos no equivale a una prueba verificada. Un sistema que busca errores y no los halla solo descarta cierta clase de errores; no certifica que la demostración sea correcta.</p>
+</blockquote>
+<h3 id="el-precedente-de-septiembre-navier-stokes-y-la-queja-de-tao">El precedente de septiembre: Navier-Stokes y la queja de Tao</h3>
+<p>Esto ya pasó en septiembre, con el anuncio de la resolución de otro problema del milenio, el de <strong>Navier-Stokes</strong>. En ese caso la solución la publicó <strong>OpenAI</strong>, y estaba involucrado el mismo matemático. La historia se repite punto por punto, y lo de septiembre sigue en el aire: todavía no se ha podido verificar. Pero aquel episodio ya alcanzó para una reflexión importante sobre el sentido mismo de las matemáticas.</p>
+<p>Muchos matemáticos se quejan del daño que estas prácticas le hacen al desarrollo de la disciplina. <strong>Terence Tao</strong>, uno de los más conocidos del mundo, lo planteó en esos términos: en los desarrollos humanos —las pruebas, los acercamientos, las aproximaciones— se van descubriendo cosas nuevas y se abren vías nuevas dentro de las matemáticas. Ese recorrido es el que además alienta el estudio de la disciplina, hace que surjan nuevas generaciones de apasionados y la democratiza. Si el resultado aparece como un bloque cerrado de código, todo eso se pierde. Tao fue demoledor en una declaración reciente: con las nuevas matemáticas, un chico no puede competir contra las grandes corporaciones. Ahí está el cambio de reglas del juego, y por eso el debate está candente, abierto y necesario.</p>
+<h3 id="el-contexto-la-salida-a-bolsa-y-la-burbuja-de-la-ia">El contexto: la salida a bolsa y la burbuja de la IA</h3>
+<p>Hay que leer el anuncio en el momento en que aparece. Anthropic no es cualquier compañía: es uno de los líderes mundiales en inteligencia artificial y además fue noticia por su salida a bolsa rompiendo récords. Este tipo de anuncios son exactamente lo que estas empresas necesitan para llenar portadas de todo el mundo; son la gasolina con la que prenden fuego a sus acciones. Forma parte del juego marketiniano de compañías que mueven millones y millones de dólares. En el caso precedente de septiembre todo parecía una campaña orquestada y muy sospechosa alrededor de la salida a bolsa de estas empresas, y las sospechas son extrapolables a este caso.</p>
+<p>El trasfondo financiero agrava la sospecha: es un momento mundial crítico, con inestabilidad, con muchísima incertidumbre sobre lo que va a pasar en los mercados y con muchas voces que sospechan una posible caída, eso que se dio en llamar la <strong>burbuja de la IA</strong>. Y hay algo que no conviene perder de vista: las matemáticas no funcionan así, no son cosa de <em>marketing</em>. Son un área del conocimiento humano que busca la verdad, y estos juegos distorsionan su sentido y pueden llevarla a un lugar muy distinto. Por eso, como en el otro caso, habrá que esperar.</p>
+<h3 id="la-reaccion-humana-el-borrador-de-massulo">La reacción humana: el borrador de Massulo</h3>
+<p>La reacción humana no se hizo esperar. Ese mismo día, <strong>Alessandro Massulo</strong>, investigador posdoctoral de la Universidad de Stanford, presentó un borrador que afirma demostrar la hipótesis de Riemann generalizada sin intervención de inteligencia artificial, después de 12 años de trabajo. De nuevo, prudencia: habrá que ver si realmente lo resolvió y qué significa todo esto en conjunto.</p>
+<p>Lo que queda claro es que vienen tiempos apasionantes para las matemáticas. Y que la pregunta por el sentido de la disciplina —quién la hace, cómo se verifica, para quién se escribe— dejó de ser una discusión de pasillo y pasó a estar en el centro del anuncio más importante que la teoría de números podría recibir.</p>
+<h2 id="para-llevarte">Para llevarte</h2>
+<ul>
+<li>Riemann fue protegido por Gauss y creó una geometría curva que luego fue clave para la relatividad general de Einstein.</li>
+<li>La hipótesis de Riemann afirma que todos los ceros no triviales de la función zeta tienen parte real 1/2.</li>
+<li>Los números primos son los ladrillos de los enteros y su distribución se estudia con la función pi(x) y con la función zeta.</li>
+<li>Euler conectó una serie infinita con los primos; Riemann la extendió analíticamente a todo el plano complejo.</li>
+<li>Los ceros no triviales de zeta aparecen en la conjetura de Hilbert-Pólya y en la estadística de niveles de energía de sistemas cuánticos caóticos.</li>
+<li>En agujeros negros, la función zeta se usa como herramienta para asignar valores finitos a sumas infinitas en radiación de Hawking y entropía.</li>
+<li>El anuncio de Alpo/Alpok con Claude no está verificado: la prueba tendría 250.000 páginas de código y la revisión podría tardar meses o años.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Quién fue el tutor de Riemann en Gotinga y qué papel jugó en su formación?</li>
+<li>¿Qué es una variedad multidimensional y por qué la geometría de Riemann fue útil para Einstein?</li>
+<li>¿Qué problema matemático formuló Riemann en su artículo de 1859?</li>
+<li>¿Qué es un número primo y qué establece el teorema fundamental de la aritmética?</li>
+<li>¿Qué relación descubrió Euler entre la serie y los números primos?</li>
+<li>¿Qué es la prolongación analítica y cómo permite definir la función zeta en todo el plano complejo?</li>
+<li>¿Qué son los ceros triviales y qué dice la hipótesis de Riemann sobre los ceros no triviales?</li>
+<li>¿Qué es la función pi(x) y cómo se relaciona con los ceros de la función zeta?</li>
+<li>¿Qué propone la conjetura de Hilbert-Pólya y qué conexión tiene con la mecánica cuántica?</li>
+<li>¿Qué problemas de verificación y de sentido plantea la supuesta prueba de Alpo/Alpok generada con Claude?</li>
+</ol>
+
+    </div>
+  </article>
+
+  <aside class="side dock" aria-label="Pasar de clase y video original">
+    <nav class="turn" aria-label="Pasar de clase">
+      <span></span>
+      
+    </nav>
+
+    
+      <div class="vref">
+        <h2>Video original</h2>
+        <a class="vref__row" href="https://www.youtube.com/watch?v=4ah9t6vZ3OE&amp;t=2059s&amp;pp=ygUaaWEgY29ub2NpbWllbnRvIG1hdGVtYXRpY2_SBwkJsggBhyohjO8%3D" target="_blank" rel="noopener noreferrer">
+          <span class="vref__thumb" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1l8 5-8 5z" fill="currentColor"/></svg></span>
+          <span>
+            <b>Ver el video original</b>
+            <small>38 min · de consulta, se abre aparte</small>
+          </span>
+        </a>
+      </div>
+    
+  </aside>
+</div>
+
+      </main>
+
+      <footer class="footer">
+        <p>transcript-hub · biblioteca · el contenido curado de cada clase</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../assets/site.js?v=3dcf6466d4" defer></script>
+  
+</body>
+</html>
